@@ -25,7 +25,7 @@ export async function GET(
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 
-  const quotations = await getBuyerQuotations(requestId);
+  const quotations = await getBuyerQuotations(requestId, procurementRequest.structuredData);
   return Response.json({
     quotations,
     request: {

@@ -2,15 +2,20 @@ import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "../index";
 import {
+  AUDIT_EVENT_TYPES,
   approval,
+  auditEvent,
   supplierSelection,
   type Approval,
   type ApprovalDecision,
 } from "../procurement-schema";
+import type { PolicyEvaluation } from "@/lib/procurement-policy";
 
 export type { Approval, ApprovalDecision };
 
 export type ApprovalWithContext = Approval & {
+  /** Policy result recorded when the selection was submitted. */
+  policy: PolicyEvaluation | null;
   selection: {
     id: string;
     justification: string;
@@ -73,7 +78,25 @@ export async function listPendingApprovalsForApprover(
       },
     },
   });
-  return rows as unknown as ApprovalWithContext[];
+  if (rows.length === 0) return [];
+
+  const events = await db.query.auditEvent.findMany({
+    where: and(
+      eq(auditEvent.type, AUDIT_EVENT_TYPES.SELECTION_SUBMITTED_FOR_APPROVAL),
+      inArray(auditEvent.requestId, rows.map((row) => row.selection.requestId)),
+    ),
+    columns: { metadata: true },
+  });
+  const policies = new Map(
+    events.map(({ metadata }) => {
+      const m = metadata as { policy?: PolicyEvaluation; selectionId?: string } | null;
+      return [m?.selectionId, m?.policy];
+    }),
+  );
+  return rows.map((row) => ({
+    ...row,
+    policy: policies.get(row.selectionId) ?? null,
+  })) as unknown as ApprovalWithContext[];
 }
 
 export async function getApprovalById(id: string) {

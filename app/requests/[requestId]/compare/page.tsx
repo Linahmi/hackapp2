@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, CheckCircle, CurrencyDollar, DownloadSimple, FileText, Timer, Trophy, Warning, X } from "phosphor-react"
+import { PolicyChecks } from "@/app/components/policy-checks"
 import { ProcuraTopBar } from "@/app/components/procura-topbar"
+import type { PolicyEvaluation } from "@/lib/procurement-policy"
 
 type Quotation = {
   id: string
@@ -18,6 +20,7 @@ type Quotation = {
   moq: number | null
   notes: string | null
   attachmentUrl: string | null
+  policy: PolicyEvaluation
   status: string
   submittedAt: string
   campaignId: string
@@ -72,12 +75,14 @@ function Badge({ children, color }: { children: React.ReactNode; color: "green" 
 // ─── Selection modal ──────────────────────────────────────────────────────────
 
 function SelectionModal({
+  error,
   existingSupplierName,
   onClose,
   onConfirm,
   quotation,
   submitting,
 }: {
+  error: string | null
   existingSupplierName: string | null
   onClose: () => void
   onConfirm: (justification: string, force: boolean) => void
@@ -95,7 +100,7 @@ function SelectionModal({
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div
-        className="w-full max-w-lg rounded-2xl flex flex-col gap-5 p-6"
+        className="w-full max-w-lg max-h-full overflow-y-auto rounded-2xl flex flex-col gap-5 p-6"
         style={{ background: "var(--p-surface)", border: "1px solid var(--p-border)" }}
       >
         <div className="flex items-start justify-between gap-4">
@@ -128,6 +133,8 @@ function SelectionModal({
           </div>
         )}
 
+        <PolicyChecks policy={quotation.policy} />
+
         <div className="flex flex-col gap-1.5">
           <label className="text-[12px] font-medium" style={{ color: "var(--p-ink-2)" }}>
             Justification <span style={{ color: "var(--p-rose)" }}>*</span>
@@ -156,10 +163,14 @@ function SelectionModal({
           </p>
         </div>
 
+        {error && (
+          <p role="alert" className="text-[12px] leading-relaxed" style={{ color: "var(--p-rose)" }}>{error}</p>
+        )}
+
         <div className="flex items-center gap-3">
           <button
             onClick={() => onConfirm(justification.trim(), isReplace)}
-            disabled={tooShort || submitting}
+            disabled={tooShort || submitting || !!quotation.policy.blockedReason}
             className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-40"
             style={{ background: isReplace ? "#b45309" : "var(--p-accent)" }}
           >
@@ -463,6 +474,8 @@ export default function ComparePage() {
                       <AttachmentLink url={q.attachmentUrl} />
                     )}
 
+                    <PolicyChecks policy={q.policy} />
+
                     {/* Action button */}
                     {isSelected ? (
                       <div
@@ -485,15 +498,13 @@ export default function ComparePage() {
               })}
             </div>
 
-            {submitError && (
-              <p className="mt-4 text-sm" style={{ color: "var(--p-rose)" }}>{submitError}</p>
-            )}
           </>
         )}
       </main>
 
       {modalQuotation && (
         <SelectionModal
+          error={submitError}
           quotation={modalQuotation}
           existingSupplierName={selection ? selectedSupplierName : null}
           onClose={() => setModalQuotation(null)}

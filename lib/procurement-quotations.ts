@@ -23,6 +23,7 @@ import {
   isMailgunConfigured,
   sendRfqEmail,
 } from "@/lib/mailgun";
+import { evaluateAwardPolicy } from "./procurement-policy";
 import { hashSupplierResponseToken } from "./procurement-response-tokens";
 
 const quotationSubmissionSchema = z.object({
@@ -390,8 +391,9 @@ async function sendSupplierConfirmationEmail(params: {
   await sendRfqEmail({ from, html, replyTo, subject, text, to: params.supplierEmail });
 }
 
-export async function getBuyerQuotations(requestId: string) {
+export async function getBuyerQuotations(requestId: string, request: unknown) {
   const rows = await listQuotationsForRequest(requestId);
+  const quotesReceived = new Set(rows.map((row) => row.supplierId)).size;
 
   return rows.map((row) => ({
     attachmentUrl: row.attachmentUrl,
@@ -401,6 +403,7 @@ export async function getBuyerQuotations(requestId: string) {
     leadTimeDays: row.leadTimeDays,
     moq: row.moq,
     notes: row.notes,
+    policy: evaluateAwardPolicy({ quotation: row, quotesReceived, request, supplier: row.supplier }),
     status: row.status,
     submittedAt: row.submittedAt.toISOString(),
     submittedBy: row.submittedBy,

@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { CheckCircle, Clock, Scales, XCircle } from "phosphor-react"
+import { PolicyChecks } from "@/app/components/policy-checks"
 import { ProcuraTopBar } from "@/app/components/procura-topbar"
+import type { PolicyEvaluation } from "@/lib/procurement-policy"
 
 type ApprovalItem = {
   id: string
   selectionId: string
   decision: string
   createdAt: string
+  policy: PolicyEvaluation | null
   selection: {
     id: string
     justification: string
@@ -56,7 +59,7 @@ function DecisionModal({
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div
-        className="w-full max-w-lg rounded-2xl flex flex-col gap-5 p-6"
+        className="w-full max-w-lg max-h-full overflow-y-auto rounded-2xl flex flex-col gap-5 p-6"
         style={{ background: "var(--p-surface)", border: "1px solid var(--p-border)" }}
       >
         <div>
@@ -88,6 +91,8 @@ function DecisionModal({
             {approval.selection.justification}
           </p>
         </div>
+
+        {approval.policy && <PolicyChecks policy={approval.policy} />}
 
         {/* Decision toggle */}
         <div className="flex gap-3">

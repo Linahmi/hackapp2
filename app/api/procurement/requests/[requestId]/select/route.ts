@@ -10,12 +10,15 @@ import {
   getCompanySettings,
   getRequestById,
   getRequiredApprovers,
+  listApproversForOwner,
+  listQuotationsForRequest,
   logAuditEvent,
 } from "@/db/queries";
 import { db } from "@/db";
 import { quotation, rfqCampaign, supplierSelection } from "@/db/procurement-schema";
 import { buildMailgunSender, sendRfqEmail } from "@/lib/mailgun";
 import { env } from "@/lib/env";
+import { evaluateAwardPolicy } from "@/lib/procurement-policy";
 
 const bodySchema = z.object({
   quotationId: z.string().uuid({ error: "quotationId must be a valid UUID" }),
@@ -97,6 +100,37 @@ export async function POST(
     );
   }
 
+  // Policy is checked before anything is written, so a refused award changes nothing.
+  const received = await listQuotationsForRequest(requestId);
+  const policy = evaluateAwardPolicy({
+    quotation: quotationRow,
+    quotesReceived: new Set(received.map((q) => q.supplierId)).size,
+    request: procurementRequest.structuredData,
+    supplier: quotationRow.supplier,
+  });
+  if (policy.blockedReason) {
+    return Response.json({ error: policy.blockedReason, policy }, { status: 422 });
+  }
+
+  let requiredApprovers = await getRequiredApprovers(
+    session.user.id,
+    quotationRow.totalPrice,
+    quotationRow.currency,
+  );
+  if (policy.requiresApproval && requiredApprovers.length === 0) {
+    // Policy outranks personal thresholds: ask every configured approver.
+    requiredApprovers = await listApproversForOwner(session.user.id);
+    if (requiredApprovers.length === 0) {
+      return Response.json(
+        {
+          error: `This award needs approval from: ${policy.escalations[0].escalateTo}. Add an approver in Settings, then select the supplier again.`,
+          policy,
+        },
+        { status: 422 },
+      );
+    }
+  }
+
   if (existing) {
     await db.batch([
       db
@@ -167,12 +201,6 @@ export async function POST(
     "APPROVED",
   ]).catch((err) => console.error("[status] Failed to advance to SUPPLIER_SELECTED", err));
 
-  const requiredApprovers = await getRequiredApprovers(
-    session.user.id,
-    quotationRow.totalPrice,
-    quotationRow.currency,
-  );
-
   if (requiredApprovers.length === 0) {
     await db
       .update(supplierSelection)
@@ -183,7 +211,7 @@ export async function POST(
       requestId,
       type: AUDIT_EVENT_TYPES.SELECTION_AUTO_APPROVED,
       message: "Selection auto-approved (no approval threshold exceeded)",
-      metadata: { selectionId },
+      metadata: { selectionId, policy },
     });
 
     await advanceRequestStatus(requestId, "APPROVED", ["SUPPLIER_SELECTED"])
@@ -230,6 +258,9 @@ export async function POST(
           ``,
           `Amount: ${Number(quotationRow.totalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quotationRow.currency}`,
           ``,
+          `Policy checks:`,
+          ...policy.escalations.map((e) => `- ${e.reason} (${e.rule}, ${e.escalateTo})`),
+          ``,
           `Review and approve or reject this selection at:`,
           approvalsUrl,
           ``,
@@ -249,6 +280,7 @@ export async function POST(
       selectionId,
       approverCount: requiredApprovers.length,
       approverIds: requiredApprovers.map((a) => a.approverUserId),
+      policy,
     },
   });
 
