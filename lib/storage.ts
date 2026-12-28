@@ -45,6 +45,8 @@ function buildClient(): S3Client {
     },
     // R2 requires path-style (not virtual-hosted-style)
     forcePathStyle: !!env.STORAGE_ENDPOINT,
+    // The SDK default would sign the checksum of an empty body into upload links.
+    requestChecksumCalculation: "WHEN_REQUIRED",
   });
 }
 
