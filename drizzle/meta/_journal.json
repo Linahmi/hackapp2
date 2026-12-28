@@ -22,6 +22,13 @@
       "when": 1798470751350,
       "tag": "0002_sync_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798481293663,
+      "tag": "0003_document_extraction",
+      "breakpoints": true
     }
   ]
 }

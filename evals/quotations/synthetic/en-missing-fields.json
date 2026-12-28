@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "unitPrice": 2.15,
+  "totalPrice": null,
+  "quantity": 3000,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": null
+}

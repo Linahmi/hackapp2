@@ -56,6 +56,31 @@ export type PresignDownloadResult =
   | { ok: true; downloadUrl: string }
   | { ok: false; error: string };
 
+/** Read a stored attachment into memory. Only files uploaded through this app can be read. */
+export async function readAttachment(
+  attachmentUrl: string,
+): Promise<{ ok: true; data: Uint8Array; mediaType: string } | { ok: false; error: string }> {
+  if (!storageIsConfigured()) return { ok: false, error: "File storage is not configured." };
+
+  const prefix = `${env.STORAGE_PUBLIC_URL!.replace(/\/$/, "")}/`;
+  const key = attachmentUrl.slice(prefix.length);
+  if (!attachmentUrl.startsWith(prefix) || !key.startsWith("quotations/")) {
+    return { ok: false, error: "Attachment URL does not match storage configuration." };
+  }
+
+  try {
+    const object = await buildClient().send(new GetObjectCommand({ Bucket: env.STORAGE_BUCKET!, Key: key }));
+    const mediaType = object.ContentType ?? "";
+    if (!object.Body || !ALLOWED_TYPES[mediaType] || (object.ContentLength ?? Infinity) > MAX_BYTES) {
+      return { ok: false, error: "This file type or size cannot be read." };
+    }
+    return { ok: true, data: await object.Body.transformToByteArray(), mediaType };
+  } catch (err) {
+    console.error("[storage] Failed to read attachment", err);
+    return { ok: false, error: "The attachment could not be opened." };
+  }
+}
+
 /**
  * Generate a presigned GET URL for a previously uploaded attachment.
  * Accepts the full public URL stored in the DB and derives the object key from it.

@@ -1,0 +1,10 @@
+{
+  "currency": "EUR",
+  "unitPrice": 980,
+  "totalPrice": 39200,
+  "quantity": 40,
+  "leadTimeDays": 35,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": null
+}

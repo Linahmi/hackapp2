@@ -1,0 +1,10 @@
+{
+  "currency": "GBP",
+  "unitPrice": null,
+  "totalPrice": 17500,
+  "quantity": null,
+  "leadTimeDays": 30,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "14 days from invoice"
+}

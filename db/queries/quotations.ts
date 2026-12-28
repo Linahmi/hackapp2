@@ -2,12 +2,15 @@ import { and, desc, eq, gt, isNull } from "drizzle-orm";
 
 import { db } from "../index";
 import {
+  documentExtraction,
   quotation,
   supplierResponseToken,
+  type NewDocumentExtraction,
   type NewQuotation,
   type NewSupplierResponseToken,
   type QuotationStatus,
 } from "../procurement-schema";
+import type { DocumentValues } from "@/lib/quotation-checks";
 
 export async function createSupplierResponseToken(
   data: Pick<NewSupplierResponseToken, "rfqMessageId" | "tokenHash" | "expiresAt">,
@@ -142,4 +145,34 @@ export async function listQuotationsForCampaign(rfqCampaignId: string) {
     },
     orderBy: [desc(quotation.submittedAt)],
   });
+}
+
+export async function getQuotationWithRequest(id: string) {
+  return db.query.quotation.findFirst({
+    where: eq(quotation.id, id),
+    with: { supplier: true, campaign: { with: { request: true } } },
+  });
+}
+
+export async function getDocumentExtraction(quotationId: string) {
+  return db.query.documentExtraction.findFirst({
+    where: eq(documentExtraction.quotationId, quotationId),
+  });
+}
+
+/** One extraction per quotation: if two calls race, both get the row saved first. */
+export async function createDocumentExtraction(data: NewDocumentExtraction) {
+  await db.insert(documentExtraction).values(data).onConflictDoNothing();
+  const row = await getDocumentExtraction(data.quotationId);
+  if (!row) throw new Error("Failed to save document extraction");
+  return row;
+}
+
+export async function reviewDocumentExtraction(quotationId: string, reviewed: DocumentValues, reviewedBy: string) {
+  const [row] = await db
+    .update(documentExtraction)
+    .set({ reviewed, reviewedAt: new Date(), reviewedBy })
+    .where(eq(documentExtraction.quotationId, quotationId))
+    .returning();
+  return row;
 }

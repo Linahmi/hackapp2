@@ -1,0 +1,10 @@
+{
+  "currency": "CHF",
+  "unitPrice": 312.4,
+  "totalPrice": 15620,
+  "quantity": 50,
+  "leadTimeDays": 14,
+  "moq": null,
+  "validUntil": "2027-02-28",
+  "paymentTerms": "30 Tage netto"
+}

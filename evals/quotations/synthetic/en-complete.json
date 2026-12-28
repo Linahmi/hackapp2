@@ -1,0 +1,10 @@
+{
+  "currency": "CHF",
+  "unitPrice": 245,
+  "totalPrice": 24500,
+  "quantity": 100,
+  "leadTimeDays": 21,
+  "moq": 20,
+  "validUntil": "2027-03-31",
+  "paymentTerms": "Net 30 days"
+}

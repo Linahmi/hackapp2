@@ -33,6 +33,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import type { DocumentField, DocumentValues, Evidence } from "@/lib/quotation-checks";
+
 import { user } from "./schema";
 
 // ─────────────────────────────────────────────────────────────
@@ -405,6 +407,27 @@ export const quotation = pgTable(
 );
 
 /**
+ * What the model read in a quotation's attached document, and what the buyer confirmed.
+ * Kept apart from `quotation`, which holds the offer as the supplier typed it.
+ */
+export const documentExtraction = pgTable("document_extraction", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  quotationId: uuid("quotation_id")
+    .notNull()
+    .unique()
+    .references(() => quotation.id, { onDelete: "cascade" }),
+  fileHash: text("file_hash").notNull(),
+  model: text("model").notNull(),
+  promptVersion: text("prompt_version").notNull(),
+  extracted: jsonb("extracted").$type<DocumentValues>().notNull(),
+  evidence: jsonb("evidence").$type<Record<DocumentField, Evidence | null>>().notNull(),
+  reviewed: jsonb("reviewed").$type<DocumentValues>(),
+  reviewedBy: text("reviewed_by").references(() => user.id, { onDelete: "set null" }),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+/**
  * Append-only event log for full procurement lifecycle auditability.
  *
  * type is plain text (not an enum) so new event types can be added at
@@ -735,6 +758,8 @@ export type NewSupplierResponseToken = typeof supplierResponseToken.$inferInsert
 
 export type Quotation = typeof quotation.$inferSelect;
 export type NewQuotation = typeof quotation.$inferInsert;
+export type DocumentExtraction = typeof documentExtraction.$inferSelect;
+export type NewDocumentExtraction = typeof documentExtraction.$inferInsert;
 
 export type AuditEvent = typeof auditEvent.$inferSelect;
 export type NewAuditEvent = typeof auditEvent.$inferInsert;
@@ -789,6 +814,7 @@ export const AUDIT_EVENT_TYPES = {
   SUPPLIER_RESPONSE_LINK_CREATED: "supplier_response_link_created",
   SUPPLIER_RESPONSE_PAGE_OPENED: "supplier_response_page_opened",
   QUOTATION_SUBMITTED: "quotation_submitted",
+  QUOTATION_DOCUMENT_REVIEWED: "quotation_document_reviewed",
   RFQ_MESSAGE_REPLIED: "rfq_message_replied",
   COMPANY_SETTINGS_UPDATED: "company_settings_updated",
   SELECTION_SUBMITTED_FOR_APPROVAL: "selection_submitted_for_approval",

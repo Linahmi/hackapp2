@@ -1,0 +1,10 @@
+{
+  "currency": "EUR",
+  "unitPrice": 389.5,
+  "totalPrice": 467400,
+  "quantity": 1200,
+  "leadTimeDays": 56,
+  "moq": 500,
+  "validUntil": null,
+  "paymentTerms": "40 % à la commande, solde à la livraison"
+}

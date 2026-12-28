@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, CheckCircle, CurrencyDollar, DownloadSimple, FileText, Timer, Trophy, Warning, X } from "phosphor-react"
+import { DocumentCheck } from "@/app/components/document-check"
 import { PolicyChecks } from "@/app/components/policy-checks"
 import { ProcuraTopBar } from "@/app/components/procura-topbar"
 import type { PolicyEvaluation } from "@/lib/procurement-policy"
@@ -475,7 +476,10 @@ export default function ComparePage() {
                     )}
 
                     {q.attachmentUrl && (
-                      <AttachmentLink url={q.attachmentUrl} />
+                      <>
+                        <AttachmentLink url={q.attachmentUrl} />
+                        <DocumentCheck quotationId={q.id} />
+                      </>
                     )}
 
                     <PolicyChecks policy={q.policy} />
