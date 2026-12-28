@@ -163,6 +163,8 @@ export async function POST(
 
   await advanceRequestStatus(requestId, "SUPPLIER_SELECTED", [
     "DRAFT", "SEARCHING", "MATCHED", "READY", "SENT", "RFQ_SENT", "QUOTES_RECEIVED", "UNDER_REVIEW",
+    // A replaced selection must not leave the request approved
+    "APPROVED",
   ]).catch((err) => console.error("[status] Failed to advance to SUPPLIER_SELECTED", err));
 
   const requiredApprovers = await getRequiredApprovers(

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "../index";
 import {
@@ -27,6 +27,22 @@ export type ApprovalWithContext = Approval & {
   };
 };
 
+// Replacing or rejecting a selection leaves its other approvals PENDING, so an
+// approval is only actionable while its selection is still awaiting approval.
+function actionableApprovals(approverId: string) {
+  return and(
+    eq(approval.approverId, approverId),
+    eq(approval.decision, "PENDING"),
+    inArray(
+      approval.selectionId,
+      db
+        .select({ id: supplierSelection.id })
+        .from(supplierSelection)
+        .where(eq(supplierSelection.status, "PENDING_APPROVAL")),
+    ),
+  );
+}
+
 export async function createApprovals(
   selectionId: string,
   approverUserIds: string[],
@@ -43,7 +59,7 @@ export async function listPendingApprovalsForApprover(
   approverId: string,
 ): Promise<ApprovalWithContext[]> {
   const rows = await db.query.approval.findMany({
-    where: and(eq(approval.approverId, approverId), eq(approval.decision, "PENDING")),
+    where: actionableApprovals(approverId),
     orderBy: (t, { desc }) => desc(t.createdAt),
     with: {
       selection: {
@@ -60,8 +76,11 @@ export async function listPendingApprovalsForApprover(
   return rows as unknown as ApprovalWithContext[];
 }
 
-export async function getApprovalById(id: string): Promise<Approval | null> {
-  const row = await db.query.approval.findFirst({ where: eq(approval.id, id) });
+export async function getApprovalById(id: string) {
+  const row = await db.query.approval.findFirst({
+    where: eq(approval.id, id),
+    with: { selection: { columns: { status: true } } },
+  });
   return row ?? null;
 }
 
@@ -101,8 +120,13 @@ export async function decideApproval(
  * - Any REJECTED → selection = REJECTED
  * - All APPROVED  → selection = APPROVED
  * - Else          → still PENDING_APPROVAL
+ * A selection that is already resolved or replaced is never changed.
  */
 export async function resolveSelectionStatus(selectionId: string): Promise<void> {
+  const stillPending = and(
+    eq(supplierSelection.id, selectionId),
+    eq(supplierSelection.status, "PENDING_APPROVAL"),
+  );
   const all = await db.query.approval.findMany({
     where: eq(approval.selectionId, selectionId),
   });
@@ -111,7 +135,7 @@ export async function resolveSelectionStatus(selectionId: string): Promise<void>
     await db
       .update(supplierSelection)
       .set({ status: "REJECTED" })
-      .where(eq(supplierSelection.id, selectionId));
+      .where(stillPending);
     return;
   }
 
@@ -119,13 +143,13 @@ export async function resolveSelectionStatus(selectionId: string): Promise<void>
     await db
       .update(supplierSelection)
       .set({ status: "APPROVED" })
-      .where(eq(supplierSelection.id, selectionId));
+      .where(stillPending);
   }
 }
 
 export async function countPendingApprovalsForApprover(approverId: string): Promise<number> {
   const rows = await db.query.approval.findMany({
-    where: and(eq(approval.approverId, approverId), eq(approval.decision, "PENDING")),
+    where: actionableApprovals(approverId),
     columns: { id: true },
   });
   return rows.length;

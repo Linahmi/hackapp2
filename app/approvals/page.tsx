@@ -186,7 +186,14 @@ export default function ApprovalsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ decision, comment: comment || null }),
       })
-      if (!res.ok) throw new Error("Decision failed")
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null
+        if (res.status === 409) {
+          setModalItem(null)
+          await load()
+        }
+        throw new Error(data?.error ?? "Decision failed")
+      }
       setModalItem(null)
       await load()
     } catch (e) {

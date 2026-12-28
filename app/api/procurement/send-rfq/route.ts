@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { auth } from "@/lib/auth";
-import { getCompanySettings } from "@/db/queries";
+import { getCompanySettings, getRequestById } from "@/db/queries";
 import { sendProcurementRfqCampaign } from "@/lib/procurement-rfq-campaign";
 
 const messageSchema = z
@@ -52,6 +52,14 @@ export async function POST(request: Request) {
       },
       { status: 400 },
     );
+  }
+
+  const procurementRequest = await getRequestById(parsed.data.requestId);
+  if (!procurementRequest) {
+    return Response.json({ error: "Request not found" }, { status: 404 });
+  }
+  if (procurementRequest.userId && procurementRequest.userId !== session.user.id) {
+    return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 
   try {

@@ -48,6 +48,12 @@ export async function POST(
   if (existing.decision !== "PENDING") {
     return Response.json({ error: "This approval has already been decided" }, { status: 409 });
   }
+  if (existing.selection.status !== "PENDING_APPROVAL") {
+    return Response.json(
+      { error: "This selection was replaced or already decided" },
+      { status: 409 },
+    );
+  }
 
   await decideApproval(id, session.user.id, parsed.data.decision, parsed.data.comment ?? null);
   await resolveSelectionStatus(existing.selectionId);
