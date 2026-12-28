@@ -1,3 +1,4 @@
+import { auth } from "@/lib/auth"
 import {
   createEmptyProcurementExtraction,
   extractProcurementRequirements,
@@ -14,6 +15,11 @@ const requestSchema = z
   .strict()
 
 export async function POST(request: Request) {
+  const session = await auth.api.getSession({ headers: request.headers })
+  if (!session?.user) {
+    return Response.json({ error: "Sign in to continue." }, { status: 401 })
+  }
+
   let body: unknown
 
   try {

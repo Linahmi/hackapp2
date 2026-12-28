@@ -34,6 +34,11 @@ function domainFromUrl(url: string): string {
 // ─────────────────────────────────────────────────────────────
 
 export async function POST(request: Request) {
+  const session = await auth.api.getSession({ headers: request.headers });
+  if (!session?.user) {
+    return Response.json({ error: "Sign in to continue." }, { status: 401 });
+  }
+
   let body: unknown;
 
   try {
@@ -79,13 +84,9 @@ export async function POST(request: Request) {
       | undefined;
 
     try {
-      // Identify the caller — userId is nullable (anonymous requests allowed)
-      const session = await auth.api.getSession({ headers: request.headers });
-      const userId = session?.user?.id ?? null;
-
       // 1. Create the procurement request row
       const dbRequest = await createRequest({
-        userId,
+        userId: session.user.id,
         title: titleFromPrompt(parsed.data.rawText),
         rawPrompt: parsed.data.rawText,
         structuredData: searchResponse.normalizedRequest as Record<

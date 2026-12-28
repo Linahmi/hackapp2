@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
   CalendarBlank,
@@ -24,6 +25,7 @@ import {
   type IconProps,
 } from "phosphor-react"
 import { Select } from "@base-ui/react/select"
+import { authClient } from "@/lib/auth-client"
 import type {
   ProcurementFieldKey,
   ProcurementRequirementExtraction,
@@ -424,6 +426,8 @@ export function AIPrompt() {
     start: number
   } | null>(null)
   const router = useRouter()
+  const { data: session, isPending: isSessionPending } = authClient.useSession()
+  const isSignedIn = Boolean(session?.user)
   const trimmedInput = rawText.trim()
   const currentExtraction = trimmedInput ? extraction : null
   const completionPercentage = currentExtraction?.completionPercentage ?? 0
@@ -448,7 +452,8 @@ export function AIPrompt() {
     [rawText, currentExtraction]
   )
   const isWaitingForFirstDetection = Boolean(
-    trimmedInput &&
+    isSignedIn &&
+      trimmedInput &&
       !extractionError &&
       (!currentExtraction || currentExtraction.detectedFields.length === 0) &&
       (isExtracting || fallbackTargetFields.length > 0 || !currentExtraction)
@@ -497,6 +502,9 @@ export function AIPrompt() {
       lastFallbackKeyRef.current = ""
       return
     }
+
+    // Extraction needs an account, so don't call it for signed-out visitors.
+    if (!isSignedIn) return
 
     setIsExtracting(true)
 
@@ -562,7 +570,7 @@ export function AIPrompt() {
       window.clearTimeout(timeoutId)
       controller.abort()
     }
-  }, [rawText, ignoredFields, captureSelection])
+  }, [rawText, ignoredFields, captureSelection, isSignedIn])
 
   useEffect(() => {
     if (!trimmedInput || !currentExtraction || fallbackTargetFields.length === 0) {
@@ -877,6 +885,15 @@ export function AIPrompt() {
             ))}
           </div>
         ) : null}
+
+        {trimmedInput && !isSessionPending && !isSignedIn && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            <Link href="/sign-in" className="underline">
+              Sign in
+            </Link>{" "}
+            to search for suppliers.
+          </p>
+        )}
 
         {extractionError && (
           <p className="mt-3 text-xs text-destructive">{extractionError}</p>

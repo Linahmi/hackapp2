@@ -1,6 +1,5 @@
 import { handleChatStream } from "@mastra/ai-sdk";
 import { createUIMessageStreamResponse, tool } from "ai";
-import { headers } from "next/headers";
 import { z } from "zod";
 
 import { mastra } from "@/mastra";
@@ -26,6 +25,11 @@ const addProviderTool = tool({
 });
 
 export async function POST(req: Request) {
+  const session = await auth.api.getSession({ headers: req.headers });
+  if (!session?.user) {
+    return Response.json({ error: "Sign in to continue." }, { status: 401 });
+  }
+
   const params = await req.json();
   const threadId = typeof params?.id === "string" ? params.id : "";
 
@@ -33,8 +37,7 @@ export async function POST(req: Request) {
     return new Response("Missing id or messages", { status: 400 });
   }
 
-  const session = await auth.api.getSession({ headers: await headers() });
-  const resourceId = getChatResourceId(session?.user?.id);
+  const resourceId = getChatResourceId(session.user.id);
 
   const stream = await handleChatStream({
     mastra,
