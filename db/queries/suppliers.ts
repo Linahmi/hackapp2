@@ -30,10 +30,11 @@ export async function upsertSupplier(data: Omit<NewSupplier, "id">) {
       target: supplier.domain,
       set: {
         name: data.name,
-        website: data.website,
-        email: data.email,
-        country: data.country,
-        metadata: data.metadata,
+        // Drizzle skips undefined columns, so a null keeps the saved value.
+        website: data.website ?? undefined,
+        email: data.email ?? undefined,
+        country: data.country ?? undefined,
+        metadata: data.metadata ?? undefined,
         updatedAt: new Date(),
       },
     })

@@ -9,7 +9,7 @@
  *
  * Signature verification uses HMAC-SHA256 with the Mailgun webhook signing key
  * (Settings → Webhooks in the Mailgun dashboard). Set MAILGUN_WEBHOOK_SIGNING_KEY
- * in your environment. Without it, verification is skipped with a warning.
+ * in your environment. Without it, every webhook is refused.
  *
  * Event → MessageStatus mapping:
  *   delivered   → DELIVERED  (deliveredAt)

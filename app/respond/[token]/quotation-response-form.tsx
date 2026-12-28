@@ -51,6 +51,7 @@ export function QuotationResponseForm({ supplierName, token }: Props) {
           filename: file.name,
           contentType: file.type,
           sizeBytes: file.size,
+          token,
         }),
       });
       const presignData = (await presignRes.json()) as { uploadUrl?: string; fileUrl?: string; error?: string };

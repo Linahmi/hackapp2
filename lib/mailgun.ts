@@ -12,7 +12,7 @@
  *   MAILGUN_FROM       — display sender (e.g. "Procora RFQ <rfq@mg.procora.com>")
  */
 
-import { createHash, createHmac } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { env } from "./env";
 
 // ─────────────────────────────────────────────────────────────
@@ -398,8 +398,8 @@ export async function sendRfqEmail({
  *   Mailgun dashboard → Settings → Webhooks → Signing key
  *
  * Returns true if the signature is valid.
- * Always returns true if MAILGUN_WEBHOOK_SIGNING_KEY is not set
- * (allows receiving webhooks during development without the key).
+ * Always returns false if MAILGUN_WEBHOOK_SIGNING_KEY is not set, so an
+ * unconfigured deployment never trusts an unsigned webhook.
  */
 export function verifyMailgunSignature(
   payload: MailgunWebhookPayload["signature"],
@@ -407,16 +407,19 @@ export function verifyMailgunSignature(
   const signingKey = env.MAILGUN_WEBHOOK_SIGNING_KEY;
 
   if (!signingKey) {
-    // Not configured — log a warning and pass through
-    console.warn(
-      "[mailgun] MAILGUN_WEBHOOK_SIGNING_KEY not set; skipping signature verification.",
+    console.error(
+      "[mailgun] MAILGUN_WEBHOOK_SIGNING_KEY not set; refusing webhook.",
     );
-    return true;
+    return false;
   }
 
   const { timestamp, token, signature } = payload;
   const value = timestamp + token;
-  const expected = createHmac("sha256", signingKey).update(value).digest("hex");
+  const expected = Buffer.from(
+    createHmac("sha256", signingKey).update(value).digest("hex"),
+  );
+  // The payload is unvalidated JSON, so signature may not be a string.
+  const received = Buffer.from(String(signature));
 
-  return expected === signature;
+  return expected.length === received.length && timingSafeEqual(expected, received);
 }
