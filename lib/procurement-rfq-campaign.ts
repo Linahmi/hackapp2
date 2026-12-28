@@ -11,6 +11,7 @@ import {
 } from "@/db/queries";
 import { env } from "@/lib/env";
 import { buildMailgunSender, sendRfqEmail } from "@/lib/mailgun";
+import { escapeHtml } from "./procurement-emails";
 import { createSupplierResponseToken as createResponseToken } from "./procurement-response-tokens";
 
 type CampaignMessageInput = {
@@ -60,15 +61,6 @@ function buildEmailText(
     "",
     signatureBlock ? `Sent on behalf of ${signatureBlock}.` : `Sent on behalf of ${buyerSignature}.`,
   ].join("\n");
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }
 
 function buildEmailHtml(

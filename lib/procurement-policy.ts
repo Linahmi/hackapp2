@@ -97,7 +97,7 @@ export function evaluateAwardPolicy({
   supplier,
   today = new Date(),
 }: {
-  quotation: { currency: string; leadTimeDays: number | null; totalPrice: string }
+  quotation: { currency: string; leadTimeDays: number | null; totalPrice: string; unitPrice: string }
   /** Number of different suppliers that sent a quotation for this request. */
   quotesReceived: number
   /** procurement_request.structured_data (a NormalizedProcurementRequest, or null). */
@@ -179,6 +179,12 @@ export function evaluateAwardPolicy({
     escalate("ER-002", 3, blockedReason, "Select a compliant supplier")
   }
 
+  // ── Arithmetic ──
+  const quantity = data.quantity ?? 0
+  const expected = Number(quotation.unitPrice) * quantity
+  // Unit prices are rounded to cents, so allow half a cent per unit.
+  const totalMismatch = quantity > 0 && Math.abs(total - expected) > quantity * 0.005 + 0.01
+
   escalations.sort((a, b) => b.level - a.level)
 
   return {
@@ -188,7 +194,9 @@ export function evaluateAwardPolicy({
     notes: [
       ...CATEGORY_RULES.filter((r) => r.match.test(category) && (r.applies?.(data.quantity, total) ?? true)),
       ...COUNTRY_RULES.filter((r) => r.countries.includes(country)),
-    ].map(({ rule, text }) => ({ rule, text })),
+    ]
+      .map(({ rule, text }) => ({ rule, text }))
+      .concat(totalMismatch ? [{ rule: "TOTAL", text: `The total is ${money(total, currency)}, but ${quantity} units at ${money(Number(quotation.unitPrice), currency)} come to ${money(expected, currency)}. Ask the supplier what the difference covers.` }] : []),
     requiresApproval: escalations.some((e) => e.level >= 3),
     blockedReason,
   }

@@ -1,7 +1,8 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/db";
-import { approval, quotation, supplierSelection } from "@/db/procurement-schema";
+import { quotation } from "@/db/procurement-schema";
+import { isApproverForRequest } from "@/db/queries";
 import { presignAttachmentDownload, storageIsConfigured } from "@/lib/storage";
 
 export async function GET(request: Request) {
@@ -40,28 +41,7 @@ export async function GET(request: Request) {
   // informed approval decisions.
   const isOwner = row.campaign.request.userId === userId;
 
-  let isApprover = false;
-  if (!isOwner) {
-    const selectionIds = (
-      await db
-        .select({ id: supplierSelection.id })
-        .from(supplierSelection)
-        .where(eq(supplierSelection.requestId, requestId))
-    ).map((s) => s.id);
-
-    if (selectionIds.length > 0) {
-      const approverRow = await db.query.approval.findFirst({
-        where: and(
-          eq(approval.approverId, userId),
-          inArray(approval.selectionId, selectionIds),
-        ),
-        columns: { id: true },
-      });
-      isApprover = !!approverRow;
-    }
-  }
-
-  if (!isOwner && !isApprover) {
+  if (!isOwner && !(await isApproverForRequest(userId, requestId))) {
     return Response.json({ error: "Forbidden" }, { status: 403 });
   }
 

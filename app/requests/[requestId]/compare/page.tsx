@@ -198,6 +198,7 @@ export default function ComparePage() {
   const [quotations, setQuotations] = useState<Quotation[]>([])
   const [selection, setSelection] = useState<Selection>(null)
   const [requestInfo, setRequestInfo] = useState<RequestInfo>(null)
+  const [canSelect, setCanSelect] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -215,8 +216,9 @@ export default function ComparePage() {
         fetch(`/api/procurement/requests/${requestId}/selection`),
       ])
       if (!qRes.ok) throw new Error("Failed to load quotations")
-      const qData = (await qRes.json()) as { quotations: Quotation[]; request?: RequestInfo }
+      const qData = (await qRes.json()) as { canSelect: boolean; quotations: Quotation[]; request?: RequestInfo }
       setQuotations(qData.quotations ?? [])
+      setCanSelect(qData.canSelect)
       if (qData.request) setRequestInfo(qData.request)
       if (sRes.ok) {
         const sData = (await sRes.json()) as { selection: Selection }
@@ -320,7 +322,7 @@ export default function ComparePage() {
               {quotations.length} quotation{quotations.length !== 1 ? "s" : ""} received
             </p>
           )}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          {canSelect && <div className="mt-4 flex flex-wrap items-center gap-2">
             <a
               href={`/requests/${requestId}/export`}
               target="_blank"
@@ -331,7 +333,7 @@ export default function ComparePage() {
               <DownloadSimple size={13} weight="bold" />
               Export workflow
             </a>
-          </div>
+          </div>}
         </div>
 
         {/* Already selected banner */}
@@ -348,9 +350,11 @@ export default function ComparePage() {
               <p className="text-[12px] mt-0.5" style={{ color: "var(--p-ink-2)" }}>
                 {selection.justification}
               </p>
-              <p className="text-[11px] mt-1 font-mono" style={{ color: "var(--p-muted)" }}>
-                You can still replace this selection by clicking another card.
-              </p>
+              {canSelect && (
+                <p className="text-[11px] mt-1 font-mono" style={{ color: "var(--p-muted)" }}>
+                  You can still replace this selection by clicking another card.
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -484,7 +488,7 @@ export default function ComparePage() {
                       >
                         ✓ Selected
                       </div>
-                    ) : (
+                    ) : canSelect && (
                       <button
                         onClick={() => { setSubmitError(null); setModalQuotation(q) }}
                         className="mt-auto w-full rounded-xl py-2.5 text-[12px] font-semibold transition-opacity hover:opacity-80"

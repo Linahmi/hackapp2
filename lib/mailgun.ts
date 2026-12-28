@@ -44,6 +44,8 @@ export type MailgunWebhookPayload = {
     timestamp: number;
     "log-level"?: string;
     reason?: string;
+    /** Only on "failed" events. */
+    severity?: "temporary" | "permanent";
     message: {
       headers: {
         "message-id": string;

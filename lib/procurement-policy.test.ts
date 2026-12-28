@@ -5,10 +5,10 @@ import { evaluateAwardPolicy } from "./procurement-policy"
 const today = new Date("2026-01-10T12:00:00Z")
 const run = (
   totalPrice: string,
-  over: { currency?: string; leadTimeDays?: number; quotes?: number; request?: object; status?: "ACTIVE" | "BLACKLISTED" } = {},
+  over: { currency?: string; leadTimeDays?: number; quotes?: number; request?: object; status?: "ACTIVE" | "BLACKLISTED"; unitPrice?: string } = {},
 ) =>
   evaluateAwardPolicy({
-    quotation: { currency: over.currency ?? "CHF", leadTimeDays: over.leadTimeDays ?? null, totalPrice },
+    quotation: { currency: over.currency ?? "CHF", leadTimeDays: over.leadTimeDays ?? null, totalPrice, unitPrice: over.unitPrice ?? String(Number(totalPrice) / ((over.request as { quantity?: number } | undefined)?.quantity ?? 1)) },
     quotesReceived: over.quotes ?? 3,
     request: over.request ?? null,
     supplier: { name: "Acme", status: over.status ?? "ACTIVE" },
@@ -76,4 +76,16 @@ test("constraints, category and country rules", () => {
 test("a restricted supplier is blocked", () => {
   expect(run("10", { status: "BLACKLISTED" }).blockedReason).toContain("Acme")
   expect(run("10").blockedReason).toBeNull()
+})
+
+test("a total that does not match unit price x quantity is noted, never blocked", () => {
+  const total = (totalPrice: string, unitPrice: string, quantity?: number) => {
+    const r = run(totalPrice, { request: { quantity }, unitPrice })
+    expect(r.blockedReason).toBeNull()
+    return r.notes.filter((n) => n.rule === "TOTAL").length
+  }
+  expect(total("1200.00", "10.00", 100)).toBe(1)
+  expect(total("1000.00", "10.00", 100)).toBe(0)
+  expect(total("100.00", "33.33", 3)).toBe(0) // rounded unit price
+  expect(total("1200.00", "10.00")).toBe(0) // quantity unknown
 })

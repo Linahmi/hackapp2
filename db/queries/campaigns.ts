@@ -9,7 +9,7 @@
  * The calling service is responsible for also writing an AuditEvent.
  */
 
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "../index";
 import {
@@ -128,6 +128,25 @@ export async function updateMessageStatus(
     .returning();
   if (!row) throw new Error(`Message ${id} not found`);
   return row;
+}
+
+/**
+ * Move a message to a new status only if it is still in one of `allowedFrom`,
+ * so late or repeated webhooks never undo a later status.
+ * Returns false when nothing changed.
+ */
+export async function advanceMessageStatus(
+  id: string,
+  status: MessageStatus,
+  allowedFrom: MessageStatus[],
+  extra?: Parameters<typeof updateMessageStatus>[2],
+) {
+  const rows = await db
+    .update(rfqMessage)
+    .set({ status, ...extra })
+    .where(and(eq(rfqMessage.id, id), inArray(rfqMessage.status, allowedFrom)))
+    .returning({ id: rfqMessage.id });
+  return rows.length > 0;
 }
 
 /**

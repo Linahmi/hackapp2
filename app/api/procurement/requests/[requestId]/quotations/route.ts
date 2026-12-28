@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { getBuyerQuotations } from "@/lib/procurement-quotations";
-import { getRequestById } from "@/db/queries";
+import { getRequestById, isApproverForRequest } from "@/db/queries";
 
 export async function GET(
   request: Request,
@@ -18,15 +18,16 @@ export async function GET(
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
 
-  if (
-    procurementRequest.userId &&
-    procurementRequest.userId !== session.user.id
-  ) {
+  // Approvers may read the quotations, but only the buyer can select one.
+  const canSelect =
+    !procurementRequest.userId || procurementRequest.userId === session.user.id;
+  if (!canSelect && !(await isApproverForRequest(session.user.id, requestId))) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 
   const quotations = await getBuyerQuotations(requestId, procurementRequest.structuredData);
   return Response.json({
+    canSelect,
     quotations,
     request: {
       id: procurementRequest.id,

@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { getLatestSelectionForRequest, getRequestById } from "@/db/queries";
+import { getLatestSelectionForRequest, getRequestById, isApproverForRequest } from "@/db/queries";
 
 export async function GET(
   request: Request,
@@ -16,7 +16,11 @@ export async function GET(
   if (!procurementRequest) {
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
-  if (procurementRequest.userId && procurementRequest.userId !== session.user.id) {
+  if (
+    procurementRequest.userId &&
+    procurementRequest.userId !== session.user.id &&
+    !(await isApproverForRequest(session.user.id, requestId))
+  ) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 

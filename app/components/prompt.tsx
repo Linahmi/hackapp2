@@ -26,6 +26,7 @@ import {
 } from "phosphor-react"
 import { Select } from "@base-ui/react/select"
 import { authClient } from "@/lib/auth-client"
+import { MISSING_CURRENCY_MESSAGE, normalizeCurrency } from "@/lib/procurement-currency"
 import type {
   ProcurementFieldKey,
   ProcurementRequirementExtraction,
@@ -175,20 +176,6 @@ function sourceSpansFor(
   return extraction.sourceSpans.filter((span) => span.field === field)
 }
 
-function budgetCurrency(
-  budget: ProcurementRequirementExtraction["budget"],
-  spanText?: string | null
-) {
-  if (budget?.currency) return budget.currency
-  if (!spanText) return null
-
-  for (const char of spanText) {
-    if (char === "$" || char === "€" || char === "£") return char
-  }
-
-  return null
-}
-
 function isRequiredForSubmit(
   field: ProcurementFieldKey,
   ignoredFields: Set<ProcurementFieldKey>
@@ -243,7 +230,7 @@ function buildProcurementSearchPayload(
         amount,
         budgetType: extraction.budget.basis ?? "unknown",
         confidence: extraction.confidence.budget,
-        currency: budgetCurrency(extraction.budget, budgetSpan?.text),
+        currency: normalizeCurrency(extraction.budget.currency ?? budgetSpan?.text),
         required: isRequiredForSubmit("budget", ignoredFields),
         spanText: budgetSpan?.text ?? null,
         value: amount,
@@ -696,6 +683,11 @@ export function AIPrompt() {
         ignoredFields,
         selectedModel
       )
+
+      if (payload.fields.budget && !payload.fields.budget.currency && !ignoredFields.has("budget")) {
+        setExtractionError(MISSING_CURRENCY_MESSAGE)
+        return
+      }
 
       window.sessionStorage.setItem(
         procurementSearchStorageKey(id),

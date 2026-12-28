@@ -21,11 +21,11 @@
 
 import {
   AUDIT_EVENT_TYPES,
+  advanceMessageStatus,
   deriveCampaignStatus,
   getMessageByMailgunId,
   logAuditEvent,
   updateCampaignStatus,
-  updateMessageStatus,
 } from "@/db/queries";
 import type { MessageStatus } from "@/db/procurement-schema";
 import {
@@ -85,24 +85,30 @@ export async function POST(request: Request) {
 
   type StatusUpdate = {
     status: MessageStatus;
-    extra?: Parameters<typeof updateMessageStatus>[2];
+    /** Mailgun events can arrive late or twice, so each only applies to earlier statuses. */
+    from: MessageStatus[];
+    extra?: Parameters<typeof advanceMessageStatus>[3];
   };
 
   const now = new Date();
+  const inFlight: MessageStatus[] = ["PENDING", "QUEUED", "SENT"];
   let update: StatusUpdate | null = null;
 
   switch (event) {
     case "delivered":
-      update = { status: "DELIVERED", extra: { deliveredAt: now } };
+      // "failed" also covers temporary failures, which can still be delivered later.
+      update = { status: "DELIVERED", from: [...inFlight, "FAILED"], extra: { deliveredAt: now } };
       break;
 
     case "opened":
-      update = { status: "OPENED", extra: { openedAt: now } };
+      update = { status: "OPENED", from: [...inFlight, "FAILED", "DELIVERED"], extra: { openedAt: now } };
       break;
 
     case "failed":
       update = {
         status: "FAILED",
+        // A permanent failure can follow a delivery (delayed bounce); a temporary one cannot.
+        from: eventData.severity === "temporary" ? inFlight : [...inFlight, "DELIVERED"],
         extra: {
           failedAt: now,
           errorMessage:
@@ -117,6 +123,7 @@ export async function POST(request: Request) {
     case "complained":
       update = {
         status: "BOUNCED",
+        from: [...inFlight, "FAILED", "DELIVERED", "OPENED"],
         extra: {
           failedAt: now,
           errorMessage: "Spam complaint received",
@@ -145,8 +152,9 @@ export async function POST(request: Request) {
   }
 
   // ── Apply the message status update ────────────────────────────────────────
+  let applied = false;
   try {
-    await updateMessageStatus(message.id, update.status, update.extra);
+    applied = await advanceMessageStatus(message.id, update.status, update.from, update.extra);
   } catch (err) {
     // Still acknowledge — losing a status update is better than causing Mailgun
     // to retry the webhook indefinitely (which could create duplicate events).
@@ -181,7 +189,7 @@ export async function POST(request: Request) {
       mailgunMessageId,
       supplierId: message.supplierId,
       supplierEmail: message.supplierEmail,
-      newStatus: update.status,
+      newStatus: applied ? update.status : message.status,
     },
   });
 

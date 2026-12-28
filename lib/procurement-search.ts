@@ -1,6 +1,7 @@
 import Exa from "exa-js"
 import { z } from "zod"
 
+import { MISSING_CURRENCY_MESSAGE, normalizeCurrency } from "@/lib/procurement-currency"
 import {
   procurementFieldKeys,
   procurementFieldSchema,
@@ -253,27 +254,6 @@ function toTitleCase(value: string) {
     .join(" ")
 }
 
-function normalizeCurrency(value?: string | null) {
-  const normalized = value?.trim().toLowerCase()
-
-  if (!normalized || normalized === "$" || normalized === "usd" || normalized === "dollar" || normalized === "dollars") {
-    return "USD"
-  }
-  if (normalized === "€" || normalized === "eur" || normalized === "euro" || normalized === "euros") {
-    return "EUR"
-  }
-  if (normalized === "£" || normalized === "gbp" || normalized === "pound" || normalized === "pounds") {
-    return "GBP"
-  }
-  if (normalized === "chf" || normalized === "franc" || normalized === "francs") {
-    return "CHF"
-  }
-  if (normalized === "cad") return "CAD"
-  if (normalized === "aud") return "AUD"
-
-  return normalized.toUpperCase()
-}
-
 function addDays(date: Date, days: number) {
   const next = new Date(date)
   next.setDate(next.getDate() + days)
@@ -436,9 +416,13 @@ function normalizeRequest(request: ProcurementSearchRequest): {
     const budgetType =
       fields.budget.budgetType === "per_unit" ? "per_unit" : "total"
 
+    const currency = normalizeCurrency(fields.budget.currency ?? fields.budget.spanText)
+
+    if (!currency) return { error: MISSING_CURRENCY_MESSAGE, normalized: null }
+
     normalized.budget = {
       amount: Number(fields.budget.value.toFixed(2)),
-      currency: normalizeCurrency(fields.budget.currency ?? fields.budget.spanText),
+      currency,
       type: budgetType,
     }
   }

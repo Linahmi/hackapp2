@@ -99,6 +99,24 @@ export async function listPendingApprovalsForApprover(
   })) as unknown as ApprovalWithContext[];
 }
 
+/** True if the user was asked to approve any selection made for this request. */
+export async function isApproverForRequest(userId: string, requestId: string) {
+  const row = await db.query.approval.findFirst({
+    where: and(
+      eq(approval.approverId, userId),
+      inArray(
+        approval.selectionId,
+        db
+          .select({ id: supplierSelection.id })
+          .from(supplierSelection)
+          .where(eq(supplierSelection.requestId, requestId)),
+      ),
+    ),
+    columns: { id: true },
+  });
+  return !!row;
+}
+
 export async function getApprovalById(id: string) {
   const row = await db.query.approval.findFirst({
     where: eq(approval.id, id),
