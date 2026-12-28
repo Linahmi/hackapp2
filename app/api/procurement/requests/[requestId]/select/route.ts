@@ -4,8 +4,6 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import {
   AUDIT_EVENT_TYPES,
-  advanceRequestStatus,
-  createApprovals,
   createNotification,
   getCompanySettings,
   getRequestById,
@@ -15,7 +13,7 @@ import {
   logAuditEvent,
 } from "@/db/queries";
 import { db } from "@/db";
-import { quotation, rfqCampaign, supplierSelection } from "@/db/procurement-schema";
+import { approval, procurementRequest, quotation, rfqCampaign, supplierSelection } from "@/db/procurement-schema";
 import { buildMailgunSender, sendRfqEmail } from "@/lib/mailgun";
 import { env } from "@/lib/env";
 import { evaluateAwardPolicy } from "@/lib/procurement-policy";
@@ -42,11 +40,11 @@ export async function POST(
 
   const { requestId } = await context.params;
 
-  const procurementRequest = await getRequestById(requestId);
-  if (!procurementRequest) {
+  const requestRow = await getRequestById(requestId);
+  if (!requestRow) {
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
-  if (procurementRequest.userId && procurementRequest.userId !== session.user.id) {
+  if (requestRow.userId && requestRow.userId !== session.user.id) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 
@@ -105,7 +103,7 @@ export async function POST(
   const policy = evaluateAwardPolicy({
     quotation: quotationRow,
     quotesReceived: new Set(received.map((q) => q.supplierId)).size,
-    request: procurementRequest.structuredData,
+    request: requestRow.structuredData,
     supplier: quotationRow.supplier,
   });
   if (policy.blockedReason) {
@@ -131,31 +129,6 @@ export async function POST(
     }
   }
 
-  if (existing) {
-    await db.batch([
-      db
-        .update(supplierSelection)
-        .set({ status: "REJECTED" })
-        .where(eq(supplierSelection.id, existing.id)),
-      db
-        .update(quotation)
-        .set({ status: "SUBMITTED" })
-        .where(eq(quotation.id, existing.quotationId)),
-    ]);
-  }
-
-  const [newSelection] = await db
-    .insert(supplierSelection)
-    .values({
-      requestId,
-      quotationId: parsed.data.quotationId,
-      selectedBy: session.user.id,
-      justification: parsed.data.justification,
-    })
-    .returning();
-
-  if (!newSelection) throw new Error("Failed to create selection");
-
   const campaigns = await db.query.rfqCampaign.findMany({
     where: eq(rfqCampaign.requestId, requestId),
     with: { quotations: { columns: { id: true } } },
@@ -164,23 +137,61 @@ export async function POST(
     .flatMap((c) => c.quotations.map((q) => q.id))
     .filter((id) => id !== parsed.data.quotationId);
 
-  const selectedQuotationUpdate = db
-    .update(quotation)
-    .set({ status: "SELECTED" })
-    .where(eq(quotation.id, parsed.data.quotationId));
+  const selectionId = crypto.randomUUID();
+  const needsApproval = requiredApprovers.length > 0;
 
-  if (otherIds.length === 0) {
-    await selectedQuotationUpdate;
-  } else {
-    await db.batch([
-      selectedQuotationUpdate,
-      db
-        .update(quotation)
-        .set({ status: "NOT_SELECTED" })
-        .where(inArray(quotation.id, otherIds)),
-    ]);
-  }
-  const selectionId = newSelection.id;
+  // One batch is one transaction: a failure midway must not leave a half-made selection.
+  await db.batch([
+    db.insert(supplierSelection).values({
+      id: selectionId,
+      requestId,
+      quotationId: parsed.data.quotationId,
+      selectedBy: session.user.id,
+      justification: parsed.data.justification,
+      status: needsApproval ? "PENDING_APPROVAL" : "APPROVED",
+    }),
+    ...(existing
+      ? [
+          db
+            .update(supplierSelection)
+            .set({ status: "REJECTED" })
+            .where(eq(supplierSelection.id, existing.id)),
+        ]
+      : []),
+    db
+      .update(quotation)
+      .set({ status: "SELECTED" })
+      .where(eq(quotation.id, parsed.data.quotationId)),
+    ...(otherIds.length > 0
+      ? [
+          db
+            .update(quotation)
+            .set({ status: "NOT_SELECTED" })
+            .where(inArray(quotation.id, otherIds)),
+        ]
+      : []),
+    ...(needsApproval
+      ? [
+          db
+            .insert(approval)
+            .values(requiredApprovers.map((a) => ({ selectionId, approverId: a.approverUserId }))),
+        ]
+      : []),
+    db
+      .update(procurementRequest)
+      .set({ status: needsApproval ? "SUPPLIER_SELECTED" : "APPROVED" })
+      .where(
+        and(
+          eq(procurementRequest.id, requestId),
+          inArray(procurementRequest.status, [
+            "DRAFT", "SEARCHING", "MATCHED", "READY", "SENT", "RFQ_SENT", "QUOTES_RECEIVED", "UNDER_REVIEW",
+            "SUPPLIER_SELECTED",
+            // A replaced selection must not leave the request approved
+            "APPROVED",
+          ]),
+        ),
+      ),
+  ]);
 
   await logAuditEvent({
     requestId,
@@ -195,18 +206,7 @@ export async function POST(
     },
   });
 
-  await advanceRequestStatus(requestId, "SUPPLIER_SELECTED", [
-    "DRAFT", "SEARCHING", "MATCHED", "READY", "SENT", "RFQ_SENT", "QUOTES_RECEIVED", "UNDER_REVIEW",
-    // A replaced selection must not leave the request approved
-    "APPROVED",
-  ]).catch((err) => console.error("[status] Failed to advance to SUPPLIER_SELECTED", err));
-
-  if (requiredApprovers.length === 0) {
-    await db
-      .update(supplierSelection)
-      .set({ status: "APPROVED" })
-      .where(eq(supplierSelection.id, selectionId));
-
+  if (!needsApproval) {
     await logAuditEvent({
       requestId,
       type: AUDIT_EVENT_TYPES.SELECTION_AUTO_APPROVED,
@@ -214,13 +214,8 @@ export async function POST(
       metadata: { selectionId, policy },
     });
 
-    await advanceRequestStatus(requestId, "APPROVED", ["SUPPLIER_SELECTED"])
-      .catch((err) => console.error("[status] Failed to advance to APPROVED", err));
-
     return Response.json({ ok: true, selectionId, requiresApproval: false });
   }
-
-  await createApprovals(selectionId, requiredApprovers.map((a) => a.approverUserId));
 
   const companySettings = await getCompanySettings(session.user.id).catch(() => null);
   const buyerName = session.user.name ?? session.user.email ?? "A buyer";
@@ -238,7 +233,7 @@ export async function POST(
         payload: {
           selectionId,
           requestId,
-          requestTitle: procurementRequest.title,
+          requestTitle: requestRow.title,
           supplierName: quotationRow.supplier.name,
           totalPrice: quotationRow.totalPrice,
           currency: quotationRow.currency,
@@ -254,7 +249,7 @@ export async function POST(
         text: [
           `Hi ${a.approverUser.name},`,
           ``,
-          `${buyerName} has selected ${quotationRow.supplier.name} for "${procurementRequest.title}" and requires your approval.`,
+          `${buyerName} has selected ${quotationRow.supplier.name} for "${requestRow.title}" and requires your approval.`,
           ``,
           `Amount: ${Number(quotationRow.totalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quotationRow.currency}`,
           ``,

@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 import { db } from "../index";
 import { user } from "../schema";
@@ -46,9 +46,7 @@ export async function createApprover(data: {
 export async function deleteApprover(id: string, ownerId: string): Promise<void> {
   await db
     .delete(approver)
-    .where(eq(approver.id, id));
-  // ownerId guard handled at API level
-  void ownerId;
+    .where(and(eq(approver.id, id), eq(approver.ownerId, ownerId)));
 }
 
 /**

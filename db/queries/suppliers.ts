@@ -6,7 +6,7 @@
  * Domain is the stable natural key — we upsert on it.
  */
 
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { db } from "../index";
 import {
@@ -122,7 +122,10 @@ export async function setSelectedMatches(
     .update(supplierMatch)
     .set({ selected: true })
     .where(
-      inArray(supplierMatch.supplierId, selectedSupplierIds),
+      and(
+        eq(supplierMatch.requestId, requestId),
+        inArray(supplierMatch.supplierId, selectedSupplierIds),
+      ),
     )
     .returning();
 }

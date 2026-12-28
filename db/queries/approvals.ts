@@ -48,18 +48,6 @@ function actionableApprovals(approverId: string) {
   );
 }
 
-export async function createApprovals(
-  selectionId: string,
-  approverUserIds: string[],
-): Promise<Approval[]> {
-  if (approverUserIds.length === 0) return [];
-  const rows = await db
-    .insert(approval)
-    .values(approverUserIds.map((approverId) => ({ selectionId, approverId })))
-    .returning();
-  return rows;
-}
-
 export async function listPendingApprovalsForApprover(
   approverId: string,
 ): Promise<ApprovalWithContext[]> {

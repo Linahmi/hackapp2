@@ -8,7 +8,7 @@ import { getChatResourceId } from "@/lib/chat-resource";
 
 const addProviderTool = tool({
   description:
-    "Emit a recommended provider card to display to the user. Call this once per provider you want to surface (exactly 6 in total). Call these before the final prose summary so cards appear first.",
+    "Emit a recommended provider card to display to the user. Call this once per provider you want to surface (6 at most). Call these before the final prose summary so cards appear first.",
   inputSchema: z.object({
     name: z.string().describe("Company name"),
     url: z.string().describe("Company website URL"),
@@ -49,10 +49,10 @@ export async function POST(req: Request) {
 
 Workflow for every user query:
 1. Call "supplier-search" 2-3 times with different angles (product, geography, company type) to gather real candidates.
-2. Call "addProvider" exactly 6 times - one per top candidate - with name, url, score (1-100), and a 1-2 sentence reasoning. Do this before writing prose.
-3. After emitting the 6 providers, write a short plain-text summary of 2-4 sentences explaining HOW you made the selection and WHAT the main criteria were (e.g. geography, product fit, company size, certifications, price signals). Do NOT describe or list the individual providers in this summary - the cards already cover that. No headings, no bullets, no provider names.
+2. Call "addProvider" once per candidate the search results support, 6 at most, with name, url, score (1-100), and a 1-2 sentence reasoning. Do this before writing prose.
+3. After emitting the providers, write a short plain-text summary of 2-4 sentences explaining HOW you made the selection and WHAT the main criteria were (e.g. geography, product fit, company size, certifications, price signals). Do NOT describe or list the individual providers in this summary - the cards already cover that. No headings, no bullets, no provider names.
 
-Never fabricate suppliers or URLs. Ground every provider in a real search result.`,
+Never fabricate suppliers or URLs. Ground every provider in a real search result. If fewer than 6 fit, show fewer; if none fit, show none and say so. Never add a weak match to fill the list.`,
       memory: {
         ...params.memory,
         thread: threadId,
@@ -64,7 +64,7 @@ Never fabricate suppliers or URLs. Ground every provider in a real search result
           addProvider: addProviderTool,
         },
       },
-      maxSteps: typeof params.maxSteps === "number" ? params.maxSteps : 10,
+      maxSteps: 10,
     },
   });
 
