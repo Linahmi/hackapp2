@@ -7,6 +7,7 @@ import {
   procurementFieldSchema,
   requiredProcurementFieldKeys,
 } from "@/lib/procurement-extraction"
+import { supplierKey } from "@/lib/supplier-ranking"
 
 const MIN_CRITICAL_CONFIDENCE = 0.55
 const DEFAULT_RESULT_COUNT = 8
@@ -201,7 +202,7 @@ export type ProcurementSearchResponse = {
   warnings: string[]
 }
 
-type ExaResult = {
+export type ExaResult = {
   highlights?: string[]
   highlightScores?: number[]
   links?: string[]
@@ -237,16 +238,28 @@ function words(value: string) {
     .filter(Boolean)
 }
 
-function foldSearchText(value: string) {
-  return value
+/** Scoring asks about 200 questions of the same page text: keep the last long answer, not one per question. */
+function rememberLast<T>(compute: (value: string) => T) {
+  let last: { result: T; value: string } | undefined
+  return (value: string) => {
+    if (value.length < 500) return compute(value)
+    if (last?.value !== value) last = { result: compute(value), value }
+    return last.result
+  }
+}
+
+const foldSearchText = rememberLast((value) =>
+  value
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-}
+)
 
-function searchWords(value: string) {
-  return foldSearchText(normalizeText(value)).match(/[a-z0-9]+/g) ?? []
-}
+const searchWords = rememberLast(
+  (value): string[] => foldSearchText(normalizeText(value)).match(/[a-z0-9]+/g) ?? []
+)
+
+const searchWordSet = rememberLast((value) => new Set(searchWords(value)))
 
 function toTitleCase(value: string) {
   return words(value)
@@ -472,9 +485,7 @@ function searchableSpecs(specifications: string[]) {
   )
 }
 
-function compactText(value: string) {
-  return foldSearchText(value).replace(/[^a-z0-9]+/g, "")
-}
+const compactText = rememberLast((value) => foldSearchText(value).replace(/[^a-z0-9]+/g, ""))
 
 function normalizeDomain(url: string) {
   try {
@@ -700,7 +711,7 @@ function textMatches(haystack: string, needle: string, mode: "any" | "all" = "an
 
 function hasAnyTerm(content: string, terms: string[]) {
   const normalizedContent = foldSearchText(content)
-  const contentWords = new Set(searchWords(content))
+  const contentWords = searchWordSet(content)
 
   return terms.some((term) => {
     const normalizedTerm = foldSearchText(term).trim()
@@ -1042,8 +1053,9 @@ function locationFitScore(
     ...splitLocationTerms(request.locationRegion),
   ])
   const requestedCountryTerms = countryTerms(request.locationCountry)
-  const placeMatches = requestedPlaceTerms.filter((term) => textMatches(content, term))
-  const countryMatches = requestedCountryTerms.filter((term) => textMatches(content, term))
+  // Whole names only: "gb" is not found in "16GB", nor "South Holland" in "south".
+  const placeMatches = uniqueMatchedTerms(content, requestedPlaceTerms)
+  const countryMatches = uniqueMatchedTerms(content, requestedCountryTerms)
   const domainCountry = countryFromUrl(result.url)
   const domainCountryMatches = countriesEquivalent(domainCountry, request.locationCountry)
   const hasDeliveryLocationSignal = hasAnyTerm(content, deliveryLocationSignalTerms)
@@ -1388,7 +1400,7 @@ function scoreMetrics(result: ExaResult, request: NormalizedProcurementRequest) 
   }
 }
 
-function weightedScore(metrics: ProcurementSearchMetrics, exaScore?: number) {
+export function weightedScore(metrics: ProcurementSearchMetrics, exaScore?: number) {
   const semanticScore = Math.max(0, Math.min(1, exaScore ?? 0.25))
   return (
     metrics.resourceFit * 0.19 +
@@ -1421,7 +1433,7 @@ function matchedFieldsFromMetrics(
   return uniqueValues(matchedFields)
 }
 
-function scoreResult(
+export function scoreResult(
   result: ExaResult,
   request: NormalizedProcurementRequest,
   requestWarnings: string[]
@@ -1460,7 +1472,7 @@ function scoreResult(
   }
 }
 
-function procurementRelevance(result: ProcurementSupplierResult) {
+export function procurementRelevance(result: Pick<ProcurementSupplierResult, "metrics">) {
   return (
     result.metrics.resourceFit >= 0.55 ||
     result.metrics.bulkFit >= 0.65 ||
@@ -1513,34 +1525,17 @@ function setCachedSearch(key: string, response: ProcurementSearchResponse) {
   })
 }
 
-export async function runProcurementSearch(
-  request: ProcurementSearchRequest
-): Promise<{ response?: ProcurementSearchResponse; status?: number; error?: string }> {
-  const { error, normalized } = normalizeRequest(request)
-
-  if (error || !normalized) {
-    return { error: error ?? "Invalid procurement request.", status: 422 }
-  }
-
-  const cacheKey = cacheKeyForSearch(normalized, request.searchSettings)
-  const cached = getCachedSearch(cacheKey)
-  if (cached) {
-    return { response: cached }
-  }
-
-  const apiKey = process.env.EXA_API_KEY
-
-  if (!apiKey) {
-    return { error: "Supplier search is not configured.", status: 503 }
-  }
-
+/** The paid part: one Exa search per query variant, results untouched. */
+export async function fetchCandidates(
+  normalized: NormalizedProcurementRequest,
+  settings: ProcurementSearchRequest["searchSettings"],
+  apiKey: string
+) {
   const exa = new Exa(apiKey)
   const queryVariants = buildExaQueryVariants(normalized)
-  const query = queryVariants[0] ?? buildExaQuery(normalized)
   const evidenceQuery = buildEvidenceQuery(normalized)
-  const warnings = buildWarnings(normalized)
-  const resultCount = request.searchSettings?.resultCount ?? DEFAULT_RESULT_COUNT
-  const searchType = request.searchSettings?.searchType ?? "auto"
+  const resultCount = settings?.resultCount ?? DEFAULT_RESULT_COUNT
+  const searchType = settings?.searchType ?? "auto"
   const perQueryResultCount = Math.min(8, Math.max(4, Math.ceil((resultCount * 2) / queryVariants.length)))
 
   const searchResponses = await Promise.allSettled(
@@ -1577,6 +1572,65 @@ export async function runProcurementSearch(
     )
   )
 
+  return { queryVariants, searchResponses }
+}
+
+/**
+ * Best score first, one page per company, pages with weak evidence last.
+ * Weak pages used to be dropped: that removed 32 of the 88 good pages in the development requests (evals/search).
+ */
+export function orderSuppliers<T extends { metrics: ProcurementSearchMetrics; score: number }>(
+  results: T[],
+  supplierOf: (result: T) => string
+) {
+  const sorted = [...results].sort(
+    (a, b) => Number(procurementRelevance(b)) - Number(procurementRelevance(a)) || b.score - a.score
+  )
+  const seen = new Set<string>()
+  return sorted.filter((result) => {
+    const supplier = supplierOf(result)
+    return !seen.has(supplier) && seen.add(supplier)
+  })
+}
+
+/** The free part: score, dedupe and sort what the searches returned. */
+export function rankCandidates(
+  exaResults: ExaResult[],
+  normalized: NormalizedProcurementRequest,
+  resultCount = DEFAULT_RESULT_COUNT
+) {
+  const warnings = buildWarnings(normalized)
+  return orderSuppliers(
+    dedupeResults(exaResults.map((result) => scoreResult(result, normalized, warnings))),
+    (result) => supplierKey(result.url)
+  ).slice(0, resultCount)
+}
+
+export async function runProcurementSearch(
+  request: ProcurementSearchRequest
+): Promise<{ response?: ProcurementSearchResponse; status?: number; error?: string }> {
+  const { error, normalized } = normalizeRequest(request)
+
+  if (error || !normalized) {
+    return { error: error ?? "Invalid procurement request.", status: 422 }
+  }
+
+  const cacheKey = cacheKeyForSearch(normalized, request.searchSettings)
+  const cached = getCachedSearch(cacheKey)
+  if (cached) {
+    return { response: cached }
+  }
+
+  const apiKey = process.env.EXA_API_KEY
+
+  if (!apiKey) {
+    return { error: "Supplier search is not configured.", status: 503 }
+  }
+
+  const { queryVariants, searchResponses } = await fetchCandidates(normalized, request.searchSettings, apiKey)
+  const query = queryVariants[0] ?? buildExaQuery(normalized)
+  const warnings = buildWarnings(normalized)
+
   const exaResults = searchResponses.flatMap((response) =>
     response.status === "fulfilled" ? (response.value.results as ExaResult[]) : []
   )
@@ -1585,12 +1639,7 @@ export async function runProcurementSearch(
     throw searchResponses[0].reason
   }
 
-  const results = dedupeResults(
-    exaResults.map((result) => scoreResult(result, normalized, warnings))
-  )
-    .filter(procurementRelevance)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, resultCount)
+  const results = rankCandidates(exaResults, normalized, request.searchSettings?.resultCount)
 
   const response: ProcurementSearchResponse = {
     filtersUsed: {

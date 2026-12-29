@@ -1,0 +1,455 @@
+[
+ {
+  "id": "it-laptops-de",
+  "split": "dev",
+  "category": "it",
+  "note": "well specified",
+  "request": {
+   "resourceType": "laptops",
+   "quantity": 120,
+   "budget": {
+    "amount": 108000,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-01",
+   "specifications": [
+    "16GB RAM",
+    "512GB SSD",
+    "14 inch"
+   ],
+   "priority": "medium",
+   "constraints": [
+    "3 year warranty"
+   ],
+   "location": "Munich",
+   "locationCountry": "Germany",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Bavaria",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "it-docks-uk",
+  "split": "test",
+  "category": "it",
+  "note": "compatibility with an existing fleet",
+  "request": {
+   "resourceType": "docking stations",
+   "quantity": 300,
+   "budget": {
+    "amount": 45000,
+    "currency": "GBP",
+    "type": "total"
+   },
+   "deliveryDate": "2027-02-15",
+   "specifications": [
+    "USB-C",
+    "compatible with Dell Latitude",
+    "dual monitor"
+   ],
+   "priority": "high",
+   "location": "Manchester",
+   "locationCountry": "United Kingdom",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "England",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "furniture-chairs-fr",
+  "split": "dev",
+  "category": "furniture",
+  "note": "French",
+  "request": {
+   "resourceType": "chaises de bureau",
+   "quantity": 80,
+   "budget": {
+    "amount": 20000,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-15",
+   "specifications": [
+    "ergonomique",
+    "accoudoirs réglables"
+   ],
+   "priority": "medium",
+   "location": "Lyon",
+   "locationCountry": "France",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Auvergne-Rhône-Alpes",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "furniture-desks-nl",
+  "split": "test",
+  "category": "furniture",
+  "note": "per-unit budget",
+  "request": {
+   "resourceType": "standing desks",
+   "quantity": 40,
+   "budget": {
+    "amount": 450,
+    "currency": "EUR",
+    "type": "per_unit"
+   },
+   "deliveryDate": "2027-04-01",
+   "specifications": [
+    "electric height adjustable",
+    "160x80 cm"
+   ],
+   "priority": "low",
+   "location": "Rotterdam",
+   "locationCountry": "Netherlands",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "South Holland",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "safety-gloves-us",
+  "split": "dev",
+  "category": "safety",
+  "note": "large quantity",
+  "request": {
+   "resourceType": "nitrile gloves",
+   "quantity": 50000,
+   "budget": {
+    "amount": 4000,
+    "currency": "USD",
+    "type": "total"
+   },
+   "deliveryDate": "2027-01-31",
+   "specifications": [
+    "powder free",
+    "size L",
+    "4 mil"
+   ],
+   "priority": "high",
+   "location": "Houston",
+   "locationCountry": "United States",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Texas",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "safety-shoes-at",
+  "split": "test",
+  "category": "safety",
+  "note": "German",
+  "request": {
+   "resourceType": "Sicherheitsschuhe",
+   "quantity": 200,
+   "budget": {
+    "amount": 16000,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-10",
+   "specifications": [
+    "S3",
+    "wasserdicht"
+   ],
+   "priority": "medium",
+   "constraints": [
+    "EN ISO 20345"
+   ],
+   "location": "Graz",
+   "locationCountry": "Austria",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Styria",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "packaging-boxes-es",
+  "split": "dev",
+  "category": "packaging",
+  "note": "low unit price",
+  "request": {
+   "resourceType": "corrugated cardboard boxes",
+   "quantity": 10000,
+   "budget": {
+    "amount": 6000,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-02-20",
+   "specifications": [
+    "40x30x30 cm",
+    "double wall",
+    "printed logo"
+   ],
+   "priority": "medium",
+   "location": "Valencia",
+   "locationCountry": "Spain",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Valencian Community",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "packaging-containers-ca",
+  "split": "test",
+  "category": "packaging",
+  "note": "sustainability constraint",
+  "request": {
+   "resourceType": "compostable food containers",
+   "quantity": 20000,
+   "budget": {
+    "amount": 7000,
+    "currency": "CAD",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-01",
+   "specifications": [
+    "750 ml",
+    "bagasse",
+    "with lid"
+   ],
+   "priority": "medium",
+   "constraints": [
+    "BPI certified"
+   ],
+   "location": "Toronto",
+   "locationCountry": "Canada",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Ontario",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "industrial-pipes-it",
+  "split": "dev",
+  "category": "industrial",
+  "note": "raw material",
+  "request": {
+   "resourceType": "stainless steel pipes",
+   "quantity": 500,
+   "budget": {
+    "amount": 18000,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-04-15",
+   "specifications": [
+    "AISI 304",
+    "60.3 mm diameter",
+    "2 mm wall"
+   ],
+   "priority": "low",
+   "constraints": [
+    "EN 10204 3.1 certificate"
+   ],
+   "location": "Brescia",
+   "locationCountry": "Italy",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Lombardy",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "industrial-bolts-in",
+  "split": "test",
+  "category": "industrial",
+  "note": "commodity part",
+  "request": {
+   "resourceType": "hex bolts",
+   "quantity": 25000,
+   "budget": {
+    "amount": 200000,
+    "currency": "INR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-02-28",
+   "specifications": [
+    "M8 x 40",
+    "A2-70 stainless steel",
+    "DIN 933"
+   ],
+   "priority": "medium",
+   "location": "Pune",
+   "locationCountry": "India",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Maharashtra",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "medical-wheelchairs-ch",
+  "split": "dev",
+  "category": "medical",
+  "note": "small market",
+  "request": {
+   "resourceType": "wheelchairs",
+   "quantity": 25,
+   "budget": {
+    "amount": 15000,
+    "currency": "CHF",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-31",
+   "specifications": [
+    "foldable",
+    "aluminium",
+    "45 cm seat width"
+   ],
+   "priority": "medium",
+   "constraints": [
+    "CE marked"
+   ],
+   "location": "Geneva",
+   "locationCountry": "Switzerland",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Geneva",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "medical-monitors-ke",
+  "split": "test",
+  "category": "medical",
+  "note": "hard: thin local web market",
+  "request": {
+   "resourceType": "patient monitors",
+   "quantity": 12,
+   "budget": {
+    "amount": 1500000,
+    "currency": "KES",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-20",
+   "specifications": [
+    "ECG",
+    "SpO2",
+    "NIBP",
+    "battery backup"
+   ],
+   "priority": "high",
+   "location": "Nairobi",
+   "locationCountry": "Kenya",
+   "locationValidatedBy": "gazetteer",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "supplies-coffee-be",
+  "split": "dev",
+  "category": "supplies",
+  "note": "food",
+  "request": {
+   "resourceType": "coffee beans",
+   "quantity": 300,
+   "budget": {
+    "amount": 5400,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-02-10",
+   "specifications": [
+    "organic",
+    "whole bean",
+    "1 kg bags"
+   ],
+   "priority": "medium",
+   "constraints": [
+    "Fairtrade certified"
+   ],
+   "location": "Ghent",
+   "locationCountry": "Belgium",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Flanders",
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "supplies-cleaning-ma",
+  "split": "test",
+  "category": "supplies",
+  "note": "French, emerging market",
+  "request": {
+   "resourceType": "produits de nettoyage professionnels",
+   "quantity": 600,
+   "budget": {
+    "amount": 45000,
+    "currency": "MAD",
+    "type": "total"
+   },
+   "deliveryDate": "2027-02-25",
+   "specifications": [
+    "désinfectant",
+    "bidon 5 L"
+   ],
+   "priority": "medium",
+   "location": "Casablanca",
+   "locationCountry": "Morocco",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Casablanca-Settat",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "vague-equipment-ch",
+  "split": "dev",
+  "category": "hard",
+  "note": "vague: nothing says which equipment",
+  "request": {
+   "resourceType": "equipment",
+   "quantity": 15,
+   "budget": {
+    "amount": 10000,
+    "currency": "CHF",
+    "type": "total"
+   },
+   "deliveryDate": "2027-03-01",
+   "specifications": [
+    "good quality"
+   ],
+   "priority": "medium",
+   "location": "Lausanne",
+   "locationCountry": "Switzerland",
+   "locationValidatedBy": "gazetteer",
+   "locationRegion": "Vaud",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ },
+ {
+  "id": "hard-cryotanks-is",
+  "split": "test",
+  "category": "hard",
+  "note": "niche item, tiny market, budget far too low",
+  "request": {
+   "resourceType": "liquid nitrogen storage tanks",
+   "quantity": 3,
+   "budget": {
+    "amount": 900,
+    "currency": "EUR",
+    "type": "total"
+   },
+   "deliveryDate": "2027-01-15",
+   "specifications": [
+    "50 L",
+    "vacuum insulated",
+    "refurbished"
+   ],
+   "priority": "high",
+   "location": "Reykjavik",
+   "locationCountry": "Iceland",
+   "locationValidatedBy": "gazetteer",
+   "constraints": [],
+   "ignoredFields": []
+  }
+ }
+]
