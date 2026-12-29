@@ -19,6 +19,8 @@ quotation arrives → document read → checked → supplier knowledge updated
 | C. Ranking study | `feat/ranking-study` | `research/ranking/**` (Python, offline, never deployed) |
 | D. Copilot | `feat/procurement-copilot` | `lib/copilot/**`, `app/api/copilot/**`, `app/copilot/**`, `evals/copilot/**`, `scripts/score-copilot.mjs`, the navigation link in `app/components/top-bar.tsx` or its equivalent |
 | E. Feedback loop | `feat/intelligence-loop` | `lib/supplier-knowledge*`, `db/queries/supplier-knowledge*`, `db/queries/quotations*`, `lib/procurement-quotations.ts`, `app/api/quotations/**`, `app/requests/[requestId]/compare/**`, `app/components/supplier-*`, `lib/intelligence-loop.test.ts` |
+| F. Supplier search ranking | `feat/search-ranking-eval` | `lib/procurement-search*`, `lib/supplier-ranking*`, `evals/search/**`, `scripts/score-search.mjs` |
+| G. Request reading | `feat/request-extraction-eval` | `lib/procurement-extraction*`, `lib/procurement-fast-extraction*`, `lib/procurement-location-validation*`, `app/api/procurement/extract/**`, `evals/requests/**`, `scripts/score-requests.mjs` |
 | Coordinator | `feat/phase-3` | this file, `docs/BENCHMARKS.md`, `docs/STATUS.md`, `db/procurement-schema.ts`, `package.json`, `.github/**` |
 
 ## Contracts
