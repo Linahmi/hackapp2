@@ -1,0 +1,1502 @@
+{
+ "data_source": "public: BPI Challenge 2019, DOI 10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1, CC BY 4.0",
+ "audit": {
+  "items": 251734,
+  "events": 1595923,
+  "vendors": 1975,
+  "documents": 76349,
+  "items_by_category": {
+   "3-way match, invoice before GR": 221010,
+   "3-way match, invoice after GR": 15182,
+   "Consignment": 14498,
+   "2-way match": 1044
+  },
+  "items_by_company": {
+   "companyID_0000": 250686,
+   "companyID_0003": 1044,
+   "companyID_0001": 2,
+   "companyID_0002": 2
+  },
+  "events_before_2018": 318,
+  "events_from_2019_01_17": 2338,
+  "items_with_an_event_outside": 2331,
+  "earliest_event": "1948-01-26 22:59:00",
+  "latest_event": "2020-04-09 21:59:00",
+  "events_by_user_type": {
+   "user": 1040646,
+   "NONE": 399090,
+   "batch": 156187
+  },
+  "backdated_vendor_events_removed": 226174,
+  "consignment_items_with_zero_value": 14498,
+  "items_kept": 250684,
+  "items_not_needing_goods": 1044,
+  "items_created_outside_period": 6,
+  "kept_received": 234022,
+  "kept_deleted_not_received": 8461,
+  "kept_still_open_at_end": 8201,
+  "activities": {
+   "Record Goods Receipt": 314097,
+   "Create Purchase Order Item": 251734,
+   "Record Invoice Receipt": 228760,
+   "Vendor creates invoice": 219919,
+   "Clear Invoice": 194393,
+   "Record Service Entry Sheet": 164975,
+   "Remove Payment Block": 57136,
+   "Create Purchase Requisition Item": 46592,
+   "Receive Order Confirmation": 32065,
+   "Change Quantity": 21449,
+   "Change Price": 12423,
+   "Delete Purchase Order Item": 8875,
+   "Change Approval for Purchase Order": 7541,
+   "Cancel Invoice Receipt": 7096,
+   "Vendor creates debit memo": 6255,
+   "Change Delivery Indicator": 3289,
+   "Cancel Goods Receipt": 3096,
+   "SRM: In Transfer to Execution Syst.": 1765,
+   "SRM: Created": 1628,
+   "SRM: Complete": 1628,
+   "SRM: Awaiting Approval": 1628,
+   "SRM: Document Completed": 1628,
+   "SRM: Ordered": 1628,
+   "Release Purchase Order": 1610,
+   "SRM: Change was Transmitted": 1440,
+   "Reactivate Purchase Order Item": 543,
+   "Block Purchase Order Item": 514,
+   "Cancel Subsequent Invoice": 491,
+   "Release Purchase Requisition": 467,
+   "Change Storage Location": 415,
+   "Update Order Confirmation": 244,
+   "SRM: Deleted": 188,
+   "Record Subsequent Invoice": 167,
+   "Set Payment Block": 124,
+   "SRM: Transfer Failed (E.Sys.)": 45,
+   "Change Currency": 35,
+   "Change Final Invoice Indicator": 11,
+   "SRM: Transaction Completed": 8,
+   "Change payment term": 7,
+   "SRM: Incomplete": 6,
+   "SRM: Held": 6,
+   "Change Rejection Indicator": 2
+  }
+ },
+ "value_tier_limits": [
+  479.0,
+  3325.0
+ ],
+ "periods": {
+  "train": {
+   "rows": 123431,
+   "items": 43642,
+   "vendors": 1194,
+   "weeks": 18,
+   "lists": 325,
+   "lists_evaluated": 256,
+   "late_share": 0.5257,
+   "grade_shares": {
+    "0": 0.4743,
+    "1": 0.1636,
+    "2": 0.1665,
+    "3": 0.1955
+   }
+  },
+  "validation": {
+   "rows": 34966,
+   "items": 15164,
+   "vendors": 835,
+   "weeks": 6,
+   "lists": 108,
+   "lists_evaluated": 85,
+   "late_share": 0.5428,
+   "grade_shares": {
+    "0": 0.4572,
+    "1": 0.1876,
+    "2": 0.1809,
+    "3": 0.1744
+   }
+  },
+  "test": {
+   "rows": 77079,
+   "items": 29717,
+   "vendors": 1051,
+   "weeks": 12,
+   "lists": 213,
+   "lists_evaluated": 178,
+   "late_share": 0.6043,
+   "grade_shares": {
+    "0": 0.3957,
+    "1": 0.2043,
+    "2": 0.2084,
+    "3": 0.1916
+   }
+  }
+ },
+ "validation": {
+  "rules": {
+   "oldest first": 0.441,
+   "highest value first": 0.6315,
+   "production-style heuristic": 0.5575,
+   "vendor delay rate": 0.3743,
+   "vendor delay rate x value": 0.6411
+  },
+  "trials": {
+   "logistic regression": [
+    {
+     "alpha": 100.0,
+     "ndcg@10": 0.6866
+    },
+    {
+     "alpha": 10.0,
+     "ndcg@10": 0.6997
+    },
+    {
+     "alpha": 1.0,
+     "ndcg@10": 0.6995
+    }
+   ],
+   "LightGBM classifier": [
+    {
+     "trees": 100,
+     "leaves": 15,
+     "min_leaf": 100,
+     "ndcg@10": 0.7922
+    },
+    {
+     "trees": 100,
+     "leaves": 15,
+     "min_leaf": 500,
+     "ndcg@10": 0.7851
+    },
+    {
+     "trees": 100,
+     "leaves": 63,
+     "min_leaf": 100,
+     "ndcg@10": 0.8176
+    },
+    {
+     "trees": 100,
+     "leaves": 63,
+     "min_leaf": 500,
+     "ndcg@10": 0.8163
+    },
+    {
+     "trees": 300,
+     "leaves": 15,
+     "min_leaf": 100,
+     "ndcg@10": 0.8088
+    },
+    {
+     "trees": 300,
+     "leaves": 15,
+     "min_leaf": 500,
+     "ndcg@10": 0.8023
+    },
+    {
+     "trees": 300,
+     "leaves": 63,
+     "min_leaf": 100,
+     "ndcg@10": 0.8101
+    },
+    {
+     "trees": 300,
+     "leaves": 63,
+     "min_leaf": 500,
+     "ndcg@10": 0.8221
+    }
+   ],
+   "LightGBM LambdaMART": [
+    {
+     "trees": 100,
+     "leaves": 15,
+     "min_leaf": 100,
+     "ndcg@10": 0.7932
+    },
+    {
+     "trees": 100,
+     "leaves": 15,
+     "min_leaf": 500,
+     "ndcg@10": 0.7817
+    },
+    {
+     "trees": 100,
+     "leaves": 63,
+     "min_leaf": 100,
+     "ndcg@10": 0.7984
+    },
+    {
+     "trees": 100,
+     "leaves": 63,
+     "min_leaf": 500,
+     "ndcg@10": 0.7906
+    },
+    {
+     "trees": 300,
+     "leaves": 15,
+     "min_leaf": 100,
+     "ndcg@10": 0.7902
+    },
+    {
+     "trees": 300,
+     "leaves": 15,
+     "min_leaf": 500,
+     "ndcg@10": 0.798
+    },
+    {
+     "trees": 300,
+     "leaves": 63,
+     "min_leaf": 100,
+     "ndcg@10": 0.7857
+    },
+    {
+     "trees": 300,
+     "leaves": 63,
+     "min_leaf": 500,
+     "ndcg@10": 0.7971
+    }
+   ]
+  },
+  "best_model": "LightGBM classifier",
+  "best_rule": "vendor delay rate x value"
+ },
+ "test": {
+  "explanations": {
+   "LightGBM classifier": {
+    "largest_gap_between_contributions_and_score": 6.927791673660977e-14,
+    "score": 6.534,
+    "base": 0.559,
+    "first_item": {
+     "vendor_median_wait": {
+      "value": "116.87430555555555",
+      "points": 2.269
+     },
+     "sub_spend_area": {
+      "value": "Products for Resale",
+      "points": 1.442
+     },
+     "vendor_delay_rate": {
+      "value": "0.9467447961680439",
+      "points": 0.981
+     },
+     "wait_days": {
+      "value": "17.5",
+      "points": 0.619
+     },
+     "document_received": {
+      "value": "0.0",
+      "points": 0.203
+     },
+     "events_so_far": {
+      "value": "1",
+      "points": -0.168
+     }
+    },
+    "mean_absolute_contribution": {
+     "sub_spend_area": 0.774,
+     "vendor_delay_rate": 0.638,
+     "events_so_far": 0.386,
+     "document_items": 0.34,
+     "vendor_median_wait": 0.328,
+     "wait_days": 0.316,
+     "vendor_history": 0.183,
+     "document_received": 0.181,
+     "vendor_open_items": 0.18,
+     "had_requisition": 0.169
+    }
+   },
+   "LightGBM LambdaMART": {
+    "largest_gap_between_contributions_and_score": 2.6645352591003757e-14,
+    "score": 4.585,
+    "base": -2.461,
+    "first_item": {
+     "value_tier": {
+      "value": "3",
+      "points": 3.253
+     },
+     "vendor_median_wait": {
+      "value": "118.8236111111111",
+      "points": 1.721
+     },
+     "vendor_delay_rate": {
+      "value": "0.951938817641297",
+      "points": 0.808
+     },
+     "wait_days": {
+      "value": "24.448611111111113",
+      "points": 0.487
+     },
+     "document_received": {
+      "value": "0.0",
+      "points": 0.432
+     },
+     "vendor_open_items": {
+      "value": "50",
+      "points": 0.192
+     }
+    },
+    "mean_absolute_contribution": {
+     "value_tier": 1.1,
+     "vendor_median_wait": 0.188,
+     "sub_spend_area": 0.164,
+     "vendor_delay_rate": 0.14,
+     "wait_days": 0.137,
+     "vendor_history": 0.133,
+     "document_received": 0.107,
+     "document_items": 0.101,
+     "vendor_open_items": 0.091,
+     "spend_area": 0.072
+    }
+   }
+  },
+  "comparison": {
+   "random order": {
+    "ndcg@5": [
+     0.3757,
+     0.3026,
+     0.4511
+    ],
+    "ndcg@10": [
+     0.3843,
+     0.3154,
+     0.4562
+    ],
+    "precision@10": [
+     0.2702,
+     0.1948,
+     0.347
+    ],
+    "mrr": [
+     0.4593,
+     0.376,
+     0.5371
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.395,
+      -0.4666,
+      -0.3183
+     ],
+     "ndcg@10": [
+      -0.3715,
+      -0.4384,
+      -0.304
+     ],
+     "precision@10": [
+      -0.4293,
+      -0.5176,
+      -0.3396
+     ],
+     "mrr": [
+      -0.4175,
+      -0.5104,
+      -0.3155
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      -0.2129,
+      -0.3084,
+      -0.1177
+     ],
+     "ndcg@10": [
+      -0.2146,
+      -0.2936,
+      -0.1333
+     ],
+     "precision@10": [
+      -0.2731,
+      -0.3586,
+      -0.1887
+     ],
+     "mrr": [
+      -0.2199,
+      -0.3184,
+      -0.1173
+     ]
+    }
+   },
+   "oldest first": {
+    "ndcg@5": [
+     0.4263,
+     0.3409,
+     0.5105
+    ],
+    "ndcg@10": [
+     0.4318,
+     0.3508,
+     0.5119
+    ],
+    "precision@10": [
+     0.3045,
+     0.2167,
+     0.3901
+    ],
+    "mrr": [
+     0.4642,
+     0.3458,
+     0.5774
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.3445,
+      -0.4197,
+      -0.2583
+     ],
+     "ndcg@10": [
+      -0.3241,
+      -0.3894,
+      -0.2503
+     ],
+     "precision@10": [
+      -0.3949,
+      -0.4858,
+      -0.2962
+     ],
+     "mrr": [
+      -0.4126,
+      -0.5276,
+      -0.3018
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      -0.1624,
+      -0.2577,
+      -0.0736
+     ],
+     "ndcg@10": [
+      -0.1672,
+      -0.2471,
+      -0.0946
+     ],
+     "precision@10": [
+      -0.2388,
+      -0.3261,
+      -0.1553
+     ],
+     "mrr": [
+      -0.215,
+      -0.3345,
+      -0.1022
+     ]
+    }
+   },
+   "highest value first": {
+    "ndcg@5": [
+     0.6703,
+     0.533,
+     0.7853
+    ],
+    "ndcg@10": [
+     0.6908,
+     0.568,
+     0.7947
+    ],
+    "precision@10": [
+     0.6725,
+     0.5468,
+     0.7783
+    ],
+    "mrr": [
+     0.7687,
+     0.6414,
+     0.8762
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.1005,
+      -0.1972,
+      -0.0062
+     ],
+     "ndcg@10": [
+      -0.065,
+      -0.1335,
+      0.0004
+     ],
+     "precision@10": [
+      -0.027,
+      -0.087,
+      0.0318
+     ],
+     "mrr": [
+      -0.1081,
+      -0.2242,
+      -0.0029
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.0817,
+      -0.0144,
+      0.1787
+     ],
+     "ndcg@10": [
+      0.0919,
+      0.028,
+      0.1607
+     ],
+     "precision@10": [
+      0.1292,
+      0.0655,
+      0.2021
+     ],
+     "mrr": [
+      0.0895,
+      -0.0399,
+      0.2204
+     ]
+    }
+   },
+   "production-style heuristic": {
+    "ndcg@5": [
+     0.5886,
+     0.4621,
+     0.7032
+    ],
+    "ndcg@10": [
+     0.5989,
+     0.4881,
+     0.699
+    ],
+    "precision@10": [
+     0.5433,
+     0.4299,
+     0.6495
+    ],
+    "mrr": [
+     0.6792,
+     0.5611,
+     0.7958
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.1821,
+      -0.2729,
+      -0.0989
+     ],
+     "ndcg@10": [
+      -0.1569,
+      -0.2259,
+      -0.0986
+     ],
+     "precision@10": [
+      -0.1562,
+      -0.232,
+      -0.0926
+     ],
+     "mrr": [
+      -0.1976,
+      -0.2992,
+      -0.0958
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ndcg@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "precision@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mrr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "vendor delay rate": {
+    "ndcg@5": [
+     0.4336,
+     0.3393,
+     0.5296
+    ],
+    "ndcg@10": [
+     0.4455,
+     0.3646,
+     0.5347
+    ],
+    "precision@10": [
+     0.3213,
+     0.2082,
+     0.4405
+    ],
+    "mrr": [
+     0.4099,
+     0.2814,
+     0.5401
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.3371,
+      -0.4441,
+      -0.235
+     ],
+     "ndcg@10": [
+      -0.3103,
+      -0.4091,
+      -0.2167
+     ],
+     "precision@10": [
+      -0.3781,
+      -0.5007,
+      -0.2548
+     ],
+     "mrr": [
+      -0.4669,
+      -0.5985,
+      -0.3421
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      -0.155,
+      -0.286,
+      -0.0196
+     ],
+     "ndcg@10": [
+      -0.1534,
+      -0.2625,
+      -0.0322
+     ],
+     "precision@10": [
+      -0.2219,
+      -0.3346,
+      -0.094
+     ],
+     "mrr": [
+      -0.2694,
+      -0.4193,
+      -0.1094
+     ]
+    }
+   },
+   "vendor delay rate x value": {
+    "ndcg@5": [
+     0.7708,
+     0.667,
+     0.8531
+    ],
+    "ndcg@10": [
+     0.7558,
+     0.6618,
+     0.838
+    ],
+    "precision@10": [
+     0.6994,
+     0.5879,
+     0.7952
+    ],
+    "mrr": [
+     0.8768,
+     0.7842,
+     0.9471
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ndcg@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "precision@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mrr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.1821,
+      0.0989,
+      0.2729
+     ],
+     "ndcg@10": [
+      0.1569,
+      0.0986,
+      0.2259
+     ],
+     "precision@10": [
+      0.1562,
+      0.0926,
+      0.232
+     ],
+     "mrr": [
+      0.1976,
+      0.0958,
+      0.2992
+     ]
+    }
+   },
+   "logistic regression": {
+    "ndcg@5": [
+     0.7696,
+     0.6653,
+     0.8597
+    ],
+    "ndcg@10": [
+     0.7628,
+     0.6662,
+     0.8482
+    ],
+    "precision@10": [
+     0.714,
+     0.5979,
+     0.8156
+    ],
+    "mrr": [
+     0.8933,
+     0.81,
+     0.964
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      -0.0011,
+      -0.0715,
+      0.0644
+     ],
+     "ndcg@10": [
+      0.0069,
+      -0.0394,
+      0.0562
+     ],
+     "precision@10": [
+      0.0146,
+      -0.0225,
+      0.0574
+     ],
+     "mrr": [
+      0.0165,
+      -0.0526,
+      0.0784
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.181,
+      0.0866,
+      0.2858
+     ],
+     "ndcg@10": [
+      0.1638,
+      0.0896,
+      0.2466
+     ],
+     "precision@10": [
+      0.1708,
+      0.0959,
+      0.2581
+     ],
+     "mrr": [
+      0.2141,
+      0.1033,
+      0.33
+     ]
+    }
+   },
+   "LightGBM classifier": {
+    "ndcg@5": [
+     0.8286,
+     0.7205,
+     0.9141
+    ],
+    "ndcg@10": [
+     0.8184,
+     0.7166,
+     0.8966
+    ],
+    "precision@10": [
+     0.7697,
+     0.6523,
+     0.8651
+    ],
+    "mrr": [
+     0.8976,
+     0.8002,
+     0.9676
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      0.0578,
+      -0.0184,
+      0.1465
+     ],
+     "ndcg@10": [
+      0.0626,
+      0.0006,
+      0.138
+     ],
+     "precision@10": [
+      0.0702,
+      0.0099,
+      0.1428
+     ],
+     "mrr": [
+      0.0208,
+      -0.0519,
+      0.1
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.24,
+      0.131,
+      0.3609
+     ],
+     "ndcg@10": [
+      0.2195,
+      0.1313,
+      0.3149
+     ],
+     "precision@10": [
+      0.2264,
+      0.1419,
+      0.3218
+     ],
+     "mrr": [
+      0.2184,
+      0.1018,
+      0.3363
+     ]
+    }
+   },
+   "LightGBM LambdaMART": {
+    "ndcg@5": [
+     0.8243,
+     0.716,
+     0.9052
+    ],
+    "ndcg@10": [
+     0.8192,
+     0.7219,
+     0.8945
+    ],
+    "precision@10": [
+     0.7685,
+     0.6494,
+     0.8616
+    ],
+    "mrr": [
+     0.8863,
+     0.7878,
+     0.9522
+    ],
+    "minus vendor delay rate x value": {
+     "ndcg@5": [
+      0.0535,
+      -0.0222,
+      0.1356
+     ],
+     "ndcg@10": [
+      0.0634,
+      0.0019,
+      0.1317
+     ],
+     "precision@10": [
+      0.0691,
+      0.0067,
+      0.1438
+     ],
+     "mrr": [
+      0.0096,
+      -0.0783,
+      0.0856
+     ]
+    },
+    "minus production-style heuristic": {
+     "ndcg@5": [
+      0.2357,
+      0.1258,
+      0.3586
+     ],
+     "ndcg@10": [
+      0.2203,
+      0.1326,
+      0.32
+     ],
+     "precision@10": [
+      0.2253,
+      0.1405,
+      0.3174
+     ],
+     "mrr": [
+      0.2071,
+      0.0795,
+      0.3325
+     ]
+    }
+   }
+  },
+  "calibration": {
+   "constant training rate": {
+    "brier": 0.2453,
+    "auc": 0.5,
+    "calibration_error": 0.078,
+    "bins": [
+     {
+      "n": 77079,
+      "predicted": 0.526,
+      "observed": 0.604
+     }
+    ]
+   },
+   "vendor delay rate": {
+    "brier": 0.2362,
+    "auc": 0.7114,
+    "calibration_error": 0.1513,
+    "bins": [
+     {
+      "n": 9703,
+      "predicted": 0.054,
+      "observed": 0.314
+     },
+     {
+      "n": 4601,
+      "predicted": 0.147,
+      "observed": 0.321
+     },
+     {
+      "n": 7165,
+      "predicted": 0.254,
+      "observed": 0.436
+     },
+     {
+      "n": 10622,
+      "predicted": 0.34,
+      "observed": 0.643
+     },
+     {
+      "n": 6594,
+      "predicted": 0.44,
+      "observed": 0.506
+     },
+     {
+      "n": 4533,
+      "predicted": 0.535,
+      "observed": 0.627
+     },
+     {
+      "n": 4763,
+      "predicted": 0.654,
+      "observed": 0.657
+     },
+     {
+      "n": 7013,
+      "predicted": 0.76,
+      "observed": 0.688
+     },
+     {
+      "n": 6183,
+      "predicted": 0.852,
+      "observed": 0.747
+     },
+     {
+      "n": 15902,
+      "predicted": 0.953,
+      "observed": 0.84
+     }
+    ]
+   },
+   "logistic regression": {
+    "brier": 0.215,
+    "auc": 0.7493,
+    "calibration_error": 0.1225,
+    "bins": [
+     {
+      "n": 9256,
+      "predicted": 0.049,
+      "observed": 0.194
+     },
+     {
+      "n": 6870,
+      "predicted": 0.156,
+      "observed": 0.416
+     },
+     {
+      "n": 6294,
+      "predicted": 0.253,
+      "observed": 0.399
+     },
+     {
+      "n": 6739,
+      "predicted": 0.351,
+      "observed": 0.505
+     },
+     {
+      "n": 10939,
+      "predicted": 0.448,
+      "observed": 0.682
+     },
+     {
+      "n": 8802,
+      "predicted": 0.548,
+      "observed": 0.663
+     },
+     {
+      "n": 8283,
+      "predicted": 0.652,
+      "observed": 0.717
+     },
+     {
+      "n": 5840,
+      "predicted": 0.745,
+      "observed": 0.762
+     },
+     {
+      "n": 11263,
+      "predicted": 0.858,
+      "observed": 0.868
+     },
+     {
+      "n": 2793,
+      "predicted": 0.926,
+      "observed": 0.913
+     }
+    ]
+   },
+   "LightGBM classifier": {
+    "brier": 0.2189,
+    "auc": 0.763,
+    "calibration_error": 0.1429,
+    "bins": [
+     {
+      "n": 9117,
+      "predicted": 0.052,
+      "observed": 0.183
+     },
+     {
+      "n": 9974,
+      "predicted": 0.151,
+      "observed": 0.438
+     },
+     {
+      "n": 8955,
+      "predicted": 0.247,
+      "observed": 0.501
+     },
+     {
+      "n": 8406,
+      "predicted": 0.349,
+      "observed": 0.559
+     },
+     {
+      "n": 7197,
+      "predicted": 0.45,
+      "observed": 0.587
+     },
+     {
+      "n": 6735,
+      "predicted": 0.549,
+      "observed": 0.675
+     },
+     {
+      "n": 6532,
+      "predicted": 0.649,
+      "observed": 0.741
+     },
+     {
+      "n": 5536,
+      "predicted": 0.746,
+      "observed": 0.806
+     },
+     {
+      "n": 5562,
+      "predicted": 0.85,
+      "observed": 0.843
+     },
+     {
+      "n": 9065,
+      "predicted": 0.959,
+      "observed": 0.947
+     }
+    ]
+   }
+  },
+  "timing": {
+   "logistic regression": {
+    "train_seconds": 27.74,
+    "ms_per_1000_items": 13.45
+   },
+   "LightGBM classifier": {
+    "train_seconds": 6.66,
+    "ms_per_1000_items": 27.91
+   },
+   "LightGBM LambdaMART": {
+    "train_seconds": 1.67,
+    "ms_per_1000_items": 2.84
+   }
+  },
+  "by_month": {
+   "2018-10": {
+    "lists": 42,
+    "LightGBM classifier": 0.794,
+    "vendor delay rate x value": 0.7084
+   },
+   "2018-11": {
+    "lists": 59,
+    "LightGBM classifier": 0.7606,
+    "vendor delay rate x value": 0.6899
+   },
+   "2018-12": {
+    "lists": 77,
+    "LightGBM classifier": 0.876,
+    "vendor delay rate x value": 0.8322
+   }
+  },
+  "breakdown": {
+   "vendors in training": {
+    "rows": 75850,
+    "vendors": 887,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.9643,
+     0.8928,
+     1.0
+    ],
+    "vendor delay rate x value": [
+     0.9118,
+     0.8541,
+     0.9633
+    ],
+    "random order": [
+     0.293,
+     0.2508,
+     0.3458
+    ]
+   },
+   "vendors not in training": {
+    "rows": 1229,
+    "vendors": 164,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.7551,
+     0.6277,
+     0.862
+    ],
+    "vendor delay rate x value": [
+     0.9065,
+     0.828,
+     0.9723
+    ],
+    "random order": [
+     0.4455,
+     0.3922,
+     0.5004
+    ]
+   },
+   "vendors without any history": {
+    "rows": 298,
+    "vendors": 96,
+    "weeks": 8,
+    "LightGBM classifier": [
+     0.8394,
+     0.6488,
+     0.9785
+    ],
+    "vendor delay rate x value": [
+     0.7503,
+     0.5421,
+     0.9319
+    ],
+    "random order": [
+     0.5321,
+     0.4315,
+     0.6343
+    ]
+   },
+   "value certain at the snapshot": {
+    "rows": 68442,
+    "vendors": 1032,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.9643,
+     0.8928,
+     1.0
+    ],
+    "vendor delay rate x value": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "random order": [
+     0.2765,
+     0.234,
+     0.3287
+    ]
+   },
+   "items not in training": {
+    "rows": 76838,
+    "vendors": 1050,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.9643,
+     0.8928,
+     1.0
+    ],
+    "vendor delay rate x value": [
+     0.9118,
+     0.8541,
+     0.9633
+    ],
+    "random order": [
+     0.31,
+     0.2663,
+     0.362
+    ]
+   },
+   "category: 3-way match, invoice after GR": {
+    "rows": 3496,
+    "vendors": 190,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.7525,
+     0.6544,
+     0.8478
+    ],
+    "vendor delay rate x value": [
+     0.7185,
+     0.5745,
+     0.8425
+    ],
+    "random order": [
+     0.355,
+     0.3008,
+     0.4154
+    ]
+   },
+   "category: 3-way match, invoice before GR": {
+    "rows": 66702,
+    "vendors": 931,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.9643,
+     0.8928,
+     1.0
+    ],
+    "vendor delay rate x value": [
+     0.9118,
+     0.8541,
+     0.9633
+    ],
+    "random order": [
+     0.3295,
+     0.2787,
+     0.3876
+    ]
+   },
+   "category: Consignment": {
+    "rows": 6881,
+    "vendors": 84,
+    "weeks": 12,
+    "LightGBM classifier": [
+     0.9817,
+     0.945,
+     1.0
+    ],
+    "vendor delay rate x value": [
+     0.791,
+     0.7347,
+     0.851
+    ],
+    "random order": [
+     0.5162,
+     0.4271,
+     0.62
+    ]
+   }
+  },
+  "distinct_purchase_orders_in_top_10": {
+   "LightGBM classifier": 8.12,
+   "vendor delay rate x value": 8.74
+  },
+  "ablation": {
+   "without value": {
+    "ndcg@10": [
+     0.819,
+     0.7244,
+     0.8949
+    ],
+    "minus best rule": [
+     0.0632,
+     0.0008,
+     0.1374
+    ]
+   },
+   "without progress": {
+    "ndcg@10": [
+     0.7732,
+     0.6727,
+     0.856
+    ],
+    "minus best rule": [
+     0.0173,
+     -0.0438,
+     0.0837
+    ]
+   },
+   "without purchase order": {
+    "ndcg@10": [
+     0.8273,
+     0.7285,
+     0.9063
+    ],
+    "minus best rule": [
+     0.0715,
+     0.0105,
+     0.1404
+    ]
+   },
+   "without vendor history": {
+    "ndcg@10": [
+     0.7684,
+     0.6668,
+     0.8532
+    ],
+    "minus best rule": [
+     0.0126,
+     -0.0413,
+     0.0698
+    ]
+   },
+   "without category": {
+    "ndcg@10": [
+     0.8447,
+     0.7593,
+     0.913
+    ],
+    "minus best rule": [
+     0.0888,
+     0.0384,
+     0.1515
+    ]
+   }
+  },
+  "learning_curve_weeks": {
+   "1": {
+    "rows": 5981,
+    "ndcg@10": [
+     0.8271,
+     0.736,
+     0.8958
+    ],
+    "minus best rule": [
+     0.0713,
+     0.0177,
+     0.1379
+    ]
+   },
+   "2": {
+    "rows": 11511,
+    "ndcg@10": [
+     0.8358,
+     0.7433,
+     0.9077
+    ],
+    "minus best rule": [
+     0.08,
+     0.0227,
+     0.1491
+    ]
+   },
+   "4": {
+    "rows": 22984,
+    "ndcg@10": [
+     0.8139,
+     0.7167,
+     0.8935
+    ],
+    "minus best rule": [
+     0.0581,
+     -0.007,
+     0.1309
+    ]
+   },
+   "8": {
+    "rows": 49621,
+    "ndcg@10": [
+     0.8003,
+     0.6944,
+     0.8828
+    ],
+    "minus best rule": [
+     0.0444,
+     -0.0245,
+     0.115
+    ]
+   },
+   "18": {
+    "rows": 123431,
+    "ndcg@10": [
+     0.8184,
+     0.7166,
+     0.8966
+    ],
+    "minus best rule": [
+     0.0626,
+     0.0006,
+     0.138
+    ]
+   }
+  },
+  "learning_curve_purchase_orders": {
+   "30": [
+    0.7283,
+    0.7204,
+    0.6985,
+    0.7438,
+    0.71
+   ],
+   "100": [
+    0.7638,
+    0.7516,
+    0.7968,
+    0.8088,
+    0.6625
+   ],
+   "300": [
+    0.7418,
+    0.7503,
+    0.7935,
+    0.7607,
+    0.7486
+   ],
+   "1000": [
+    0.7913,
+    0.7792,
+    0.8075,
+    0.8042,
+    0.7964
+   ],
+   "3000": [
+    0.8042,
+    0.7891,
+    0.7987,
+    0.8117,
+    0.8056
+   ],
+   "16557": [
+    0.8184
+   ]
+  },
+  "auc_after_training_on_shuffled_outcomes": {
+   "LightGBM classifier": 0.6155,
+   "LightGBM LambdaMART": 0.5486
+  }
+ }
+}

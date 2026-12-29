@@ -84,3 +84,8 @@ On validation, the classifier without any value feature scored 0.814 and with it
 **2. The shuffled-label check uses AUC, not NDCG (same moment).** After shuffling, a model still orders items by something, for example value. Any such fixed order has an NDCG far from the random mean, in either direction, without any leak. Chance is 0.5 for AUC whatever the order.
 
 **3. More breakdowns (same moment).** Vendors without any history at the snapshot, and items that were not in training.
+
+**4. Two descriptive checks corrected (after the test period was evaluated).** Seen by then: all test results. The models, their settings, the reference rule and the main comparison did not change, and the rerun must reproduce them exactly.
+
+- Training on shuffled labels gave an AUC of 0.62 for the classifier. The shuffle keeps the late share of each list, so a model can still learn that some spend areas are late more often, and the AUC was computed over all lists together. It is now computed inside each list, where nothing is left to learn.
+- The breakdowns used one list per week for the whole company. With 12 lists and thousands of late items, most scores are near 1 and say little. Each part is now also scored with the lists of the main comparison.

@@ -6,8 +6,11 @@
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
+
+os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "6"  # read by the imports below
 
 import lightgbm as lgb
 import numpy as np
@@ -20,7 +23,7 @@ from sklearn.preprocessing import OneHotEncoder, QuantileTransformer
 
 import data
 
-SEED, THREADS = 7, 6
+SEED = 7
 DAY = pd.Timedelta(days=1)
 
 # ── Fixed in PROTOCOL.md ──
@@ -165,14 +168,14 @@ def fit_lightgbm(rows, columns, ranker, trees=300, leaves=15, min_leaf=500, targ
     prepare = lambda r: r[columns].assign(**{c: pd.Categorical(r[c].where(r[c].isin(v)), categories=v) for c, v in levels.items()})
     params = {
         "learning_rate": 0.05, "num_leaves": leaves, "min_data_in_leaf": min(min_leaf, max(5, len(rows) // 20)),
-        "num_threads": THREADS, "seed": SEED, "deterministic": True, "force_row_wise": True, "verbose": -1,
+        "seed": SEED, "deterministic": True, "force_row_wise": True, "verbose": -1,
         **({"objective": "lambdarank", "lambdarank_truncation_level": 30} if ranker else {"objective": "binary"}),
     }
     train = lgb.Dataset(prepare(rows), rows[target] if ranker else rows.late,
                         group=rows.groupby("group").size().to_numpy() if ranker else None)
     booster = lgb.train(params, train, trees)
     booster.prepare = prepare
-    predict = lambda r: booster.predict(prepare(r), num_threads=THREADS)
+    predict = lambda r: booster.predict(prepare(r))
     if ranker:
         return predict, None, booster
     return (lambda r: predict(r) * gain(r.value_tier)), predict, booster
@@ -251,11 +254,14 @@ def shuffled(train, seed):
 
 
 def shuffled_auc(train, rows, ranker, seeds=5, **params):
-    """Mean AUC for `late` after training on shuffled outcomes: 0.5 is chance.
+    """AUC for `late` inside the lists, after training on shuffled outcomes: 0.5 is chance.
+
+    Inside the lists, because shuffling keeps the late share of each list, which a model may still learn.
 
     AUC and not NDCG: any fixed order, such as by value, has an NDCG far from the random mean, in either direction."""
     fits = (fit_lightgbm(shuffled(train, s), COLUMNS, ranker, **params) for s in range(seeds))
-    return float(np.mean([roc_auc_score(rows.late, booster.predict(booster.prepare(rows))) for *_, booster in fits]))
+    scores = [rows.assign(score=booster.predict(booster.prepare(rows))) for *_, booster in fits]
+    return float(np.mean([roc_auc_score(g.late, g.score) for s in scores for _, g in s.groupby("group") if g.late.nunique() == 2]))
 
 
 def compare(rows, scores, references):
@@ -271,7 +277,8 @@ def period(rows):
 
 
 def breakdown(rows, scores, train):
-    """Lists of one week over all spend areas, for part of the items."""
+    """For part of the items: one list per week, and the lists of the main comparison."""
+    model, rule = scores
     seen = set(train.vendor)
     parts = {"vendors in training": rows.vendor.isin(seen), "vendors not in training": ~rows.vendor.isin(seen),
              "vendors without any history": rows.vendor_history == 0,
@@ -285,6 +292,10 @@ def breakdown(rows, scores, train):
         n = len(next(iter(lists.values())))
         result[part] = {"rows": int(mask.sum()), "vendors": rows.vendor[mask].nunique(), "weeks": n,
                         **({name: interval(m)["ndcg@10"] for name, m in lists.items()} if n else {})}
+        main = {n: evaluate(rows[mask], s[mask])[["ndcg@10"]] for n, s in scores.items()}
+        if len(main[rule]):
+            result[part]["main lists"] = {"lists": len(main[rule]), **{n: interval(m)["ndcg@10"] for n, m in main.items()},
+                                          "difference": interval(main[model] - main[rule])["ndcg@10"]}
     return result
 
 
@@ -344,7 +355,7 @@ def final(train, test, chosen, best_model, best_rule):
                 for s in range(5 if n < len(documents) else 1)]
         out["learning_curve_purchase_orders"][str(n)] = [r["ndcg@10"][0] for r in runs]
 
-    out["auc_after_training_on_shuffled_outcomes"] = {
+    out["auc_inside_lists_after_training_on_shuffled_outcomes"] = {
         n: round(shuffled_auc(train, test, "Lambda" in n, **chosen[n][1]), 4) for n in chosen if "LightGBM" in n}
     return out
 
