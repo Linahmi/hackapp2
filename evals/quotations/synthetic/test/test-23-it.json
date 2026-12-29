@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 12.45,
+  "totalPrice": 3845,
+  "quantity": 300,
+  "leadTimeDays": 90,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "pagamento anticipato",
+  "lines": {"items":[{"quantity":300,"unitPrice":12.45,"amount":3735}],"adjustments":[110]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"22% IT; vat net; with delivery; lead months"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": null,
+  "totalPrice": 8929.5,
+  "quantity": null,
+  "leadTimeDays": 28,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison",
+  "lines": {"items":[{"quantity":75,"unitPrice":21.9,"amount":1642.5},{"quantity":250,"unitPrice":26.7,"amount":6675},{"quantity":60,"unitPrice":10.2,"amount":612}],"adjustments":[]},
+  "meta": {"language":"fr","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"8.1% CH; vat none; lead word; 3 items; numeric dates in the country's order"}
+}

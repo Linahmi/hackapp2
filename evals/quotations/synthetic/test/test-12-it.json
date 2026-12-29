@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 114.09,
+  "totalPrice": 8520.05,
+  "quantity": 75,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "pagamento anticipato",
+  "lines": {"items":[{"quantity":75,"unitPrice":114.09,"amount":8556.75}],"adjustments":[-256.7,220]},
+  "meta": {"language":"it","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"8.1% CH; vat none; with discount delivery; lead request; numeric dates in the country's order"}
+}

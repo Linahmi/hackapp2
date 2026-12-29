@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 13.15,
+  "totalPrice": 6312,
+  "quantity": 480,
+  "leadTimeDays": 56,
+  "moq": null,
+  "validUntil": "2027-03-18",
+  "paymentTerms": "Cash in advance",
+  "lines": {"items":[{"quantity":480,"unitPrice":13.15,"amount":6312}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"23% IE; vat included; lead range; numeric dates in the country's order"}
+}

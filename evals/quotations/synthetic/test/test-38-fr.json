@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 242.08,
+  "totalPrice": 27178.11,
+  "quantity": 120,
+  "leadTimeDays": 12,
+  "moq": null,
+  "validUntil": "2027-05-21",
+  "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison",
+  "lines": {"items":[{"quantity":120,"unitPrice":242.08,"amount":29049.6}],"adjustments":[-871.49]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"8.1% CH; vat none; with discount; lead working; printed total is wrong, 28178.11 would be right"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 6.37,
+  "totalPrice": 1592.5,
+  "quantity": 250,
+  "leadTimeDays": 12,
+  "moq": null,
+  "validUntil": "2027-03-28",
+  "paymentTerms": "paiement d'avance",
+  "lines": {"items":[{"quantity":250,"unitPrice":6.37,"amount":1592.5}],"adjustments":[]},
+  "meta": {"language":"fr","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"20% FR; vat none; lead working; numeric dates in the country's order"}
+}

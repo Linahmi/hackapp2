@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 152.49,
+  "totalPrice": 8234.46,
+  "quantity": 60,
+  "leadTimeDays": 12,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "10 Tage 2 % Skonto, 30 Tage netto",
+  "lines": {"items":[{"quantity":60,"unitPrice":152.49,"amount":9149.4}],"adjustments":[-914.94]},
+  "meta": {"language":"de","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"letter","notes":"19% DE; vat net; with discount; lead working"}
+}

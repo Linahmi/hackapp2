@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 173.64,
+  "totalPrice": 3369.16,
+  "quantity": 20,
+  "leadTimeDays": 56,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "14 Tage netto",
+  "lines": {"items":[{"quantity":20,"unitPrice":173.64,"amount":3472.8}],"adjustments":[-173.64,70]},
+  "meta": {"language":"de","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"20% AT; vat included; with discount delivery; lead range; numeric dates in the country's order"}
+}

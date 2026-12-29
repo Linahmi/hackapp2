@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 85211.1,
+  "quantity": null,
+  "leadTimeDays": 90,
+  "moq": null,
+  "validUntil": "2027-04-01",
+  "paymentTerms": "45 giorni data fattura",
+  "lines": {"items":[{"quantity":120,"unitPrice":21.77,"amount":2612.4},{"quantity":250,"unitPrice":209.95,"amount":52487.5},{"quantity":1200,"unitPrice":22.89,"amount":27468},{"quantity":480,"unitPrice":14.85,"amount":7128}],"adjustments":[-4484.8]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"22% IT; vat included; with discount; lead months; 4 items; numeric dates in the country's order"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 12755.06,
+  "quantity": null,
+  "leadTimeDays": 56,
+  "moq": 5,
+  "validUntil": "2027-06-02",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":25,"unitPrice":144.72,"amount":3618},{"quantity":40,"unitPrice":10.05,"amount":402},{"quantity":120,"unitPrice":11.15,"amount":1338},{"quantity":480,"unitPrice":8,"amount":3840}],"adjustments":[-275.94,215]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":true,"layout":"sidebar","notes":"20% AT; vat net; with discount delivery; lead weeks; 4 items; printed total is wrong, 9137.06 would be right"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 28.65,
+  "totalPrice": 544.35,
+  "quantity": 20,
+  "leadTimeDays": 21,
+  "moq": 5,
+  "validUntil": "2027-04-28",
+  "paymentTerms": "Vorauskasse",
+  "lines": {"items":[{"quantity":20,"unitPrice":28.65,"amount":573}],"adjustments":[-28.65]},
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"19% DE; vat net; with discount; lead days"}
+}

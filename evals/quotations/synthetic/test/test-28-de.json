@@ -1,0 +1,11 @@
+{
+  "currency": "CHF",
+  "unitPrice": 10.49,
+  "totalPrice": null,
+  "quantity": 20,
+  "leadTimeDays": 10,
+  "moq": 10,
+  "validUntil": null,
+  "paymentTerms": null,
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.1% CH; vat none; lead days; no total printed"}
+}

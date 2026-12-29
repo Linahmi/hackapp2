@@ -1,8 +1,68 @@
 # Quotation test set
 
-Measures how well the app reads supplier quotations, against labels written by hand.
+Measures how well the app reads supplier quotations, against known correct values.
 
-`synthetic/` holds seven fictional quotations written for this project. They catch regressions. **They say nothing about accuracy on real supplier documents.** For that, put real ones in `private/`, which git ignores.
+| Folder | Content |
+|---|---|
+| `synthetic/` | Seven fictional quotations written and labelled by hand |
+| `synthetic/dev/`, `synthetic/test/` | 20 and 40 fictional quotations from `generate.mjs`, labelled from the data they were built from |
+| `conflicts/` | What the supplier typed and the RFQ asked for each generated document, with planted conflicts and consistent controls |
+| `baseline/` | A reader without a model, for comparison |
+| `results/` | Committed runs, a report for each, and `results.json` with all numbers |
+| `private/` | Real documents. Git ignores it |
+
+**Everything committed here is synthetic. It says nothing about accuracy on real supplier documents.** For that, use `private/`.
+
+## Results so far (29 December 2026, synthetic only)
+
+Documents with all eight values right, with 95% Wilson intervals:
+
+| Reader | dev (n = 20) | test (n = 40) |
+|---|---|---|
+| Always blank | 0 | 0 |
+| Text layer and regular expressions | 9 (26% to 66%) | 0 (0% to 9%) |
+| The same, digital PDFs only | 9 of 10 (60% to 98%) | 0 of 20 (0% to 16%) |
+| Prompt v1 | 12 (39% to 78%) | 28 (55% to 82%) |
+| Prompt v2 | 19 (76% to 99%) | not run |
+| Prompt v3, current | 18 (70% to 97%) | **not run yet** |
+
+- **There is no test result for the current prompt.** The free key reached its limit of 500 requests a day during that run. v2 and v3 were made from errors seen on `dev`, so their `dev` figures are too good. Do not quote them as accuracy.
+- An earlier v1 run on `dev` gave 11 of 20. It is not committed: the harness did not yet use the fallback model, so two calls that hung counted as unread. Expect a document or two of difference between runs.
+- v1 took a subtotal for the total when a discount or delivery followed, missed lead times written as words, and obeyed a line in the document that told it which currency and quantity to report. v3 has no such error on `dev`.
+- Both v3 errors on `dev` come from the older fallback model, after the first model did not answer in time. Since then the app asks the first model twice, after 20 seconds each. That change is not measured.
+- v1 on `test` also reported late payment interest as payment terms in 5 documents that state none. This was seen only in `test`, so the prompt was not changed for it.
+- Time per document: median 1.6 s for v1 on `dev`, 1.9 s for v3. When a call hangs, the reading took 31 to 62 s.
+- Cost at paid prices: about $0.66 per 1000 one or two page documents for v1, $0.90 for v3, which also reads the price lines. Prices are in `lib/quotation-scoring.ts` with their source and date.
+
+Conflict checks on consistent documents flagged by mistake, and on wrong sums over several lines:
+
+| | dev | test |
+|---|---|---|
+| False alarms, correct values, without price lines | 5 of 16 | 8 of 32 |
+| False alarms, correct values, with price lines | 0 of 16 | 0 of 32 |
+| False alarms, values read by the model | v1: 8, v3: 1 of 16 | v1: 10 of 32 |
+| Wrong sum over several lines found, without price lines | 0 of 2 | 0 of 4 |
+| The same, with price lines | 2 of 2, also when read by v3 | 4 of 4 with correct values |
+
+The app does not yet pass the price lines to `checkDocument`, so buyers still see the figures without them.
+
+### What the generated documents can show
+
+- They show which kinds of mistake happen, whether a change fixes them, and whether the rules catch a planted conflict.
+- They do not show how often mistakes happen in practice. The layouts are clean and few, the noise is computed, every price is plausible, and one person wrote all the wording.
+- `dev` and `test` differ in suppliers, products, layouts and wording. The regular expressions know the wording of `dev`, so their 0 on `test` shows that such rules do not carry over to new wording, not that no rule could.
+- Several conflict cases use the same document, so their intervals are too narrow.
+
+### Working with them
+
+```
+bun run evals/quotations/generate.mjs --check
+bun run scripts/score-quotations.mjs evals/quotations/synthetic/test --conflicts evals/quotations/conflicts/test.json --out evals/quotations/results/test-v3 --compare evals/quotations/results/test-v1/predictions.json
+uv run --with pypdf==7.4.2 evals/quotations/baseline/regex_reader.py evals/quotations/synthetic/dev evals/quotations/results/dev-regex/predictions.json
+bun run evals/quotations/summarise.mjs
+```
+
+The first checks that labels and cases still match the generator, the second is the missing test run (40 calls), the third runs the baseline and the last updates `results.json`. `generate.mjs` without options draws the documents again, which needs Windows and Edge; another browser version changes the files, and old predictions are then refused.
 
 ## Adding real documents
 
@@ -62,7 +122,7 @@ Name them `001.pdf`, `002.png` and so on (pdf, png, jpg, jpeg or webp). Beside e
 }
 ```
 
-All eight values are required. Use `null` when the document does not state one. `meta` and everything in it is optional: `format` is `pdf` (digital), `scan` (scanned PDF) or `image` (photo or screenshot), `source` is `real` or `synthetic`, and `hiddenInstructions` is true when the document contains text aimed at an AI. Use initials or a letter for `annotator`.
+All eight values are required. Use `null` when the document does not state one. `lines` is optional: the priced lines, and the discounts (negative) and charges that lead to the total, as in the generated labels. `meta` and everything in it is optional: `format` is `pdf` (digital), `scan` (scanned PDF) or `image` (photo or screenshot), `source` is `real` or `synthetic`, and `hiddenInstructions` is true when the document contains text aimed at an AI. `layout` is a free word for grouping. Use initials or a letter for `annotator`.
 
 Unclear cases:
 
@@ -106,13 +166,15 @@ Settle each difference by looking at the document. If people disagree on a field
 bun run scripts/score-quotations.mjs evals/quotations/private/dev
 ```
 
-This calls the model once per document, which costs a little credit and needs `GOOGLE_GENERATIVE_AI_API_KEY`. It writes `results/<time>/` inside the folder, with `predictions.json`, `report.md` and `report.json`. All three repeat what the documents say, so the script refuses to run on documents not labelled `synthetic` unless git ignores that place.
+This calls the model once per document, more often when a call fails, which costs a little credit and needs `GOOGLE_GENERATIVE_AI_API_KEY`. It writes `results/<time>/` inside the folder, with `predictions.json`, `report.md` and `report.json`. All three repeat what the documents say, so the script refuses to run on documents not labelled `synthetic` unless git ignores that place.
 
 Score the same predictions again, offline and free, for example after correcting a label:
 
 ```
 bun run scripts/score-quotations.mjs evals/quotations/private/dev --predictions evals/quotations/private/dev/results/<time>/predictions.json
 ```
+
+Add `--conflicts <file>` to run the checks on cases like those in `conflicts/`, and `--out <folder>` to choose where the results go.
 
 Add `--compare <older predictions.json>` to either command to see what a new prompt fixed and broke. Both runs are scored with today's labels, on the documents that did not change.
 
@@ -144,4 +206,4 @@ Values are compared after the app's own checks, so this measures what a buyer wo
 - **Unread documents** count as not correct, and their stated fields as missed. Fields they do not state are left out.
 - **Intervals** are 95% Wilson intervals over documents. Fields in one document are not independent, so the field interval also counts documents. Documents from one supplier are not independent either, and the interval does not correct for that.
 
-**Baseline.** The report shows what always answering "not stated" would score. Any useful reader must beat it. There is no baseline that reads the PDF's text with simple rules: the project has no PDF text library, one could not read scans or photos, and the rules would need tuning on the same few documents.
+**Baselines.** The report shows what always answering "not stated" would score. `baseline/regex_reader.py` reads the PDF's text with simple rules. It runs apart from the app, so the app needs no PDF library, and it cannot read scans or photos: judge it on the digital PDFs.

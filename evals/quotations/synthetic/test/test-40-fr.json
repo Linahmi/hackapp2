@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 24.65,
+  "totalPrice": 1848.75,
+  "quantity": 75,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": "2027-05-05",
+  "paymentTerms": "paiement d'avance",
+  "lines": {"items":[{"quantity":75,"unitPrice":24.65,"amount":1848.75}],"adjustments":[]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat net; lead request; numeric dates in the country's order"}
+}

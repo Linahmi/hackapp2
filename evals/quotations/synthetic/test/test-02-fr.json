@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 35.7,
+  "totalPrice": 2142,
+  "quantity": 60,
+  "leadTimeDays": 60,
+  "moq": null,
+  "validUntil": "2027-04-25",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":60,"unitPrice":35.7,"amount":2142}],"adjustments":[]},
+  "meta": {"language":"fr","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.1% CH; vat none; lead months"}
+}

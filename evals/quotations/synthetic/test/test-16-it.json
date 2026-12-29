@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 20464.6,
+  "quantity": null,
+  "leadTimeDays": 14,
+  "moq": 10,
+  "validUntil": null,
+  "paymentTerms": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+  "lines": {"items":[{"quantity":480,"unitPrice":37.3,"amount":17904},{"quantity":120,"unitPrice":7.05,"amount":846},{"quantity":20,"unitPrice":85.73,"amount":1714.6}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"22% IT; vat included; lead word; 3 items"}
+}

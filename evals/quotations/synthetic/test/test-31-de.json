@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 2.31,
+  "totalPrice": 138.6,
+  "quantity": 60,
+  "leadTimeDays": null,
+  "moq": 10,
+  "validUntil": "2027-05-02",
+  "paymentTerms": "Vorauskasse",
+  "lines": {"items":[{"quantity":60,"unitPrice":2.31,"amount":138.6}],"adjustments":[]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"8.1% CH; vat net; lead date; numeric dates in the country's order"}
+}

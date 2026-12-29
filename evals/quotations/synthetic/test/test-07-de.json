@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 8.55,
+  "totalPrice": 4204,
+  "quantity": 480,
+  "leadTimeDays": 21,
+  "moq": 12,
+  "validUntil": null,
+  "paymentTerms": "14 Tage netto",
+  "lines": {"items":[{"quantity":480,"unitPrice":8.55,"amount":4104}],"adjustments":[]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat included; lead weeks; printed total is wrong, 4104 would be right"}
+}

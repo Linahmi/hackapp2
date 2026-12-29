@@ -1,0 +1,11 @@
+{
+  "currency": "CHF",
+  "unitPrice": 17.52,
+  "totalPrice": null,
+  "quantity": 300,
+  "leadTimeDays": null,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "30 Tage netto",
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"8.1% CH; vat net; lead date; no total printed; numeric dates in the country's order"}
+}

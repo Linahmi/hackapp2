@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 31.2,
+  "totalPrice": 1915.84,
+  "quantity": 60,
+  "leadTimeDays": 12,
+  "moq": 5,
+  "validUntil": "2027-04-14",
+  "paymentTerms": "2% 10 days, net 30",
+  "lines": {"items":[{"quantity":60,"unitPrice":31.2,"amount":1872}],"adjustments":[-56.16]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"8.25% US; vat net; with discount; lead working; printed total is wrong, 1815.84 would be right"}
+}

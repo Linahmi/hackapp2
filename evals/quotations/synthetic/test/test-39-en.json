@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "unitPrice": 12.84,
+  "totalPrice": null,
+  "quantity": 40,
+  "leadTimeDays": 28,
+  "moq": 12,
+  "validUntil": "2027-03-10",
+  "paymentTerms": null,
+  "meta": {"language":"en","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"8.25% US; vat net; lead word; no total printed"}
+}

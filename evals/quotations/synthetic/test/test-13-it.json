@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 23.48,
+  "totalPrice": 11270.4,
+  "quantity": 480,
+  "leadTimeDays": 21,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "pagamento anticipato",
+  "lines": {"items":[{"quantity":480,"unitPrice":23.48,"amount":11270.4}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"22% IT; vat included; lead weeks"}
+}

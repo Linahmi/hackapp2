@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": 15.71,
+  "totalPrice": 3927.5,
+  "quantity": 250,
+  "leadTimeDays": 60,
+  "moq": null,
+  "validUntil": "2027-05-09",
+  "paymentTerms": "Net 30 days",
+  "lines": {"items":[{"quantity":250,"unitPrice":15.71,"amount":3927.5}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"20% GB; vat none; lead months"}
+}

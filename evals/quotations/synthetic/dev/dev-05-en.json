@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": 14.68,
+  "totalPrice": 854.38,
+  "quantity": 60,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "Net 30 days",
+  "lines": {"items":[{"quantity":60,"unitPrice":14.68,"amount":880.8}],"adjustments":[-26.42]},
+  "meta": {"language":"en","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"letter","notes":"20% GB; vat net; with discount; lead request"}
+}

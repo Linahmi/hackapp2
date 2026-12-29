@@ -16,6 +16,12 @@ export const documentValuesSchema = z.object({
 })
 
 export type DocumentValues = z.infer<typeof documentValuesSchema>
+/** The priced lines and the discounts (negative) and charges between them and the total. Optional data beside the eight values. */
+export const documentLinesSchema = z.object({
+  items: z.array(z.object({ quantity: z.number(), unitPrice: z.number(), amount: z.number() })).min(1),
+  adjustments: z.array(z.number()),
+})
+export type DocumentLines = z.infer<typeof documentLinesSchema>
 export type DocumentField = keyof DocumentValues
 /** Where the model says it read a value. Null when the document does not state it. */
 export type Evidence = { quote: string; page: number | null }
@@ -51,11 +57,14 @@ const DAY_MS = 24 * 60 * 60 * 1000
 
 export function checkDocument({
   document: doc,
+  lines,
   quotation,
   request,
   today = new Date(),
 }: {
   document: DocumentValues
+  /** When given, the total is checked against the lines instead of unit price × quantity. */
+  lines?: DocumentLines | null
   /** What the supplier typed in the response form. */
   quotation: { currency: string; leadTimeDays: number | null; moq: number | null; totalPrice: string; unitPrice: string }
   /** procurement_request.structured_data */
@@ -75,7 +84,17 @@ export function checkDocument({
   }
 
   // ── Within the document ──
-  if (doc.unitPrice && doc.quantity && doc.totalPrice) {
+  if (lines) {
+    for (const { quantity, unitPrice, amount } of lines.items) {
+      if (Math.abs(amount - quantity * unitPrice) > quantity * 0.005 + 0.01) {
+        add("totalPrice", `A line says ${quantity} × ${unitPrice} is ${amount}, not ${(quantity * unitPrice).toFixed(2)}.`)
+      }
+    }
+    const sum = [...lines.items.map((l) => l.amount), ...lines.adjustments].reduce((a, b) => a + b, 0)
+    if (doc.totalPrice && Math.abs(doc.totalPrice - sum) > 0.05) {
+      add("totalPrice", `The lines, discounts and charges add up to ${sum.toFixed(2)}, not ${doc.totalPrice}. Check for tax.`)
+    }
+  } else if (doc.unitPrice && doc.quantity && doc.totalPrice) {
     const expected = doc.unitPrice * doc.quantity
     // Unit prices are rounded to cents, so allow half a cent per unit.
     if (Math.abs(doc.totalPrice - expected) > doc.quantity * 0.005 + 0.01) {
