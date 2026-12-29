@@ -56,12 +56,14 @@ globalThis.fetch = async (url, init) => {
   const read = current.getStore()
   if (read.replay) return new Response(read.replay, { headers: { "Content-Type": "application/json" } })
   if (new URL(url).host !== "generativelanguage.googleapis.com") throw new Error(`Unexpected call to ${new URL(url).host}`)
-  for (let wait = 5000; ; wait *= 3) {
+  for (let wait = 20_000; ; wait *= 2) {
     if (totalCalls >= maxCalls) throw new Error(`Stopped at ${maxCalls} calls`)
     totalCalls++
+    console.log(`call ${totalCalls}: ${read.id}`)
     read.calls++
     const response = await network(url, init)
-    if ((response.status === 429 || response.status === 503) && wait < 50_000) {
+    if ((response.status === 429 || response.status === 503) && wait < 60_000) {
+      console.log(`HTTP ${response.status}, waiting ${wait / 1000} s`)
       read.waited += wait
       await Bun.sleep(wait)
       continue
@@ -72,7 +74,7 @@ globalThis.fetch = async (url, init) => {
       read.model = modelVersion ?? new URL(url).pathname.match(/models\/([^:]+)/)[1]
       read.inputTokens += use.promptTokenCount ?? 0
       read.outputTokens += (use.candidatesTokenCount ?? 0) + (use.thoughtsTokenCount ?? 0)
-      read.raw = body
+      read.raw = body.replace(/"thoughtSignature": "[^"]*"/, '"thoughtSignature": ""')
     } else console.log(`${new URL(url).pathname.split("/").pop()}: HTTP ${response.status} ${body.match(/"message": "([^"]{0,150})/)?.[1] ?? ""}`)
     return new Response(body, { status: response.status, headers: response.headers })
   }
@@ -80,7 +82,7 @@ globalThis.fetch = async (url, init) => {
 
 async function readRequest(item, readMode, replay) {
   const read = { sha256: hashes[item.id], model: null, ms: 0, calls: 0, inputTokens: 0, outputTokens: 0, reading: null, error: null, raw: null }
-  const store = { ...read, waited: 0, replay }
+  const store = { ...read, id: item.id, waited: 0, replay }
   const start = performance.now()
   try {
     // The app names the fields still missing while typing, which on the first read is all of them.
@@ -94,14 +96,17 @@ async function readRequest(item, readMode, replay) {
   return { ...read, model, calls, inputTokens, outputTokens, raw, ms: Math.round(performance.now() - start - store.waited) }
 }
 
-async function readAll(items, readMode, replay) {
+async function readAll(items, readMode, replay, save = () => {}) {
   delete process.env.PROCUREMENT_FAST_SLM_ENDPOINT
   if (!replay && !process.env.GOOGLE_GENERATIVE_AI_API_KEY) stop("Set GOOGLE_GENERATIVE_AI_API_KEY")
   process.env.GOOGLE_GENERATIVE_AI_API_KEY ??= "replay"
   const requests = {}
   const queue = [...items]
   await Promise.all([1, 2, 3].map(async () => {
-    for (let item; (item = queue.shift()); ) requests[item.id] = await readRequest(item, readMode, replay?.requests[item.id].raw)
+    for (let item; (item = queue.shift()); ) {
+      requests[item.id] = await readRequest(item, readMode, replay?.requests[item.id].raw)
+      await save(requests)
+    }
   }))
   return requests
 }
@@ -133,14 +138,21 @@ const out = options.predictions ? dirname(options.predictions) : (options.out ??
 if (options.predictions) run = await readRun(options.predictions)
 else {
   const replay = options.replay && (await readRun(options.replay))
-  const requests = await readAll(cases, replay?.mode ?? mode, replay)
+  // Starting again after a stop keeps what was already read and paid for.
+  const saved = Bun.file(join(out, "predictions.json"))
+  const kept = !replay && (await saved.exists()) ? await readRun(join(out, "predictions.json")) : null
+  if (kept && (kept.promptVersion !== PROCUREMENT_EXTRACTION_PROMPT_VERSION || kept.mode !== mode)) stop(`${out} holds a run of ${kept.promptVersion}, ${kept.mode}`)
+  const done = Object.fromEntries(Object.entries(kept?.requests ?? {}).filter(([id, r]) => r.raw && r.sha256 === hashes[id]))
+  const promptVersion = replay ? `${replay.promptVersion} answers, ${PROCUREMENT_EXTRACTION_PROMPT_VERSION} code` : PROCUREMENT_EXTRACTION_PROMPT_VERSION
+  const save = async (read) => {
+    const requests = Object.fromEntries(cases.flatMap((c) => (read[c.id] ?? done[c.id] ? [[c.id, read[c.id] ?? done[c.id]]] : [])))
+    run = { promptVersion, mode: replay?.mode ?? mode, today: TODAY, requests }
+    await Bun.write(join(out, "predictions.json"), JSON.stringify(run, null, 1))
+  }
+  const requests = await readAll(cases.filter((c) => !done[c.id]), replay?.mode ?? mode, replay, save)
   // A replay measures new code on old answers, so time and tokens stay those of the recorded run.
   if (replay) for (const id in requests) requests[id] = { ...replay.requests[id], reading: requests[id].reading, error: requests[id].error }
-  run = {
-    promptVersion: replay ? `${replay.promptVersion} answers, ${PROCUREMENT_EXTRACTION_PROMPT_VERSION} code` : PROCUREMENT_EXTRACTION_PROMPT_VERSION,
-    mode: replay?.mode ?? mode, today: TODAY, requests: Object.fromEntries(cases.map((c) => [c.id, requests[c.id]])),
-  }
-  await Bun.write(join(out, "predictions.json"), JSON.stringify(run, null, 1))
+  await save(requests)
   console.log(`${totalCalls} model calls`)
 }
 
