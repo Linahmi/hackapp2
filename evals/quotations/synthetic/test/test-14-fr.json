@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 288.61,
+  "totalPrice": 124729.52,
+  "quantity": 480,
+  "leadTimeDays": 45,
+  "moq": 5,
+  "validUntil": "2027-03-28",
+  "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison",
+  "lines": {"items":[{"quantity":480,"unitPrice":288.61,"amount":138532.8}],"adjustments":[-13853.28,50]},
+  "meta": {"language":"fr","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat net; with discount delivery; lead days"}
+}

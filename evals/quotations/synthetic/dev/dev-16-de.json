@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": null,
+  "totalPrice": 7059.2,
+  "quantity": null,
+  "leadTimeDays": 21,
+  "moq": 5,
+  "validUntil": "2027-03-25",
+  "paymentTerms": "50 % bei Bestellung, 50 % bei Lieferung",
+  "lines": {"items":[{"quantity":20,"unitPrice":111.71,"amount":2234.2},{"quantity":300,"unitPrice":15.44,"amount":4632},{"quantity":25,"unitPrice":7.72,"amount":193}],"adjustments":[]},
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"19% DE; vat net; lead weeks; 3 items; numeric dates in the country's order"}
+}

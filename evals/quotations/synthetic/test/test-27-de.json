@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 7.65,
+  "totalPrice": 459,
+  "quantity": 60,
+  "leadTimeDays": 60,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+  "lines": {"items":[{"quantity":60,"unitPrice":7.65,"amount":459}],"adjustments":[]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"8.1% CH; vat net; lead months; numeric dates in the country's order"}
+}

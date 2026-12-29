@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": null,
+  "totalPrice": 133962,
+  "quantity": null,
+  "leadTimeDays": 21,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "One third deposit, balance 30 days after delivery",
+  "lines": {"items":[{"quantity":120,"unitPrice":13.95,"amount":1674},{"quantity":60,"unitPrice":32.4,"amount":1944},{"quantity":1200,"unitPrice":12.05,"amount":14460},{"quantity":120,"unitPrice":23.7,"amount":2844},{"quantity":1200,"unitPrice":94.15,"amount":112980}],"adjustments":[60]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"20% GB; vat included; with delivery; lead days; 5 items"}
+}

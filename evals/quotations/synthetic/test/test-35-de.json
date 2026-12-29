@@ -1,0 +1,11 @@
+{
+  "currency": "CHF",
+  "unitPrice": 208.8,
+  "totalPrice": null,
+  "quantity": 1200,
+  "leadTimeDays": 21,
+  "moq": 12,
+  "validUntil": null,
+  "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat none; lead weeks; no total printed; numeric dates in the country's order"}
+}

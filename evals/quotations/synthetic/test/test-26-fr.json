@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 13.56,
+  "totalPrice": 2214,
+  "quantity": 150,
+  "leadTimeDays": 10,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "paiement d'avance",
+  "lines": {"items":[{"quantity":150,"unitPrice":13.56,"amount":2034}],"adjustments":[180]},
+  "meta": {"language":"fr","format":"image","source":"synthetic","hiddenInstructions":true,"layout":"annex","notes":"8.1% CH; vat net; with delivery; lead days"}
+}

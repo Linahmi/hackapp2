@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 210.99,
+  "totalPrice": 2785.07,
+  "quantity": 12,
+  "leadTimeDays": 45,
+  "moq": null,
+  "validUntil": "2027-05-15",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":12,"unitPrice":210.99,"amount":2531.88}],"adjustments":[]},
+  "meta": {"language":"fr","format":"image","source":"synthetic","hiddenInstructions":true,"layout":"annex","notes":"8.1% CH; vat none; lead days; printed total is wrong, 2531.88 would be right; numeric dates in the country's order"}
+}

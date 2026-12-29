@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 210.16,
+  "totalPrice": 5254,
+  "quantity": 25,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": "2027-04-25",
+  "paymentTerms": "30 giorni netto",
+  "lines": {"items":[{"quantity":25,"unitPrice":210.16,"amount":5254}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":true,"layout":"twoPages","notes":"22% IT; vat none; lead request; numeric dates in the country's order"}
+}

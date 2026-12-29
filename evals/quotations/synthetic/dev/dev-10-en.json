@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": null,
+  "totalPrice": 19793,
+  "quantity": null,
+  "leadTimeDays": 45,
+  "moq": 10,
+  "validUntil": "2027-04-12",
+  "paymentTerms": "2% 10 days, net 30",
+  "lines": {"items":[{"quantity":60,"unitPrice":4.64,"amount":278.4},{"quantity":20,"unitPrice":180.1,"amount":3602},{"quantity":60,"unitPrice":256.99,"amount":15419.4},{"quantity":60,"unitPrice":8.22,"amount":493.2}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"twoPages","notes":"20% GB; vat net; lead days; 4 items"}
+}

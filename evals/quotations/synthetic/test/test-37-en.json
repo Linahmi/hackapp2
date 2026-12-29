@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 270.78,
+  "totalPrice": 129974.4,
+  "quantity": 480,
+  "leadTimeDays": 21,
+  "moq": 12,
+  "validUntil": null,
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":480,"unitPrice":270.78,"amount":129974.4}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"23% IE; vat net; lead weeks; numeric dates in the country's order"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 7660.55,
+  "quantity": null,
+  "leadTimeDays": null,
+  "moq": 5,
+  "validUntil": "2027-03-17",
+  "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison",
+  "lines": {"items":[{"quantity":12,"unitPrice":22.95,"amount":275.4},{"quantity":250,"unitPrice":15.41,"amount":3852.5},{"quantity":20,"unitPrice":20.07,"amount":401.4},{"quantity":150,"unitPrice":17.15,"amount":2572.5},{"quantity":75,"unitPrice":7.45,"amount":558.75}],"adjustments":[]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"20% FR; vat net; lead date; 5 items; numeric dates in the country's order"}
+}

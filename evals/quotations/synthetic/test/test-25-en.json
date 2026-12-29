@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 222.46,
+  "totalPrice": 107045.8,
+  "quantity": 480,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "One third deposit, balance 30 days after delivery",
+  "lines": {"items":[{"quantity":480,"unitPrice":222.46,"amount":106780.8}],"adjustments":[265]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"8.25% US; vat net; with delivery; lead date; numeric dates in the country's order"}
+}

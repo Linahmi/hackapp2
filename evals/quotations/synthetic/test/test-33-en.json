@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 26930,
+  "quantity": null,
+  "leadTimeDays": 56,
+  "moq": null,
+  "validUntil": "2027-04-14",
+  "paymentTerms": "Cash in advance",
+  "lines": {"items":[{"quantity":480,"unitPrice":14.15,"amount":6792},{"quantity":300,"unitPrice":13.26,"amount":3978},{"quantity":480,"unitPrice":35.75,"amount":17160}],"adjustments":[]},
+  "meta": {"language":"en","format":"image","source":"synthetic","hiddenInstructions":true,"layout":"annex","notes":"23% IE; vat net; lead weeks; 3 items; printed total is wrong, 27930 would be right; numeric dates in the country's order"}
+}

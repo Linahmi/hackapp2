@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 96.7,
+  "totalPrice": 2417.5,
+  "quantity": 25,
+  "leadTimeDays": 14,
+  "moq": null,
+  "validUntil": "2027-04-28",
+  "paymentTerms": "45 days after invoice date",
+  "lines": {"items":[{"quantity":25,"unitPrice":96.7,"amount":2417.5}],"adjustments":[]},
+  "meta": {"language":"en","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"23% IE; vat none; lead word"}
+}

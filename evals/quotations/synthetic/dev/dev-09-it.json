@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 40.15,
+  "totalPrice": 938.91,
+  "quantity": 20,
+  "leadTimeDays": 45,
+  "moq": null,
+  "validUntil": "2027-04-07",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":20,"unitPrice":40.15,"amount":803}],"adjustments":[-24.09,170]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"twoPages","notes":"22% IT; vat included; with discount delivery; lead days; printed total is wrong, 948.91 would be right; numeric dates in the country's order"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 20914.75,
+  "quantity": null,
+  "leadTimeDays": 10,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "30 giorni netto",
+  "lines": {"items":[{"quantity":60,"unitPrice":270.58,"amount":16234.8},{"quantity":75,"unitPrice":11.05,"amount":828.75},{"quantity":40,"unitPrice":7.13,"amount":285.2},{"quantity":120,"unitPrice":38.05,"amount":4566}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":true,"layout":"table","notes":"22% IT; vat net; lead days; 4 items; printed total is wrong, 21914.75 would be right; numeric dates in the country's order"}
+}

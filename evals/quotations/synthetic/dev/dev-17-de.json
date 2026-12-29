@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 95.6,
+  "totalPrice": 23965,
+  "quantity": 250,
+  "leadTimeDays": 21,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "30 Tage netto",
+  "lines": {"items":[{"quantity":250,"unitPrice":95.6,"amount":23900}],"adjustments":[65]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"letter","notes":"19% DE; vat net; with delivery; lead weeks"}
+}

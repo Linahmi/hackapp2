@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": null,
+  "totalPrice": 669614.72,
+  "quantity": null,
+  "leadTimeDays": 21,
+  "moq": 10,
+  "validUntil": null,
+  "paymentTerms": "45 giorni data fattura",
+  "lines": {"items":[{"quantity":1200,"unitPrice":218.69,"amount":262428},{"quantity":480,"unitPrice":170.32,"amount":81753.6},{"quantity":300,"unitPrice":15.25,"amount":4575},{"quantity":20,"unitPrice":27.2,"amount":544},{"quantity":300,"unitPrice":264.39,"amount":79317}],"adjustments":[-21430.88]},
+  "meta": {"language":"it","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.1% CH; vat net; with discount; lead working; 5 items; printed total is wrong, 407186.72 would be right; numeric dates in the country's order"}
+}

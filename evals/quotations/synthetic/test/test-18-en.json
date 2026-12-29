@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 19.9,
+  "totalPrice": 24110,
+  "quantity": 1200,
+  "leadTimeDays": null,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "One third deposit, balance 30 days after delivery",
+  "lines": {"items":[{"quantity":1200,"unitPrice":19.9,"amount":23880}],"adjustments":[230]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"20% GB; vat net; with delivery; lead request"}
+}
