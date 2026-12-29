@@ -201,7 +201,7 @@ export type ProcurementSearchResponse = {
   warnings: string[]
 }
 
-type ExaResult = {
+export type ExaResult = {
   highlights?: string[]
   highlightScores?: number[]
   links?: string[]
@@ -1388,7 +1388,7 @@ function scoreMetrics(result: ExaResult, request: NormalizedProcurementRequest) 
   }
 }
 
-function weightedScore(metrics: ProcurementSearchMetrics, exaScore?: number) {
+export function weightedScore(metrics: ProcurementSearchMetrics, exaScore?: number) {
   const semanticScore = Math.max(0, Math.min(1, exaScore ?? 0.25))
   return (
     metrics.resourceFit * 0.19 +
@@ -1421,7 +1421,7 @@ function matchedFieldsFromMetrics(
   return uniqueValues(matchedFields)
 }
 
-function scoreResult(
+export function scoreResult(
   result: ExaResult,
   request: NormalizedProcurementRequest,
   requestWarnings: string[]
@@ -1460,7 +1460,7 @@ function scoreResult(
   }
 }
 
-function procurementRelevance(result: ProcurementSupplierResult) {
+export function procurementRelevance(result: ProcurementSupplierResult) {
   return (
     result.metrics.resourceFit >= 0.55 ||
     result.metrics.bulkFit >= 0.65 ||
@@ -1513,34 +1513,17 @@ function setCachedSearch(key: string, response: ProcurementSearchResponse) {
   })
 }
 
-export async function runProcurementSearch(
-  request: ProcurementSearchRequest
-): Promise<{ response?: ProcurementSearchResponse; status?: number; error?: string }> {
-  const { error, normalized } = normalizeRequest(request)
-
-  if (error || !normalized) {
-    return { error: error ?? "Invalid procurement request.", status: 422 }
-  }
-
-  const cacheKey = cacheKeyForSearch(normalized, request.searchSettings)
-  const cached = getCachedSearch(cacheKey)
-  if (cached) {
-    return { response: cached }
-  }
-
-  const apiKey = process.env.EXA_API_KEY
-
-  if (!apiKey) {
-    return { error: "Supplier search is not configured.", status: 503 }
-  }
-
+/** The paid part: one Exa search per query variant, results untouched. */
+export async function fetchCandidates(
+  normalized: NormalizedProcurementRequest,
+  settings: ProcurementSearchRequest["searchSettings"],
+  apiKey: string
+) {
   const exa = new Exa(apiKey)
   const queryVariants = buildExaQueryVariants(normalized)
-  const query = queryVariants[0] ?? buildExaQuery(normalized)
   const evidenceQuery = buildEvidenceQuery(normalized)
-  const warnings = buildWarnings(normalized)
-  const resultCount = request.searchSettings?.resultCount ?? DEFAULT_RESULT_COUNT
-  const searchType = request.searchSettings?.searchType ?? "auto"
+  const resultCount = settings?.resultCount ?? DEFAULT_RESULT_COUNT
+  const searchType = settings?.searchType ?? "auto"
   const perQueryResultCount = Math.min(8, Math.max(4, Math.ceil((resultCount * 2) / queryVariants.length)))
 
   const searchResponses = await Promise.allSettled(
@@ -1577,6 +1560,49 @@ export async function runProcurementSearch(
     )
   )
 
+  return { queryVariants, searchResponses }
+}
+
+/** The free part: score, dedupe, filter and sort what the searches returned. */
+export function rankCandidates(
+  exaResults: ExaResult[],
+  normalized: NormalizedProcurementRequest,
+  resultCount = DEFAULT_RESULT_COUNT
+) {
+  const warnings = buildWarnings(normalized)
+  return dedupeResults(
+    exaResults.map((result) => scoreResult(result, normalized, warnings))
+  )
+    .filter(procurementRelevance)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, resultCount)
+}
+
+export async function runProcurementSearch(
+  request: ProcurementSearchRequest
+): Promise<{ response?: ProcurementSearchResponse; status?: number; error?: string }> {
+  const { error, normalized } = normalizeRequest(request)
+
+  if (error || !normalized) {
+    return { error: error ?? "Invalid procurement request.", status: 422 }
+  }
+
+  const cacheKey = cacheKeyForSearch(normalized, request.searchSettings)
+  const cached = getCachedSearch(cacheKey)
+  if (cached) {
+    return { response: cached }
+  }
+
+  const apiKey = process.env.EXA_API_KEY
+
+  if (!apiKey) {
+    return { error: "Supplier search is not configured.", status: 503 }
+  }
+
+  const { queryVariants, searchResponses } = await fetchCandidates(normalized, request.searchSettings, apiKey)
+  const query = queryVariants[0] ?? buildExaQuery(normalized)
+  const warnings = buildWarnings(normalized)
+
   const exaResults = searchResponses.flatMap((response) =>
     response.status === "fulfilled" ? (response.value.results as ExaResult[]) : []
   )
@@ -1585,12 +1611,7 @@ export async function runProcurementSearch(
     throw searchResponses[0].reason
   }
 
-  const results = dedupeResults(
-    exaResults.map((result) => scoreResult(result, normalized, warnings))
-  )
-    .filter(procurementRelevance)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, resultCount)
+  const results = rankCandidates(exaResults, normalized, request.searchSettings?.resultCount)
 
   const response: ProcurementSearchResponse = {
     filtersUsed: {
