@@ -57,6 +57,7 @@ export function NotificationBell() {
 
   // Poll every 30 s; also refetch immediately when tab becomes visible again
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- items are only set after the awaited fetch
     fetchNotifications()
     const interval = setInterval(fetchNotifications, 30_000)
     const onVisible = () => { if (document.visibilityState === "visible") fetchNotifications() }
@@ -112,7 +113,7 @@ export function NotificationBell() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ notificationId: id }),
     }).catch(() => {})
-    if (href) window.location.href = href
+    if (href) window.location.assign(href)
   }
 
   if (!session?.user) return null
@@ -208,7 +209,7 @@ export function NotificationBell() {
                   )}
                   {n.payload.comment && (
                     <span className="text-[11px] italic" style={{ color: "var(--p-ink-2)" }}>
-                      "{n.payload.comment}"
+                      &quot;{n.payload.comment}&quot;
                     </span>
                   )}
                   {n.payload.totalPrice && n.payload.currency && (

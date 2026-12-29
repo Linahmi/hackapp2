@@ -478,6 +478,7 @@ export function AIPrompt() {
   useEffect(() => {
     const text = rawText
     const trimmed = text.trim()
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset belongs to the debounced AI call below; it must run for every text, field or sign-in change
     setExtractionError(null)
 
     if (!trimmed) {
@@ -561,6 +562,7 @@ export function AIPrompt() {
 
   useEffect(() => {
     if (!trimmedInput || !currentExtraction || fallbackTargetFields.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- must override the flag the fast extraction effect sets in the same pass
       setIsExtracting(false)
       return
     }
@@ -900,6 +902,7 @@ export function AIPrompt() {
           >
             <Select.Trigger className="flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3 pr-2.5 text-sm font-medium text-foreground hover:bg-accent transition-colors outline-none">
               {selectedModelData && (
+                // eslint-disable-next-line @next/next/no-img-element -- tiny remote SVG, nothing to optimize
                 <img src={modelIcons[selectedModelData.id]} alt="" className="h-4 w-4 model-icon" />
               )}
               <Select.Value />
@@ -914,6 +917,7 @@ export function AIPrompt() {
                       value={model.name}
                       className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none cursor-default transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-foreground data-[selected]:bg-accent data-[selected]:text-foreground text-muted-foreground"
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- tiny remote SVG, nothing to optimize */}
                       <img src={modelIcons[model.id]} alt="" className="h-4 w-4 model-icon" />
                       <Select.ItemText>{model.name}</Select.ItemText>
                     </Select.Item>
