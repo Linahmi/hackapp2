@@ -4,6 +4,7 @@
   "expected": [
     "review_quotation:q2"
   ],
+  "grades": [2],
   "snapshot": {
     "approvals": [],
     "requests": [

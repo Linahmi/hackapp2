@@ -1,0 +1,84 @@
+{
+  "rationale": "Both documents need checking. One of them seems to lapse tomorrow, so it goes first although it arrived later.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "review_quotation:q1",
+    "review_quotation:q2"
+  ],
+  "grades": [
+    3,
+    2
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Projectors",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 20000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              },
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "20000.00",
+            "unitPrice": "20000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Whiteboards",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q2",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-19T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "20000.00",
+            "unitPrice": "20000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

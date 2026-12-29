@@ -5,6 +5,7 @@
     "chase_rfq:m1",
     "collect_quotation:r1"
   ],
+  "grades": [2, 1],
   "snapshot": {
     "approvals": [],
     "requests": [

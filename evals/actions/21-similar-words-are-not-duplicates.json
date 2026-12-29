@@ -1,0 +1,192 @@
+{
+  "rationale": "Laptops and laptop bags are different needs, and so are chairs for two countries. Only the silent supplier needs a reminder.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "chase_rfq:m5"
+  ],
+  "grades": [
+    2
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Laptops",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 50000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "resourceType": "laptops"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-25T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-26T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "supplierEmail": "sales@acme.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Laptop bags",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 2000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "resourceType": "laptop bags"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-25T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-26T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "supplierEmail": "sales@borel.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r3",
+        "title": "Chairs Geneva",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 8000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "resourceType": "chairs",
+          "locationCountry": "Switzerland"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m3",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-25T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-26T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "supplierEmail": "sales@cadre.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r4",
+        "title": "Chairs Lyon",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 8000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "resourceType": "chairs",
+          "locationCountry": "France"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m4",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-25T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-26T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "supplierEmail": "sales@delta.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r5",
+        "title": "Printer paper",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 3000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "resourceType": "printer paper"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m5",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-20T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-21T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Epsilon",
+              "status": "ACTIVE"
+            },
+            "supplierId": "epsilon",
+            "supplierEmail": "sales@epsilon.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

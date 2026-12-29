@@ -1,0 +1,119 @@
+{
+  "rationale": "The approval holds up a colleague. The two chair requests should be compared, but no award is close.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1",
+    "compare_requests:r2"
+  ],
+  "grades": [
+    3,
+    2
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-24T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "26000.00",
+          "unitPrice": "26000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Meeting tables",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "40 office chairs for the new floor",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 12000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "quantity": 40,
+          "resourceType": "office chairs"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-19T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-20T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "supplierEmail": "sales@acme.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Chairs, 35 pieces",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 10000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "quantity": 35,
+          "resourceType": "chair"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-24T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-25T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "supplierEmail": "sales@borel.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

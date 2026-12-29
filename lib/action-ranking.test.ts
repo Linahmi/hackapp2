@@ -143,7 +143,7 @@ test("a close delivery date raises the urgency; an unreadable one is ignored", (
 
 test("the order does not depend on the input order, and ties are stable", () => {
   const messages = ["c", "a", "b"].map((id) => message({ id, supplierId: id }))
-  const requests = [request({ messages }), request({ id: "r2", messages: [message({ id: "d", sentAt: at(-12) })] })]
+  const requests = [request({ messages }), request({ id: "r2", title: "Lamps", messages: [message({ id: "d", sentAt: at(-12) })] })]
   const expected = rank(requests)
   expect(expected.map((a) => a.key.split(":")[1])).toEqual(["d", "a", "b", "c"])
   expect(rank([...requests].reverse().map((r) => ({ ...r, messages: [...r.messages].reverse() })))).toEqual(expected)

@@ -5,6 +5,7 @@
     "review_quotation:q2",
     "review_quotation:q1"
   ],
+  "grades": [3, 2],
   "snapshot": {
     "approvals": [],
     "requests": [

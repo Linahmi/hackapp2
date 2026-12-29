@@ -5,6 +5,7 @@
     "decide_approval:a2",
     "decide_approval:a1"
   ],
+  "grades": [3, 2],
   "snapshot": {
     "approvals": [
       {

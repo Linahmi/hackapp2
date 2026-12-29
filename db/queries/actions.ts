@@ -117,6 +117,19 @@ export async function listActionFeedback(
   return new Set(rows.map((row) => row.key));
 }
 
+/** The keys, in order, of the list this user was last shown. Undefined when nothing was logged yet. */
+export async function getLastShownActions(userId: string): Promise<{ rankerVersion: string; keys: string[] } | undefined> {
+  const [row] = await db
+    .select({ metadata: auditEvent.metadata })
+    .from(auditEvent)
+    .where(and(eq(auditEvent.type, AUDIT_EVENT_TYPES.ACTIONS_SHOWN), sql`${auditEvent.metadata}->>'userId' = ${userId}`))
+    .orderBy(desc(auditEvent.createdAt))
+    .limit(1);
+  if (!row) return undefined;
+  const { rankerVersion, shown } = row.metadata as { rankerVersion: string; shown: { key: string }[] };
+  return { rankerVersion, keys: shown.map((s) => s.key) };
+}
+
 export async function getRfqMessageWithRequest(id: string) {
   return db.query.rfqMessage.findFirst({
     where: eq(rfqMessage.id, id),

@@ -1,25 +1,51 @@
 /**
  * Decides what a user should do next, and in which order.
+ * Three steps: detect business events, turn them into candidate actions, score and explain those.
  * Pure and deterministic: no database, no network, no LLM. `today` is always passed in.
  */
 
-import type { MessageStatus, RequestStatus, SupplierStatus } from "@/db/procurement-schema"
-import { evaluateAwardPolicy, type PolicyDocument, type PolicyEvaluation } from "@/lib/procurement-policy"
-import { checkDocument, documentFieldLabels } from "@/lib/quotation-checks"
+import {
+  calendarDaysUntil,
+  DAY_MS,
+  daysBetween,
+  detectEvents,
+  documentState,
+  easiestOffer,
+  formatMoney,
+  isoDay,
+  leadTime,
+  LINK_EXPIRING_DAYS,
+  linkExpiry,
+  OFFER_EXPIRING_DAYS,
+  policyFor,
+  QUOTATION_CUTOFF_DAYS,
+  requestData,
+  supplierFact,
+  titleFact,
+  typedConflicts,
+  usableOffers,
+  type ActionSnapshot,
+  type BusinessEvent,
+  type BusinessEventKind,
+  type Fact,
+  type Offer,
+  type OwnRequest,
+  type SnapshotMessage,
+  type SnapshotRequest,
+} from "@/lib/business-events"
+import { evaluateAwardPolicy, type PolicyEvaluation } from "@/lib/procurement-policy"
+import { documentFieldLabels, type DocumentField } from "@/lib/quotation-checks"
 
-// ── Tuning: every weight and threshold is here ──
+export { CHASE_AFTER_DAYS, LINK_EXPIRED_CUTOFF_DAYS, LINK_EXPIRING_DAYS, QUOTATION_CUTOFF_DAYS, UNANSWERED_STATUSES, type ActionSnapshot } from "@/lib/business-events"
+
+// ── Tuning: every weight is here, every detection threshold is in lib/business-events.ts ──
+
+/** Stored with the feedback. Change it with every change to the detection, the candidates or the scores. */
+export const RANKER_VERSION = "events-1"
 
 /** Points per factor. They add up to 100. */
 export const WEIGHTS = { money: 35, urgency: 35, blocking: 30 } as const
 
-/** Suppliers get this many days to answer before a reminder is suggested. */
-export const CHASE_AFTER_DAYS = 5
-/** From this many days before a link expires, extending it replaces chasing. */
-export const LINK_EXPIRING_DAYS = 5
-/** Cut-off for dead RFQs: with 30-day links, an RFQ is dropped about 44 days after it was sent. */
-export const LINK_EXPIRED_CUTOFF_DAYS = 14
-/** Quotations older than this no longer ask for work. */
-export const QUOTATION_CUTOFF_DAYS = 90
 /** Something that has waited this long gets full urgency. */
 export const FULL_URGENCY_DAYS = 14
 /** A requested delivery date starts to add urgency this many days ahead. */
@@ -31,7 +57,11 @@ const BLOCKING = {
   conflict: [0.8, "The figures disagree, so the award would rest on an unclear amount."],
   unconfirmed: [0.7, "The award would rest on figures nobody has confirmed."],
   expired: [0.6, "The supplier cannot answer until the link is extended."],
+  lapsing: [0.6, "After that date the supplier may change or withdraw the offer."],
+  late: [0.6, "No offer received so far can arrive in time."],
   collect: [0.5, "Awarding now would need an exception to the quotation rule."],
+  incomplete: [0.5, "The offer cannot be judged without this information."],
+  duplicate: [0.4, "Awarding both requests could buy the same thing twice."],
   expiring: [0.4, "The supplier will soon be unable to answer."],
   chase: [0.3, "The supplier can still answer without your help."],
 } as const satisfies Record<string, readonly [number, string]>
@@ -39,60 +69,35 @@ const BLOCKING = {
 /** The policy sends amounts it has no tier for to level 3, so they rank there too. */
 const UNKNOWN_AMOUNT_LEVEL = 3
 
-/** Message statuses that mean "sent, and not answered yet". */
-export const UNANSWERED_STATUSES: MessageStatus[] = ["QUEUED", "SENT", "DELIVERED", "OPENED"]
-
 // ── Types ──
 
-type SnapshotQuotation = {
-  id: string
-  currency: string
-  document: PolicyDocument
-  leadTimeDays: number | null
-  moq: number | null
-  submittedAt: Date
-  supplier: { name: string; status: SupplierStatus }
-  supplierId: string
-  totalPrice: string
-  unitPrice: string
-}
-
-type SnapshotRequest = { id: string; status: RequestStatus; structuredData: unknown; title: string }
-
-export type ActionSnapshot = {
-  /** Approvals waiting for this user. The request may belong to somebody else. */
-  approvals: { id: string; createdAt: Date; quotation: SnapshotQuotation; request: SnapshotRequest }[]
-  /** Requests this user owns. */
-  requests: (SnapshotRequest & {
-    /** A supplier is selected and that selection was not rejected. */
-    hasActiveSelection: boolean
-    messages: {
-      id: string
-      responseTokens: { expiresAt: Date; usedAt: Date | null }[]
-      sentAt: Date | null
-      status: MessageStatus
-      subject: string
-      supplier: { name: string; status: SupplierStatus }
-      supplierEmail: string
-      supplierId: string
-    }[]
-    quotations: SnapshotQuotation[]
-  })[]
-}
-
-export type ActionKind = "chase_rfq" | "review_quotation" | "decide_approval" | "collect_quotation" | "extend_link"
-export type ActionFactor = { name: keyof typeof WEIGHTS; points: number; max: number; text: string }
+export type ActionKind =
+  | "chase_rfq"
+  | "review_quotation"
+  | "decide_approval"
+  | "collect_quotation"
+  | "extend_link"
+  | "decide_offer"
+  | "ask_supplier"
+  | "find_alternatives"
+  | "compare_requests"
+/** `share` is the computed input, from 0 to 1. `points` is that share of `max`, rounded. */
+export type ActionFactor = { name: keyof typeof WEIGHTS; share: number; points: number; max: number; text: string }
 
 export type RankedAction = {
   /** Changes only when the situation behind the action changes. */
   key: string
   kind: ActionKind
+  /** The business event that caused the action. */
+  event: BusinessEventKind
   requestId: string
   requestTitle: string
   reason: string
   /** 0 to 100: the sum of the factors' points. */
   score: number
   factors: ActionFactor[]
+  /** The stored values behind the reason and the factors. */
+  facts: Fact[]
   /** When the action started to wait. */
   since: Date
   /** Where the primary action leads. Null for extend_link, which is a button. */
@@ -101,43 +106,53 @@ export type RankedAction = {
   rfqMessageId?: string
 }
 
-// ── Helpers ──
+// ── Scoring ──
 
-const DAY_MS = 24 * 60 * 60 * 1000
-const daysBetween = (from: Date, to: Date) => Math.floor((to.getTime() - from.getTime()) / DAY_MS)
 const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`
+const inDays = (n: number) => (n === 0 ? "today" : `in ${days(n)}`)
 
-type Share = readonly [share: number, text: string]
+/** One factor's input, its explanation, and the facts the explanation uses. */
+type Share = readonly [share: number, text: string, facts?: Fact[]]
 
-const factor = (name: ActionFactor["name"], [share, text]: Share): ActionFactor => ({
-  name,
-  points: Math.round(Math.min(1, Math.max(0, share)) * WEIGHTS[name]),
-  max: WEIGHTS[name],
-  text,
-})
+function factor(name: ActionFactor["name"], [value, text]: Share): ActionFactor {
+  const share = Math.min(1, Math.max(0, value))
+  return { name, share, points: Math.round(share * WEIGHTS[name]), max: WEIGHTS[name], text }
+}
 
 /**
  * Money is compared by approval tier, because the policy defines matching tiers per
  * currency and there are no exchange rates here.
  */
-function moneyShare(policy: PolicyEvaluation | null, currency = "", basis = "The amount"): Share {
-  const level = policy?.tier && policy.escalations.find((e) => e.rule === policy.tier?.rule)?.level
+function moneyShare(policy: PolicyEvaluation, currency: string, basis: string, facts: Fact[]): Share {
+  const level = policy.tier && policy.escalations.find((e) => e.rule === policy.tier?.rule)?.level
   const share = ((level || UNKNOWN_AMOUNT_LEVEL) - 2) / 4
-  if (!policy) return [share, "No amount is known yet."]
-  const amount = `${currency.toUpperCase()} ${policy.assessedTotal.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
-  return [share, level ? `${basis}, ${amount}, is in approval tier ${level - 1} of 5.` : `${basis} is ${amount}, and no approval tier exists for that currency.`]
+  const amount = formatMoney(policy.assessedTotal, currency)
+  return [share, level ? `${basis}, ${amount}, is in approval tier ${level - 1} of 5.` : `${basis} is ${amount}, and no approval tier exists for that currency.`, facts]
 }
 
-const policyFor = (quotation: SnapshotQuotation, quotesReceived: number, request: SnapshotRequest, today: Date) =>
-  evaluateAwardPolicy({ document: quotation.document, quotation, quotesReceived, request: request.structuredData, supplier: quotation.supplier, today })
-
-function budgetShare(request: SnapshotRequest, today: Date): Share | null {
-  const { budget, quantity } = (request.structuredData ?? {}) as {
-    budget?: { amount?: number; currency?: string; type?: string }
-    quantity?: number
+function offerMoney({ quotation, policy }: Offer, typedBasis = "The amount"): Share {
+  const { currency, document, id, supplier, totalPrice } = quotation
+  // The policy uses the highest total it knows, which may come from the document.
+  const source =
+    policy.assessedTotal === Number(totalPrice) ? null : document.reviewed && Math.round((document.reviewed.totalPrice ?? 0) * 100) === Math.round(policy.assessedTotal * 100) ? "reviewed" : "extracted"
+  if (!source) {
+    return moneyShare(policy, currency, typedBasis, [supplierFact("quotation", quotation), { path: `quotation:${id}.totalPrice`, value: totalPrice, text: `${supplier.name} typed a total of ${formatMoney(Number(totalPrice), currency)}.` }])
   }
-  const amount = (budget?.amount ?? 0) * (budget?.type === "per_unit" ? (quantity ?? 0) : 1)
-  if (!budget?.currency || !(amount > 0)) return null
+  const basis = source === "reviewed" ? "The amount in the confirmed document" : document.reviewed ? "The amount first read from the document" : "The amount read from the document, not confirmed yet"
+  return moneyShare(policy, currency, basis, [
+    supplierFact("quotation", quotation),
+    { path: `quotation:${id}.document.${source}.totalPrice`, value: document[source]!.totalPrice, text: `${basis}: ${formatMoney(policy.assessedTotal, currency)}.` },
+  ])
+}
+
+function requestMoney(request: OwnRequest, offers: Offer[], today: Date): Share {
+  const { budget, quantity } = requestData(request)
+  const perUnit = budget?.type === "per_unit"
+  const amount = (budget?.amount ?? 0) * (perUnit ? (quantity ?? 0) : 1)
+  if (!budget?.currency || !(amount > 0)) {
+    const easiest = easiestOffer(offers)
+    return easiest ? offerMoney(easiest, "The lowest quotation") : [(UNKNOWN_AMOUNT_LEVEL - 2) / 4, "No amount is known yet."]
+  }
   const policy = evaluateAwardPolicy({
     document: { attached: false, extracted: null, reviewed: null },
     quotation: { currency: budget.currency, leadTimeDays: null, totalPrice: String(amount), unitPrice: "0" },
@@ -146,18 +161,25 @@ function budgetShare(request: SnapshotRequest, today: Date): Share | null {
     supplier: { name: "", status: "ACTIVE" },
     today,
   })
-  return moneyShare(policy, budget.currency, "The budget")
+  const path = `request:${request.id}.structuredData`
+  return moneyShare(policy, budget.currency, "The budget", [
+    { path: `${path}.budget.amount`, value: budget.amount!, text: `Budget: ${formatMoney(budget.amount!, budget.currency)}${perUnit ? " per unit" : ""}.` },
+    ...(perUnit ? [{ path: `${path}.quantity`, value: quantity!, text: `Quantity: ${quantity} units.` }] : []),
+  ])
 }
 
-/** The more pressing of the action's own clock and the requested delivery date. */
-function urgencyShare(own: Share, request: SnapshotRequest, today: Date): Share {
-  const { deliveryDate } = (request.structuredData ?? {}) as { deliveryDate?: string }
+const morePressing = (a: Share, b: Share | null) => (b && b[0] > a[0] ? b : a)
+
+function deliveryUrgency(request: SnapshotRequest, today: Date): Share | null {
+  const { deliveryDate } = requestData(request)
   const due = Date.parse(deliveryDate ?? "")
-  if (Number.isNaN(due)) return own
+  if (Number.isNaN(due)) return null
   const left = Math.ceil((due - today.getTime()) / DAY_MS)
-  const share = 1 - left / DELIVERY_HORIZON_DAYS
-  if (share <= own[0]) return own
-  return [share, left < 0 ? `The requested delivery date passed ${days(-left)} ago.` : left === 0 ? "Delivery is requested today." : `Delivery is requested in ${days(left)}.`]
+  return [
+    1 - left / DELIVERY_HORIZON_DAYS,
+    left < 0 ? `The requested delivery date passed ${days(-left)} ago.` : `Delivery is requested ${inDays(Math.abs(left))}.`,
+    [{ path: `request:${request.id}.structuredData.deliveryDate`, value: deliveryDate!, text: `Delivery is requested by ${deliveryDate}.` }],
+  ]
 }
 
 const waiting = (since: Date, today: Date): Share => {
@@ -165,169 +187,255 @@ const waiting = (since: Date, today: Date): Share => {
   return [age / FULL_URGENCY_DAYS, `Waiting for ${days(age)}.`]
 }
 
-function reminderLink(message: ActionSnapshot["requests"][number]["messages"][number], title: string) {
-  const body = [
-    "Hello,",
-    `We have not received your quotation for "${title}" yet.`,
-    "You can still submit it with the secure link in our original email. If you do not plan to quote, a short reply is enough.",
-    "Thank you",
-  ].join("\r\n\r\n")
-  const to = encodeURIComponent(message.supplierEmail).replace("%40", "@")
-  return `mailto:${to}?subject=${encodeURIComponent(`Reminder: ${message.subject}`)}&body=${encodeURIComponent(body)}`
+function offerExpiry(expiring: { left: number; confirmed: boolean } | null): Share | null {
+  if (!expiring) return null
+  const { confirmed, left } = expiring
+  return [1 - left / (OFFER_EXPIRING_DAYS + 1), confirmed ? `The offer expires ${inDays(left)}.` : `The document seems to say that the offer expires ${inDays(left)}. Nobody has confirmed that yet.`]
 }
 
-// ── Rules ──
+// ── Emails the user can send ──
 
-export function rankActions({ approvals, requests }: ActionSnapshot, today: Date): RankedAction[] {
-  const actions: RankedAction[] = []
+function mailLink(message: SnapshotMessage, subject: string, paragraphs: string[]) {
+  const to = encodeURIComponent(message.supplierEmail).replace("%40", "@")
+  return `mailto:${to}?subject=${encodeURIComponent(`${subject}: ${message.subject}`)}&body=${encodeURIComponent(["Hello,", ...paragraphs, "Thank you"].join("\r\n\r\n"))}`
+}
 
-  function add(
-    request: SnapshotRequest,
-    action: Pick<RankedAction, "key" | "kind" | "reason" | "since" | "href" | "rfqMessageId">,
-    shares: { money: Share; urgency: Share; blocking: Share },
-  ) {
-    const factors = [
-      factor("money", shares.money),
-      factor("urgency", urgencyShare(shares.urgency, request, today)),
-      factor("blocking", shares.blocking),
-    ]
-    actions.push({
-      ...action,
-      requestId: request.id,
-      requestTitle: request.title,
-      score: factors.reduce((sum, f) => sum + f.points, 0),
-      factors,
-    })
+const reminderLink = (message: SnapshotMessage, title: string) =>
+  mailLink(message, "Reminder", [
+    `We have not received your quotation for "${title}" yet.`,
+    "You can still submit it with the secure link in our original email. If you do not plan to quote, a short reply is enough.",
+  ])
+
+const QUESTIONS: Partial<Record<DocumentField, string>> = {
+  totalPrice: "What is the total price, and what does it include?",
+  leadTimeDays: "How many days after the order can you deliver?",
+  validUntil: "Until which date is the offer valid?",
+}
+
+// ── Candidates ──
+
+type Candidate = Pick<RankedAction, "key" | "kind" | "reason" | "href" | "rfqMessageId"> & {
+  money: Share
+  urgency: Share
+  blocking: Share
+  /** Facts of other events that the texts use. */
+  facts?: Fact[]
+}
+
+/** One request with what several of its events need, computed once. */
+type Context = { request: OwnRequest; offers: Offer[]; money: Share }
+
+/** Turns one event into the action it calls for. Null when the event needs no action, or when another action covers it. */
+function candidateFor(
+  event: BusinessEvent,
+  related: (kind: BusinessEventKind) => BusinessEvent | undefined,
+  { approvals, contexts }: { approvals: Map<string, ActionSnapshot["approvals"][number]>; contexts: Map<string, Context> },
+  today: Date,
+): Candidate | null {
+  const { id } = event.subject
+
+  if (event.kind === "approval_waiting") {
+    const { createdAt, quotation, request } = approvals.get(id)!
+    return {
+      key: `decide_approval:${id}`,
+      kind: "decide_approval",
+      reason: `The choice of ${quotation.supplier.name} needs your approval.`,
+      href: "/approvals",
+      money: offerMoney({ quotation, policy: policyFor(quotation, 1, request, today) }),
+      urgency: waiting(createdAt, today),
+      blocking: BLOCKING.approval,
+    }
   }
 
-  for (const { id, createdAt, quotation, request } of approvals) {
-    if (request.status === "COMPLETED" || request.status === "CANCELLED") continue
-    const policy = policyFor(quotation, 1, request, today)
-    add(
-      request,
-      {
-        key: `decide_approval:${id}`,
-        kind: "decide_approval",
-        reason: `The choice of ${quotation.supplier.name} needs your approval.`,
-        since: createdAt,
-        href: "/approvals",
-      },
-      { money: moneyShare(policy, quotation.currency), urgency: waiting(createdAt, today), blocking: BLOCKING.approval },
-    )
-  }
+  const { request, offers, money: requestAmount } = contexts.get(event.requestId)!
+  const compare = `/requests/${request.id}/compare`
 
-  for (const request of requests) {
-    // Once a supplier is selected, nothing is left to collect, chase or review.
-    if (request.hasActiveSelection || ["APPROVED", "COMPLETED", "CANCELLED"].includes(request.status)) continue
+  // ── About one quotation ──
+  if (event.subject.type === "quotation") {
+    const offer = offers.find((o) => o.quotation.id === id)!
+    const { quotation } = offer
+    const name = quotation.supplier.name
+    const { attached, extracted, reviewed } = quotation.document
+    const expiringEvent = related("offer_expiring")
+    const state = documentState(quotation)
+    const expiry = offerExpiry(expiringEvent && state ? { left: calendarDaysUntil(state.values.validUntil!, today), confirmed: !!reviewed } : null)
+    const money = offerMoney(offer)
+    const conflict = related("document_conflict")
+    // Checking the document comes first: until then the other events rest on doubtful values.
+    const needsReview = attached && (!reviewed || !!conflict)
 
-    const compare = `/requests/${request.id}/compare`
-    const quotedBy = new Set(request.quotations.map((q) => q.supplierId))
-    const offers = request.quotations
-      .filter((q) => q.supplier.status !== "BLACKLISTED")
-      .map((quotation) => ({ quotation, policy: policyFor(quotation, quotedBy.size, request, today) }))
-
-    // ── review_quotation ──
-    for (const { quotation, policy } of offers) {
-      const { attached, extracted, reviewed } = quotation.document
-      if (!attached || daysBetween(quotation.submittedAt, today) > QUOTATION_CUTOFF_DAYS) continue
-      const name = quotation.supplier.name
-      // Without quantity, validity and RFQ, only the comparison with the typed figures is left.
-      const conflicts = reviewed
-        ? checkDocument({ document: { ...reviewed, quantity: null, validUntil: null }, quotation, request: null, today }).map((c) => c.field)
-        : []
-      if (reviewed && conflicts.length === 0) continue
-      const [state, reason] = reviewed
-        ? [
-            `conflict:${conflicts.map((f) => `${f}=${reviewed[f]}`).join(",")}`,
-            `The confirmed document from ${name} differs from what they typed: ${conflicts.map((f) => documentFieldLabels[f]).join(", ")}.`,
-          ]
-        : extracted
-          ? ["unconfirmed", `The values read from the document of ${name} are not confirmed yet.`]
-          : ["unread", `The document attached by ${name} has not been checked yet.`]
-      add(
-        request,
-        { key: `review_quotation:${quotation.id}:${state}`, kind: "review_quotation", reason, since: quotation.submittedAt, href: compare },
-        {
-          money: moneyShare(policy, quotation.currency),
-          urgency: waiting(quotation.submittedAt, today),
-          blocking: reviewed ? BLOCKING.conflict : BLOCKING.unconfirmed,
-        },
-      )
-    }
-
-    // ── collect_quotation: no offer can be awarded with the quotations received so far ──
-    const easiest = offers
-      .filter(({ policy }) => policy.tier)
-      .sort((a, b) => a.policy.tier!.quotesRequired - b.policy.tier!.quotesRequired || a.policy.assessedTotal - b.policy.assessedTotal)[0]
-    const required = easiest?.policy.tier?.quotesRequired ?? 0
-    const latest = new Date(Math.max(...request.quotations.map((q) => q.submittedAt.getTime())))
-    if (quotedBy.size < required && daysBetween(latest, today) <= QUOTATION_CUTOFF_DAYS) {
-      add(
-        request,
-        {
-          key: `collect_quotation:${request.id}:${quotedBy.size}of${required}`,
-          kind: "collect_quotation",
-          reason: `Only ${quotedBy.size} of the ${required} suppliers required for this amount ${quotedBy.size === 1 ? "has" : "have"} quoted.`,
-          since: latest,
-          href: compare,
-        },
-        { money: moneyShare(easiest.policy, easiest.quotation.currency), urgency: waiting(latest, today), blocking: BLOCKING.collect },
-      )
-    }
-
-    // ── chase_rfq or extend_link, never both, and once per supplier ──
-    const contacted = new Set(quotedBy)
-    const newestFirst = [...request.messages].sort((a, b) => (b.sentAt?.getTime() ?? 0) - (a.sentAt?.getTime() ?? 0) || (a.id < b.id ? -1 : 1))
-    for (const message of newestFirst) {
-      const { sentAt, supplier, supplierId } = message
-      if (!sentAt || !UNANSWERED_STATUSES.includes(message.status) || supplier.status === "BLACKLISTED" || contacted.has(supplierId)) continue
-      contacted.add(supplierId)
-      if (message.responseTokens.length === 0 || message.responseTokens.some((t) => t.usedAt)) continue
-
-      const expiresAt = new Date(Math.max(...message.responseTokens.map((t) => t.expiresAt.getTime())))
-      const msLeft = expiresAt.getTime() - today.getTime()
-      const money = budgetShare(request, today) ?? moneyShare(easiest?.policy ?? null, easiest?.quotation.currency, "The lowest quotation")
-
-      if (msLeft > LINK_EXPIRING_DAYS * DAY_MS) {
-        const waited = daysBetween(sentAt, today)
-        if (waited < CHASE_AFTER_DAYS) continue
-        add(
-          request,
-          {
-            key: `chase_rfq:${message.id}:${expiresAt.toISOString()}`,
-            kind: "chase_rfq",
-            reason: `${supplier.name} has not answered the RFQ after ${days(waited)}.`,
-            since: sentAt,
-            href: reminderLink(message, request.title),
-          },
-          { money, urgency: waiting(sentAt, today), blocking: BLOCKING.chase },
-        )
-        continue
+    if (event.kind === (conflict ? "document_conflict" : "quotation_received") && needsReview) {
+      const conflicts = conflict ? typedConflicts(quotation, state!.values, today) : []
+      const labels = conflicts.map((f) => documentFieldLabels[f]).join(", ")
+      const [key, reason] = reviewed
+        ? [`conflict:${conflicts.map((f) => `${f}=${reviewed[f]}`).join(",")}`, `The confirmed document from ${name} differs from what they typed: ${labels}.`]
+        : conflict
+          ? ["unconfirmed", `The values read from the document of ${name} are not confirmed yet, and seem to differ from what they typed: ${labels}.`]
+          : extracted
+            ? ["unconfirmed", `The values read from the document of ${name} are not confirmed yet.`]
+            : ["unread", `The document attached by ${name} has not been checked yet.`]
+      return {
+        key: `review_quotation:${id}:${key}`,
+        kind: "review_quotation",
+        reason,
+        href: compare,
+        money,
+        urgency: morePressing(waiting(quotation.submittedAt, today), expiry),
+        blocking: reviewed ? BLOCKING.conflict : BLOCKING.unconfirmed,
+        facts: expiringEvent?.facts,
       }
+    }
+    if (needsReview) return null
 
-      if (msLeft < -LINK_EXPIRED_CUTOFF_DAYS * DAY_MS) continue
-      const expired = msLeft <= 0
-      const left = Math.floor(msLeft / DAY_MS)
-      const ago = daysBetween(expiresAt, today)
-      const when = expired ? (ago ? `expired ${days(ago)} ago` : "expired today") : left ? `expires in ${days(left)}` : "expires within a day"
-      add(
-        request,
-        {
-          key: `extend_link:${message.id}:${expiresAt.toISOString()}`,
-          kind: "extend_link",
-          reason: `${supplier.name} has not answered, and their response link ${when}.`,
-          since: sentAt,
-          href: null,
-          rfqMessageId: message.id,
-        },
-        {
-          money,
-          urgency: [expired ? 1 : 1 - left / (LINK_EXPIRING_DAYS + 1), `The link ${when}.`],
-          blocking: expired ? BLOCKING.expired : BLOCKING.expiring,
-        },
-      )
+    if (event.kind === "offer_expiring") {
+      const { validUntil } = state!.values
+      return {
+        key: `decide_offer:${id}:${validUntil}`,
+        kind: "decide_offer",
+        reason: `The offer from ${name} expires ${inDays(calendarDaysUntil(validUntil!, today))}, on ${validUntil}.`,
+        href: compare,
+        money,
+        urgency: expiry!,
+        blocking: BLOCKING.lapsing,
+      }
+    }
+
+    if (event.kind === "document_incomplete") {
+      const missing = event.facts.flatMap(({ path, value }) => (value === null ? [path.split(".").at(-1) as DocumentField] : []))
+      const message = request.messages.find((m) => m.supplierId === quotation.supplierId)
+      return {
+        key: `ask_supplier:${id}:${missing.join(",")}`,
+        kind: "ask_supplier",
+        reason: `The confirmed document from ${name} does not state: ${missing.map((f) => documentFieldLabels[f]).join(", ")}.`,
+        href: message
+          ? mailLink(message, "Question", [`Thank you for your quotation for "${request.title}". Some information is missing:`, missing.map((f) => `- ${QUESTIONS[f]}`).join("\r\n")])
+          : compare,
+        money,
+        urgency: waiting(quotation.submittedAt, today),
+        blocking: BLOCKING.incomplete,
+      }
+    }
+    return null
+  }
+
+  // ── About one silent supplier ──
+  if (event.subject.type === "message") {
+    const message = request.messages.find((m) => m.id === id)!
+    const { name } = message.supplier
+    const expiresAt = linkExpiry(message)
+
+    if (event.kind === "supplier_silent") {
+      return {
+        key: `chase_rfq:${id}:${expiresAt.toISOString()}`,
+        kind: "chase_rfq",
+        reason: `${name} has not answered the RFQ after ${days(daysBetween(message.sentAt!, today))}.`,
+        href: reminderLink(message, request.title),
+        money: requestAmount,
+        urgency: waiting(message.sentAt!, today),
+        blocking: BLOCKING.chase,
+      }
+    }
+    const expired = expiresAt.getTime() <= today.getTime()
+    const left = daysBetween(today, expiresAt)
+    const ago = daysBetween(expiresAt, today)
+    const when = expired ? (ago ? `expired ${days(ago)} ago` : "expired today") : left ? `expires in ${days(left)}` : "expires within a day"
+    return {
+      key: `extend_link:${id}:${expiresAt.toISOString()}`,
+      kind: "extend_link",
+      reason: `${name} has not answered, and their response link ${when}.`,
+      href: null,
+      rfqMessageId: id,
+      money: requestAmount,
+      urgency: [expired ? 1 : 1 - left / (LINK_EXPIRING_DAYS + 1), `The link ${when}.`],
+      blocking: expired ? BLOCKING.expired : BLOCKING.expiring,
     }
   }
+
+  // ── About the whole request ──
+  if (event.kind === "quotes_missing") {
+    const easiest = easiestOffer(offers)!
+    const required = easiest.policy.tier!.quotesRequired
+    const received = easiest.policy.quotesReceived
+    return {
+      key: `collect_quotation:${id}:${received}of${required}`,
+      kind: "collect_quotation",
+      reason: `Only ${received} of the ${required} suppliers required for this amount ${received === 1 ? "has" : "have"} quoted.`,
+      href: compare,
+      money: offerMoney(easiest),
+      urgency: waiting(event.occurredAt, today),
+      blocking: BLOCKING.collect,
+    }
+  }
+
+  if (event.kind === "delivery_at_risk") {
+    const { deliveryDate } = requestData(request)
+    const [fastest] = offers
+      .filter(({ quotation }) => daysBetween(quotation.submittedAt, today) <= QUOTATION_CUTOFF_DAYS)
+      .map((offer) => ({ offer, lead: leadTime(offer.quotation)!.days }))
+      .sort((a, b) => a.lead - b.lead || a.offer.policy.assessedTotal - b.offer.policy.assessedTotal)
+    const late = fastest.lead - calendarDaysUntil(deliveryDate!, today)
+    return {
+      key: `find_alternatives:${event.key.slice("delivery_at_risk:".length)}`,
+      kind: "find_alternatives",
+      reason: `Ordered today, the fastest offer, from ${fastest.offer.quotation.supplier.name}, arrives ${days(late)} after the requested date, ${isoDay(new Date(Date.parse(deliveryDate!)))}.`,
+      // The composer, not a search link: a search costs money and needs the user's own wording.
+      href: "/",
+      money: offerMoney(fastest.offer),
+      urgency: [late / FULL_URGENCY_DAYS, `The fastest offer is ${days(late)} late.`],
+      blocking: BLOCKING.late,
+    }
+  }
+
+  // duplicate_need, the only kind left
+  const earlier = contexts.get(event.key.split(":").at(-1)!)!.request
+  return {
+    key: `compare_requests:${id}:${earlier.id}`,
+    kind: "compare_requests",
+    reason: `"${request.title}" looks like the same need as "${earlier.title}", which you sent out earlier.`,
+    href: `/requests/${earlier.id}/compare`,
+    money: requestAmount,
+    urgency: waiting(event.occurredAt, today),
+    blocking: BLOCKING.duplicate,
+    facts: [titleFact(earlier)],
+  }
+}
+
+// ── Ranking ──
+
+export function rankActions(snapshot: ActionSnapshot, today: Date): RankedAction[] {
+  const events = detectEvents(snapshot, today)
+  const bySubject = new Map(events.map((e) => [`${e.kind}:${e.subject.id}`, e]))
+  const byId = {
+    approvals: new Map(snapshot.approvals.map((a) => [a.id, a])),
+    contexts: new Map(
+      snapshot.requests.map((request) => {
+        const offers = usableOffers(request, today)
+        return [request.id, { request, offers, money: requestMoney(request, offers, today) }]
+      }),
+    ),
+  }
+
+  const actions = events.flatMap((event): RankedAction[] => {
+    const candidate = candidateFor(event, (kind) => bySubject.get(`${kind}:${event.subject.id}`), byId, today)
+    if (!candidate) return []
+    const { money, urgency, blocking, facts = [], ...action } = candidate
+    const request = event.kind === "approval_waiting" ? byId.approvals.get(event.subject.id)!.request : byId.contexts.get(event.requestId)!.request
+    const shares = { money, urgency: morePressing(urgency, deliveryUrgency(request, today)), blocking }
+    const factors = (["money", "urgency", "blocking"] as const).map((name) => factor(name, shares[name]))
+    const evidence = [...event.facts, ...facts, ...(shares.money[2] ?? []), ...(shares.urgency[2] ?? [])]
+    return [
+      {
+        ...action,
+        event: event.kind,
+        requestId: request.id,
+        requestTitle: request.title,
+        score: factors.reduce((sum, f) => sum + f.points, 0),
+        factors,
+        facts: [...new Map(evidence.map((f) => [f.path, f])).values()],
+        since: event.occurredAt,
+      },
+    ]
+  })
 
   // Equal scores: the longest wait first, then the key, so the order never depends on the input.
   return actions.sort((a, b) => b.score - a.score || a.since.getTime() - b.since.getTime() || (a.key < b.key ? -1 : 1))

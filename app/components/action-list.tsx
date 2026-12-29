@@ -12,6 +12,10 @@ const LABELS: Record<ActionKind, string> = {
   decide_approval: "Review the approval",
   collect_quotation: "See the quotations",
   extend_link: "Extend by 30 days",
+  decide_offer: "Compare and decide",
+  ask_supplier: "Ask the supplier",
+  find_alternatives: "Look for other suppliers",
+  compare_requests: "See the other request",
 }
 const FACTOR_LABELS: Record<ActionFactor["name"], string> = { money: "Money at stake", urgency: "Urgency", blocking: "Work on hold" }
 
@@ -133,6 +137,12 @@ export function ActionList() {
                     <li key={f.name}>
                       {FACTOR_LABELS[f.name]}, {f.points} of {f.max}: {f.text}
                     </li>
+                  ))}
+                </ul>
+                <p className="mt-3 font-medium">Based on</p>
+                <ul className="mt-1 flex flex-col gap-1 leading-relaxed">
+                  {action.facts.map((f) => (
+                    <li key={f.path} className="break-words">{f.text}</li>
                   ))}
                 </ul>
               </details>

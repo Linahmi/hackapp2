@@ -1,0 +1,106 @@
+{
+  "rationale": "Every offer arrives weeks after the date needed, so waiting makes it worse. The reminder is routine.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "find_alternatives:r1",
+    "chase_rfq:m1"
+  ],
+  "grades": [
+    3,
+    1
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Clean room benches",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {
+          "budget": {
+            "amount": 35000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-18"
+        },
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 45,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "30000.00",
+            "unitPrice": "30000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 60,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "32000.00",
+            "unitPrice": "32000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Safety shoes",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 20000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "supplierEmail": "sales@cadre.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}
