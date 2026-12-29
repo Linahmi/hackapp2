@@ -84,7 +84,7 @@ Same simulated cases through the full system, with uncertainty passed along and 
 
 ## Built first: one trace
 
-One record per AI run: run id, input hash, prompt and model version, tokens, cost, time, retries and check results. Actions and answers point to it, so "why is this first?" leads back to the page and quote. Recorded model answers replay in CI for free, so a prompt or code change that breaks a result fails the build. Experiments 2, 5 and 6 need this.
+One record per AI run: run id, input hash, prompt and model version, tokens, cost, time, retries and check results. Actions and answers point to it, so "why is this first?" leads back to the page and quote. Recorded model answers replay in CI for free, so a code change that breaks a result fails the build. A worse prompt still needs a new paid run. Experiments 2, 5 and 6 need this.
 
 ## Left out on purpose
 
