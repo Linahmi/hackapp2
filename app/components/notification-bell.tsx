@@ -112,6 +112,7 @@ export function NotificationBell() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ notificationId: id }),
+      keepalive: true, // the page may navigate away before the request ends
     }).catch(() => {})
     if (href) window.location.assign(href)
   }

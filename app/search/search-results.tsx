@@ -2675,9 +2675,12 @@ export function SearchResults({
 
   useEffect(() => {
     if (!isProcurementMode || procurementStep !== 2) return
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the row as loading, which is what stops a second paid lookup
-    for (const index of selectedCompanyIndices) fetchCompanyDetails(index)
-  }, [fetchCompanyDetails, isProcurementMode, procurementStep, selectedCompanyIndices])
+    for (const index of selectedCompanyIndices) {
+      // A failed lookup is retried by expanding its card, never automatically: each try can cost money.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the row as loading, which is what stops a second paid lookup
+      if (!companyDetailsErrorMap[index]) fetchCompanyDetails(index)
+    }
+  }, [companyDetailsErrorMap, fetchCompanyDetails, isProcurementMode, procurementStep, selectedCompanyIndices])
 
   // ── Quote generation: triggered when entering step 3 ─────────────────────────
 
@@ -2690,9 +2693,10 @@ export function SearchResults({
       const detailsLoading = companyDetailsLoadingSet.includes(index)
       const detailsError = companyDetailsErrorMap[index]
 
-      if (!details && !detailsLoading && !detailsError) {
+      // Wait for the details: this effect runs again when they arrive or fail.
+      if (!details && !detailsError) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the row as loading, which is what stops a second paid lookup
-        fetchCompanyDetails(index)
+        if (!detailsLoading) fetchCompanyDetails(index)
         continue
       }
 
