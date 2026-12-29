@@ -44,7 +44,7 @@ Conflict checks on consistent documents flagged by mistake, and on wrong sums ov
 | Wrong sum over several lines found, without price lines | 0 of 2 | 0 of 4 |
 | The same, with price lines | 2 of 2, also when read by v3 | 4 of 4 with correct values |
 
-The app does not yet pass the price lines to `checkDocument`, so buyers still see the figures without them.
+The app stores the price lines with the document and passes them to `checkDocument`. Documents read before that have none and use the older check.
 
 ### What the generated documents can show
 
