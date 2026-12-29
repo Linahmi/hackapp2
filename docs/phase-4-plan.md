@@ -42,7 +42,7 @@ Each one gets a protocol, committed before its first test run: data, split, base
 
 ### 2. Knowing when a value is wrong
 
-**Compare as confidence signals:** always accept, the model's own stated confidence, agreement between two readings, arithmetic and quote checks, logistic regression and LightGBM on all signals. Then set the threshold with conformal risk control, which aims to keep the error rate of accepted values below a chosen limit.
+**Compare as confidence signals:** always accept, the model's own stated confidence, agreement between two readings, arithmetic and quote checks, logistic regression and LightGBM on all signals. Then set the threshold with conformal risk control, which limits the share of all values that are wrong and unchecked, and with tested thresholds, which limit the error rate of accepted values ([protocol](../research/documents/PROTOCOL-confidence.md)).
 
 **Measure:** error rate against the share of values accepted without a person, calibration error, and whether the chosen limit still holds on unseen layouts, where the method's assumption is broken.
 
