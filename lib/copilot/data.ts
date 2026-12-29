@@ -48,7 +48,7 @@ export const copilotData: CopilotData = {
               },
               quotations: {
                 columns: { ipAddress: false, userAgent: false },
-                with: { supplier: { columns: { name: true, status: true } }, documentExtraction: { columns: { extracted: true, reviewed: true } } },
+                with: { supplier: { columns: { name: true, status: true } }, documentExtraction: { columns: { evidence: true, extracted: true, reviewed: true } } },
               },
             },
           },
@@ -61,7 +61,7 @@ export const copilotData: CopilotData = {
     return {
       ...request,
       messages: campaigns.flatMap((c) => c.messages),
-      quotations: campaigns.flatMap((c) => c.quotations.map((q) => ({ ...q, document: policyDocument(q) }))),
+      quotations: campaigns.flatMap((c) => c.quotations.map((q) => ({ ...q, document: policyDocument(q), documentLines: q.documentExtraction?.evidence.lines }))),
       selection,
     }
   },

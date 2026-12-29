@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-29. Phase 2 is live on procora.ch.
+As of 2026-12-29. Phase 2 is live on procora.ch. Phase 3 is on the branch `feat/phase-3` and is not deployed.
 
 ## Works, and how it was checked
 
@@ -18,6 +18,8 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 ## Built but unproven
 
 - **Reading real quotations.** Only fictional documents exist. Accuracy on real ones is unknown.
+- **The copilot on hard questions.** See [Benchmarks](BENCHMARKS.md).
+- **Reading documents in the background** after a supplier submits. Tested with a fake model, never on Vercel.
 - **Approvals.** We have no record of a full approval on the live site.
 - **Backup and restore.** Never tried.
 
@@ -26,6 +28,9 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 1. **Old and repeated webhooks are accepted.** Neither the age nor the reuse of a signature is checked. A repeat cannot move a status backwards, but it adds a duplicate audit entry.
 2. **Uploaded files can change after reading.** A supplier's upload link works for 15 minutes, and the stored file hash is not checked again.
 3. **Two selections at the same moment can both succeed.** No database constraint prevents it.
+
+4. **Instructions hidden in a buyer's request are obeyed** when the request is read. The buyer sees the values before searching.
+5. **A document can be read twice**, and paid twice, when the buyer opens it during the background reading.
 
 ## Known risks
 
@@ -44,6 +49,21 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 - Real quotations with labels, to measure extraction.
 - An isolated preview environment.
 - End-to-end tests.
+
+## Phase 3 results
+
+| Part | State |
+|---|---|
+| Next steps | Ten kinds of event in one ranked list, each with reasons traced to records. Can be dismissed |
+| Documents | Read automatically after submission. Price lines are checked against the total |
+| Supplier history | Shown on the compare page, from the buyer's own requests only |
+| Supplier search | The filter no longer drops good suppliers, and shared directories are split per company |
+| Copilot | Reads records, drafts emails and proposes actions. It cannot send, select or approve |
+| Learning | An offline study only. No learned model is in the app |
+
+Results, baselines and failures: [Benchmarks](BENCHMARKS.md).
+
+**Checks on 2026-12-29:** 35 test files, type check, lint and production build. A one-off run used the production build in a browser with all migrations on an in-memory Postgres, fictional data and a scripted model: next steps, dismissing, link extension, comparison, document check, copilot answer and draft, and refusal of another user's request. Supplier search was not part of it.
 
 ## Phase 2 results
 

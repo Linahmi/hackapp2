@@ -8,7 +8,7 @@ import { z } from "zod"
 import type { MessageStatus, RequestStatus, SupplierStatus } from "@/db/procurement-schema"
 import { rankActions, type ActionSnapshot } from "@/lib/action-ranking"
 import { evaluateAwardPolicy } from "@/lib/procurement-policy"
-import { checkDocument } from "@/lib/quotation-checks"
+import { checkDocument, type DocumentLines } from "@/lib/quotation-checks"
 import type { SupplierKnowledge } from "@/lib/supplier-knowledge"
 import { numbersInAnswer, numbersInRecords } from "./verify"
 
@@ -27,7 +27,7 @@ export type RequestDetail = RequestRow & {
     supplierEmail: string
     supplierId: string
   }[]
-  quotations: (ActionSnapshot["requests"][number]["quotations"][number] & { notes: string | null; rfqMessageId: string })[]
+  quotations: (ActionSnapshot["requests"][number]["quotations"][number] & { documentLines?: DocumentLines | null; notes: string | null; rfqMessageId: string })[]
   selection: { quotationId: string; status: string; selectedAt: Date; justification: string } | null
 }
 
@@ -392,7 +392,7 @@ export function createCopilotTools(ctx: CopilotContext) {
                     leadTimeDays: values?.leadTimeDays ?? null,
                     validUntil: values?.validUntil ?? null,
                     paymentTerms: values?.paymentTerms ? clean(values.paymentTerms, 200) : null,
-                    problems: values ? checkDocument({ document: values, quotation: q, request: row.structuredData, today }).map((c) => clean(c.text, 300)) : [],
+                    problems: values ? checkDocument({ document: values, lines: q.documentLines, quotation: q, request: row.structuredData, today }).map((c) => clean(c.text, 300)) : [],
                   }
                 : null,
             }
@@ -419,7 +419,14 @@ export function createCopilotTools(ctx: CopilotContext) {
               ref: cite(`supplier:${s.id}`, s.name, null),
               supplierName: clean(s.name, 80),
               status: words(s.status),
-              history: k ? { ...k, from: k.from && day(k.from), to: k.to && day(k.to) } : null,
+              history: k
+                ? {
+                    ...k,
+                    from: k.from && day(k.from),
+                    to: k.to && day(k.to),
+                    medianResponseHours: { ...k.medianResponseHours, value: k.medianResponseHours.value && round(k.medianResponseHours.value, 1) },
+                  }
+                : null,
             }
           }),
         }
