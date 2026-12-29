@@ -247,9 +247,9 @@ export async function sendProcurementRfqCampaign(input: {
     requestId,
     campaignId: campaign.id,
     type:
-      finalStatus === "SENT" || finalStatus === "PARTIALLY_SENT"
-        ? AUDIT_EVENT_TYPES.CAMPAIGN_SENT
-        : AUDIT_EVENT_TYPES.CAMPAIGN_FAILED,
+      finalStatus === "FAILED"
+        ? AUDIT_EVENT_TYPES.CAMPAIGN_FAILED
+        : AUDIT_EVENT_TYPES.CAMPAIGN_SENT,
     message: `Campaign status: ${finalStatus}`,
     metadata: {
       failed: sendResults.filter((result) => result.status === "FAILED").length,
