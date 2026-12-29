@@ -828,7 +828,7 @@ export const AUDIT_EVENT_TYPES = {
   SELECTION_SUBMITTED_FOR_APPROVAL: "selection_submitted_for_approval",
   SELECTION_AUTO_APPROVED: "selection_auto_approved",
   APPROVAL_DECIDED: "approval_decided",
-  // Feedback on the ranked action list. metadata: { key, kind, position, score, userId }
+  // Feedback on the ranked action list. metadata: { key, kind, position (null when the list changed since the page loaded), rankerVersion, score, userId }
   ACTION_ACCEPTED: "action_accepted",
   ACTION_DISMISSED: "action_dismissed",
   // What the list showed, so that later analysis can correct for position. metadata: { userId, rankerVersion, shown: [{ key, kind, position, score }] }
