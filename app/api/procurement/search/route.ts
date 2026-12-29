@@ -11,6 +11,7 @@ import {
   procurementSearchRequestSchema,
   runProcurementSearch,
 } from "@/lib/procurement-search";
+import { supplierKey } from "@/lib/supplier-ranking";
 
 // ─────────────────────────────────────────────────────────────
 // Helpers
@@ -19,14 +20,6 @@ import {
 function titleFromPrompt(rawText: string): string {
   const trimmed = rawText.trim();
   return trimmed.length > 80 ? `${trimmed.slice(0, 77)}…` : trimmed;
-}
-
-function domainFromUrl(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -101,7 +94,8 @@ export async function POST(request: Request) {
         message: `Request created: ${dbRequest.title}`,
       });
 
-      // 2. Upsert all suppliers — keyed by domain so duplicates are merged
+      // 2. Upsert all suppliers — one row per company. Directory pages keep their company path,
+      // otherwise two companies on one directory would share a row, and with it their RFQ link.
       const supplierRows = await Promise.all(
         searchResponse.results.map((result) =>
           upsertSupplier({
@@ -110,7 +104,7 @@ export async function POST(request: Request) {
               result.supplierName ||
               result.title ||
               result.url,
-            domain: domainFromUrl(result.url),
+            domain: supplierKey(result.url),
             website: result.links?.website ?? result.url,
             email: null, // populated by user later (or from company-details fetch)
             country: null,

@@ -200,6 +200,7 @@ export const supplier = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     // Domain is the stable identifier (e.g. "acme.com"). Unique.
+    // "acme.com", or "linkedin.com/acme" for a company page on a directory: see supplierKey().
     domain: text("domain").notNull(),
     website: text("website"),
     // Email is nullable — may not be known at match time; populated before send
