@@ -143,6 +143,8 @@ Every quote must be copied exactly as printed, in the document's own language, a
       addAttempt(trace, modelId, startedAt, usage)
       return {
         ...extraction,
+        /** Only the evaluation keeps this, to test the grounding again without the model. */
+        raw: output,
         model: modelId,
         usage: { inputTokens: usage.inputTokens ?? 0, outputTokens: usage.outputTokens ?? 0 },
       }
