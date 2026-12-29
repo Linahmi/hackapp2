@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle, CurrencyDollar, DownloadSimple, FileText, Timer
 import { DocumentCheck } from "@/app/components/document-check"
 import { PolicyChecks } from "@/app/components/policy-checks"
 import { ProcuraTopBar } from "@/app/components/procura-topbar"
+import { SupplierHistory, type SupplierHistoryData } from "@/app/components/supplier-history"
 import type { PolicyEvaluation } from "@/lib/procurement-policy"
 
 type Quotation = {
@@ -200,6 +201,8 @@ export default function ComparePage() {
   const [selection, setSelection] = useState<Selection>(null)
   const [requestInfo, setRequestInfo] = useState<RequestInfo>(null)
   const [canSelect, setCanSelect] = useState(false)
+  /** Null until loaded, and when it could not be loaded. */
+  const [histories, setHistories] = useState<SupplierHistoryData[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -218,6 +221,13 @@ export default function ComparePage() {
       const qData = (await qRes.json()) as { canSelect: boolean; quotations: Quotation[]; request?: RequestInfo }
       setQuotations(qData.quotations ?? [])
       setCanSelect(qData.canSelect)
+      // Extra information: a failure hides the section and never blocks the comparison.
+      const suppliers = new URLSearchParams([...new Set(qData.quotations.map((q) => q.supplierId))].map((id) => ["supplierId", id]))
+      if (qData.quotations.length > 0) {
+        fetch(`/api/quotations/supplier-knowledge?${suppliers}`)
+          .then(async (res) => setHistories(res.ok ? (await res.json()).suppliers : null))
+          .catch(() => setHistories(null))
+      }
       if (qData.request) setRequestInfo(qData.request)
       if (sRes.ok) {
         const sData = (await sRes.json()) as { selection: Selection }
@@ -482,6 +492,10 @@ export default function ComparePage() {
                     )}
 
                     <PolicyChecks policy={q.policy} />
+
+                    {histories && (
+                      <SupplierHistory history={histories.find((h) => h.supplierId === q.supplierId) ?? null} name={q.supplierName} />
+                    )}
 
                     {/* Action button */}
                     {isSelected ? (
