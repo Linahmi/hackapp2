@@ -5,11 +5,13 @@ import {
   documentExtraction,
   quotation,
   supplierResponseToken,
+  type DocumentExtraction,
   type NewDocumentExtraction,
   type NewQuotation,
   type NewSupplierResponseToken,
   type QuotationStatus,
 } from "../procurement-schema";
+import type { PolicyDocument } from "@/lib/procurement-policy";
 import type { DocumentValues } from "@/lib/quotation-checks";
 
 export async function createSupplierResponseToken(
@@ -125,6 +127,7 @@ export async function listQuotationsForRequest(requestId: string) {
           supplier: true,
           rfqMessage: true,
           campaign: true,
+          documentExtraction: true,
         },
         orderBy: (q, { desc }) => [desc(q.submittedAt)],
       },
@@ -166,6 +169,18 @@ export async function createDocumentExtraction(data: NewDocumentExtraction) {
   const row = await getDocumentExtraction(data.quotationId);
   if (!row) throw new Error("Failed to save document extraction");
   return row;
+}
+
+/** The document part of a policy check, for a quotation loaded with its documentExtraction. */
+export function policyDocument(row: {
+  attachmentUrl: string | null;
+  documentExtraction?: Pick<DocumentExtraction, "extracted" | "reviewed"> | null;
+}): PolicyDocument {
+  return {
+    attached: !!row.attachmentUrl,
+    extracted: row.documentExtraction?.extracted ?? null,
+    reviewed: row.documentExtraction?.reviewed ?? null,
+  };
 }
 
 export async function reviewDocumentExtraction(quotationId: string, reviewed: DocumentValues, reviewedBy: string) {

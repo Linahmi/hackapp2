@@ -11,6 +11,7 @@ import {
   listApproversForOwner,
   listQuotationsForRequest,
   logAuditEvent,
+  policyDocument,
 } from "@/db/queries";
 import { db } from "@/db";
 import { approval, procurementRequest, quotation, rfqCampaign, supplierSelection } from "@/db/procurement-schema";
@@ -69,7 +70,7 @@ export async function POST(
   // Verify the quotation belongs to this request
   const quotationRow = await db.query.quotation.findFirst({
     where: eq(quotation.id, parsed.data.quotationId),
-    with: { campaign: true, supplier: true },
+    with: { campaign: true, documentExtraction: true, supplier: true },
   });
   if (!quotationRow || quotationRow.campaign.requestId !== requestId) {
     return Response.json({ error: "Quotation not found for this request" }, { status: 404 });
@@ -101,6 +102,7 @@ export async function POST(
   // Policy is checked before anything is written, so a refused award changes nothing.
   const received = await listQuotationsForRequest(requestId);
   const policy = evaluateAwardPolicy({
+    document: policyDocument(quotationRow),
     quotation: quotationRow,
     quotesReceived: new Set(received.map((q) => q.supplierId)).size,
     request: requestRow.structuredData,

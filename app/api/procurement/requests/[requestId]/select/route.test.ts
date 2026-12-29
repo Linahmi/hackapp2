@@ -52,6 +52,7 @@ mock.module("@/db/queries", () => ({
   listApproversForOwner: async () => approvers,
   listQuotationsForRequest: async () => [],
   logAuditEvent: audit,
+  policyDocument: () => ({}),
 }))
 const { POST } = await import("./route")
 

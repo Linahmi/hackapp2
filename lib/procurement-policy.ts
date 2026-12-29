@@ -8,6 +8,7 @@
  */
 
 import type { SupplierStatus } from "@/db/procurement-schema"
+import type { DocumentValues } from "@/lib/quotation-checks"
 
 const ROLES = {
   1: "Requester",
@@ -28,7 +29,18 @@ export type PolicyEscalation = {
   action: string
 }
 
+/** What is known about the file attached to a quotation. */
+export type PolicyDocument = {
+  attached: boolean
+  /** Read by the model. Null until the buyer opens the document check. */
+  extracted: DocumentValues | null
+  /** Confirmed by the buyer. Null until confirmed. */
+  reviewed: DocumentValues | null
+}
+
 export type PolicyEvaluation = {
+  /** The amount every limit is checked against. Never below the supplier's typed total. */
+  assessedTotal: number
   /** Null when no approval tier exists for the quotation's currency. */
   tier: { rule: string; quotesRequired: number } | null
   quotesReceived: number
@@ -91,12 +103,16 @@ function money(amount: number, currency: string) {
 }
 
 export function evaluateAwardPolicy({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- contract only, implemented in fix/approval-document-totals
+  document,
   quotation,
   quotesReceived,
   request,
   supplier,
   today = new Date(),
 }: {
+  /** Required, so no caller can forget the attached document. */
+  document: PolicyDocument
   quotation: { currency: string; leadTimeDays: number | null; totalPrice: string; unitPrice: string }
   /** Number of different suppliers that sent a quotation for this request. */
   quotesReceived: number
@@ -188,6 +204,7 @@ export function evaluateAwardPolicy({
   escalations.sort((a, b) => b.level - a.level)
 
   return {
+    assessedTotal: total,
     tier: tier && { rule: tier.rule, quotesRequired: tier.quotes },
     quotesReceived,
     escalations,

@@ -543,6 +543,14 @@ export const quotationRelations = relations(quotation, ({ one }) => ({
     fields: [quotation.supplierId],
     references: [supplier.id],
   }),
+  documentExtraction: one(documentExtraction),
+}));
+
+export const documentExtractionRelations = relations(documentExtraction, ({ one }) => ({
+  quotation: one(quotation, {
+    fields: [documentExtraction.quotationId],
+    references: [quotation.id],
+  }),
 }));
 
 export const auditEventRelations = relations(auditEvent, ({ one }) => ({
@@ -820,6 +828,10 @@ export const AUDIT_EVENT_TYPES = {
   SELECTION_SUBMITTED_FOR_APPROVAL: "selection_submitted_for_approval",
   SELECTION_AUTO_APPROVED: "selection_auto_approved",
   APPROVAL_DECIDED: "approval_decided",
+  // Feedback on the ranked action list. metadata: { key, kind, position, score, userId }
+  ACTION_ACCEPTED: "action_accepted",
+  ACTION_DISMISSED: "action_dismissed",
+  RESPONSE_LINK_EXTENDED: "supplier_response_link_extended",
 } as const;
 
 export type AuditEventType =

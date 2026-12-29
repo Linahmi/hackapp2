@@ -10,6 +10,7 @@ import {
   getQuotationByMessageId,
   getSupplierResponseTokenByHash,
   listQuotationsForRequest,
+  policyDocument,
   logAuditEvent,
 } from "@/db/queries";
 import { db } from "@/db";
@@ -395,7 +396,7 @@ export async function getBuyerQuotations(requestId: string, request: unknown) {
     leadTimeDays: row.leadTimeDays,
     moq: row.moq,
     notes: row.notes,
-    policy: evaluateAwardPolicy({ quotation: row, quotesReceived, request, supplier: row.supplier }),
+    policy: evaluateAwardPolicy({ document: policyDocument(row), quotation: row, quotesReceived, request, supplier: row.supplier }),
     status: row.status,
     submittedAt: row.submittedAt.toISOString(),
     submittedBy: row.submittedBy,

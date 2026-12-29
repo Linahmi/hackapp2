@@ -8,6 +8,7 @@ const run = (
   over: { currency?: string; leadTimeDays?: number; quotes?: number; request?: object; status?: "ACTIVE" | "BLACKLISTED"; unitPrice?: string } = {},
 ) =>
   evaluateAwardPolicy({
+    document: { attached: false, extracted: null, reviewed: null },
     quotation: { currency: over.currency ?? "CHF", leadTimeDays: over.leadTimeDays ?? null, totalPrice, unitPrice: over.unitPrice ?? String(Number(totalPrice) / ((over.request as { quantity?: number } | undefined)?.quantity ?? 1)) },
     quotesReceived: over.quotes ?? 3,
     request: over.request ?? null,
