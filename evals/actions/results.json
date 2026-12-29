@@ -1,0 +1,201 @@
+{
+  "data": "synthetic scenarios; an AI wrote the expected orders and the grades",
+  "rankerVersion": "events-1",
+  "weights": {
+    "money": 35,
+    "urgency": 35,
+    "blocking": 30
+  },
+  "scenarios": 27,
+  "scenariosWithAnOrder": 23,
+  "pairs": 100,
+  "sameActions": 27,
+  "results": {
+    "ranking": {
+      "NDCG@5": 0.938,
+      "MRR": 0.877,
+      "P@3": 0.732,
+      "top-1": 0.783,
+      "pairwise": 0.82
+    },
+    "oldest first": {
+      "NDCG@5": 0.81,
+      "MRR": 0.616,
+      "P@3": 0.659,
+      "top-1": 0.348,
+      "pairwise": 0.47
+    },
+    "highest value first": {
+      "NDCG@5": 0.87,
+      "MRR": 0.696,
+      "P@3": 0.717,
+      "top-1": 0.478,
+      "pairwise": 0.66
+    },
+    "no money": {
+      "NDCG@5": 0.943,
+      "MRR": 0.87,
+      "P@3": 0.732,
+      "top-1": 0.739,
+      "pairwise": 0.83
+    },
+    "no urgency": {
+      "NDCG@5": 0.935,
+      "MRR": 0.815,
+      "P@3": 0.746,
+      "top-1": 0.652,
+      "pairwise": 0.78
+    },
+    "no blocking": {
+      "NDCG@5": 0.913,
+      "MRR": 0.793,
+      "P@3": 0.703,
+      "top-1": 0.652,
+      "pairwise": 0.72
+    },
+    "expected order": {
+      "NDCG@5": 1,
+      "MRR": 1,
+      "P@3": 0.746,
+      "top-1": 1,
+      "pairwise": 1
+    },
+    "random, 1000 seeds": {
+      "NDCG@5": 0.846,
+      "MRR": 0.675,
+      "P@3": 0.695,
+      "top-1": 0.423,
+      "pairwise": 0.496
+    }
+  },
+  "sensitivity": {
+    "variants": 26,
+    "comparisons": 598,
+    "top1Changed": 62,
+    "byScenario": {
+      "04-deadline-before-larger-amount.json": 12,
+      "12-urgent-delivery-between-approvals.json": 3,
+      "19-missing-lead-time-before-reminder.json": 3,
+      "22-busy-morning.json": 5,
+      "23-eight-open-tasks.json": 13,
+      "24-deadline-unknown-currency-and-routine.json": 6,
+      "25-settle-duplicate-before-chasing.json": 9,
+      "26-small-expiring-offer-before-large-reminder.json": 11
+    }
+  },
+  "faithfulness": {
+    "actions": 70,
+    "claims": 1128,
+    "unsupported": 0,
+    "corrupted": 484,
+    "caught": 484
+  },
+  "failures": [
+    {
+      "name": "10-many-reminders-do-not-bury-an-approval.json",
+      "expected": [
+        "decide_approval:a1",
+        "chase_rfq:m1",
+        "chase_rfq:m2",
+        "chase_rfq:m3",
+        "chase_rfq:m4",
+        "chase_rfq:m5"
+      ],
+      "got": [
+        "chase_rfq:m1:2027-01-16T09:00:00.000Z (65)",
+        "chase_rfq:m2:2027-01-17T09:00:00.000Z (63)",
+        "chase_rfq:m3:2027-01-19T09:00:00.000Z (58)",
+        "chase_rfq:m4:2027-01-20T09:00:00.000Z (55)",
+        "chase_rfq:m5:2027-01-21T09:00:00.000Z (53)",
+        "decide_approval:a1 (47)"
+      ]
+    },
+    {
+      "name": "19-missing-lead-time-before-reminder.json",
+      "expected": [
+        "ask_supplier:q1",
+        "chase_rfq:m2"
+      ],
+      "got": [
+        "chase_rfq:m2:2027-01-21T09:00:00.000Z (27)",
+        "ask_supplier:q1:leadTimeDays (25)"
+      ]
+    },
+    {
+      "name": "22-busy-morning.json",
+      "expected": [
+        "decide_offer:q1",
+        "decide_approval:a1",
+        "extend_link:m1",
+        "collect_quotation:r3",
+        "compare_requests:r5",
+        "chase_rfq:m2",
+        "review_quotation:q5"
+      ],
+      "got": [
+        "extend_link:m1:2026-12-28T09:00:00.000Z (62)",
+        "decide_offer:q1:2026-12-30 (58)",
+        "decide_approval:a1 (58)",
+        "collect_quotation:r3:2of3 (38)",
+        "compare_requests:r5:r4 (32)",
+        "review_quotation:q5:unread (29)",
+        "chase_rfq:m2:2027-01-22T09:00:00.000Z (24)"
+      ]
+    },
+    {
+      "name": "23-eight-open-tasks.json",
+      "expected": [
+        "decide_approval:a2",
+        "find_alternatives:r1",
+        "review_quotation:q3",
+        "decide_offer:q5",
+        "decide_approval:a1",
+        "ask_supplier:q6",
+        "chase_rfq:m1",
+        "chase_rfq:m2"
+      ],
+      "got": [
+        "find_alternatives:r1:2027-01-10:2 (62)",
+        "decide_approval:a2 (61)",
+        "review_quotation:q3:conflict:totalPrice=99000 (43)",
+        "chase_rfq:m2:2027-01-22T09:00:00.000Z (33)",
+        "decide_approval:a1 (33)",
+        "decide_offer:q5:2027-01-03 (31)",
+        "chase_rfq:m1:2027-01-20T09:00:00.000Z (29)",
+        "ask_supplier:q6:totalPrice (23)"
+      ]
+    },
+    {
+      "name": "24-deadline-unknown-currency-and-routine.json",
+      "expected": [
+        "decide_approval:a1",
+        "extend_link:m1",
+        "review_quotation:q1",
+        "collect_quotation:r3",
+        "chase_rfq:m2",
+        "compare_requests:r6"
+      ],
+      "got": [
+        "decide_approval:a1 (54)",
+        "extend_link:m1:2026-12-30T09:00:00.000Z (50)",
+        "collect_quotation:r3:1of2 (47)",
+        "review_quotation:q1:unconfirmed (42)",
+        "chase_rfq:m2:2027-01-16T09:00:00.000Z (39)",
+        "compare_requests:r6:r5 (17)"
+      ]
+    },
+    {
+      "name": "25-settle-duplicate-before-chasing.json",
+      "expected": [
+        "compare_requests:r2",
+        "chase_rfq:m1",
+        "chase_rfq:m2"
+      ],
+      "got": [
+        "chase_rfq:m1:2027-01-19T09:00:00.000Z (32)",
+        "compare_requests:r2:r1 (32)",
+        "chase_rfq:m2:2027-01-20T09:00:00.000Z (29)"
+      ]
+    }
+  ]
+}
