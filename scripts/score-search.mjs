@@ -3,6 +3,7 @@
 //   bun run scripts/score-search.mjs                        dev requests
 //   bun run scripts/score-search.mjs --split test           test requests: once per finished version
 //   bun run scripts/score-search.mjs --second-grades <csv>  agreement between two graders, columns id,grade
+//   bun run scripts/score-search.mjs --variant 3 [--split test]   query 3 before and after its new wording
 //   add --json <file> to save the numbers
 import { orderSuppliers, procurementRelevance, weightedScore } from "../lib/procurement-search"
 import {
@@ -50,10 +51,12 @@ if (secondPath) {
 const split = option("--split") ?? "dev"
 const requests = (await Bun.file(`${folder}/requests.json`).json()).filter((r) => r.split === split)
 if (!requests.length) throw new Error(`No requests in split ${split}`)
-const candidates = (await Bun.file(`${folder}/candidates.json`).json()).map((c) => {
-  if (!grades.has(c.id)) throw new Error(`No grade for ${c.id}`)
-  return { ...c, grade: grades.get(c.id) }
-})
+const readCandidates = async (name) =>
+  (await Bun.file(`${folder}/${name}.json`).json()).map((c) => {
+    if (!grades.has(c.id)) throw new Error(`No grade for ${c.id}`)
+    return { ...c, grade: grades.get(c.id) }
+  })
+const candidates = await readCandidates("candidates")
 
 const relevant = (c) => procurementRelevance({ metrics: c.signals })
 const byScore = (score) => (pool) => pool.map((c) => [score(c), c]).sort((a, b) => b[0] - a[0]).map(([, c]) => c)
@@ -87,6 +90,73 @@ const metrics = {
   "P@3": (ranked) => precisionAt(ranked, 3),
   MRR: (ranked) => reciprocalRank(ranked),
 }
+const summary = (values) => ({ mean: mean(values), interval: bootstrapInterval(values) })
+const show = ({ mean: m, interval: [low, high] }, sign = "") =>
+  `${sign && m >= 0 ? sign : ""}${m.toFixed(3)} [${low.toFixed(2)}, ${high.toFixed(2)}]`.padEnd(23)
+const names = Object.keys(metrics)
+
+const variant = Number(option("--variant"))
+if (variant) {
+  const replaced = await readCandidates(`candidates-variant-${variant}`)
+  const both = requests.filter((r) => replaced.some((c) => c.request === r.id))
+  const inBoth = (list) => list.filter((c) => both.some((r) => r.id === c.request))
+  const versions = { before: inBoth(candidates), after: inBoth(replaced) }
+  const from = (v) => (c) => c.appearances.some(([found]) => found === v)
+  const describe = (list) => ({
+    pages: list.length,
+    meanGrade: list.length ? mean(list.map((c) => c.grade)) : null,
+    useless: list.filter((c) => c.grade === 0).length,
+    good: list.filter((c) => c.grade >= 2).length,
+  })
+  const isIt = (c) => requests.find((r) => r.id === c.request).category === "it"
+  const queries = Object.fromEntries(
+    Object.entries(versions).map(([version, list]) => {
+      const others = new Set(list.filter((c) => c.appearances.some(([v]) => v !== variant)).map((c) => c.request + c.supplier))
+      const own = list.filter((c) => from(variant)(c) && c.grade >= 2).map((c) => c.request + c.supplier)
+      const byVariant = [1, 2, 3, 4].map((v) => {
+        const found = list.filter(from(v))
+        return { variant: v, all: describe(found), it: describe(found.filter(isIt)), other: describe(found.filter((c) => !isIt(c))) }
+      })
+      return [version, { byVariant, goodCompaniesOnlyHere: new Set(own.filter((key) => !others.has(key))).size }]
+    }),
+  )
+  // Both versions are measured against the best order of everything either of them found.
+  const values = Object.fromEntries(
+    Object.entries(versions).map(([version, list]) => [
+      version,
+      Object.fromEntries(
+        names.map((n) => [
+          n,
+          both.map((r) => {
+            const ofRequest = (c) => c.request === r.id
+            const shared = [...versions.before, ...versions.after].filter(ofRequest)
+            return metrics[n](rankers.app(list.filter(ofRequest)).slice(0, 8), shared)
+          }),
+        ]),
+      ),
+    ]),
+  )
+  const results = {
+    before: Object.fromEntries(names.map((n) => [n, summary(values.before[n])])),
+    after: Object.fromEntries(names.map((n) => [n, summary(values.after[n])])),
+    difference: Object.fromEntries(names.map((n) => [n, summary(values.after[n].map((v, i) => v - values.before[n][i]))])),
+  }
+  console.log(`${split}: ${both.length} requests captured with both wordings of query ${variant}, AI grades, one shared pool\n`)
+  console.log(`${"".padEnd(12)}${names.map((n) => n.padEnd(23)).join("")}`)
+  for (const [row, r] of Object.entries(results))
+    console.log(`${row.padEnd(12)}${names.map((n) => show(r[n], row === "difference" ? "+" : "")).join("")}`)
+  const line = (d) => `grade ${d.meanGrade?.toFixed(2)}, ${d.useless} useless of ${d.pages}`
+  for (const [version, { byVariant, goodCompaniesOnlyHere }] of Object.entries(queries)) {
+    console.log(`\n${version}: ${goodCompaniesOnlyHere} good companies found by query ${variant} alone`)
+    for (const q of byVariant) console.log(`  query ${q.variant}: ${line(q.all)} | IT ${line(q.it)} | other ${line(q.other)}`)
+  }
+  if (option("--json")) {
+    const saved = { split, variant, requests: both.map((r) => r.id), grades: "AI-graded", results, queries, perRequest: values }
+    await Bun.write(option("--json"), `${JSON.stringify(saved, null, 1)}\n`)
+  }
+  process.exit(0)
+}
+
 const pools = requests.map((r) => candidates.filter((c) => c.request === r.id))
 const evaluate = (order) =>
   Object.fromEntries(Object.entries(metrics).map(([name, metric]) => [name, pools.map((pool) => metric(order(pool).slice(0, 8), pool))]))
@@ -100,11 +170,7 @@ const perRequest = {
   ),
 }
 
-const summary = (values) => ({ mean: mean(values), interval: bootstrapInterval(values) })
-const show = ({ mean: m, interval: [low, high] }, sign = "") =>
-  `${sign && m >= 0 ? sign : ""}${m.toFixed(3)} [${low.toFixed(2)}, ${high.toFixed(2)}]`.padEnd(23)
 const results = {}
-const names = Object.keys(metrics)
 console.log(`${split}: ${requests.length} requests, ${pools.flat().length} pages, AI grades, mean and 95% bootstrap interval over requests\n`)
 console.log(`${"".padEnd(30)}${names.map((n) => n.padEnd(23)).join("")}`)
 for (const [ranker, values] of Object.entries(perRequest)) {
