@@ -43,7 +43,7 @@ function respond(extraction: DocumentExtraction, row: QuotationRow, canReview: b
   const values = extraction.reviewed ?? extraction.extracted;
   return Response.json({
     canReview,
-    checks: checkDocument({ document: values, quotation: row, request: row.campaign.request.structuredData }),
+    checks: checkDocument({ document: values, lines: extraction.evidence.lines, quotation: row, request: row.campaign.request.structuredData }),
     evidence: extraction.evidence,
     reviewedAt: extraction.reviewedAt,
     values,

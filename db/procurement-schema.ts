@@ -33,7 +33,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-import type { DocumentField, DocumentValues, Evidence } from "@/lib/quotation-checks";
+import type { DocumentField, DocumentLines, DocumentValues, Evidence } from "@/lib/quotation-checks";
 
 import { user } from "./schema";
 
@@ -421,7 +421,8 @@ export const documentExtraction = pgTable("document_extraction", {
   model: text("model").notNull(),
   promptVersion: text("prompt_version").notNull(),
   extracted: jsonb("extracted").$type<DocumentValues>().notNull(),
-  evidence: jsonb("evidence").$type<Record<DocumentField, Evidence | null>>().notNull(),
+  // `lines` is missing on documents read before 2026-12-30.
+  evidence: jsonb("evidence").$type<Record<DocumentField, Evidence | null> & { lines?: DocumentLines | null }>().notNull(),
   reviewed: jsonb("reviewed").$type<DocumentValues>(),
   reviewedBy: text("reviewed_by").references(() => user.id, { onDelete: "set null" }),
   reviewedAt: timestamp("reviewed_at"),

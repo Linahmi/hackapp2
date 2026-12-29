@@ -37,7 +37,7 @@ export async function readQuotationDocument(row: QuotationRow): Promise<ReadResu
   const id = randomUUID();
   const extraction = await createDocumentExtraction({
     id,
-    evidence: result.evidence,
+    evidence: { ...result.evidence, lines: result.lines },
     extracted: result.values,
     fileHash: createHash("sha256").update(file.data).digest("hex"),
     model: result.model,
@@ -46,7 +46,7 @@ export async function readQuotationDocument(row: QuotationRow): Promise<ReadResu
   });
   // Another read may have been stored first. Only the stored one is logged.
   if (extraction.id === id) {
-    const checks = checkDocument({ document: extraction.extracted, quotation: row, request: row.campaign.request.structuredData });
+    const checks = checkDocument({ document: extraction.extracted, lines: extraction.evidence.lines, quotation: row, request: row.campaign.request.structuredData });
     await logAuditEvent({
       requestId: row.campaign.request.id,
       campaignId: row.rfqCampaignId,
