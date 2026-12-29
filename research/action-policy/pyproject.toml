@@ -1,0 +1,17 @@
+[project]
+name = "procora-action-policy"
+version = "0.1.0"
+description = "Simulation: when does learning the action order from feedback beat fixed rules"
+requires-python = "==3.14.*"
+dependencies = [
+    "lightgbm==4.7.0",
+    "numpy==2.6.0",
+    "pytest==9.2.0",
+    "scikit-learn==1.10.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

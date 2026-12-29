@@ -105,3 +105,12 @@ The value estimated here is **acts per list**, because a log holds acts and not 
 - The simulator, the buyers and the learners have the same author. The features the buyer uses are all visible to the learner, which flatters learning.
 - The attention curve 1/k and the act rates are assumed. Real ones are unknown.
 - Utility is a number here. In practice, nobody observes it.
+
+## Changes
+
+All made on 2026-12-29, after the first tuning run (seeds 1000 to 1007) and before any test seed was run.
+
+1. **Wider tuning grids.** The best settings lay at the edge of the grids: few trees and many rows per leaf for the corrected LambdaMART, C = 10 for one logistic regression, 0.1 for Thompson sampling. Stopping there would have handicapped the learners. New grids: leaves 2, 4 or 8; trees 15, 50 or 150; rows per leaf 40 or 160, but never more than a tenth of the training rows; C also 100; posterior scale 0.03, 0.1 or 0.3. The first grids gave these mean regrets: logistic raw 0.048, logistic decided 0.044, LambdaMART raw 0.057, LambdaMART corrected 0.087.
+2. **Document reviews ignore an expiring offer.** The table says that urgency takes the document's age or the expiry of the offer. The simulator only uses the age for reviews and only the expiry for "decide offer", which avoids one more invented probability.
+3. **Fixed and not tuned:** Thompson sampling starts from a normal prior with mean 0 and variance 1 per weight, and assumes a click noise variance of 0.2.
+4. **After the second tuning run, no third one.** The scale of the Thompson draw (0.03) and the rows per leaf (160) are again at the edge. The gain from going further was small for the trees, and a scale of zero means no exploration at all.
