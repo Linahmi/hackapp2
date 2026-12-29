@@ -36,9 +36,24 @@ beforeEach(() => {
   snapshots = { owner: withMessages(2) }
 })
 
-test("both methods need a session, and the list is capped", async () => {
+test("one RFQ cannot fill the list, and an approval is never cut", async () => {
   snapshots.owner = withMessages(15)
+  expect(await list()).toHaveLength(3)
+
+  const [request] = withMessages(3).requests
+  const requests = Array.from({ length: 5 }, (_, i) => ({ ...request, id: `r${i}`, structuredData: { budget: { amount: 2_000_000, currency: "CHF", type: "total" } } }))
+  snapshots.owner = { approvals: [], requests }
   expect(await list()).toHaveLength(10)
+
+  const quotation = {
+    id: "q", currency: "CHF", document: { attached: false, extracted: null, reviewed: null }, leadTimeDays: null, moq: null,
+    submittedAt: ago(1), supplier: { name: "S", status: "ACTIVE" as const }, supplierId: "s", totalPrice: "100", unitPrice: "100",
+  }
+  snapshots.owner.approvals = [{ id: "a", createdAt: ago(0), quotation, request }]
+  expect((await list()).at(-1)?.kind).toBe("decide_approval")
+})
+
+test("both methods need a session", async () => {
   user = null
   expect((await GET(new Request("http://localhost/"))).status).toBe(401)
   expect(await send({ key: "x", decision: "dismiss" })).toBe(401)

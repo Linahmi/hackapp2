@@ -12,4 +12,4 @@ bun run scripts/score-actions.mjs
 
 It needs no database, network or key. It reports whether the right actions were found, how often the first one agrees (top-1) and how many pairs are in the expected order (pairwise), next to an oldest-first list of the same actions.
 
-Known failure: in scenario 10, five reminders for one large RFQ rank above a smaller approval, because each reminder carries the full budget of the RFQ.
+Known failure: in scenario 10, five reminders for one large RFQ rank above a smaller approval, because each reminder carries the full budget of the RFQ. The app limits the damage: it shows at most three silent suppliers per request and never cuts an approval from the list.

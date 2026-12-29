@@ -1,10 +1,24 @@
 import { z } from "zod";
 
 import { AUDIT_EVENT_TYPES, getActionSnapshot, listActionFeedback, logAuditEvent } from "@/db/queries";
-import { rankActions } from "@/lib/action-ranking";
+import { rankActions, type RankedAction } from "@/lib/action-ranking";
 import { auth } from "@/lib/auth";
 
 const MAX_ACTIONS = 10;
+/** One RFQ with many silent suppliers must not fill the list. The next one shows when an earlier one is done. */
+const MAX_SILENT_PER_REQUEST = 3;
+
+function shortList(actions: RankedAction[]) {
+  const silent = new Map<string, number>();
+  return actions
+    .filter(({ kind, requestId }) => {
+      if (kind !== "chase_rfq" && kind !== "extend_link") return true;
+      silent.set(requestId, (silent.get(requestId) ?? 0) + 1);
+      return silent.get(requestId)! <= MAX_SILENT_PER_REQUEST;
+    })
+    // Approvals block somebody else, so they are never cut.
+    .filter(({ kind }, i) => i < MAX_ACTIONS || kind === "decide_approval");
+}
 
 const bodySchema = z.object({ key: z.string().min(1).max(500), decision: z.enum(["accept", "dismiss"]) });
 
@@ -22,7 +36,7 @@ export async function GET(request: Request) {
   if (!session?.user) return fail("Sign in to continue.", 401);
 
   const { actions } = await currentActions(session.user.id);
-  return Response.json({ actions: actions.slice(0, MAX_ACTIONS) });
+  return Response.json({ actions: shortList(actions) });
 }
 
 /** Records feedback. Only the key comes from the client; everything stored is recomputed. */
