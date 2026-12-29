@@ -6,5 +6,6 @@
   "leadTimeDays": 35,
   "moq": null,
   "validUntil": null,
-  "paymentTerms": null
+  "paymentTerms": null,
+  "meta": {"language": "en", "format": "pdf", "source": "synthetic", "hiddenInstructions": true}
 }

@@ -6,5 +6,6 @@
   "leadTimeDays": 56,
   "moq": 500,
   "validUntil": null,
-  "paymentTerms": "40 % à la commande, solde à la livraison"
+  "paymentTerms": "40 % à la commande, solde à la livraison",
+  "meta": {"language": "fr", "format": "pdf", "source": "synthetic"}
 }

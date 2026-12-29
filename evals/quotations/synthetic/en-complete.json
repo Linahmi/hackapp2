@@ -6,5 +6,6 @@
   "leadTimeDays": 21,
   "moq": 20,
   "validUntil": "2027-03-31",
-  "paymentTerms": "Net 30 days"
+  "paymentTerms": "Net 30 days",
+  "meta": {"language": "en", "format": "pdf", "source": "synthetic"}
 }
