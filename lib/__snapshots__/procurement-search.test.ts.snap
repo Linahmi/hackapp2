@@ -49,7 +49,7 @@ exports[`a full search returns the recorded response 1`] = `
     "queryVariants": [
       "bulk supplier 120 16GB RAM compatible with Dell docks laptops Berlin Germany delivery delivery by 2030-03-01 enterprise procurement distributor wholesale quote",
       "B2B laptops distributor Germany 16GB RAM compatible with Dell docks bulk order request quote product availability",
-      "IT equipment reseller Berlin business laptops wholesale catalog quote sales contact",
+      "reseller Berlin business laptops wholesale catalog quote sales contact",
       "enterprise hardware supplier Germany delivery laptops 16GB RAM compatible with Dell docks B2B procurement catalog",
     ],
     "results": [
@@ -593,7 +593,7 @@ exports[`a full search returns the recorded response 2`] = `
     "queryVariants": [
       "bulk supplier 120  laptops  delivery delivery by 2030-03-01 enterprise procurement distributor wholesale quote",
       "B2B laptops distributor   bulk order request quote product availability",
-      "IT equipment reseller  business laptops wholesale catalog quote sales contact",
+      "reseller  business laptops wholesale catalog quote sales contact",
       "enterprise hardware supplier  delivery laptops  B2B procurement catalog",
     ],
     "results": [
