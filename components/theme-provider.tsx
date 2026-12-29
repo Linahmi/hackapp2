@@ -20,6 +20,18 @@ function getSystemTheme(): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 }
 
+function getStoredTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored === "light" || stored === "dark" || stored === "system") return stored
+  } catch {
+    // ignore storage errors
+  }
+  return "system"
+}
+
+const noSubscription = () => () => {}
+
 function applyThemeToDom(theme: Theme) {
   if (typeof document === "undefined") return
   const resolved = theme === "system" ? getSystemTheme() : theme
@@ -30,19 +42,12 @@ function applyThemeToDom(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("system")
+  // "system" on the server and while hydrating, then the stored theme.
+  const storedTheme = React.useSyncExternalStore(noSubscription, getStoredTheme, () => "system" as const)
+  // Kept in state too, so a choice still applies when storage is blocked.
+  const [chosenTheme, setChosenTheme] = React.useState<Theme | null>(null)
+  const theme = chosenTheme ?? storedTheme
   const [resolvedTheme, setResolvedTheme] = React.useState<ResolvedTheme>("light")
-
-  React.useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored === "light" || stored === "dark" || stored === "system") {
-        setThemeState(stored)
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, [])
 
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)")
@@ -57,7 +62,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme])
 
   const setTheme = React.useCallback((next: Theme) => {
-    setThemeState(next)
+    setChosenTheme(next)
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {

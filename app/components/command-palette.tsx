@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import { AnimatePresence, motion } from "motion/react"
 
 type Item = {
@@ -31,6 +32,7 @@ function statusToVariant(status: string): "active" | "done" | "approval" {
 }
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const router = useRouter()
   const [query, setQuery] = useState("")
   const [items, setItems] = useState<Item[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
@@ -151,7 +153,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                     <motion.button
                       key={item.id}
                       whileHover={{ backgroundColor: "var(--p-surface-alt)" }}
-                      onClick={() => { onClose(); window.location.href = `/requests/${item.id}/compare` }}
+                      onClick={() => { onClose(); router.push(`/requests/${item.id}/compare`) }}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors"
                     >
                       <span

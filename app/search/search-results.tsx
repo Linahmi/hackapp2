@@ -2430,6 +2430,7 @@ export function SearchResults({
     if (!isProcurementMode || !mounted || !chatId) return
 
     // Reset all state
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset and paid search must stay together, once per chatId/searchRevision
     setProcurementPayload(null)
     setProcurementResponse(null)
     setProcurementError(null)
@@ -2556,6 +2557,7 @@ export function SearchResults({
 
   useEffect(() => {
     if (!isProcurementMode || !procurementLoading) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- append-only log, once per loading start
     logAudit("Search started", query)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [procurementLoading])
@@ -2563,6 +2565,7 @@ export function SearchResults({
   useEffect(() => {
     if (!isProcurementMode || !procurementResponse) return
     const count = procurementResponse.results?.length ?? 0
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- append-only log, once per response
     logAudit("Suppliers found", `${count} matching supplier${count !== 1 ? "s" : ""}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [procurementResponse])
@@ -2672,16 +2675,14 @@ export function SearchResults({
 
   useEffect(() => {
     if (!isProcurementMode || procurementStep !== 2) return
-    for (const index of selectedCompanyIndices) fetchCompanyDetails(index)
-  }, [fetchCompanyDetails, isProcurementMode, procurementStep, selectedCompanyIndices])
+    for (const index of selectedCompanyIndices) {
+      // A failed lookup is retried by expanding its card, never automatically: each try can cost money.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the row as loading, which is what stops a second paid lookup
+      if (!companyDetailsErrorMap[index]) fetchCompanyDetails(index)
+    }
+  }, [companyDetailsErrorMap, fetchCompanyDetails, isProcurementMode, procurementStep, selectedCompanyIndices])
 
   // ── Quote generation: triggered when entering step 3 ─────────────────────────
-
-  // Use a stable string key for the dep array to avoid re-running for same set
-  const approvedIndicesKey = useMemo(
-    () => [...approvedIndices].sort((a, b) => a - b).join(","),
-    [approvedIndices]
-  )
 
   useEffect(() => {
     if (!isProcurementMode || procurementStep !== 3) return
@@ -2692,8 +2693,10 @@ export function SearchResults({
       const detailsLoading = companyDetailsLoadingSet.includes(index)
       const detailsError = companyDetailsErrorMap[index]
 
-      if (!details && !detailsLoading && !detailsError) {
-        fetchCompanyDetails(index)
+      // Wait for the details: this effect runs again when they arrive or fail.
+      if (!details && !detailsError) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the row as loading, which is what stops a second paid lookup
+        if (!detailsLoading) fetchCompanyDetails(index)
         continue
       }
 
@@ -2745,12 +2748,13 @@ export function SearchResults({
         })
     }
   }, [
-    approvedIndicesKey,
+    approvedIndices,
     companyDetailsErrorMap,
     companyDetailsLoadingSet,
     companyDetailsMap,
     fetchCompanyDetails,
     isProcurementMode,
+    logAudit,
     procurementPayload,
     procurementResponse,
     procurementStep,
@@ -2790,7 +2794,7 @@ export function SearchResults({
 
   // ── Phase timeline ─────────────────────────────────────────────────────────────
 
-  const mountTimeRef = useRef(
+  const [mountTime] = useState(() =>
     new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   )
 
@@ -2807,7 +2811,7 @@ export function SearchResults({
         n: "01",
         title: "Request submitted",
         status: "done",
-        when: mountTimeRef.current,
+        when: mountTime,
         actor: "You",
         summary: query.length > 120 ? query.slice(0, 120) + "…" : query,
       },
@@ -2909,6 +2913,7 @@ export function SearchResults({
     quotationsMap,
     quotationsLoadingSet,
     query,
+    mountTime,
   ])
 
   // ── Sources panel positioning ──────────────────────────────────────────────────
@@ -2937,12 +2942,6 @@ export function SearchResults({
       window.removeEventListener("scroll", update)
     }
   }, [isProcurementMode, panelOpen, sourcePanelProviders.length])
-
-  useEffect(() => {
-    if (!isProcurementMode || procurementStep === 0 || !panelVisible) return
-    setPanelOpen(false)
-    setPanelVisible(false)
-  }, [isProcurementMode, panelVisible, procurementStep])
 
   // ── Supplier actions — must be above any early return ─────────────────────────
 
@@ -3053,14 +3052,15 @@ export function SearchResults({
     }
   }, [dbMeta, campaignSending, approvedIndices, quotationsMap, manualEmails, logAudit])
 
+  const requestId = dbMeta?.requestId
   const refreshReceivedQuotations = useCallback(async () => {
-    if (!dbMeta?.requestId) return
+    if (!requestId) return
 
     setReceivedQuotationsLoading(true)
     setReceivedQuotationsError(null)
 
     try {
-      const response = await fetch(`/api/procurement/requests/${dbMeta.requestId}/quotations`, {
+      const response = await fetch(`/api/procurement/requests/${requestId}/quotations`, {
         method: "GET",
       })
       const data = (await response.json().catch(() => null)) as
@@ -3079,11 +3079,12 @@ export function SearchResults({
     } finally {
       setReceivedQuotationsLoading(false)
     }
-  }, [dbMeta?.requestId])
+  }, [requestId])
 
   useEffect(() => {
     if (!isProcurementMode || procurementStep !== 3 || !dbMeta?.requestId) return
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loading flag for the immediate first poll
     void refreshReceivedQuotations()
     const intervalId = window.setInterval(() => {
       void refreshReceivedQuotations()
@@ -3105,6 +3106,11 @@ export function SearchResults({
     const nextOpen = !panelVisible
     setPanelOpen(nextOpen)
     setPanelVisible(nextOpen)
+  }
+
+  const closeSourcesPanel = () => {
+    setPanelOpen(false)
+    setPanelVisible(false)
   }
 
   // ── Navigation logic ───────────────────────────────────────────────────────────
@@ -3142,6 +3148,7 @@ export function SearchResults({
       )
     }
 
+    closeSourcesPanel()
     setProcurementStep(nextStep)
   }
 
@@ -3150,6 +3157,7 @@ export function SearchResults({
   }
 
   const goToProcurementStep = (step: ProcurementWorkflowStep) => {
+    if (step !== 0) closeSourcesPanel()
     setProcurementStep(step)
   }
 
@@ -3283,10 +3291,7 @@ export function SearchResults({
               providers={procurementSourceProviders}
               variant="inline"
               visible={procurementSourcesOpen}
-              onClose={() => {
-                setPanelOpen(false)
-                setPanelVisible(false)
-              }}
+              onClose={closeSourcesPanel}
             />
           </div>
 
