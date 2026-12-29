@@ -1130,16 +1130,16 @@
   },
   "timing": {
    "logistic regression": {
-    "train_seconds": 27.74,
-    "ms_per_1000_items": 13.45
+    "train_seconds": 9.14,
+    "ms_per_1000_items": 3.82
    },
    "LightGBM classifier": {
-    "train_seconds": 6.66,
-    "ms_per_1000_items": 27.91
+    "train_seconds": 2.16,
+    "ms_per_1000_items": 11.16
    },
    "LightGBM LambdaMART": {
-    "train_seconds": 1.67,
-    "ms_per_1000_items": 2.84
+    "train_seconds": 1.75,
+    "ms_per_1000_items": 2.72
    }
   },
   "by_month": {
@@ -1178,7 +1178,25 @@
      0.293,
      0.2508,
      0.3458
-    ]
+    ],
+    "main lists": {
+     "lists": 173,
+     "LightGBM classifier": [
+      0.8196,
+      0.7162,
+      0.9025
+     ],
+     "vendor delay rate x value": [
+      0.7563,
+      0.6622,
+      0.838
+     ],
+     "difference": [
+      0.0632,
+      -0.0015,
+      0.1343
+     ]
+    }
    },
    "vendors not in training": {
     "rows": 1229,
@@ -1198,7 +1216,25 @@
      0.4455,
      0.3922,
      0.5004
-    ]
+    ],
+    "main lists": {
+     "lists": 23,
+     "LightGBM classifier": [
+      0.8384,
+      0.6238,
+      0.958
+     ],
+     "vendor delay rate x value": [
+      0.8261,
+      0.5661,
+      0.9716
+     ],
+     "difference": [
+      0.0122,
+      -0.0673,
+      0.1284
+     ]
+    }
    },
    "vendors without any history": {
     "rows": 298,
@@ -1218,7 +1254,25 @@
      0.5321,
      0.4315,
      0.6343
-    ]
+    ],
+    "main lists": {
+     "lists": 1,
+     "LightGBM classifier": [
+      0.7814,
+      0.7814,
+      0.7814
+     ],
+     "vendor delay rate x value": [
+      0.3792,
+      0.3792,
+      0.3792
+     ],
+     "difference": [
+      0.4023,
+      0.4023,
+      0.4023
+     ]
+    }
    },
    "value certain at the snapshot": {
     "rows": 68442,
@@ -1238,7 +1292,25 @@
      0.2765,
      0.234,
      0.3287
-    ]
+    ],
+    "main lists": {
+     "lists": 178,
+     "LightGBM classifier": [
+      0.8167,
+      0.709,
+      0.9001
+     ],
+     "vendor delay rate x value": [
+      0.7649,
+      0.6722,
+      0.845
+     ],
+     "difference": [
+      0.0518,
+      -0.0131,
+      0.1276
+     ]
+    }
    },
    "items not in training": {
     "rows": 76838,
@@ -1258,7 +1330,25 @@
      0.31,
      0.2663,
      0.362
-    ]
+    ],
+    "main lists": {
+     "lists": 178,
+     "LightGBM classifier": [
+      0.8184,
+      0.7166,
+      0.8966
+     ],
+     "vendor delay rate x value": [
+      0.7565,
+      0.662,
+      0.838
+     ],
+     "difference": [
+      0.0619,
+      -0.0002,
+      0.1374
+     ]
+    }
    },
    "category: 3-way match, invoice after GR": {
     "rows": 3496,
@@ -1278,7 +1368,25 @@
      0.355,
      0.3008,
      0.4154
-    ]
+    ],
+    "main lists": {
+     "lists": 45,
+     "LightGBM classifier": [
+      0.7982,
+      0.6814,
+      0.9003
+     ],
+     "vendor delay rate x value": [
+      0.8021,
+      0.6514,
+      0.9351
+     ],
+     "difference": [
+      -0.0039,
+      -0.0709,
+      0.0722
+     ]
+    }
    },
    "category: 3-way match, invoice before GR": {
     "rows": 66702,
@@ -1298,7 +1406,25 @@
      0.3295,
      0.2787,
      0.3876
-    ]
+    ],
+    "main lists": {
+     "lists": 170,
+     "LightGBM classifier": [
+      0.8154,
+      0.7108,
+      0.9065
+     ],
+     "vendor delay rate x value": [
+      0.7517,
+      0.6646,
+      0.8333
+     ],
+     "difference": [
+      0.0637,
+      -0.0019,
+      0.1409
+     ]
+    }
    },
    "category: Consignment": {
     "rows": 6881,
@@ -1318,7 +1444,25 @@
      0.5162,
      0.4271,
      0.62
-    ]
+    ],
+    "main lists": {
+     "lists": 49,
+     "LightGBM classifier": [
+      0.8029,
+      0.6401,
+      0.9303
+     ],
+     "vendor delay rate x value": [
+      0.6887,
+      0.5659,
+      0.7877
+     ],
+     "difference": [
+      0.1142,
+      0.0253,
+      0.1853
+     ]
+    }
    }
   },
   "distinct_purchase_orders_in_top_10": {
@@ -1494,9 +1638,9 @@
     0.8184
    ]
   },
-  "auc_after_training_on_shuffled_outcomes": {
-   "LightGBM classifier": 0.6155,
-   "LightGBM LambdaMART": 0.5486
+  "auc_inside_lists_after_training_on_shuffled_outcomes": {
+   "LightGBM classifier": 0.5182,
+   "LightGBM LambdaMART": 0.5166
   }
  }
 }
