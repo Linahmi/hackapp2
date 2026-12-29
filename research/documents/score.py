@@ -112,8 +112,10 @@ def official_row_counts(doc, reading):
     return right, right + unused, len(doc["rows"])
 
 
-def row_counts(doc, reading, fields=ROW):
-    """One answer per labelled row, any order: the largest possible number of pairs."""
+def match_rows(doc, reading, fields=ROW):
+    """One answer per labelled row, any order: the largest possible number of pairs.
+
+    Returns the answers that have one of the fields, which of them are right, and the number of labelled rows."""
     labels = [r for r in ({f: v[0] for f, v in row.items() if f in fields} for row in doc["rows"]) if r]
     answers = [r for r in ({f: v for f, v in filled(row).items() if f in fields} for row in reading["rows"]) if r]
     fits = [[i for i, a in enumerate(answers) if all(f in a and repaired(f, a[f], v) for f, v in label.items())] for label in labels]
@@ -128,7 +130,14 @@ def row_counts(doc, reading, fields=ROW):
                     return True
         return False
 
-    return sum(place(n, set()) for n in range(len(labels))), len(answers), len(labels)
+    for n in range(len(labels)):
+        place(n, set())
+    return answers, [i in owner for i in range(len(answers))], len(labels)
+
+
+def row_counts(doc, reading, fields=ROW):
+    answers, right, labelled = match_rows(doc, reading, fields)
+    return sum(right), len(answers), labelled
 
 
 def together(*counts):

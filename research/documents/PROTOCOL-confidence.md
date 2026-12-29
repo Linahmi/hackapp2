@@ -80,3 +80,7 @@ Intervals: 95%, resampling documents 2,000 times, paired for differences.
 - The recognised text comes with the dataset. The app has none for a scanned file, only for a PDF with text.
 - A second reading doubles the calls. Its value is reported with that cost.
 - One kind of form, one model.
+
+## Amendments
+
+**1. Ties for the best single signal (2026-12-29, before any model reading).** A trial run on training forms, with the text rules in place of the model, showed that every single signal can accept nothing at 5% error. The best one is then the one that accepts most at 10%.

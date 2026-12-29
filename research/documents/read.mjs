@@ -1,5 +1,6 @@
 // Reads forms with the model of the app's quotation reader. One model request per form, plus one when the rows do not add up.
-//   bun research/documents/read.mjs <folder with PDFs> <names.json> <output.json> [--limit <requests>]
+//   bun research/documents/read.mjs <folder with PDFs> <names.json> <output.json> [--limit <requests>] [--temperature <0 to 2>] [--once]
+// --once leaves out the second question. The confidence study needs only the first answer.
 // Saves after every form and continues where it stopped. The key is read from GOOGLE_GENERATIVE_AI_API_KEY.
 import { createHash } from "node:crypto"
 import { existsSync } from "node:fs"
@@ -69,11 +70,13 @@ export const secondQuestion = (reading, gap) =>
   "A line may be missing, repeated or misread, or the total may be another figure. Read the whole document again and report what is printed, also if it still does not add up."
 
 if (import.meta.main) {
-  const { values: options, positionals } = parseArgs({ allowPositionals: true, options: { limit: { type: "string" } } })
+  const { values: options, positionals } = parseArgs({ allowPositionals: true, options: { limit: { type: "string" }, temperature: { type: "string", default: "0" }, once: { type: "boolean" } } })
+  const temperature = Number(options.temperature)
   const [folder, namesFile, out] = positionals
   const names = await Bun.file(namesFile).json()
-  const run = existsSync(out) ? await Bun.file(out).json() : { promptVersion: PROMPT_VERSION, requests: 0, documents: {} }
+  const run = existsSync(out) ? await Bun.file(out).json() : { promptVersion: PROMPT_VERSION, temperature, requests: 0, documents: {} }
   if (run.promptVersion !== PROMPT_VERSION) throw new Error(`${out} was made with ${run.promptVersion}`)
+  if ((run.temperature ?? 0) !== temperature) throw new Error(`${out} was made at temperature ${run.temperature ?? 0}`)
   const limit = Number(options.limit ?? 400)
   let used = 0
   let next = 0
@@ -95,7 +98,7 @@ if (import.meta.main) {
         try {
           const { output, usage } = await generateText({
             model: google(modelId),
-            temperature: 0,
+            temperature,
             maxRetries: 0,
             maxOutputTokens: 30_000,
             // Long forms have up to 110 lines, so more time than the app gives a quotation.
@@ -128,7 +131,7 @@ if (import.meta.main) {
       try {
         entry.first = await ask(file)
         entry.gap = difference(entry.first)
-        if (entry.gap) entry.second = await ask(file, secondQuestion(entry.first, entry.gap))
+        if (entry.gap && !options.once) entry.second = await ask(file, secondQuestion(entry.first, entry.gap))
       } catch (error) {
         // A form cut off by the daily limit is left out, so that the next run reads it again.
         if (stopped) break

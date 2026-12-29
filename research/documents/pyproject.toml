@@ -3,7 +3,14 @@ name = "procora-document-study"
 version = "0.1.0"
 description = "Reads public forms with unseen layouts"
 requires-python = "==3.14.*"
-dependencies = ["numpy==2.6.0", "pypdfium2>=5", "pillow>=12", "pytest==9.2.0"]
+dependencies = [
+    "numpy==2.6.0",
+    "pypdfium2>=5",
+    "pillow>=12",
+    "pytest==9.2.0",
+    "scikit-learn>=1.10",
+    "lightgbm==4.7.0",
+]
 
 [tool.uv]
 package = false
