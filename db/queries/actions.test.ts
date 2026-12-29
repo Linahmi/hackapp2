@@ -12,7 +12,7 @@ const db = drizzle(
   { schema },
 )
 mock.module("../index", () => ({ db }))
-const { extendResponseLink, getActionSnapshot, listActionFeedback } = await import("./actions")
+const { extendResponseLink, getActionSnapshot, getLastShownActions, listActionFeedback } = await import("./actions")
 
 beforeEach(() => {
   queries = []
@@ -33,6 +33,14 @@ test("feedback is looked up per user, type and key", async () => {
   queries = []
   expect(await listActionFeedback("user-1", "action_dismissed", [])).toEqual(new Set())
   expect(queries).toHaveLength(0)
+})
+
+test("the last shown list is read per user, newest first", async () => {
+  expect(await getLastShownActions("user-1")).toBeUndefined()
+  expect(queries[0].params).toEqual(["actions_shown", "user-1", 1])
+  expect(queries[0].sql).toContain(`order by "audit_event"."created_at" desc`)
+  rows = [[{ userId: "user-1", rankerVersion: "v", shown: [{ key: "a", position: 1 }, { key: "b", position: 2 }] }]]
+  expect(await getLastShownActions("user-1")).toEqual({ rankerVersion: "v", keys: ["a", "b"] })
 })
 
 test("the update itself refuses used links and answered messages", async () => {

@@ -1,7 +1,8 @@
+import { after } from "next/server";
 import { z } from "zod";
 
-import { AUDIT_EVENT_TYPES, getActionSnapshot, listActionFeedback, logAuditEvent } from "@/db/queries";
-import { rankActions, type RankedAction } from "@/lib/action-ranking";
+import { AUDIT_EVENT_TYPES, getActionSnapshot, getLastShownActions, listActionFeedback, logAuditEvent } from "@/db/queries";
+import { RANKER_VERSION, rankActions, type RankedAction } from "@/lib/action-ranking";
 import { auth } from "@/lib/auth";
 
 const MAX_ACTIONS = 10;
@@ -9,12 +10,15 @@ const MAX_ACTIONS = 10;
 const MAX_SILENT_PER_REQUEST = 3;
 
 function shortList(actions: RankedAction[]) {
-  const silent = new Map<string, number>();
+  const seen = new Map<string, number>();
   return actions
     .filter(({ kind, requestId }) => {
-      if (kind !== "chase_rfq" && kind !== "extend_link") return true;
-      silent.set(requestId, (silent.get(requestId) ?? 0) + 1);
-      return silent.get(requestId)! <= MAX_SILENT_PER_REQUEST;
+      const silent = kind === "chase_rfq" || kind === "extend_link";
+      // One decision settles every offer of the request, so the most pressing one is enough.
+      const limit = silent ? MAX_SILENT_PER_REQUEST : kind === "decide_offer" ? 1 : Infinity;
+      const group = `${silent ? "silent" : kind}:${requestId}`;
+      seen.set(group, (seen.get(group) ?? 0) + 1);
+      return seen.get(group)! <= limit;
     })
     // Approvals block somebody else, so they are never cut.
     .filter(({ kind }, i) => i < MAX_ACTIONS || kind === "decide_approval");
@@ -31,12 +35,30 @@ async function currentActions(userId: string) {
   return { actions: ranked.filter((a) => !dismissed.has(a.key)), dismissed };
 }
 
+/** Logs the list only when it differs from the last one logged, so polling writes nothing. Scores alone change every day. */
+async function logShown(userId: string, shown: RankedAction[]) {
+  try {
+    const last = await getLastShownActions(userId);
+    const keys = shown.map((a) => a.key);
+    if (last ? last.rankerVersion === RANKER_VERSION && JSON.stringify(last.keys) === JSON.stringify(keys) : keys.length === 0) return;
+    await logAuditEvent({
+      type: AUDIT_EVENT_TYPES.ACTIONS_SHOWN,
+      message: `${keys.length} next step${keys.length === 1 ? "" : "s"} shown`,
+      metadata: { userId, rankerVersion: RANKER_VERSION, shown: shown.map(({ key, kind, score }, i) => ({ key, kind, position: i + 1, score })) },
+    });
+  } catch (err) {
+    console.error("[actions] Failed to log the shown list", err);
+  }
+}
+
 export async function GET(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers });
   if (!session?.user) return fail("Sign in to continue.", 401);
 
   const { actions } = await currentActions(session.user.id);
-  return Response.json({ actions: shortList(actions) });
+  const shown = shortList(actions);
+  after(() => logShown(session.user.id, shown));
+  return Response.json({ actions: shown });
 }
 
 /** Records feedback. Only the key comes from the client; everything stored is recomputed. */
@@ -52,9 +74,11 @@ export async function POST(request: Request) {
   const { actions, dismissed } = await currentActions(userId);
   if (decision === "dismiss" && dismissed.has(key)) return Response.json({ ok: true });
 
-  const index = actions.findIndex((a) => a.key === key);
-  if (index === -1) return fail("This action is no longer in your list.", 404);
-  const { kind, reason, requestId, score } = actions[index];
+  const action = actions.find((a) => a.key === key);
+  if (!action) return fail("This action is no longer in your list.", 404);
+  const { kind, reason, requestId, score } = action;
+  // The position on screen, as in ACTIONS_SHOWN. Null when the list changed since the page was loaded.
+  const position = shortList(actions).indexOf(action) + 1 || null;
 
   const type = decision === "dismiss" ? AUDIT_EVENT_TYPES.ACTION_DISMISSED : AUDIT_EVENT_TYPES.ACTION_ACCEPTED;
   if (decision === "accept" && (await listActionFeedback(userId, type, [key])).has(key)) return Response.json({ ok: true });
@@ -63,7 +87,7 @@ export async function POST(request: Request) {
     requestId,
     type,
     message: `Next step ${decision === "dismiss" ? "dismissed" : "accepted"}: ${reason}`,
-    metadata: { key, kind, position: index + 1, score, userId },
+    metadata: { key, kind, position, rankerVersion: RANKER_VERSION, score, userId },
   });
   return Response.json({ ok: true });
 }

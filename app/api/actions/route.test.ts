@@ -1,5 +1,5 @@
 import { beforeEach, expect, mock, test } from "bun:test"
-import type { ActionSnapshot } from "@/lib/action-ranking"
+import { RANKER_VERSION, type ActionSnapshot } from "@/lib/action-ranking"
 
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000)
 const expiresAt = ago(-20)
@@ -10,16 +10,25 @@ const silent = (n: number): ActionSnapshot["requests"][number]["messages"][numbe
 })
 let user: string | null
 let snapshots: Record<string, ActionSnapshot>
-type Event = { type: string; requestId: string; metadata: { key: string; userId: string } }
+type Event = { type: string; requestId?: string; metadata: { key: string; userId: string; rankerVersion: string; shown: { key: string }[] } }
 let events: Event[]
+let shownLog: Event[]
+let brokenLog: boolean
+let pending: Promise<void>
 
+mock.module("next/server", () => ({ after: (work: () => Promise<void>) => void (pending = work()) }))
 mock.module("@/lib/auth", () => ({ auth: { api: { getSession: async () => user && { user: { id: user } } } } }))
 mock.module("@/db/queries", () => ({
-  AUDIT_EVENT_TYPES: { ACTION_ACCEPTED: "accepted", ACTION_DISMISSED: "dismissed" },
+  AUDIT_EVENT_TYPES: { ACTION_ACCEPTED: "accepted", ACTION_DISMISSED: "dismissed", ACTIONS_SHOWN: "shown" },
   getActionSnapshot: async (userId: string) => snapshots[userId] ?? empty,
   listActionFeedback: async (userId: string, type: string, keys: string[]) =>
     new Set(events.filter((e) => e.type === type && e.metadata.userId === userId && keys.includes(e.metadata.key)).map((e) => e.metadata.key)),
-  logAuditEvent: async (event: Event) => void events.push(event),
+  getLastShownActions: async (userId: string) => {
+    if (brokenLog) throw new Error("database down")
+    const last = shownLog.findLast((e) => e.metadata.userId === userId)?.metadata
+    return last && { rankerVersion: last.rankerVersion, keys: last.shown.map((s) => s.key) }
+  },
+  logAuditEvent: async (event: Event) => void (event.type === "shown" ? shownLog : events).push(event),
 }))
 const { GET, POST } = await import("./route")
 
@@ -33,6 +42,8 @@ const withMessages = (count: number): ActionSnapshot => ({
 beforeEach(() => {
   user = "owner"
   events = []
+  shownLog = []
+  brokenLog = false
   snapshots = { owner: withMessages(2) }
 })
 
@@ -74,7 +85,7 @@ test("stored feedback is computed by the server, whatever the client sends", asy
   expect(await send({ key, decision: "accept", kind: "fake", score: 999, position: 1, requestId: "other", userId: "other" })).toBe(200)
   expect(await send({ key, decision: "accept" })).toBe(200)
   expect(events).toHaveLength(1)
-  expect(events[0]).toMatchObject({ type: "accepted", requestId: "r1", metadata: { key, kind: "chase_rfq", position: 2, userId: "owner" } })
+  expect(events[0]).toMatchObject({ type: "accepted", requestId: "r1", metadata: { key, kind: "chase_rfq", position: 2, rankerVersion: RANKER_VERSION, userId: "owner" } })
   expect(events[0].metadata).not.toMatchObject({ score: 999 })
   expect(await list()).toHaveLength(2)
 })
@@ -93,4 +104,68 @@ test("a dismissal is stored once, holds for that user only, and ends when the si
   user = "owner"
   snapshots.owner.requests[0].messages[0].responseTokens[0] = { expiresAt: ago(-30), usedAt: null }
   expect(await list()).toHaveLength(2)
+})
+
+test("the shown list is logged once, and again only when it changes", async () => {
+  const load = async () => {
+    const actions = await list()
+    await pending
+    return actions
+  }
+  const [first, second] = await load()
+  await load()
+  expect(shownLog).toHaveLength(1)
+  expect(shownLog[0].requestId).toBeUndefined()
+  expect(shownLog[0].metadata).toMatchObject({
+    userId: "owner",
+    rankerVersion: RANKER_VERSION,
+    shown: [{ key: first.key, kind: "chase_rfq", position: 1, score: expect.any(Number) }, { key: second.key, position: 2 }],
+  })
+
+  await send({ key: first.key, decision: "dismiss" })
+  await load()
+  await load()
+  expect(shownLog).toHaveLength(2)
+
+  // A new ranker version is a new list, even with the same actions.
+  shownLog[1].metadata.rankerVersion = "older"
+  await load()
+  expect(shownLog).toHaveLength(3)
+
+  // An empty list is worth a row only after a list with something in it.
+  snapshots.owner = empty
+  await load()
+  await load()
+  expect(shownLog.at(-1)?.metadata.shown).toEqual([])
+  expect(shownLog).toHaveLength(4)
+  user = "newcomer"
+  await load()
+  expect(shownLog).toHaveLength(4)
+})
+
+test("a failing log does not break the list", async () => {
+  brokenLog = true
+  const { error } = console
+  console.error = () => {}
+  expect(await list()).toHaveLength(2)
+  await pending
+  console.error = error
+  expect(shownLog).toEqual([])
+})
+
+test("only the most pressing offer of a request is shown, and the next one after a dismissal", async () => {
+  const values = { currency: null, leadTimeDays: null, moq: null, paymentTerms: null, quantity: null, totalPrice: 100, unitPrice: null }
+  const offer = (id: string, days: number) => {
+    const read = { ...values, validUntil: ago(-days).toISOString().slice(0, 10) }
+    return {
+      id, currency: "CHF", document: { attached: true, extracted: read, reviewed: read }, leadTimeDays: null, moq: null,
+      submittedAt: ago(1), supplier: { name: id, status: "ACTIVE" as const }, supplierId: id, totalPrice: "100", unitPrice: "100",
+    }
+  }
+  snapshots.owner = { approvals: [], requests: [{ ...withMessages(0).requests[0], quotations: [offer("late", 5), offer("soon", 1)] }] }
+  const [action, ...rest] = await list()
+  expect(rest).toEqual([])
+  expect(action.key).toStartWith("decide_offer:soon")
+  await send({ key: action.key, decision: "dismiss" })
+  expect((await list())[0].key).toStartWith("decide_offer:late")
 })
