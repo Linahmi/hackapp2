@@ -567,7 +567,7 @@ function buildExaQueryVariants(request: NormalizedProcurementRequest) {
       constraints,
     ].join(" "),
     [
-      "IT equipment reseller",
+      "reseller",
       cityOrCountry,
       "business",
       resource,
