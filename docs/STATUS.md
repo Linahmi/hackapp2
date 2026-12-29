@@ -17,7 +17,7 @@ No automated test uses a real database, a browser, Mailgun, R2 or Gemini.
 
 ## Built but unproven
 
-- **Delivery tracking.** The signing key is not set, so all events are refused and campaigns stay on `SENDING`. Setting the key is probably not enough, see bug 1.
+- **Delivery tracking.** The signing key is not set, so all events are refused and campaigns stay on `SENDING`. The message id mismatch that would have hidden every event is fixed, but no real event has been received yet.
 - **Reading real quotations.** Only fictional documents exist. Accuracy on real ones is unknown.
 - **Approvals.** We have no record of a full approval on the live site.
 - **The CI migration job.** It has not run yet. It proves nothing until its first green run on GitHub.
@@ -25,10 +25,9 @@ No automated test uses a real database, a browser, Mailgun, R2 or Gemini.
 
 ## Known bugs
 
-1. **Delivery events probably never match a message.** The app stores Mailgun's id with angle brackets and looks it up exactly; Mailgun's events carry it without. See [SETUP.md](SETUP.md#delivery-events). Found by reading the code and Mailgun's documentation, not seen live.
-2. **Malformed webhooks cause a 500.** A body of `null`, or a signature without timestamp and token, crashes the route instead of returning 400 or 403. No data is changed.
-3. **Old and repeated webhooks are accepted.** Neither the age nor the reuse of a signature is checked. A repeat cannot move a status backwards, but it adds a duplicate audit entry.
-4. **Lost events.** If the database fails while an event is processed, the route still answers 200 and Mailgun does not retry.
+1. **Old and repeated webhooks are accepted.** Neither the age nor the reuse of a signature is checked. A repeat cannot move a status backwards, but it adds a duplicate audit entry.
+2. **Uploaded files can change after reading.** A supplier's upload link works for 15 minutes, and the stored file hash is not checked again.
+3. **Two selections at the same moment can both succeed.** No database constraint prevents it.
 
 ## Known risks
 

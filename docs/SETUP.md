@@ -98,8 +98,6 @@ Use a [domain sending key](https://documentation.mailgun.com/docs/mailgun/user-m
 
 ### Delivery events
 
-> **Fix the code first.** Mailgun's send API returns the message id in angle brackets, and the app stores it that way. The [webhook payload](https://documentation.mailgun.com/docs/mailgun/user-manual/webhooks/webhook-payloads) has no brackets, and the app looks for an exact match. Events would be accepted and then silently ignored. To confirm, look for `<` in `rfq_message.mailgun_message_id`.
-
 Without working events, a sent campaign stays on `SENDING`.
 
 1. In Mailgun, open the webhooks page for the domain and add:
@@ -126,7 +124,8 @@ Without working events, a sent campaign stays on `SENDING`.
 | Response | Meaning |
 |---|---|
 | 403 | Key missing or wrong |
-| 200, no change | The message was not found, or the database failed. Mailgun [does not retry after a 200](https://documentation.mailgun.com/docs/mailgun/user-manual/webhooks/webhook-retries), so that event is lost |
+| 200, no change | The message was not found |
+| 503 | The database failed. Mailgun [sends the event again](https://documentation.mailgun.com/docs/mailgun/user-manual/webhooks/webhook-retries) |
 
 ## File storage
 

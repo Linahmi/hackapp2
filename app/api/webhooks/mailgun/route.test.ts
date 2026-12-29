@@ -88,6 +88,22 @@ test("refuses unsigned, wrongly signed and altered webhooks before touching the 
   expect(status).toBe("QUEUED")
 })
 
+test("malformed bodies are refused, not crashed on", async () => {
+  expect((await post("null")).status).toBe(403)
+  expect((await post({ signature: { signature: "x" } })).status).toBe(403)
+  expect(lookup).not.toHaveBeenCalled()
+})
+
+test("a database failure is not acknowledged, so Mailgun retries", async () => {
+  const body = { signature: sign(), "event-data": eventData("delivered") }
+  lookup.mockRejectedValueOnce(new Error("down"))
+  expect((await post(body)).status).toBe(503)
+  advance.mockRejectedValueOnce(new Error("down"))
+  expect((await post(body)).status).toBe(503)
+  expect((await post(body)).status).toBe(200)
+  expect(status).toBe("DELIVERED")
+})
+
 // Records today's behaviour: the route checks neither the age nor the reuse of a signature.
 test("a stale signature is still accepted", async () => {
   const signature = sign({ timestamp: "1700000000" })

@@ -97,9 +97,11 @@ export async function getMessageById(id: string) {
  * Look up a message by Mailgun's message ID.
  * Used by the Mailgun webhook handler to correlate delivery events.
  */
+/** Mailgun's send response wraps the id in angle brackets, but its webhooks do not. */
 export async function getMessageByMailgunId(mailgunMessageId: string) {
+  const id = mailgunMessageId.replace(/^<|>$/g, "");
   return db.query.rfqMessage.findFirst({
-    where: eq(rfqMessage.mailgunMessageId, mailgunMessageId),
+    where: inArray(rfqMessage.mailgunMessageId, [id, `<${id}>`]),
     with: { campaign: true, supplier: true },
   });
 }

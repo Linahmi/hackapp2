@@ -416,7 +416,7 @@ export function verifyMailgunSignature(
   }
 
   const { timestamp, token, signature } = payload;
-  const value = timestamp + token;
+  const value = `${timestamp}${token}`;
   const expected = Buffer.from(
     createHmac("sha256", signingKey).update(value).digest("hex"),
   );

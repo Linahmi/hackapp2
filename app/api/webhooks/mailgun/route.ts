@@ -39,15 +39,15 @@ import {
 
 export async function POST(request: Request) {
   // ── Parse body ──────────────────────────────────────────────────────────────
-  let body: MailgunWebhookPayload;
+  let body: MailgunWebhookPayload | null;
   try {
-    body = (await request.json()) as MailgunWebhookPayload;
+    body = (await request.json()) as MailgunWebhookPayload | null;
   } catch {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
   // ── Verify signature ────────────────────────────────────────────────────────
-  if (!body.signature || !verifyMailgunSignature(body.signature)) {
+  if (!body?.signature || !verifyMailgunSignature(body.signature)) {
     return Response.json({ error: "Invalid Mailgun signature" }, { status: 403 });
   }
 
@@ -71,10 +71,14 @@ export async function POST(request: Request) {
   }
 
   // ── Look up the RFQ message ─────────────────────────────────────────────────
-  const message = await getMessageByMailgunId(mailgunMessageId).catch((err) => {
+  let message: Awaited<ReturnType<typeof getMessageByMailgunId>>;
+  try {
+    message = await getMessageByMailgunId(mailgunMessageId);
+  } catch (err) {
+    // Not acknowledged, so Mailgun sends the event again later.
     console.error("[mailgun-webhook] DB lookup failed", err);
-    return null;
-  });
+    return Response.json({ error: "Temporary failure" }, { status: 503 });
+  }
 
   if (!message) {
     // Not our message (test send, different app, duplicate webhook) — ack cleanly.
@@ -156,10 +160,9 @@ export async function POST(request: Request) {
   try {
     applied = await advanceMessageStatus(message.id, update.status, update.from, update.extra);
   } catch (err) {
-    // Still acknowledge — losing a status update is better than causing Mailgun
-    // to retry the webhook indefinitely (which could create duplicate events).
+    // Not acknowledged, so Mailgun sends the event again; applying one twice is harmless.
     console.error("[mailgun-webhook] Failed to update message status", err);
-    return Response.json({ ok: true });
+    return Response.json({ error: "Temporary failure" }, { status: 503 });
   }
 
   // ── Derive and sync campaign status ────────────────────────────────────────
