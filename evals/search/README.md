@@ -6,7 +6,7 @@ Does the app put the right suppliers first, and does its hand-weighted score bea
 
 ## Result
 
-Mean over 8 requests per half, 95% bootstrap interval over requests. Eight requests is few, so the intervals are wide. The change was chosen on `dev`; `test` was run once.
+Mean over 8 requests per half, 95% bootstrap interval over requests. Eight requests is few, so the intervals are wide. The change was chosen on `dev`; `test` was run once. These numbers were measured with the old wording of query 3; see "Query 3" below.
 
 | NDCG@8 | dev | test |
 |---|---|---|
@@ -42,11 +42,41 @@ Fixed, with a test:
 - Names were searched inside other words: "16GB" counted as Great Britain, "usage" as USA, "state" as United States. Fixing it did not raise the dev score (0.705 with it, 0.711 without, on the old filter).
 - Scoring one search blocked the server for 7.7 s of CPU on one measured search. It now takes 0.2 s with the same results.
 
+- Query 3 asked for an "IT equipment reseller" for every kind of item. See "Query 3" below.
+
 Not fixed:
-- Query variant 3 always asks for an "IT equipment reseller", also for gloves or cleaning products. It has the lowest mean grade (1.75 and 1.78, against 2.41 to 2.66 for the others) and found all 11 useless pages. Changing it needs new searches and new grades.
 - Exa returned no relevance score for any page, so the 4% of the score meant for it is a constant.
 - Exa returns page links under `extras.links`; the app reads `links`, so contact, product and quote links are only guessed from the page address.
 - The database stores one supplier per domain, so two companies on linkedin.com, wlw.com or europages become one supplier. It also lists saved matches by score, not in the order of the search.
+
+## Query 3: "IT equipment reseller" became "reseller"
+
+The wording was fixed before any new search. Only query 3 was searched again, once per request. One search of the 16 (`hard-cryotanks-is`, test) was cut off by a time limit and not repeated, so test has 7 requests here.
+
+| App order, 95% interval | dev, 8 requests | test, 7 requests |
+|---|---|---|
+| NDCG@8, old wording | 0.788 [0.68, 0.88] | 0.825 [0.76, 0.89] |
+| NDCG@8, new wording | 0.804 [0.70, 0.89] | 0.880 [0.84, 0.92] |
+| *NDCG@8 difference* | +0.015 [-0.02, 0.06] | +0.055 [-0.02, 0.14] |
+| *NDCG@3 difference* | +0.000 [0.00, 0.00] | +0.053 [-0.09, 0.21] |
+| *P@3 difference* | +0.000 [0.00, 0.00] | +0.048 [0.00, 0.14] |
+
+| Pages found by query 3, old to new | dev | test |
+|---|---|---|
+| Mean grade | 1.75 to 2.22 | 1.96 to 2.50 |
+| *Difference per request, 95% interval* | +0.47 [0.19, 0.75] | +0.54 [0.04, 1.04] |
+| Useless pages | 3 to 0 of 32 | 6 to 0 of 28 |
+| Mean grade, IT request (one per half) | 1.50 to 1.50 | 2.25 to 2.25 |
+| Mean grade, other requests | 1.79 to 2.32 | 1.92 to 2.54 |
+| Good companies no other query finds | 15 to 18 | 13 to 18 |
+
+- **Query 3 finds better pages for items that are not IT, and no worse ones for IT.** With one IT request per half, the second part is weak evidence.
+- **The list the user sees is not shown to be better.** The difference is positive in both halves, but every NDCG interval includes zero. The app already put most of the useless pages last.
+- These numbers cannot be compared with the table at the top. Both versions are measured against the best order of everything either of them found, and that pool is larger, so the old version scores lower on dev than before (0.788 against 0.804).
+- The test half had already been used once, for the ranking change. It is no longer untouched.
+- The 33 new pages were graded by a fresh session of the same AI model, mixed with 20 already graded pages and without any sign of which was which. On those 20: 15 identical, all within one step, weighted kappa 0.64, no lean up or down (+0.05). None of the 20 had grade 0, so they do not show whether this grader gives a zero as readily as the first one did. The old grades were kept.
+
+Query 4 always says "enterprise hardware supplier" and does **not** show the same problem: on requests that are not IT its mean grade is 2.46 (dev) and 2.57 (test), level with queries 1 and 2 (2.32 to 2.64), with no useless page in 56. It was left alone.
 
 ## Method
 
@@ -64,16 +94,18 @@ Not fixed:
 | `requests.json`, `GRADING.md`, `grades.csv` | Requests, guide, AI grades |
 | `candidates.json` | Per page: domain, hashes, query and rank, signals, score, and score and filter before this work |
 | `second-grades-ai.csv` | The second AI grades |
+| `candidates-variant-3.json`, `results-variant-3-*.json`, `second-grades-variant-3.csv` | The same for the new wording of query 3, and the grades of the 20 check pages |
 | `results-dev.json`, `results-test.json` | All numbers. `results-dev-before.json` is the first run, with ablations of the old version |
 | `private/` | Not in git: captured pages, grading sheets, list of searches |
 
 ```
 bun run scripts/score-search.mjs                  # dev, free, a few seconds
 bun run scripts/score-search.mjs --split test     # once per finished version
+bun run scripts/score-search.mjs --variant 3      # query 3, old wording against new; add --split test
 bun run evals/search/prepare.mjs                  # after changing the signals; needs private/
 ```
 
-`evals/search/capture.mjs` is the only paid step. It skips requests already captured and stops at 80 searches.
+`evals/search/capture.mjs` is the only paid step. It skips requests already captured and stops at 80 searches, all of which are used.
 
 ## Grade a sample by hand
 

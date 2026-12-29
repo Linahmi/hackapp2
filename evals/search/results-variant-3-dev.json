@@ -1,0 +1,373 @@
+{
+ "split": "dev",
+ "variant": 3,
+ "requests": [
+  "it-laptops-de",
+  "furniture-chairs-fr",
+  "safety-gloves-us",
+  "packaging-boxes-es",
+  "industrial-pipes-it",
+  "medical-wheelchairs-ch",
+  "supplies-coffee-be",
+  "vague-equipment-ch"
+ ],
+ "grades": "AI-graded",
+ "results": {
+  "before": {
+   "NDCG@8": {
+    "mean": 0.7882141457429316,
+    "interval": [
+     0.6818870908360879,
+     0.881647327682517
+    ]
+   },
+   "NDCG@3": {
+    "mean": 0.7686305973493012,
+    "interval": [
+     0.6132323641040175,
+     0.9033465521638852
+    ]
+   },
+   "P@3": {
+    "mean": 0.9583333333333334,
+    "interval": [
+     0.875,
+     1
+    ]
+   },
+   "MRR": {
+    "mean": 1,
+    "interval": [
+     1,
+     1
+    ]
+   }
+  },
+  "after": {
+   "NDCG@8": {
+    "mean": 0.8035946642763544,
+    "interval": [
+     0.7048436715654719,
+     0.8863918765238026
+    ]
+   },
+   "NDCG@3": {
+    "mean": 0.7686305973493012,
+    "interval": [
+     0.6132323641040175,
+     0.9033465521638852
+    ]
+   },
+   "P@3": {
+    "mean": 0.9583333333333334,
+    "interval": [
+     0.875,
+     1
+    ]
+   },
+   "MRR": {
+    "mean": 1,
+    "interval": [
+     1,
+     1
+    ]
+   }
+  },
+  "difference": {
+   "NDCG@8": {
+    "mean": 0.015380518533422774,
+    "interval": [
+     -0.023921635988162646,
+     0.058538200479631444
+    ]
+   },
+   "NDCG@3": {
+    "mean": 0,
+    "interval": [
+     0,
+     0
+    ]
+   },
+   "P@3": {
+    "mean": 0,
+    "interval": [
+     0,
+     0
+    ]
+   },
+   "MRR": {
+    "mean": 0,
+    "interval": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "queries": {
+  "before": {
+   "byVariant": [
+    {
+     "variant": 1,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.46875,
+      "useless": 0,
+      "good": 29
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 3,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.392857142857143,
+      "useless": 0,
+      "good": 25
+     }
+    },
+    {
+     "variant": 2,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.40625,
+      "useless": 0,
+      "good": 26
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 3,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.3214285714285716,
+      "useless": 0,
+      "good": 22
+     }
+    },
+    {
+     "variant": 3,
+     "all": {
+      "pages": 32,
+      "meanGrade": 1.75,
+      "useless": 3,
+      "good": 20
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 1.5,
+      "useless": 0,
+      "good": 2
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 1.7857142857142858,
+      "useless": 3,
+      "good": 18
+     }
+    },
+    {
+     "variant": 4,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.5,
+      "useless": 0,
+      "good": 30
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 2.75,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.4642857142857144,
+      "useless": 0,
+      "good": 26
+     }
+    }
+   ],
+   "goodCompaniesOnlyHere": 15
+  },
+  "after": {
+   "byVariant": [
+    {
+     "variant": 1,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.46875,
+      "useless": 0,
+      "good": 29
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 3,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.392857142857143,
+      "useless": 0,
+      "good": 25
+     }
+    },
+    {
+     "variant": 2,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.40625,
+      "useless": 0,
+      "good": 26
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 3,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.3214285714285716,
+      "useless": 0,
+      "good": 22
+     }
+    },
+    {
+     "variant": 3,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.21875,
+      "useless": 0,
+      "good": 27
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 1.5,
+      "useless": 0,
+      "good": 2
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.3214285714285716,
+      "useless": 0,
+      "good": 25
+     }
+    },
+    {
+     "variant": 4,
+     "all": {
+      "pages": 32,
+      "meanGrade": 2.5,
+      "useless": 0,
+      "good": 30
+     },
+     "it": {
+      "pages": 4,
+      "meanGrade": 2.75,
+      "useless": 0,
+      "good": 4
+     },
+     "other": {
+      "pages": 28,
+      "meanGrade": 2.4642857142857144,
+      "useless": 0,
+      "good": 26
+     }
+    }
+   ],
+   "goodCompaniesOnlyHere": 18
+  }
+ },
+ "perRequest": {
+  "before": {
+   "NDCG@8": [
+    0.9544031208214582,
+    0.7620871761746908,
+    0.9062235583895235,
+    0.8577121653071224,
+    0.9522209331015632,
+    0.6442981664347037,
+    0.7056531167804174,
+    0.5231149289339739
+   ],
+   "NDCG@3": [
+    1,
+    0.7318407279869963,
+    1,
+    1,
+    0.8308103365909342,
+    0.49493168932408493,
+    0.5977610919804944,
+    0.49370093291189965
+   ],
+   "P@3": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.6666666666666666
+   ],
+   "MRR": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "NDCG@8": [
+    0.9227714211551135,
+    0.7061719792403135,
+    0.9062235583895235,
+    0.9414134387089483,
+    0.9043099387313613,
+    0.7491999487340765,
+    0.7755521003175248,
+    0.5231149289339739
+   ],
+   "NDCG@3": [
+    1,
+    0.7318407279869963,
+    1,
+    1,
+    0.8308103365909342,
+    0.49493168932408493,
+    0.5977610919804944,
+    0.49370093291189965
+   ],
+   "P@3": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.6666666666666666
+   ],
+   "MRR": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}
