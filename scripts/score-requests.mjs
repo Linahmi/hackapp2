@@ -4,8 +4,7 @@
 //   bun run scripts/score-requests.mjs <set.json> --predictions <file>       score an earlier run again, offline
 //   bun run scripts/score-requests.mjs <set.json> --replay <file> --out <folder>   run today's code on the recorded model answers, offline
 //   bun run scripts/score-requests.mjs <set.json> --repeat <file>            read 15 requests of that run two more times
-// Options: --mode verify|fallback (default verify), --first <file> to require the read while typing too,
-//          --compare <file>, --max-calls <n> (default 100, retries included).
+// Options: --mode verify|fallback (default verify), --compare <file>, --max-calls <n> (default 100, retries included).
 import { AsyncLocalStorage } from "node:async_hooks"
 import { createHash } from "node:crypto"
 import { dirname, join } from "node:path"
@@ -19,7 +18,7 @@ const TODAY = "2027-01-11"
 const text = { type: "string" }
 const { values: options, positionals } = parseArgs({
   allowPositionals: true,
-  options: { check: { type: "boolean" }, out: text, predictions: text, replay: text, repeat: text, compare: text, first: text, mode: text, "max-calls": text },
+  options: { check: { type: "boolean" }, out: text, predictions: text, replay: text, repeat: text, compare: text, mode: text, "max-calls": text },
 })
 const stop = (message) => {
   console.error(message)
@@ -160,9 +159,8 @@ const report = buildReport({
   cases, hashes, run,
   rules: cases.map((c) => ({ case: c, reading: rulesReading(c.text, run.today) })),
   previous: options.compare && (await readRun(options.compare)),
-  first: options.first && (await readRun(options.first)),
 })
-await Bun.write(join(out, "report.json"), JSON.stringify(report, null, 1))
+await Bun.write(join(out, "results.json"), JSON.stringify(report, null, 1))
 await Bun.write(join(out, "report.md"), reportMarkdown(report))
 console.log(reportMarkdown(report))
 console.log(`Saved in ${out}`)

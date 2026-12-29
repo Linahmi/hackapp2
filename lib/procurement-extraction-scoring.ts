@@ -182,7 +182,8 @@ function sameValue(field: SingleField, { label }: Case, got: Reading, today: str
       })
     }
     case "location": {
-      const place = got.location!.split(",").filter((p) => squash(p) !== squash(label.country ?? "")).join(",")
+      // "Geneva, Switzerland" is Geneva, but Singapore stays Singapore.
+      const place = got.location!.split(",").filter((p, i) => i === 0 || squash(p) !== squash(label.country ?? "")).join(",")
       const countryFits = !got.country || !label.country || squash(got.country) === squash(label.country)
       return countryFits && label.location!.split("|").some((name) => squash(name) === squash(place))
     }
@@ -285,22 +286,23 @@ export function breakdown(rows: Row[], today: string) {
 }
 
 /** What happens when the buyer presses submit, with `threshold` as the lowest accepted confidence. */
-export function gateOf(row: Row, today: string, threshold: number, first?: Reading | null) {
-  const passes = (r: Reading | null | undefined) =>
-    Boolean(r) && requiredProcurementFieldKeys.every((f) => r!.filled.includes(f) && r!.confidence[f] >= threshold)
+export function gateOf(row: Row, today: string, threshold: number) {
   const { reading, case: item } = row
   const { label } = item
   const outcomes = singleFields.map((f) => outcomeOf(f, item, reading, today))
   const right = outcomes.every((o) => o === "correct" || o === "absent") && label.specifications.length > 0 === Boolean(reading?.specifications.length)
   const complete = singleFields.every((f) => label[f] !== null) && label.budget!.currency !== null && label.specifications.length > 0
-  const allowed = passes(reading) && (first === undefined || passes(first)) && Boolean(!reading!.budget || reading!.budget.currency)
+  const allowed =
+    reading !== null &&
+    requiredProcurementFieldKeys.every((f) => reading.filled.includes(f) && reading.confidence[f] >= threshold) &&
+    (reading.budget === null || reading.budget.currency !== null)
   // The form lets these through, then the search page answers with an error.
   const refused = allowed && (singleFields.some((f) => reading![f] === null) || !searchDate(reading!.deliveryDate!, today) || !reading!.specifications.length)
   return { allowed, refused, complete, right, harmful: allowed && !refused && !right }
 }
 
-export function gate(rows: Row[], today: string, threshold: number, first?: Record<string, Reading | null>) {
-  const all = rows.map((r) => ({ id: r.case.id, ...gateOf(r, today, threshold, first?.[r.case.id]) }))
+export function gate(rows: Row[], today: string, threshold: number) {
+  const all = rows.map((r) => ({ id: r.case.id, ...gateOf(r, today, threshold) }))
   const ids = (list: typeof all) => list.map((g) => g.id)
   const allowed = all.filter((g) => g.allowed)
   const harmful = all.filter((g) => g.harmful)
@@ -384,6 +386,7 @@ const emptyReading: Reading = {
 export const PRICES: Record<string, { input: number; output: number }> = {
   "gemini-3.1-flash-lite": { input: 0.25, output: 1.5 },
   "gemini-2.5-flash-lite": { input: 0.1, output: 0.4 },
+  "gemini-3.5-flash-lite": { input: 0.3, output: 2.5 },
 }
 
 function usage(run: Run, ids: string[]) {
@@ -406,11 +409,10 @@ function usage(run: Run, ids: string[]) {
   }
 }
 
-export function buildReport(input: { cases: Case[]; hashes: Record<string, string>; run: Run; rules: Row[]; previous?: Run; first?: Run }) {
-  const { cases, hashes, run, rules, previous, first } = input
+export function buildReport(input: { cases: Case[]; hashes: Record<string, string>; run: Run; rules: Row[]; previous?: Run }) {
+  const { cases, hashes, run, rules, previous } = input
   const { today } = run
   const rows = matchRun(cases, hashes, run)
-  const firstReadings = first && Object.fromEntries(matchRun(cases, hashes, first).map((r) => [r.case.id, r.reading]))
   return {
     promptVersion: run.promptVersion,
     mode: run.mode,
@@ -419,9 +421,8 @@ export function buildReport(input: { cases: Case[]; hashes: Record<string, strin
     score: scoreRows(rows, today),
     baselines: { rules: scoreRows(rules, today), empty: scoreRows(cases.map((c) => ({ case: c, reading: emptyReading })), today) },
     breakdown: breakdown(rows, today),
-    gateWithFirstRead: Boolean(first),
-    gate: gate(rows, today, 0.55, firstReadings),
-    sweep: EDGES.map((t) => gate(rows, today, t, firstReadings)),
+    gate: gate(rows, today, 0.55),
+    sweep: EDGES.map((t) => gate(rows, today, t)),
     reliability: reliability(rows, today),
     usage: usage(run, cases.map((c) => c.id)),
     comparison: previous ? { promptVersion: previous.promptVersion, ...compareRuns(rows, matchRun(cases, hashes, previous), today) } : null,
@@ -465,7 +466,7 @@ export function reportMarkdown(r: ReturnType<typeof buildReport>) {
     "",
     "## Submit gate",
     "",
-    r.gateWithFirstRead ? "Both reads must pass, as in the app: the one while typing and the one on submit." : "Only the read on submit. In the app the read while typing must pass too.",
+    "This is the read on submit. In the app an earlier read of the same text, while typing, must pass too.",
     "",
     `- Harmful pass (could submit, and a required value is wrong or invented): ${cell(r.gate.harmful)}; of those who could submit: ${cell(r.gate.harmfulOfAllowed)}. ${r.gate.harmfulIds.join(", ")}`,
     `- Complete requests that were blocked: ${cell(r.gate.blockedComplete)}. ${r.gate.blockedIds.join(", ")}`,
@@ -491,7 +492,7 @@ export function reportMarkdown(r: ReturnType<typeof buildReport>) {
     "",
     ...score.errors.map((e) => `- ${e.id} ${e.field}: ${e.outcome}, expected ${JSON.stringify(e.want)}, got ${JSON.stringify(e.got)}`),
     ...(r.comparison
-      ? ["", `## Compared with ${r.comparison.promptVersion}`, "", `All single-value fields right: ${r.comparison.before} before, ${r.comparison.after} now (sign test p = ${r.comparison.p.toFixed(3)}).`, "", `- Fixed: ${r.comparison.fixed.join(", ") || "none"}`, `- Broken: ${r.comparison.broken.join(", ") || "none"}`]
+      ? ["", `## Compared with ${r.comparison.promptVersion}`, "", `All single-value fields right: ${r.comparison.before} before, ${r.comparison.after} now (sign test p ${r.comparison.p < 0.001 ? "< 0.001" : `= ${r.comparison.p.toFixed(3)}`}).`, "", `- Fixed: ${r.comparison.fixed.join(", ") || "none"}`, `- Broken: ${r.comparison.broken.join(", ") || "none"}`]
       : []),
     "",
   ].join("\n")
