@@ -831,6 +831,10 @@ export const AUDIT_EVENT_TYPES = {
   // Feedback on the ranked action list. metadata: { key, kind, position, score, userId }
   ACTION_ACCEPTED: "action_accepted",
   ACTION_DISMISSED: "action_dismissed",
+  // What the list showed, so that later analysis can correct for position. metadata: { userId, rankerVersion, shown: [{ key, kind, position, score }] }
+  ACTIONS_SHOWN: "actions_shown",
+  // metadata: { quotationId, model, promptVersion, conflicts }
+  QUOTATION_DOCUMENT_READ: "quotation_document_read",
   RESPONSE_LINK_EXTENDED: "supplier_response_link_extended",
 } as const;
 
