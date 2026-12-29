@@ -6,6 +6,7 @@ const values = {
 }
 let user: string | null = "owner"
 let stored: Record<string, unknown> | undefined
+let selected = false
 let file: object = { ok: true, data: new Uint8Array([1]), mediaType: "application/pdf" }
 const extract = mock(async () => ({ values, evidence: {}, model: "m" }))
 const audit = mock<(event: { metadata: { corrections: object[] } }) => Promise<void>>(async () => {})
@@ -22,9 +23,10 @@ mock.module("@/db/queries", () => ({
     totalPrice: "10.00", unitPrice: "10.00", supplier: { name: "A" },
     campaign: { request: { id: "r", userId: "owner", structuredData: null } },
   }),
+  isQuotationSelected: async () => selected,
   isApproverForRequest: async (userId: string) => userId === "approver",
   logAuditEvent: audit,
-  reviewDocumentExtraction: async (_: string, reviewed: object) => stored && (stored = { ...stored, reviewed, reviewedAt: new Date() }),
+  reviewDocumentExtraction: async (_: string, reviewed: object) => !selected && stored && (stored = { ...stored, reviewed, reviewedAt: new Date() }),
 }))
 const { POST, PUT } = await import("./route")
 
@@ -36,6 +38,7 @@ const call = (handler: typeof POST, body?: unknown, quotationId = id) =>
 beforeEach(() => {
   user = "owner"
   stored = undefined
+  selected = false
   file = { ok: true, data: new Uint8Array([1]), mediaType: "application/pdf" }
   extract.mockClear()
   audit.mockClear()
@@ -81,4 +84,23 @@ test("confirming validates the values, keeps the original and records the correc
   expect(saved).toMatchObject({ checks: [], values: { totalPrice: 10 } })
   expect(stored).toMatchObject({ extracted: { totalPrice: 100 } })
   expect(audit.mock.calls[0][0].metadata.corrections).toEqual([{ field: "totalPrice", extracted: 100, corrected: 10 }])
+})
+
+test("a selected quotation's document values can be read but no longer changed", async () => {
+  await call(POST)
+  selected = true
+  const res = await call(PUT, { ...values, totalPrice: 10 })
+  expect(res.status).toBe(409)
+  expect((await res.json()).error).toContain("already selected")
+  expect(stored).toMatchObject({ reviewed: null })
+  expect(audit).not.toHaveBeenCalled()
+  expect(await (await call(POST)).json()).toMatchObject({ canReview: false, values })
+})
+
+test("a selection made while the document is being read locks it", async () => {
+  extract.mockImplementationOnce(async () => {
+    selected = true
+    return { values, evidence: {}, model: "m" }
+  })
+  expect(await (await call(POST)).json()).toMatchObject({ canReview: false })
 })

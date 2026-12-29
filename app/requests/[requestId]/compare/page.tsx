@@ -204,18 +204,16 @@ export default function ComparePage() {
   const [error, setError] = useState<string | null>(null)
 
   const [sortBy, setSortBy] = useState<"totalPrice" | "leadTimeDays" | "submittedAt">("totalPrice")
-  const [modalQuotation, setModalQuotation] = useState<Quotation | null>(null)
+  const [modalQuotationId, setModalQuotationId] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const [qRes, sRes] = await Promise.all([
-        fetch(`/api/procurement/requests/${requestId}/quotations`),
-        fetch(`/api/procurement/requests/${requestId}/selection`),
-      ])
+  // Keeps the cards on screen, so a document check stays open while its policy result refreshes.
+  const load = useCallback(() =>
+    Promise.all([
+      fetch(`/api/procurement/requests/${requestId}/quotations`),
+      fetch(`/api/procurement/requests/${requestId}/selection`),
+    ]).then(async ([qRes, sRes]) => {
       if (!qRes.ok) throw new Error("Failed to load quotations")
       const qData = (await qRes.json()) as { canSelect: boolean; quotations: Quotation[]; request?: RequestInfo }
       setQuotations(qData.quotations ?? [])
@@ -225,14 +223,14 @@ export default function ComparePage() {
         const sData = (await sRes.json()) as { selection: Selection }
         setSelection(sData.selection)
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load data")
-    } finally {
-      setLoading(false)
-    }
-  }, [requestId])
+      setError(null)
+    })
+      .catch((e) => setError(e instanceof Error ? e.message : "Failed to load data"))
+      .finally(() => setLoading(false)), [requestId])
 
   useEffect(() => { load() }, [load])
+
+  const modalQuotation = quotations.find((q) => q.id === modalQuotationId)
 
   async function handleConfirmSelection(justification: string, force: boolean) {
     if (!modalQuotation) return
@@ -248,7 +246,8 @@ export default function ComparePage() {
         const data = (await res.json()) as { error?: string }
         throw new Error(data.error ?? "Selection failed")
       }
-      setModalQuotation(null)
+      setModalQuotationId(null)
+      setLoading(true)
       await load()
     } catch (e) {
       setSubmitError(e instanceof Error ? e.message : "Selection failed")
@@ -368,7 +367,7 @@ export default function ComparePage() {
           >
             <CurrencyDollar size={15} style={{ color: "#92400e", flexShrink: 0 }} />
             <p className="text-[12px]" style={{ color: "#92400e" }}>
-              Quotations use multiple currencies ({currencies.join(", ")}) — "Best price" badge disabled. Compare manually.
+              Quotations use multiple currencies ({currencies.join(", ")}) — &quot;Best price&quot; badge disabled. Compare manually.
             </p>
           </div>
         )}
@@ -478,7 +477,7 @@ export default function ComparePage() {
                     {q.attachmentUrl && (
                       <>
                         <AttachmentLink url={q.attachmentUrl} />
-                        <DocumentCheck quotationId={q.id} />
+                        <DocumentCheck quotationId={q.id} onChange={load} />
                       </>
                     )}
 
@@ -494,7 +493,7 @@ export default function ComparePage() {
                       </div>
                     ) : canSelect && (
                       <button
-                        onClick={() => { setSubmitError(null); setModalQuotation(q) }}
+                        onClick={() => { setSubmitError(null); setModalQuotationId(q.id) }}
                         className="mt-auto w-full rounded-xl py-2.5 text-[12px] font-semibold transition-opacity hover:opacity-80"
                         style={{ background: "var(--p-ink)", color: "white" }}
                       >
@@ -515,7 +514,7 @@ export default function ComparePage() {
           error={submitError}
           quotation={modalQuotation}
           existingSupplierName={selection ? selectedSupplierName : null}
-          onClose={() => setModalQuotation(null)}
+          onClose={() => setModalQuotationId(null)}
           onConfirm={handleConfirmSelection}
           submitting={submitting}
         />

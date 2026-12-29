@@ -21,7 +21,7 @@ type Result = {
 const inputTypes: Partial<Record<DocumentField, string>> = { currency: "text", paymentTerms: "text", validUntil: "date" }
 
 /** Reads a quotation's attached document and lets the buyer correct and confirm the values. */
-export function DocumentCheck({ quotationId }: { quotationId: string }) {
+export function DocumentCheck({ onChange, quotationId }: { onChange: () => void; quotationId: string }) {
   const [result, setResult] = useState<Result | null>(null)
   const [edited, setEdited] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -40,6 +40,7 @@ export function DocumentCheck({ quotationId }: { quotationId: string }) {
       if (!res.ok || !data) throw new Error(data?.error ?? "The document could not be checked.")
       setResult(data as Result)
       setEdited(false)
+      onChange()
     } catch (err) {
       setError(err instanceof Error ? err.message : "The document could not be checked.")
     } finally {

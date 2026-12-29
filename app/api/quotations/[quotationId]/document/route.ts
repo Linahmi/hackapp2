@@ -8,6 +8,7 @@ import {
   getDocumentExtraction,
   getQuotationWithRequest,
   isApproverForRequest,
+  isQuotationSelected,
   logAuditEvent,
   reviewDocumentExtraction,
 } from "@/db/queries";
@@ -56,7 +57,7 @@ export async function POST(request: Request, context: Context) {
   const { isOwner, row } = access;
 
   const existing = await getDocumentExtraction(row.id);
-  if (existing) return respond(existing, row, isOwner);
+  if (existing) return respond(existing, row, isOwner && !(await isQuotationSelected(row.id)));
   if (!isOwner) return fail("The buyer has not checked this document yet.", 403);
   if (!row.attachmentUrl) return fail("This quotation has no document.", 404);
 
@@ -78,7 +79,8 @@ export async function POST(request: Request, context: Context) {
     promptVersion: QUOTATION_PROMPT_VERSION,
     quotationId: row.id,
   });
-  return respond(saved, row, true);
+  // The quotation may have been selected while the model was reading.
+  return respond(saved, row, !(await isQuotationSelected(row.id)));
 }
 
 /** Saves the values the buyer confirmed. The supplier's own quotation is never changed. */
@@ -92,7 +94,11 @@ export async function PUT(request: Request, context: Context) {
   if (!parsed.success) return fail(parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(", "), 400);
 
   const saved = await reviewDocumentExtraction(row.id, parsed.data, userId);
-  if (!saved) return fail("Read the document before confirming its values.", 409);
+  if (!saved) {
+    return (await isQuotationSelected(row.id))
+      ? fail("This quotation is already selected, so its document values can no longer be changed.", 409)
+      : fail("Read the document before confirming its values.", 409);
+  }
 
   await logAuditEvent({
     requestId: row.campaign.request.id,

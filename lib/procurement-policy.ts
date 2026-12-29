@@ -98,12 +98,13 @@ const COUNTRY_RULES: { rule: string; countries: string[]; text: string }[] = [
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+const cents = (amount: number) => Math.round(amount * 100)
+
 function money(amount: number, currency: string) {
   return `${currency} ${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
 }
 
 export function evaluateAwardPolicy({
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- contract only, implemented in fix/approval-document-totals
   document,
   quotation,
   quotesReceived,
@@ -130,7 +131,7 @@ export function evaluateAwardPolicy({
     quantity?: number
     resourceType?: string
   }
-  const total = Number(quotation.totalPrice)
+  const typedTotal = Number(quotation.totalPrice)
   const currency = quotation.currency.toUpperCase()
   const category = (data.resourceType ?? "").toLowerCase()
   const constraints = (data.constraints ?? []).join(" ").toLowerCase()
@@ -139,6 +140,38 @@ export function evaluateAwardPolicy({
   const escalations: PolicyEscalation[] = []
   const escalate = (rule: string, level: Level, reason: string, action: string) =>
     escalations.push({ rule, level, escalateTo: ROLES[level], reason, action })
+
+  // ── Attached document: a lower typed total must not lower the approval level ──
+  const { extracted, reviewed } = document.attached ? document : { extracted: null, reviewed: null }
+  const stated = [extracted, reviewed].filter((values) => values !== null)
+  const otherCurrency = stated.find((values) => values.currency && values.currency !== currency)?.currency
+  const documentTotals = stated
+    .filter((values) => !values.currency || values.currency === currency)
+    .flatMap((values) => (values.totalPrice === null ? [] : [cents(values.totalPrice) / 100]))
+  const total = Math.max(typedTotal, ...documentTotals)
+
+  if (document.attached && !(extracted && reviewed)) {
+    escalate("DOC-001", 3, `The attached document has not been ${extracted ? "confirmed" : "read"} yet. Open "Check document" and confirm its values.`, "Confirm the document values")
+  }
+  if (extracted && extracted.totalPrice === null) {
+    escalate("DOC-002", 3, "No total could be read in the attached document, so the supplier's total cannot be verified automatically.", "Compare the total with the document")
+  }
+  if (otherCurrency) {
+    escalate("DOC-003", 3, `The document is in ${otherCurrency}, but the supplier typed ${currency}, so the amounts cannot be compared.`, "Ask the supplier which currency applies")
+  }
+  // Removing the total the model read counts as lowering it.
+  if (extracted?.totalPrice && reviewed && cents(extracted.totalPrice) - cents(reviewed.totalPrice ?? 0) > 1) {
+    const read = money(extracted.totalPrice, extracted.currency ?? currency)
+    escalate(
+      "DOC-004",
+      3,
+      reviewed.totalPrice === null
+        ? `The document was read as ${read}, but the buyer removed that total.`
+        : `The document was read as ${read}, but the buyer confirmed ${money(reviewed.totalPrice, reviewed.currency ?? currency)}.`,
+      "Compare the total with the document",
+    )
+  }
+  const documentTotal = documentTotals.length > 0 ? Math.max(...documentTotals) : typedTotal
 
   // ── Value: who signs, and how many quotations are needed ──
   const tier = APPROVAL_TIERS[currency]?.find((t) => total <= t.max) ?? null
@@ -199,7 +232,7 @@ export function evaluateAwardPolicy({
   const quantity = data.quantity ?? 0
   const expected = Number(quotation.unitPrice) * quantity
   // Unit prices are rounded to cents, so allow half a cent per unit.
-  const totalMismatch = quantity > 0 && Math.abs(total - expected) > quantity * 0.005 + 0.01
+  const totalMismatch = quantity > 0 && Math.abs(typedTotal - expected) > quantity * 0.005 + 0.01
 
   escalations.sort((a, b) => b.level - a.level)
 
@@ -209,11 +242,14 @@ export function evaluateAwardPolicy({
     quotesReceived,
     escalations,
     notes: [
+      ...(Math.abs(cents(documentTotal) - cents(typedTotal)) > 1
+        ? [{ rule: "DOC-005", text: `The document states ${money(documentTotal, currency)}, but the supplier typed ${money(typedTotal, currency)}. Limits use the higher amount.` }]
+        : []),
       ...CATEGORY_RULES.filter((r) => r.match.test(category) && (r.applies?.(data.quantity, total) ?? true)),
       ...COUNTRY_RULES.filter((r) => r.countries.includes(country)),
     ]
       .map(({ rule, text }) => ({ rule, text }))
-      .concat(totalMismatch ? [{ rule: "TOTAL", text: `The total is ${money(total, currency)}, but ${quantity} units at ${money(Number(quotation.unitPrice), currency)} come to ${money(expected, currency)}. Ask the supplier what the difference covers.` }] : []),
+      .concat(totalMismatch ? [{ rule: "TOTAL", text: `The typed total is ${money(typedTotal, currency)}, but ${quantity} units at ${money(Number(quotation.unitPrice), currency)} come to ${money(expected, currency)}. Ask the supplier what the difference covers.` }] : []),
     requiresApproval: escalations.some((e) => e.level >= 3),
     blockedReason,
   }
