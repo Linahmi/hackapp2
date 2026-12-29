@@ -1,7 +1,7 @@
 import { google } from "@ai-sdk/google"
 import { generateText, Output } from "ai"
 import { z } from "zod"
-import { validateLocationCandidate } from "@/lib/procurement-location-validation"
+import { countryFromCode, validateLocationCandidate } from "@/lib/procurement-location-validation"
 
 export const procurementFieldKeys = [
   "resourceType",
@@ -94,7 +94,7 @@ const sourceSpanSchema = z
     confidence: confidenceSchema,
     country: z.string().optional(),
     region: z.string().optional(),
-    validatedBy: z.literal("gazetteer").optional(),
+    validatedBy: z.enum(["gazetteer", "country_code"]).optional(),
   })
   .strict()
 
@@ -119,13 +119,39 @@ export const procurementRequirementExtractionSchema = z
   })
   .strict()
 
+/**
+ * What the model is asked for. The rest of the extraction is computed from it: asking the model for
+ * that too doubled the answer, and answers for longer requests were cut off at the token limit.
+ */
+const modelAnswerSchema = z
+  .object({
+    resourceType: z.string().nullable(),
+    quantity: z.number().int().positive().nullable(),
+    budget: budgetSchema.omit({ displayValue: true }).nullable(),
+    deliveryDate: deliveryDateSchema.nullable(),
+    specifications: z.array(z.string()),
+    location: z
+      .object({
+        name: z.string().describe("Usual English name of the place, such as Geneva for Genève."),
+        countryCode: z.string().nullable().describe("ISO 3166 two-letter code of its country."),
+      })
+      .strict()
+      .nullable(),
+    // The supplier search only understands these three.
+    priority: z.enum(["high", "medium", "low"]).nullable(),
+    constraints: z.array(z.string()),
+    confidence: confidenceMapSchema,
+    sourceSpans: z.array(z.object({ field: procurementFieldSchema, text: z.string() }).strict()),
+  })
+  .strict()
+
 export type ProcurementFieldKey = (typeof procurementFieldKeys)[number]
 export type ProcurementRequirementExtraction = z.infer<
   typeof procurementRequirementExtractionSchema
 >
 
 /** Raise this with every prompt change, so results can be traced to a prompt. */
-export const PROCUREMENT_EXTRACTION_PROMPT_VERSION = "request-v1"
+export const PROCUREMENT_EXTRACTION_PROMPT_VERSION = "request-v2"
 
 const MIN_READY_CONFIDENCE = 0.55
 export type ProcurementExtractionMode = "fast" | "fallback" | "verify"
@@ -181,7 +207,7 @@ function formatBudget(budget: ProcurementRequirementExtraction["budget"]) {
   if (budget.amount === null) return null
 
   const formattedAmount = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(budget.amount)
   const amount = budget.currency ? `${budget.currency} ${formattedAmount}` : formattedAmount
 
@@ -296,7 +322,16 @@ function validateLocation(
   const locationSpan = extraction.sourceSpans
     .filter((span) => span.field === "location")
     .sort((a, b) => b.confidence - a.confidence || b.text.length - a.text.length)[0]
-  const validation = validateLocationCandidate(locationSpan?.text ?? location)
+  const modelCountry = locationSpan?.country
+  const known = validateLocationCandidate(location) ?? validateLocationCandidate(locationSpan?.text)
+  // The list holds few places, one per name. It must not turn London, Ontario into London, England,
+  // nor refuse a town it does not know when the buyer wrote it and its country is certain.
+  const validation =
+    known && (!modelCountry || !known.country || known.country === modelCountry)
+      ? known
+      : modelCountry
+        ? { confidence: 1, country: modelCountry, name: location, region: undefined, validatedBy: "country_code" as const }
+        : null
 
   if (!validation) {
     return {
@@ -417,6 +452,39 @@ async function extractWithFastSlmEndpoint(
   }
 }
 
+const CURRENCY_WORDS =
+  /\p{Sc}|(?<!\p{L})(s?fr|kr|zł)(?!\p{L})|franc|franken|franch|euro|dollar|dólar|pound|pfund|sterl|livre|yen|yuan|kron|zloty|rupee|peso/iu
+
+/** A currency the buyer did not write is a guess, and the app must ask instead. */
+function currencyInText(currency: string | null, text: string) {
+  if (!currency) return null
+  return CURRENCY_WORDS.test(text) || new RegExp(`(?<!\\p{L})${currency.replace(/\W/g, "")}(?!\\p{L})`, "iu").test(text) ? currency : null
+}
+
+export function extractionFromAnswer(
+  answer: z.infer<typeof modelAnswerSchema>,
+  sourceText: string
+): ProcurementRequirementExtraction {
+  const { budget, confidence, deliveryDate, location, sourceSpans, ...rest } = answer
+  // The search takes one day; for a period that is the last one.
+  const day = deliveryDate?.normalized?.match(/\d{4}-\d\d-\d\d/g)?.at(-1)
+
+  return {
+    ...createEmptyProcurementExtraction(),
+    ...rest,
+    confidence,
+    location: location?.name ?? null,
+    budget: budget && { ...budget, currency: currencyInText(budget.currency, sourceText), displayValue: null },
+    deliveryDate: deliveryDate && { ...deliveryDate, normalized: day ?? deliveryDate.normalized },
+    sourceSpans: sourceSpans.flatMap(({ field, text }) => {
+      const start = text ? sourceText.indexOf(text) : -1
+      if (start < 0) return []
+      const country = field === "location" ? countryFromCode(location?.countryCode) : undefined
+      return [{ field, text, value: text, start, end: start + text.length, confidence: confidence[field], country }]
+    }),
+  }
+}
+
 function modelIdsForMode(mode: ProcurementExtractionMode) {
   if (mode === "fast") return []
   return fallbackParserModelIds
@@ -436,6 +504,7 @@ async function extractWithHostedStructuredModel({
   const targetFieldInstruction = targetFields?.length
     ? `Prioritize these unresolved or uncertain fields, but still return any other clearly detected fields: ${targetFields.join(", ")}.`
     : "Extract every clearly detected procurement field."
+  const weekday = new Date(today).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })
   let lastError: unknown
 
   for (const modelId of modelIdsForMode(mode)) {
@@ -444,12 +513,12 @@ async function extractWithHostedStructuredModel({
         model: google(modelId),
         temperature: 0,
         maxRetries: 1,
-        maxOutputTokens: mode === "fast" ? 900 : 1400,
+        maxOutputTokens: 3000,
         output: Output.object({
-          schema: procurementRequirementExtractionSchema,
+          schema: modelAnswerSchema,
           name: "procurement_requirement_extraction",
           description:
-            "Reasoning-free structured procurement slot extraction with values, source spans, confidence, and readiness.",
+            "Reasoning-free structured procurement slot extraction with values, source spans and confidence.",
         }),
         system: `You are a procurement slot-filling parser. Return strict JSON only through the schema.
 
@@ -457,16 +526,19 @@ Use language understanding, not keyword matching. Interpret the user's procureme
 Use only the user's prompt. Do not fabricate missing information.
 Set absent fields to null or [] with confidence 0.
 Use confidence below ${MIN_READY_CONFIDENCE} when a field is ambiguous.
-Normalize clear relative dates against ${today}; "tomorrow" should become an ISO date.
-Budget examples: "40000$", "$40k", "3000 dollars" are budget, not quantity.
-Quantity examples: "3000 rtx2080 computers" means quantity 3000, specifications RTX 2080, resourceType computers.
+Two values that contradict each other: null, unless the buyer corrects one; then use the correction.
+Normalize clear relative dates against ${today}, a ${weekday}. deliveryDate.normalized is one ISO date: for a period such as a month, a calendar week or a range, its last day; for "as soon as possible", today.
+Budget examples: "40000$", "$40k", "3000 dollars" are budget, not quantity. For a range, use the highest amount.
+Set budget.currency only when the buyer wrote a currency word, code or symbol. Never infer it from the place or the language.
+Quantity examples: "3000 rtx2080 computers" means quantity 3000, specifications RTX 2080, resourceType computers. For a range, use the highest number.
+When the buyer wants several products, name all of them in resourceType. Give quantity only when each product has the same count, and then that count, never the sum; with different counts, quantity is null.
 Technical specifications include CPU, GPU, RAM, storage, screen size, OS, model numbers, warranty specs, networking, capacity, or similar product requirements.
-Priority/urgency includes language such as really fast, urgent, ASAP, critical, low priority, or normal priority.
-Location must be a real city, country, region, or explicit delivery destination. Do not classify arbitrary capitalized words, product names, artists, brands, or model names as locations. If unsure, omit location or use confidence below ${MIN_READY_CONFIDENCE}.
+Priority is high for urgent, ASAP, critical or high; medium for normal; low for low or no rush, in any language. Null when the buyer says nothing about urgency or importance.
+Location must be a real city, country, region, or explicit delivery destination. Do not classify arbitrary capitalized words, product names, artists, brands, or model names as locations. When several well-known places share the name and the text does not settle which one, location is null. If unsure, omit location or use confidence below ${MIN_READY_CONFIDENCE}.
 Constraints are optional and include brand preferences, warranty terms, supplier region, sustainability, refurbished/new, compliance, or sourcing constraints.
 Required fields for submission are resourceType, quantity, budget, deliveryDate, specifications, location, and priority. Constraints should be detected when present but are not required.
 ${targetFieldInstruction}
-Return sourceSpans for each detected field. Each source span must use exact text copied from the user prompt and start/end character offsets relative to the prompt string. start is inclusive and end is exclusive. If you cannot identify an exact source span, omit that span.
+Return sourceSpans for each detected field, with text copied exactly from the user prompt. If you cannot copy an exact span, omit it.
 Return no chain-of-thought, no explanations, and no fields outside the schema.`,
         prompt,
         providerOptions: {
@@ -476,7 +548,7 @@ Return no chain-of-thought, no explanations, and no fields outside the schema.`,
         },
       })
 
-      return procurementRequirementExtractionSchema.parse(output)
+      return extractionFromAnswer(output, prompt)
     } catch (error) {
       lastError = error
     }

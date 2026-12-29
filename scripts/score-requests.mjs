@@ -56,13 +56,13 @@ globalThis.fetch = async (url, init) => {
   const read = current.getStore()
   if (read.replay) return new Response(read.replay, { headers: { "Content-Type": "application/json" } })
   if (new URL(url).host !== "generativelanguage.googleapis.com") throw new Error(`Unexpected call to ${new URL(url).host}`)
-  for (let wait = 20_000; ; wait *= 2) {
+  for (let wait = 30_000; ; wait *= 2) {
     if (totalCalls >= maxCalls) throw new Error(`Stopped at ${maxCalls} calls`)
     totalCalls++
     console.log(`call ${totalCalls}: ${read.id}`)
     read.calls++
     const response = await network(url, init)
-    if ((response.status === 429 || response.status === 503) && wait < 60_000) {
+    if ((response.status === 429 || response.status === 503) && wait < 100_000) {
       console.log(`HTTP ${response.status}, waiting ${wait / 1000} s`)
       read.waited += wait
       await Bun.sleep(wait)
@@ -102,7 +102,7 @@ async function readAll(items, readMode, replay, save = () => {}) {
   process.env.GOOGLE_GENERATIVE_AI_API_KEY ??= "replay"
   const requests = {}
   const queue = [...items]
-  await Promise.all([1, 2, 3].map(async () => {
+  await Promise.all([1, 2].map(async () => {
     for (let item; (item = queue.shift()); ) {
       requests[item.id] = await readRequest(item, readMode, replay?.requests[item.id].raw)
       await save(requests)

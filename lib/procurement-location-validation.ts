@@ -218,3 +218,10 @@ export function validateLocationCandidate(candidate: string | null | undefined) 
 
   return null
 }
+
+const countryNames = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" })
+
+/** English name of a country from its ISO 3166 code, or undefined when there is no such country. */
+export function countryFromCode(code: string | null | undefined) {
+  return code && /^(?!zz)[a-z]{2}$/i.test(code) ? countryNames.of(code.toUpperCase()) : undefined
+}
