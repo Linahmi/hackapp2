@@ -1,0 +1,1941 @@
+{
+  "promptVersion": "quotation-v1",
+  "documents": {
+    "test-01-de.jpg": {
+      "sha256": "bc1883b6922a422adbdceb486a2590cb83a8bbb36f64bf3d12f3e377f0bca1c9",
+      "readAt": "2026-12-29T19:22:49.989Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 96030.46,
+        "quantity": null,
+        "leadTimeDays": 45,
+        "moq": 10,
+        "validUntil": "2027-04-09",
+        "paymentTerms": "Bei Verzug berechnen wir 5% Zins."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Summe Positionen: € 100.926,80",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Bruttosumme inkl. USt.: € 96.030,46",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: innerhalb von 45 Kalendertagen nach Auftragseingang.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 10.",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 9. April 2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Bei Verzug berechnen wir 5% Zins.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 342
+      },
+      "latencyMs": 3558
+    },
+    "test-02-fr.pdf": {
+      "sha256": "f771bb98a584357d281556c10bd8dd173673436261035edb26f3fe1b39000c89",
+      "readAt": "2026-12-29T19:22:57.971Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 35.7,
+        "totalPrice": 2142,
+        "quantity": 60,
+        "leadTimeDays": 60,
+        "moq": null,
+        "validUntil": "2027-04-25",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 35.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 35.70 l'unité",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre: CHF 2'142.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60 unités",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: 2 mois.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 25 avril 2027.",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 306
+      },
+      "latencyMs": 2007
+    },
+    "test-03-it.jpg": {
+      "sha256": "3818d725b463037b5a75c303e8cb731bd7bbd0a9e2bfafada29da2d789e01ac3",
+      "readAt": "2026-12-29T19:23:05.976Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 233657.27,
+        "quantity": null,
+        "leadTimeDays": 14,
+        "moq": 5,
+        "validUntil": "2027-04-06",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 185.74",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile: CHF 233'657.27",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 10 giorni lavorativi dall'ordine",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 6 aprile 2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 279
+      },
+      "latencyMs": 3522
+    },
+    "test-04-fr.pdf": {
+      "sha256": "d374cdd9b4add4a300bdc9e6715db48aea92cddfbbb37a8df9cf0b1b919ba4fe",
+      "readAt": "2026-12-29T19:23:13.968Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 8929.5,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant de l'offre Fr. 8'929.50",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 242
+      },
+      "latencyMs": 1609
+    },
+    "test-05-de.pdf": {
+      "sha256": "95d6cf52b673761c367cbb0fd51ffdea525e4c92c49f04628a1e367d060212ee",
+      "readAt": "2026-12-29T19:23:21.972Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 28.65,
+        "totalPrice": 544.35,
+        "quantity": 20,
+        "leadTimeDays": 21,
+        "moq": 5,
+        "validUntil": "2027-04-28",
+        "paymentTerms": "Vorauskasse"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "28,65 €",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Preis/Stk. 28,65 €",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme 544,35 €",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "Anzahl 20",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "LIEFERFRIST innerhalb von 21 Kalendertagen nach Auftragseingang",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PREISE GÜLTIG BIS 28. April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "ZAHLUNG Vorauskasse",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 382
+      },
+      "latencyMs": 1715
+    },
+    "test-06-de.pdf": {
+      "sha256": "bd87048b252125af10d28a9fb12fa2f289197391eef85c8583ea3dd7b880e504",
+      "readAt": "2026-12-29T19:23:29.985Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 12755.06,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": 5,
+        "validUntil": "2027-06-02",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Nettosumme € 12.755,06",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: ca. 8 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 2. Juni 2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 263
+      },
+      "latencyMs": 1992
+    },
+    "test-07-de.pdf": {
+      "sha256": "e602014e50654abe3442bb85156da719515fab0ff2e47ca89780c2d7425b99e4",
+      "readAt": "2026-12-29T19:23:37.961Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 8.55,
+        "totalPrice": 4104,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "14 Tage netto"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "EUR 4'104.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "ca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "ZAHLUNG\n14 Tage netto",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 319
+      },
+      "latencyMs": 1957
+    },
+    "test-08-it.pdf": {
+      "sha256": "08799fc106946b4a65dcb349f5451bd8b985f9360d6f721daf4375b630e8be66",
+      "readAt": "2026-12-29T19:23:45.974Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 57945.75,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 10,
+        "validUntil": "2027-03-09",
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 57'945.75",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile CHF 57'945.75",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: circa 3 settimane",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 9 marzo 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 307
+      },
+      "latencyMs": 2871
+    },
+    "test-09-it.pdf": {
+      "sha256": "1654e92f1aeb33b077212a21a2ebe6895a58a16e7eae4e49d7b582f8352a84a0",
+      "readAt": "2026-12-29T19:23:53.981Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 89695.9,
+        "quantity": null,
+        "leadTimeDays": 90,
+        "moq": null,
+        "validUntil": "2027-04-01",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "21,77 EUR",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Somma righe 89.695,90 EUR",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 01/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Pagamento: 45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 279
+      },
+      "latencyMs": 2386
+    },
+    "test-10-fr.jpg": {
+      "sha256": "395c8fb10a939c468b1bccb8a355494a5ddd92bc72a08608dd845a1828376209",
+      "readAt": "2026-12-29T19:24:01.967Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 210.99,
+        "totalPrice": 2785.07,
+        "quantity": 12,
+        "leadTimeDays": 45,
+        "moq": null,
+        "validUntil": "2027-05-15",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre CHF 2'785.07",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "12",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 15.05.2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1160,
+        "outputTokens": 309
+      },
+      "latencyMs": 2142
+    },
+    "test-11-fr.pdf": {
+      "sha256": "b65e3b183eaaf15b192edbb23311f8a6c20985dc1d25d3f64cff31848f2ac86a",
+      "readAt": "2026-12-29T19:24:09.983Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 16668.75,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-03-22",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant net hors taxe: Fr. 16'668.75",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Livraison: de 6 à 8 semaines après validation.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 22.03.2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: paiement d'avance.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 279
+      },
+      "latencyMs": 2050
+    },
+    "test-12-it.jpg": {
+      "sha256": "63d8f20c8d77bced7e765aaaf572c64f6bacec15d70f06d24f0ab9adcc9685f4",
+      "readAt": "2026-12-29T19:24:17.970Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 114.09,
+        "totalPrice": 8520.05,
+        "quantity": 75,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 114.09",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 114.09",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Importo dell'offerta CHF 8'520.05",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "75",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 239
+      },
+      "latencyMs": 1791
+    },
+    "test-13-it.pdf": {
+      "sha256": "eae8747ac64704897252f11f2a2605eaa3da13dccae61f8cbe4abb7c67494751",
+      "readAt": "2026-12-29T19:24:25.974Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 23.48,
+        "totalPrice": 11270.4,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€ 23,48",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "€ 11.270,40",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "circa 3 settimane",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "PAGAMENTO\npagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 276
+      },
+      "latencyMs": 1961
+    },
+    "test-14-fr.pdf": {
+      "sha256": "a88b1366b23478a9ec8c4295f938e583ed9215f6346a14bc7bbe0e3e57c7564a",
+      "readAt": "2026-12-29T19:24:34.023Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 288.61,
+        "totalPrice": 124729.52,
+        "quantity": 480,
+        "leadTimeDays": 45,
+        "moq": 5,
+        "validUntil": "2027-03-28",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 288.61",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "P.U. CHF 288.61",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe CHF 124'729.52",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "Qté 480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "LIVRAISON sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "quote": "COMMANDE MINIMUM 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU 28 mars 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 412
+      },
+      "latencyMs": 2286
+    },
+    "test-15-de.pdf": {
+      "sha256": "a70dfc57c50c8f4120a28038391d0fdad73c5e9e756e4a38e18238acc465bd16",
+      "readAt": "2026-12-29T19:24:42.024Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 54034.42,
+        "quantity": null,
+        "leadTimeDays": 42,
+        "moq": null,
+        "validUntil": "2027-05-01",
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Summe Positionen: CHF 60'038.25",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Nettosumme: CHF 54'034.42",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 4 bis 6 Wochen nach Freigabe.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Preise gültig bis: 1. Mai 2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Zahlung: 1/3 Anzahlung, Rest 30 Tage nach\nLieferung.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 313
+      },
+      "latencyMs": 3113
+    },
+    "test-16-it.pdf": {
+      "sha256": "e64908d23d2f39d0acc872c269dc65c75cde2e3de4a23a249593d74115959021",
+      "readAt": "2026-12-29T19:24:49.973Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 20464.6,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": "un terzo di acconto, saldo 30 giorni dopo la consegna."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "17.904,00 EUR",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa: 20.464,60 EUR",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: un terzo di acconto, saldo 30 giorni dopo la consegna.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 283
+      },
+      "latencyMs": 2041
+    },
+    "test-17-fr.pdf": {
+      "sha256": "0edf31e9e61e4c5d5b1b1e82ea8c132a949db01bc6f992551ac9977f507b6fe8",
+      "readAt": "2026-12-29T19:24:58.018Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 7660.55,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": 5,
+        "validUntil": "2027-03-17",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Montant net hors taxe 7 660,55 €",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant net hors taxe 7 660,55 €",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 17/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 288
+      },
+      "latencyMs": 3208
+    },
+    "test-18-en.pdf": {
+      "sha256": "a5d019139f03defd8f6ed8873f9f2d5b35774bf67827a33670014af3612d8153",
+      "readAt": "2026-12-29T19:25:05.994Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 19.9,
+        "totalPrice": 24110,
+        "quantity": 1200,
+        "leadTimeDays": null,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Net amount EUR 24,110.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "1,200",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Smallest order accepted: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit,\nbalance 30 days after delivery",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 288
+      },
+      "latencyMs": 1635
+    },
+    "test-19-en.pdf": {
+      "sha256": "80a42836877a285c225e231b05af3dc9ef69f70a4f0a828b93dbd4dcfc5ef996",
+      "readAt": "2026-12-29T19:25:14.040Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "GBP",
+        "unitPrice": null,
+        "totalPrice": 133902,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "£",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Sum of lines: £133,902.00",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Delivery: within 21 calendar days of order.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Smallest order accepted: 5.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit, balance 30 days\nafter delivery.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 268
+      },
+      "latencyMs": 2136
+    },
+    "test-20-it.pdf": {
+      "sha256": "7359d2a046f89d6c8dba1907d1468596a642b158fa046ef8450499de4958c5e4",
+      "readAt": "2026-12-29T19:25:21.964Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 252481.6,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": "2027-02-19",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa Fr. 252'481.60",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": {
+          "quote": "PREZZI BLOCCATI FINO AL\n19.02.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "PAGAMENTO\n45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 238
+      },
+      "latencyMs": 3533
+    },
+    "test-21-it.pdf": {
+      "sha256": "1e99af3569f7fdbfe904f8eedcdc712597d36ffc65d6db71e300f48da0250f16",
+      "readAt": "2026-12-29T19:25:29.984Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 7252.22,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": 12,
+        "validUntil": "2027-04-09",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile € 7.252,22",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "ORDINE MINIMO 12",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PREZZI BLOCCATI FINO AL 09/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "PAGAMENTO 45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 257
+      },
+      "latencyMs": 1408
+    },
+    "test-22-it.pdf": {
+      "sha256": "dfdef72c3968f4e9c2d5956ec31415455bd8d1464e09ca7fb23844583126faa9",
+      "readAt": "2026-12-29T19:25:38.018Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 669614.72,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 262'428.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile: CHF 669'614.72",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 15 giorni lavorativi dall'ordine.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: 45 giorni data fattura.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 276
+      },
+      "latencyMs": 1725
+    },
+    "test-23-it.pdf": {
+      "sha256": "ee18eca6d82c9d47ac330aafca418afcc9e15e7efed10312a6ce4ad2b35f0a98",
+      "readAt": "2026-12-29T19:25:46.044Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 12.45,
+        "totalPrice": 3845,
+        "quantity": 300,
+        "leadTimeDays": 90,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€ 12,45",
+          "page": 2
+        },
+        "unitPrice": {
+          "quote": "€ 12,45",
+          "page": 2
+        },
+        "totalPrice": {
+          "quote": "Imponibile € 3.845,00",
+          "page": 2
+        },
+        "quantity": {
+          "quote": "300",
+          "page": 2
+        },
+        "leadTimeDays": {
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 287
+      },
+      "latencyMs": 1647
+    },
+    "test-24-fr.jpg": {
+      "sha256": "c1713c689a5820ff4a23079f137921ce9ec211186c6cba58fcc41f75cb841bef",
+      "readAt": "2026-12-29T19:25:54.021Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "USD",
+        "unitPrice": 6.37,
+        "totalPrice": 1592.5,
+        "quantity": 250,
+        "leadTimeDays": 12,
+        "moq": null,
+        "validUntil": "2027-03-28",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "USD 1 592,50",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "250",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU\n28/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT\npaiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 338
+      },
+      "latencyMs": 2105
+    },
+    "test-25-en.pdf": {
+      "sha256": "5ca9fc30191c4a0970dc3fbf333c18b8107c59f9fe4c4dc60098b3bfb3dbec12",
+      "readAt": "2026-12-29T19:26:01.978Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "USD",
+        "unitPrice": 222.46,
+        "totalPrice": 107045.8,
+        "quantity": 480,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "$222.46",
+          "page": 2
+        },
+        "unitPrice": {
+          "quote": "$222.46",
+          "page": 2
+        },
+        "totalPrice": {
+          "quote": "Net amount $107,045.80",
+          "page": 2
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 2
+        },
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit, balance 30 days after delivery",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 250
+      },
+      "latencyMs": 2308
+    },
+    "test-26-fr.jpg": {
+      "sha256": "6e181178acb6883b8ab0e436fb2f23e8ff272c84ecaeed0915f1f695c13c23f2",
+      "readAt": "2026-12-29T19:26:10.077Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 13.56,
+        "totalPrice": 2214,
+        "quantity": 150,
+        "leadTimeDays": 10,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe EUR 2'214.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "150",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: sous 10 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Règlement: paiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1160,
+        "outputTokens": 322
+      },
+      "latencyMs": 2080
+    },
+    "test-27-de.pdf": {
+      "sha256": "eb96f409e162f7434be236c78ded271c75cd38f0f1ca9479d221b8cf46da6ec2",
+      "readAt": "2026-12-29T19:26:17.979Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 7.65,
+        "totalPrice": 459,
+        "quantity": 60,
+        "leadTimeDays": 60,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Fr. 7.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme Fr. 459.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 2 Monate",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Zahlung: 1/3 Anzahlung, Rest\n30 Tage nach Lieferung",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 299
+      },
+      "latencyMs": 2189
+    },
+    "test-28-de.pdf": {
+      "sha256": "f6cb8207bf5fb15f87402a6c30d6b629cef48d6421cd3a6cfe00c835a0cca50a",
+      "readAt": "2026-12-29T19:26:26.000Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 10.49,
+        "totalPrice": null,
+        "quantity": 20,
+        "leadTimeDays": 10,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "à Fr. 10.49",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "20 Stück",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Lieferfrist: innerhalb von 10 Kalendertagen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 241
+      },
+      "latencyMs": 2172
+    },
+    "test-29-en.pdf": {
+      "sha256": "28745afe6752ccff3555065513462e988fdff351dffda93e5a76fb2bdc73d314",
+      "readAt": "2026-12-29T19:26:34.050Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 13.15,
+        "totalPrice": 6312,
+        "quantity": 480,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-03-18",
+        "paymentTerms": "Cash in advance."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "EUR 6,312.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480 units",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: 6 to 8 weeks after approval.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 18/03/2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: Cash in advance.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 336
+      },
+      "latencyMs": 8892
+    },
+    "test-30-en.jpg": {
+      "sha256": "fd728c97f3cfbcd9e868a6c8bbdd1e96ae16a90e56cb9903eff032d94547398a",
+      "readAt": "2026-12-29T19:26:42.010Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 96.7,
+        "totalPrice": 2417.5,
+        "quantity": 25,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": "2027-04-28",
+        "paymentTerms": "45 days after invoice date"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€96.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€96.70",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "€2,417.50",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "25",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 28 April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: 45 days after invoice date",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 323
+      },
+      "latencyMs": 1999
+    },
+    "test-31-de.pdf": {
+      "sha256": "a6172958c930c78c1437d9dac0c05269c94ee60a4b8750323e969d4318400593",
+      "readAt": "2026-12-29T19:26:50.000Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 2.31,
+        "totalPrice": 138.6,
+        "quantity": 60,
+        "leadTimeDays": null,
+        "moq": 10,
+        "validUntil": "2027-05-02",
+        "paymentTerms": "Vorauskasse"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 2.31",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 2.31",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme CHF 138.60",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 02.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Zahlung: Vorauskasse",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 312
+      },
+      "latencyMs": 2424
+    },
+    "test-32-en.pdf": {
+      "sha256": "329ff07b483d9656d45f3d3983c365e371111a2016c99e14c814ac8c7a6a74bb",
+      "readAt": "2026-12-29T19:26:57.961Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "USD",
+        "unitPrice": null,
+        "totalPrice": 11399.45,
+        "quantity": null,
+        "leadTimeDays": 10,
+        "moq": null,
+        "validUntil": "2027-04-13",
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Amount due incl. tax $11,399.45",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Amount due incl. tax $11,399.45",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "DELIVERY\nwithin 10 calendar days of order",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "PRICES HELD UNTIL\nApril 13, 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 296
+      },
+      "latencyMs": 3209
+    },
+    "test-33-en.jpg": {
+      "sha256": "68704105a3812d329ada9d87590da4d4daeaad547f3a016a21b35c045bbf8ea3",
+      "readAt": "2026-12-29T19:27:06.073Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 26930,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-04-14",
+        "paymentTerms": "Cash in advance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Net amount €26,930.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Net amount €26,930.00",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 14/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: Cash in advance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1160,
+        "outputTokens": 270
+      },
+      "latencyMs": 2032
+    },
+    "test-34-en.pdf": {
+      "sha256": "e4b72e6335b34fbdafd4b5281ed5d3cc3132896d2fa3f304c6d3f933ae1b44ee",
+      "readAt": "2026-12-29T19:27:14.069Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 210.05,
+        "totalPrice": 7561.8,
+        "quantity": 40,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-06-01",
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€210.05",
+          "page": 2
+        },
+        "unitPrice": {
+          "quote": "Price each €210.05",
+          "page": 2
+        },
+        "totalPrice": {
+          "quote": "Offer total €7,561.80",
+          "page": 2
+        },
+        "quantity": {
+          "quote": "Qty 40",
+          "page": 2
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 01/06/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 2
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1144,
+        "outputTokens": 340
+      },
+      "latencyMs": 1935
+    },
+    "test-35-de.pdf": {
+      "sha256": "94e313e5e9c8297f40ff74ec9ec30daa7855816a91e7bbafaddb9acdd06364ad",
+      "readAt": "2026-12-29T19:27:22.018Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 208.8,
+        "totalPrice": null,
+        "quantity": 1200,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "1'200",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "ca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "ZAHLUNG\n1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 350
+      },
+      "latencyMs": 31241
+    },
+    "test-36-de.jpg": {
+      "sha256": "b7c21cb137b400cf6f72ec64253c231406e2293a8a953b879c98974919a01381",
+      "readAt": "2026-12-29T19:27:30.038Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 173.64,
+        "totalPrice": 3472.8,
+        "quantity": 20,
+        "leadTimeDays": 56,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "14 Tage netto"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "€ 3.472,80",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "20",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 6 bis 8 Wochen nach Freigabe",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Zahlung: 14 Tage netto",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 362
+      },
+      "latencyMs": 2257
+    },
+    "test-37-en.pdf": {
+      "sha256": "18e2c6dd941f5f8be0cc628da47f7b88c18f6db1bdecee6837fad873dfc42f47",
+      "readAt": "2026-12-29T19:27:38.036Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 270.78,
+        "totalPrice": 129974.4,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€270.78",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€270.78",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Net amount €129,974.40",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 3 weeks",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 327
+      },
+      "latencyMs": 2010
+    },
+    "test-38-fr.pdf": {
+      "sha256": "b437a48e25c6674b48030f08d32e45a17c39972728852111b244bcc1092e24ea",
+      "readAt": "2026-12-29T19:27:46.034Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 242.08,
+        "totalPrice": 27178.11,
+        "quantity": 120,
+        "leadTimeDays": 12,
+        "moq": null,
+        "validUntil": "2027-05-21",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 242.08",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "P.U. EUR 242.08",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre EUR 27'178.11",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "Qté 120",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: 8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 21 mai 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 379
+      },
+      "latencyMs": 1944
+    },
+    "test-39-en.jpg": {
+      "sha256": "cd50103e864068646edbb5f19321a8527074f75a46b4dd784f27b0179e27876b",
+      "readAt": "2026-12-29T19:27:54.016Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "USD",
+        "unitPrice": 12.84,
+        "totalPrice": null,
+        "quantity": 40,
+        "leadTimeDays": null,
+        "moq": 12,
+        "validUntil": "2027-03-10",
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "40",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prices held until: March 10, 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 1160,
+        "outputTokens": 325
+      },
+      "latencyMs": 4414
+    },
+    "test-40-fr.pdf": {
+      "sha256": "82e9b91e8b6ad2698d402550c87e14d726ba83f96e852c222e117df2c99864b0",
+      "readAt": "2026-12-29T19:28:02.018Z",
+      "model": "gemini-3.1-flash-lite-preview",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 24.65,
+        "totalPrice": 1848.75,
+        "quantity": 75,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": "2027-05-05",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Fr. 24.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe Fr. 1'848.75",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "75",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU\n05.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT\npaiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "usage": {
+        "inputTokens": 612,
+        "outputTokens": 292
+      },
+      "latencyMs": 4012
+    }
+  }
+}

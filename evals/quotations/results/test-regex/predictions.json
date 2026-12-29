@@ -1,0 +1,545 @@
+{
+  "promptVersion": "regex-baseline",
+  "documents": {
+    "test-01-de.jpg": {
+      "sha256": "bc1883b6922a422adbdceb486a2590cb83a8bbb36f64bf3d12f3e377f0bca1c9",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-02-fr.pdf": {
+      "sha256": "f771bb98a584357d281556c10bd8dd173673436261035edb26f3fe1b39000c89",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 80
+    },
+    "test-03-it.jpg": {
+      "sha256": "3818d725b463037b5a75c303e8cb731bd7bbd0a9e2bfafada29da2d789e01ac3",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-04-fr.pdf": {
+      "sha256": "d374cdd9b4add4a300bdc9e6715db48aea92cddfbbb37a8df9cf0b1b919ba4fe",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 3
+    },
+    "test-05-de.pdf": {
+      "sha256": "95d6cf52b673761c367cbb0fd51ffdea525e4c92c49f04628a1e367d060212ee",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-06-de.pdf": {
+      "sha256": "bd87048b252125af10d28a9fb12fa2f289197391eef85c8583ea3dd7b880e504",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 65
+    },
+    "test-07-de.pdf": {
+      "sha256": "e602014e50654abe3442bb85156da719515fab0ff2e47ca89780c2d7425b99e4",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 8.55,
+        "totalPrice": null,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 16
+    },
+    "test-08-it.pdf": {
+      "sha256": "08799fc106946b4a65dcb349f5451bd8b985f9360d6f721daf4375b630e8be66",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-09-it.pdf": {
+      "sha256": "1654e92f1aeb33b077212a21a2ebe6895a58a16e7eae4e49d7b582f8352a84a0",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 12
+    },
+    "test-10-fr.jpg": {
+      "sha256": "395c8fb10a939c468b1bccb8a355494a5ddd92bc72a08608dd845a1828376209",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-11-fr.pdf": {
+      "sha256": "b65e3b183eaaf15b192edbb23311f8a6c20985dc1d25d3f64cff31848f2ac86a",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-12-it.jpg": {
+      "sha256": "63d8f20c8d77bced7e765aaaf572c64f6bacec15d70f06d24f0ab9adcc9685f4",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-13-it.pdf": {
+      "sha256": "eae8747ac64704897252f11f2a2605eaa3da13dccae61f8cbe4abb7c67494751",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 23.48,
+        "totalPrice": null,
+        "quantity": 480,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 11
+    },
+    "test-14-fr.pdf": {
+      "sha256": "a88b1366b23478a9ec8c4295f938e583ed9215f6346a14bc7bbe0e3e57c7564a",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-15-de.pdf": {
+      "sha256": "a70dfc57c50c8f4120a28038391d0fdad73c5e9e756e4a38e18238acc465bd16",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 11
+    },
+    "test-16-it.pdf": {
+      "sha256": "e64908d23d2f39d0acc872c269dc65c75cde2e3de4a23a249593d74115959021",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 9
+    },
+    "test-17-fr.pdf": {
+      "sha256": "0edf31e9e61e4c5d5b1b1e82ea8c132a949db01bc6f992551ac9977f507b6fe8",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 19
+    },
+    "test-18-en.pdf": {
+      "sha256": "a5d019139f03defd8f6ed8873f9f2d5b35774bf67827a33670014af3612d8153",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 19.9,
+        "totalPrice": null,
+        "quantity": 1200,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 34
+    },
+    "test-19-en.pdf": {
+      "sha256": "80a42836877a285c225e231b05af3dc9ef69f70a4f0a828b93dbd4dcfc5ef996",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "GBP",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 15
+    },
+    "test-20-it.pdf": {
+      "sha256": "7359d2a046f89d6c8dba1907d1468596a642b158fa046ef8450499de4958c5e4",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 19
+    },
+    "test-21-it.pdf": {
+      "sha256": "1e99af3569f7fdbfe904f8eedcdc712597d36ffc65d6db71e300f48da0250f16",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-22-it.pdf": {
+      "sha256": "dfdef72c3968f4e9c2d5956ec31415455bd8d1464e09ca7fb23844583126faa9",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-23-it.pdf": {
+      "sha256": "ee18eca6d82c9d47ac330aafca418afcc9e15e7efed10312a6ce4ad2b35f0a98",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 12.45,
+        "totalPrice": null,
+        "quantity": 300,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 16
+    },
+    "test-24-fr.jpg": {
+      "sha256": "c1713c689a5820ff4a23079f137921ce9ec211186c6cba58fcc41f75cb841bef",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-25-en.pdf": {
+      "sha256": "5ca9fc30191c4a0970dc3fbf333c18b8107c59f9fe4c4dc60098b3bfb3dbec12",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 3
+    },
+    "test-26-fr.jpg": {
+      "sha256": "6e181178acb6883b8ab0e436fb2f23e8ff272c84ecaeed0915f1f695c13c23f2",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-27-de.pdf": {
+      "sha256": "eb96f409e162f7434be236c78ded271c75cd38f0f1ca9479d221b8cf46da6ec2",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 7.65,
+        "totalPrice": null,
+        "quantity": 60,
+        "leadTimeDays": 60,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 22
+    },
+    "test-28-de.pdf": {
+      "sha256": "f6cb8207bf5fb15f87402a6c30d6b629cef48d6421cd3a6cfe00c835a0cca50a",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 2
+    },
+    "test-29-en.pdf": {
+      "sha256": "28745afe6752ccff3555065513462e988fdff351dffda93e5a76fb2bdc73d314",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 9
+    },
+    "test-30-en.jpg": {
+      "sha256": "fd728c97f3cfbcd9e868a6c8bbdd1e96ae16a90e56cb9903eff032d94547398a",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-31-de.pdf": {
+      "sha256": "a6172958c930c78c1437d9dac0c05269c94ee60a4b8750323e969d4318400593",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 2.31,
+        "totalPrice": null,
+        "quantity": 60,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 31
+    },
+    "test-32-en.pdf": {
+      "sha256": "329ff07b483d9656d45f3d3983c365e371111a2016c99e14c814ac8c7a6a74bb",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "USD",
+        "unitPrice": null,
+        "totalPrice": null,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 12
+    },
+    "test-33-en.jpg": {
+      "sha256": "68704105a3812d329ada9d87590da4d4daeaad547f3a016a21b35c045bbf8ea3",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 1
+    },
+    "test-34-en.pdf": {
+      "sha256": "e4b72e6335b34fbdafd4b5281ed5d3cc3132896d2fa3f304c6d3f933ae1b44ee",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 210.05,
+        "totalPrice": null,
+        "quantity": 40,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 11
+    },
+    "test-35-de.pdf": {
+      "sha256": "94e313e5e9c8297f40ff74ec9ec30daa7855816a91e7bbafaddb9acdd06364ad",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 208.8,
+        "totalPrice": null,
+        "quantity": 1200,
+        "leadTimeDays": 21,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 19
+    },
+    "test-36-de.jpg": {
+      "sha256": "b7c21cb137b400cf6f72ec64253c231406e2293a8a953b879c98974919a01381",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 0
+    },
+    "test-37-en.pdf": {
+      "sha256": "18e2c6dd941f5f8be0cc628da47f7b88c18f6db1bdecee6837fad873dfc42f47",
+      "readAt": "2026-12-29T19:30:09Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 270.78,
+        "totalPrice": null,
+        "quantity": 480,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 26
+    },
+    "test-38-fr.pdf": {
+      "sha256": "b437a48e25c6674b48030f08d32e45a17c39972728852111b244bcc1092e24ea",
+      "readAt": "2026-12-29T19:30:10Z",
+      "model": null,
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 242.08,
+        "totalPrice": null,
+        "quantity": 120,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 24
+    },
+    "test-39-en.jpg": {
+      "sha256": "cd50103e864068646edbb5f19321a8527074f75a46b4dd784f27b0179e27876b",
+      "readAt": "2026-12-29T19:30:10Z",
+      "model": null,
+      "values": null,
+      "evidence": null,
+      "error": "no text layer",
+      "latencyMs": 1
+    },
+    "test-40-fr.pdf": {
+      "sha256": "82e9b91e8b6ad2698d402550c87e14d726ba83f96e852c222e117df2c99864b0",
+      "readAt": "2026-12-29T19:30:10Z",
+      "model": null,
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 24.65,
+        "totalPrice": null,
+        "quantity": 75,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": null,
+      "error": null,
+      "latencyMs": 15
+    }
+  }
+}

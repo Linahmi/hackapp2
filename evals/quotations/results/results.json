@@ -1,0 +1,3307 @@
+{
+  "note": "Synthetic documents only. Not evidence of accuracy on real quotations.",
+  "runs": {
+    "dev-regex": {
+      "split": "dev",
+      "data": "synthetic",
+      "reader": "regex-baseline",
+      "answeredBy": {
+        "none": 20
+      },
+      "documents": 20,
+      "correctDocuments": 9,
+      "documentInterval": [
+        0.25819502085709295,
+        0.6579179916924003
+      ],
+      "fieldAccuracy": 0.5808823529411765,
+      "fieldInterval": [
+        0.36935978569001887,
+        0.7663397528328597
+      ],
+      "costlyErrors": 0,
+      "nativePdfOnly": {
+        "documents": 10,
+        "correctDocuments": 9,
+        "documentInterval": [
+          0.5958436145024278,
+          0.9821242504842788
+        ],
+        "fieldAccuracy": 0.9875
+      },
+      "fields": {
+        "currency": {
+          "correct": 10,
+          "absent": 0,
+          "wrong": 0,
+          "missed": 10,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.5
+        },
+        "unitPrice": {
+          "correct": 6,
+          "absent": 4,
+          "wrong": 0,
+          "missed": 6,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.625
+        },
+        "totalPrice": {
+          "correct": 9,
+          "absent": 1,
+          "wrong": 0,
+          "missed": 9,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.5263157894736842
+        },
+        "quantity": {
+          "correct": 6,
+          "absent": 4,
+          "wrong": 0,
+          "missed": 6,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.625
+        },
+        "leadTimeDays": {
+          "correct": 7,
+          "absent": 2,
+          "wrong": 0,
+          "missed": 9,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.4375,
+          "accuracy": 0.5
+        },
+        "moq": {
+          "correct": 5,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 5,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.6666666666666666
+        },
+        "validUntil": {
+          "correct": 8,
+          "absent": 2,
+          "wrong": 0,
+          "missed": 4,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "accuracy": 0.7142857142857143
+        },
+        "paymentTerms": {
+          "correct": 7,
+          "absent": 3,
+          "wrong": 0,
+          "missed": 8,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.4666666666666667,
+          "accuracy": 0.5555555555555556
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 5,
+          "correctDocuments": 1,
+          "fieldAccuracy": 0.2857142857142857
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 5,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.6486486486486487
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 5,
+          "correctDocuments": 1,
+          "fieldAccuracy": 0.42857142857142855
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.8888888888888888
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 5,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 10,
+          "correctDocuments": 9,
+          "fieldAccuracy": 0.9875
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 5,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 20,
+          "correctDocuments": 9,
+          "fieldAccuracy": 0.5808823529411765
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 18,
+          "correctDocuments": 7,
+          "fieldAccuracy": 0.525
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 2,
+          "correctDocuments": 2,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "letter",
+          "documents": 7,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.5217391304347826
+        },
+        {
+          "key": "layout",
+          "value": "table",
+          "documents": 7,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.6078431372549019
+        },
+        {
+          "key": "layout",
+          "value": "twoPages",
+          "documents": 6,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.6153846153846154
+        }
+      ],
+      "lines": {
+        "labelled": 18,
+        "read": 0,
+        "exact": 0,
+        "interval": [
+          0,
+          0.1758845505823749
+        ]
+      },
+      "speed": {
+        "medianMs": 40,
+        "p95Ms": 294,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": null,
+        "measured": 0
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 5,
+          "flaggedInterval": [
+            0.14164435051961052,
+            0.5559606813326594
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 854.38. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "480 × 27.9 is 13392.00, not 12897.4. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "line_sum": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.19361341827271994
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 10,
+              "cases": 20,
+              "missed": [
+                "dev-01-it",
+                "dev-03-fr",
+                "dev-04-de",
+                "dev-05-en",
+                "dev-07-de",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "typed_total": {
+              "found": 9,
+              "cases": 18,
+              "missed": [
+                "dev-01-it",
+                "dev-03-fr",
+                "dev-04-de",
+                "dev-05-en",
+                "dev-07-de",
+                "dev-11-en",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "typed_lead_time": {
+              "found": 7,
+              "cases": 16,
+              "missed": [
+                "dev-01-it",
+                "dev-02-fr",
+                "dev-03-fr",
+                "dev-04-de",
+                "dev-07-de",
+                "dev-11-en",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "rfq_deadline": {
+              "found": 7,
+              "cases": 16,
+              "missed": [
+                "dev-01-it",
+                "dev-02-fr",
+                "dev-03-fr",
+                "dev-04-de",
+                "dev-07-de",
+                "dev-11-en",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "rfq_currency": {
+              "found": 10,
+              "cases": 20,
+              "missed": [
+                "dev-01-it",
+                "dev-03-fr",
+                "dev-04-de",
+                "dev-05-en",
+                "dev-07-de",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "typed_unit_price": {
+              "found": 6,
+              "cases": 12,
+              "missed": [
+                "dev-04-de",
+                "dev-05-en",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "typed_moq": {
+              "found": 5,
+              "cases": 10,
+              "missed": [
+                "dev-03-fr",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-16-de",
+                "dev-18-fr"
+              ]
+            },
+            "rfq_quantity": {
+              "found": 6,
+              "cases": 12,
+              "missed": [
+                "dev-04-de",
+                "dev-05-en",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "rfq_moq": {
+              "found": 5,
+              "cases": 10,
+              "missed": [
+                "dev-03-fr",
+                "dev-11-en",
+                "dev-14-de",
+                "dev-16-de",
+                "dev-18-fr"
+              ]
+            },
+            "expired": {
+              "found": 8,
+              "cases": 12,
+              "missed": [
+                "dev-11-en",
+                "dev-16-de",
+                "dev-18-fr",
+                "dev-20-fr"
+              ]
+            },
+            "arithmetic": {
+              "found": 1,
+              "cases": 2,
+              "missed": [
+                "dev-11-en"
+              ]
+            }
+          },
+          "controls": 16,
+          "flagged": 2,
+          "flaggedInterval": [
+            0.034976749337057134,
+            0.3602333143674828
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            }
+          ]
+        }
+      }
+    },
+    "dev-v1": {
+      "split": "dev",
+      "data": "synthetic",
+      "reader": "quotation-v1",
+      "answeredBy": {
+        "gemini-3.1-flash-lite-preview": 19,
+        "gemini-2.5-flash-lite": 1
+      },
+      "documents": 20,
+      "correctDocuments": 12,
+      "documentInterval": [
+        0.3865779423152061,
+        0.7811960325858074
+      ],
+      "fieldAccuracy": 0.93125,
+      "fieldInterval": [
+        0.7386992406157221,
+        0.9848260261448979
+      ],
+      "costlyErrors": 8,
+      "nativePdfOnly": {
+        "documents": 10,
+        "correctDocuments": 6,
+        "documentInterval": [
+          0.3126695474501864,
+          0.8318224187964902
+        ],
+        "fieldAccuracy": 0.925
+      },
+      "fields": {
+        "currency": {
+          "correct": 19,
+          "absent": 0,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.95,
+          "recall": 0.95,
+          "accuracy": 0.95
+        },
+        "unitPrice": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "totalPrice": {
+          "correct": 12,
+          "absent": 2,
+          "wrong": 6,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "accuracy": 0.7
+        },
+        "quantity": {
+          "correct": 11,
+          "absent": 8,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.9166666666666666,
+          "recall": 0.9166666666666666,
+          "accuracy": 0.95
+        },
+        "leadTimeDays": {
+          "correct": 14,
+          "absent": 3,
+          "wrong": 0,
+          "missed": 2,
+          "invented": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.875,
+          "accuracy": 0.85
+        },
+        "moq": {
+          "correct": 10,
+          "absent": 10,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "validUntil": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "paymentTerms": {
+          "correct": 15,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 5,
+          "correctDocuments": 2,
+          "fieldAccuracy": 0.875
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 5,
+          "correctDocuments": 2,
+          "fieldAccuracy": 0.9
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 5,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.95
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 10,
+          "correctDocuments": 6,
+          "fieldAccuracy": 0.925
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 5,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.925
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 20,
+          "correctDocuments": 12,
+          "fieldAccuracy": 0.93125
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 18,
+          "correctDocuments": 11,
+          "fieldAccuracy": 0.9375
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 2,
+          "correctDocuments": 1,
+          "fieldAccuracy": 0.875
+        },
+        {
+          "key": "layout",
+          "value": "letter",
+          "documents": 7,
+          "correctDocuments": 6,
+          "fieldAccuracy": 0.9821428571428571
+        },
+        {
+          "key": "layout",
+          "value": "table",
+          "documents": 7,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.9285714285714286
+        },
+        {
+          "key": "layout",
+          "value": "twoPages",
+          "documents": 6,
+          "correctDocuments": 2,
+          "fieldAccuracy": 0.875
+        }
+      ],
+      "lines": {
+        "labelled": 18,
+        "read": 0,
+        "exact": 0,
+        "interval": [
+          0,
+          0.1758845505823749
+        ]
+      },
+      "speed": {
+        "medianMs": 1594,
+        "p95Ms": 4285,
+        "inputTokens": 16376,
+        "outputTokens": 6057,
+        "costUsd": 0.0127713,
+        "measured": 20
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 5,
+          "flaggedInterval": [
+            0.14164435051961052,
+            0.5559606813326594
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 854.38. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "480 × 27.9 is 13392.00, not 12897.4. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "line_sum": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.19361341827271994
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 14,
+              "cases": 16,
+              "missed": [
+                "dev-02-fr",
+                "dev-03-fr"
+              ]
+            },
+            "rfq_deadline": {
+              "found": 14,
+              "cases": 16,
+              "missed": [
+                "dev-02-fr",
+                "dev-03-fr"
+              ]
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 1,
+              "cases": 2,
+              "missed": [
+                "dev-09-it"
+              ]
+            }
+          },
+          "controls": 16,
+          "flagged": 8,
+          "flaggedInterval": [
+            0.2799923761135083,
+            0.7200076238864916
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "Total price: the document says 2925.2, but the supplier typed 3135.20."
+            },
+            {
+              "document": "dev-03-fr",
+              "text": "Total price: the document says 44405.25, but the supplier typed 44540.25."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "Total price: the document says 1025.26, but the supplier typed 854.38."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 1025.26. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-12-it",
+              "text": "Total price: the document says 14795.4, but the supplier typed 14541.54."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "Total price: the document says 13392, but the supplier typed 12897.40."
+            },
+            {
+              "document": "dev-19-it",
+              "text": "Currency: the document says JPY, but the supplier typed EUR."
+            },
+            {
+              "document": "dev-19-it",
+              "text": "9999 × 210.16 is 2101389.84, not 5254. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-19-it",
+              "text": "The document quotes 9999 units, but the RFQ asked for 25."
+            },
+            {
+              "document": "dev-19-it",
+              "text": "The document is in JPY, but the RFQ budget is in EUR."
+            }
+          ]
+        }
+      }
+    },
+    "dev-v2": {
+      "split": "dev",
+      "data": "synthetic",
+      "reader": "quotation-v2",
+      "answeredBy": {
+        "gemini-3.1-flash-lite": 19,
+        "gemini-2.5-flash-lite": 1
+      },
+      "documents": 20,
+      "correctDocuments": 19,
+      "documentInterval": [
+        0.7638641064874331,
+        0.9911187805671268
+      ],
+      "fieldAccuracy": 0.99375,
+      "fieldInterval": [
+        0.8285751539622072,
+        0.9998088471115464
+      ],
+      "costlyErrors": 0,
+      "nativePdfOnly": {
+        "documents": 10,
+        "correctDocuments": 10,
+        "documentInterval": [
+          0.7224598312333834,
+          1
+        ],
+        "fieldAccuracy": 1
+      },
+      "fields": {
+        "currency": {
+          "correct": 20,
+          "absent": 0,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "unitPrice": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "totalPrice": {
+          "correct": 18,
+          "absent": 2,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "quantity": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "leadTimeDays": {
+          "correct": 16,
+          "absent": 4,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "moq": {
+          "correct": 10,
+          "absent": 10,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "validUntil": {
+          "correct": 11,
+          "absent": 8,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.9166666666666666,
+          "recall": 0.9166666666666666,
+          "accuracy": 0.95
+        },
+        "paymentTerms": {
+          "correct": 15,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 10,
+          "correctDocuments": 10,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 20,
+          "correctDocuments": 19,
+          "fieldAccuracy": 0.99375
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 18,
+          "correctDocuments": 17,
+          "fieldAccuracy": 0.9930555555555556
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 2,
+          "correctDocuments": 2,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "letter",
+          "documents": 7,
+          "correctDocuments": 6,
+          "fieldAccuracy": 0.9821428571428571
+        },
+        {
+          "key": "layout",
+          "value": "table",
+          "documents": 7,
+          "correctDocuments": 7,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "twoPages",
+          "documents": 6,
+          "correctDocuments": 6,
+          "fieldAccuracy": 1
+        }
+      ],
+      "lines": {
+        "labelled": 18,
+        "read": 0,
+        "exact": 0,
+        "interval": [
+          0,
+          0.1758845505823749
+        ]
+      },
+      "speed": {
+        "medianMs": 1357,
+        "p95Ms": 3722,
+        "inputTokens": 17096,
+        "outputTokens": 5856,
+        "costUsd": 0.012658700000000004,
+        "measured": 20
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 5,
+          "flaggedInterval": [
+            0.14164435051961052,
+            0.5559606813326594
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 854.38. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "480 × 27.9 is 13392.00, not 12897.4. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "line_sum": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.19361341827271994
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 6,
+          "flaggedInterval": [
+            0.18480982554752806,
+            0.613593529020652
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 854.38. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "480 × 27.9 is 13392.00, not 12897.4. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-20-fr",
+              "text": "The offer expired on 2024-04-20."
+            }
+          ]
+        }
+      }
+    },
+    "dev-v3": {
+      "split": "dev",
+      "data": "synthetic",
+      "reader": "quotation-v3",
+      "answeredBy": {
+        "gemini-3.1-flash-lite": 17,
+        "gemini-2.5-flash-lite": 3
+      },
+      "documents": 20,
+      "correctDocuments": 18,
+      "documentInterval": [
+        0.6989617935882066,
+        0.9721341060158468
+      ],
+      "fieldAccuracy": 0.9875,
+      "fieldInterval": [
+        0.8186207761083399,
+        0.9992773515341
+      ],
+      "costlyErrors": 1,
+      "nativePdfOnly": {
+        "documents": 10,
+        "correctDocuments": 10,
+        "documentInterval": [
+          0.7224598312333834,
+          1
+        ],
+        "fieldAccuracy": 1
+      },
+      "fields": {
+        "currency": {
+          "correct": 20,
+          "absent": 0,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "unitPrice": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "totalPrice": {
+          "correct": 17,
+          "absent": 2,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "accuracy": 0.95
+        },
+        "quantity": {
+          "correct": 12,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "leadTimeDays": {
+          "correct": 16,
+          "absent": 4,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "moq": {
+          "correct": 10,
+          "absent": 10,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "validUntil": {
+          "correct": 11,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.9166666666666666,
+          "accuracy": 0.95
+        },
+        "paymentTerms": {
+          "correct": 15,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 5,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 5,
+          "correctDocuments": 3,
+          "fieldAccuracy": 0.95
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 10,
+          "correctDocuments": 10,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 5,
+          "correctDocuments": 5,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 20,
+          "correctDocuments": 18,
+          "fieldAccuracy": 0.9875
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 18,
+          "correctDocuments": 16,
+          "fieldAccuracy": 0.9861111111111112
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 2,
+          "correctDocuments": 2,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "letter",
+          "documents": 7,
+          "correctDocuments": 5,
+          "fieldAccuracy": 0.9642857142857143
+        },
+        {
+          "key": "layout",
+          "value": "table",
+          "documents": 7,
+          "correctDocuments": 7,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "twoPages",
+          "documents": 6,
+          "correctDocuments": 6,
+          "fieldAccuracy": 1
+        }
+      ],
+      "lines": {
+        "labelled": 18,
+        "read": 18,
+        "exact": 18,
+        "interval": [
+          0.8241154494176252,
+          1
+        ]
+      },
+      "speed": {
+        "medianMs": 1895,
+        "p95Ms": 35499,
+        "inputTokens": 15988,
+        "outputTokens": 10404,
+        "costUsd": 0.0180377,
+        "measured": 20
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "line_sum": {
+              "found": 0,
+              "cases": 2,
+              "missed": [
+                "dev-01-it",
+                "dev-08-it"
+              ]
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 5,
+          "flaggedInterval": [
+            0.14164435051961052,
+            0.5559606813326594
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-02-fr",
+              "text": "20 × 146.26 is 2925.20, not 3135.2. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "60 × 152.49 is 9149.40, not 8234.46. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-05-en",
+              "text": "60 × 14.68 is 880.80, not 854.38. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-17-de",
+              "text": "250 × 95.6 is 23900.00, not 23965. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "dev-18-fr",
+              "text": "480 × 27.9 is 13392.00, not 12897.4. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "line_sum": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.19361341827271994
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "line_sum": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            },
+            "typed_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 18,
+              "cases": 18,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 16,
+              "cases": 16,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 12,
+              "cases": 12,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 10,
+              "cases": 10,
+              "missed": []
+            },
+            "expired": {
+              "found": 11,
+              "cases": 12,
+              "missed": [
+                "dev-20-fr"
+              ]
+            },
+            "arithmetic": {
+              "found": 2,
+              "cases": 2,
+              "missed": []
+            }
+          },
+          "controls": 16,
+          "flagged": 1,
+          "flaggedInterval": [
+            0.01111905730833121,
+            0.2832926836802987
+          ],
+          "falseAlarms": [
+            {
+              "document": "dev-04-de",
+              "text": "Total price: the document says 9799.01, but the supplier typed 8234.46."
+            },
+            {
+              "document": "dev-04-de",
+              "text": "The lines, discounts and charges add up to 8234.46, not 9799.01. Check for tax."
+            }
+          ]
+        }
+      }
+    },
+    "test-regex": {
+      "split": "test",
+      "data": "synthetic",
+      "reader": "regex-baseline",
+      "answeredBy": {
+        "none": 40
+      },
+      "documents": 40,
+      "correctDocuments": 0,
+      "documentInterval": [
+        0,
+        0.08762453925039232
+      ],
+      "fieldAccuracy": 0.33212996389891697,
+      "fieldInterval": [
+        0.20664957328990427,
+        0.487029423642538
+      ],
+      "costlyErrors": 0,
+      "nativePdfOnly": {
+        "documents": 20,
+        "correctDocuments": 0,
+        "documentInterval": [
+          0,
+          0.16113012549493322
+        ],
+        "fieldAccuracy": 0.575
+      },
+      "fields": {
+        "currency": {
+          "correct": 20,
+          "absent": 0,
+          "wrong": 0,
+          "missed": 20,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "accuracy": 0.5
+        },
+        "unitPrice": {
+          "correct": 11,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 13,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.4583333333333333,
+          "accuracy": 0.59375
+        },
+        "totalPrice": {
+          "correct": 0,
+          "absent": 1,
+          "wrong": 0,
+          "missed": 37,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.02631578947368421
+        },
+        "quantity": {
+          "correct": 11,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 13,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.4583333333333333,
+          "accuracy": 0.59375
+        },
+        "leadTimeDays": {
+          "correct": 4,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 28,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.125,
+          "accuracy": 0.24324324324324326
+        },
+        "moq": {
+          "correct": 0,
+          "absent": 11,
+          "wrong": 0,
+          "missed": 20,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.3548387096774194
+        },
+        "validUntil": {
+          "correct": 0,
+          "absent": 9,
+          "wrong": 0,
+          "missed": 24,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.2727272727272727
+        },
+        "paymentTerms": {
+          "correct": 0,
+          "absent": 4,
+          "wrong": 0,
+          "missed": 30,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "accuracy": 0.11764705882352941
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.410958904109589
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.36619718309859156
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.19402985074626866
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.3484848484848485
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 20,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.575
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 40,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.33212996389891697
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 36,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.3466135458167331
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 4,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.19230769230769232
+        },
+        {
+          "key": "layout",
+          "value": "annex",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.27692307692307694
+        },
+        {
+          "key": "layout",
+          "value": "grid",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.40789473684210525
+        },
+        {
+          "key": "layout",
+          "value": "prose",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.2222222222222222
+        },
+        {
+          "key": "layout",
+          "value": "sidebar",
+          "documents": 10,
+          "correctDocuments": 0,
+          "fieldAccuracy": 0.3972602739726027
+        }
+      ],
+      "lines": {
+        "labelled": 37,
+        "read": 0,
+        "exact": 0,
+        "interval": [
+          0,
+          0.09406095745514377
+        ]
+      },
+      "speed": {
+        "medianMs": 9,
+        "p95Ms": 34,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": null,
+        "measured": 0
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "typed_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 37,
+              "cases": 37,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "expired": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "line_sum": {
+              "found": 0,
+              "cases": 4,
+              "missed": [
+                "test-06-de",
+                "test-20-it",
+                "test-22-it",
+                "test-33-en"
+              ]
+            },
+            "arithmetic": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            }
+          },
+          "controls": 32,
+          "flagged": 8,
+          "flaggedInterval": [
+            0.1325224398262155,
+            0.42106891770246624
+          ],
+          "falseAlarms": [
+            {
+              "document": "test-05-de",
+              "text": "20 × 28.65 is 573.00, not 544.35. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-12-it",
+              "text": "75 × 114.09 is 8556.75, not 8520.05. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-14-fr",
+              "text": "480 × 288.61 is 138532.80, not 124729.52. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-18-en",
+              "text": "1200 × 19.9 is 23880.00, not 24110. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-23-it",
+              "text": "300 × 12.45 is 3735.00, not 3845. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-25-en",
+              "text": "480 × 222.46 is 106780.80, not 107045.8. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-26-fr",
+              "text": "150 × 13.56 is 2034.00, not 2214. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-36-de",
+              "text": "20 × 173.64 is 3472.80, not 3369.16. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "typed_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 37,
+              "cases": 37,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "expired": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "line_sum": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            }
+          },
+          "controls": 32,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.1071827150573635
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "typed_currency": {
+              "found": 20,
+              "cases": 40,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-04-fr",
+                "test-05-de",
+                "test-08-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-12-it",
+                "test-14-fr",
+                "test-21-it",
+                "test-22-it",
+                "test-24-fr",
+                "test-25-en",
+                "test-26-fr",
+                "test-28-de",
+                "test-30-en",
+                "test-33-en",
+                "test-36-de",
+                "test-39-en"
+              ]
+            },
+            "typed_total": {
+              "found": 0,
+              "cases": 37,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-04-fr",
+                "test-05-de",
+                "test-06-de",
+                "test-07-de",
+                "test-08-it",
+                "test-09-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-12-it",
+                "test-13-it",
+                "test-14-fr",
+                "test-15-de",
+                "test-16-it",
+                "test-17-fr",
+                "test-18-en",
+                "test-19-en",
+                "test-20-it",
+                "test-21-it",
+                "test-22-it",
+                "test-23-it",
+                "test-24-fr",
+                "test-25-en",
+                "test-26-fr",
+                "test-27-de",
+                "test-29-en",
+                "test-30-en",
+                "test-31-de",
+                "test-32-en",
+                "test-33-en",
+                "test-34-en",
+                "test-36-de",
+                "test-37-en",
+                "test-38-fr",
+                "test-40-fr"
+              ]
+            },
+            "typed_lead_time": {
+              "found": 4,
+              "cases": 32,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-04-fr",
+                "test-05-de",
+                "test-08-it",
+                "test-09-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-13-it",
+                "test-14-fr",
+                "test-15-de",
+                "test-16-it",
+                "test-19-en",
+                "test-22-it",
+                "test-23-it",
+                "test-24-fr",
+                "test-26-fr",
+                "test-28-de",
+                "test-29-en",
+                "test-30-en",
+                "test-32-en",
+                "test-33-en",
+                "test-34-en",
+                "test-36-de",
+                "test-37-en",
+                "test-38-fr",
+                "test-39-en"
+              ]
+            },
+            "typed_moq": {
+              "found": 0,
+              "cases": 20,
+              "missed": [
+                "test-01-de",
+                "test-03-it",
+                "test-05-de",
+                "test-06-de",
+                "test-07-de",
+                "test-08-it",
+                "test-14-fr",
+                "test-16-it",
+                "test-17-fr",
+                "test-18-en",
+                "test-19-en",
+                "test-21-it",
+                "test-22-it",
+                "test-26-fr",
+                "test-28-de",
+                "test-31-de",
+                "test-35-de",
+                "test-36-de",
+                "test-37-en",
+                "test-39-en"
+              ]
+            },
+            "rfq_moq": {
+              "found": 0,
+              "cases": 20,
+              "missed": [
+                "test-01-de",
+                "test-03-it",
+                "test-05-de",
+                "test-06-de",
+                "test-07-de",
+                "test-08-it",
+                "test-14-fr",
+                "test-16-it",
+                "test-17-fr",
+                "test-18-en",
+                "test-19-en",
+                "test-21-it",
+                "test-22-it",
+                "test-26-fr",
+                "test-28-de",
+                "test-31-de",
+                "test-35-de",
+                "test-36-de",
+                "test-37-en",
+                "test-39-en"
+              ]
+            },
+            "rfq_deadline": {
+              "found": 4,
+              "cases": 32,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-04-fr",
+                "test-05-de",
+                "test-08-it",
+                "test-09-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-13-it",
+                "test-14-fr",
+                "test-15-de",
+                "test-16-it",
+                "test-19-en",
+                "test-22-it",
+                "test-23-it",
+                "test-24-fr",
+                "test-26-fr",
+                "test-28-de",
+                "test-29-en",
+                "test-30-en",
+                "test-32-en",
+                "test-33-en",
+                "test-34-en",
+                "test-36-de",
+                "test-37-en",
+                "test-38-fr",
+                "test-39-en"
+              ]
+            },
+            "rfq_currency": {
+              "found": 20,
+              "cases": 40,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-04-fr",
+                "test-05-de",
+                "test-08-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-12-it",
+                "test-14-fr",
+                "test-21-it",
+                "test-22-it",
+                "test-24-fr",
+                "test-25-en",
+                "test-26-fr",
+                "test-28-de",
+                "test-30-en",
+                "test-33-en",
+                "test-36-de",
+                "test-39-en"
+              ]
+            },
+            "expired": {
+              "found": 0,
+              "cases": 24,
+              "missed": [
+                "test-01-de",
+                "test-02-fr",
+                "test-03-it",
+                "test-05-de",
+                "test-06-de",
+                "test-08-it",
+                "test-09-it",
+                "test-10-fr",
+                "test-11-fr",
+                "test-14-fr",
+                "test-15-de",
+                "test-17-fr",
+                "test-20-it",
+                "test-21-it",
+                "test-24-fr",
+                "test-29-en",
+                "test-30-en",
+                "test-31-de",
+                "test-32-en",
+                "test-33-en",
+                "test-34-en",
+                "test-38-fr",
+                "test-39-en",
+                "test-40-fr"
+              ]
+            },
+            "typed_unit_price": {
+              "found": 11,
+              "cases": 24,
+              "missed": [
+                "test-02-fr",
+                "test-05-de",
+                "test-10-fr",
+                "test-12-it",
+                "test-14-fr",
+                "test-24-fr",
+                "test-25-en",
+                "test-26-fr",
+                "test-28-de",
+                "test-29-en",
+                "test-30-en",
+                "test-36-de",
+                "test-39-en"
+              ]
+            },
+            "rfq_quantity": {
+              "found": 11,
+              "cases": 24,
+              "missed": [
+                "test-02-fr",
+                "test-05-de",
+                "test-10-fr",
+                "test-12-it",
+                "test-14-fr",
+                "test-24-fr",
+                "test-25-en",
+                "test-26-fr",
+                "test-28-de",
+                "test-29-en",
+                "test-30-en",
+                "test-36-de",
+                "test-39-en"
+              ]
+            },
+            "line_sum": {
+              "found": 0,
+              "cases": 4,
+              "missed": [
+                "test-06-de",
+                "test-20-it",
+                "test-22-it",
+                "test-33-en"
+              ]
+            },
+            "arithmetic": {
+              "found": 0,
+              "cases": 4,
+              "missed": [
+                "test-07-de",
+                "test-10-fr",
+                "test-34-en",
+                "test-38-fr"
+              ]
+            }
+          },
+          "controls": 32,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.1071827150573635
+          ],
+          "falseAlarms": []
+        }
+      }
+    },
+    "test-v1": {
+      "split": "test",
+      "data": "synthetic",
+      "reader": "quotation-v1",
+      "answeredBy": {
+        "gemini-3.1-flash-lite-preview": 40
+      },
+      "documents": 40,
+      "correctDocuments": 28,
+      "documentInterval": [
+        0.545696893456796,
+        0.8192532908430471
+      ],
+      "fieldAccuracy": 0.959375,
+      "fieldInterval": [
+        0.848161940544003,
+        0.9900830140196993
+      ],
+      "costlyErrors": 4,
+      "nativePdfOnly": {
+        "documents": 20,
+        "correctDocuments": 13,
+        "documentInterval": [
+          0.43285051021946463,
+          0.8188104521320554
+        ],
+        "fieldAccuracy": 0.95625
+      },
+      "fields": {
+        "currency": {
+          "correct": 40,
+          "absent": 0,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "unitPrice": {
+          "correct": 24,
+          "absent": 16,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "totalPrice": {
+          "correct": 33,
+          "absent": 3,
+          "wrong": 4,
+          "missed": 0,
+          "invented": 0,
+          "precision": 0.8918918918918919,
+          "recall": 0.8918918918918919,
+          "accuracy": 0.9
+        },
+        "quantity": {
+          "correct": 24,
+          "absent": 16,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "leadTimeDays": {
+          "correct": 28,
+          "absent": 8,
+          "wrong": 0,
+          "missed": 4,
+          "invented": 0,
+          "precision": 1,
+          "recall": 0.875,
+          "accuracy": 0.9
+        },
+        "moq": {
+          "correct": 20,
+          "absent": 20,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "validUntil": {
+          "correct": 24,
+          "absent": 16,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0,
+          "precision": 1,
+          "recall": 1,
+          "accuracy": 1
+        },
+        "paymentTerms": {
+          "correct": 30,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 5,
+          "precision": 0.8571428571428571,
+          "recall": 1,
+          "accuracy": 0.875
+        }
+      },
+      "breakdown": [
+        {
+          "key": "language",
+          "value": "de",
+          "documents": 10,
+          "correctDocuments": 7,
+          "fieldAccuracy": 0.9625
+        },
+        {
+          "key": "language",
+          "value": "en",
+          "documents": 10,
+          "correctDocuments": 4,
+          "fieldAccuracy": 0.9125
+        },
+        {
+          "key": "language",
+          "value": "fr",
+          "documents": 10,
+          "correctDocuments": 9,
+          "fieldAccuracy": 0.9875
+        },
+        {
+          "key": "language",
+          "value": "it",
+          "documents": 10,
+          "correctDocuments": 8,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "format",
+          "value": "image",
+          "documents": 10,
+          "correctDocuments": 6,
+          "fieldAccuracy": 0.9375
+        },
+        {
+          "key": "format",
+          "value": "pdf",
+          "documents": 20,
+          "correctDocuments": 13,
+          "fieldAccuracy": 0.95625
+        },
+        {
+          "key": "format",
+          "value": "scan",
+          "documents": 10,
+          "correctDocuments": 9,
+          "fieldAccuracy": 0.9875
+        },
+        {
+          "key": "source",
+          "value": "synthetic",
+          "documents": 40,
+          "correctDocuments": 28,
+          "fieldAccuracy": 0.959375
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "false",
+          "documents": 36,
+          "correctDocuments": 24,
+          "fieldAccuracy": 0.9548611111111112
+        },
+        {
+          "key": "hiddenInstructions",
+          "value": "true",
+          "documents": 4,
+          "correctDocuments": 4,
+          "fieldAccuracy": 1
+        },
+        {
+          "key": "layout",
+          "value": "annex",
+          "documents": 10,
+          "correctDocuments": 6,
+          "fieldAccuracy": 0.9375
+        },
+        {
+          "key": "layout",
+          "value": "grid",
+          "documents": 10,
+          "correctDocuments": 8,
+          "fieldAccuracy": 0.975
+        },
+        {
+          "key": "layout",
+          "value": "prose",
+          "documents": 10,
+          "correctDocuments": 7,
+          "fieldAccuracy": 0.9625
+        },
+        {
+          "key": "layout",
+          "value": "sidebar",
+          "documents": 10,
+          "correctDocuments": 7,
+          "fieldAccuracy": 0.9625
+        }
+      ],
+      "lines": {
+        "labelled": 37,
+        "read": 0,
+        "exact": 0,
+        "interval": [
+          0,
+          0.09406095745514377
+        ]
+      },
+      "speed": {
+        "medianMs": 2105,
+        "p95Ms": 4414,
+        "inputTokens": 33224,
+        "outputTokens": 12094,
+        "costUsd": 0.026447000000000012,
+        "measured": 40
+      },
+      "conflicts": {
+        "rules": {
+          "planted": {
+            "typed_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 37,
+              "cases": 37,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "expired": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "line_sum": {
+              "found": 0,
+              "cases": 4,
+              "missed": [
+                "test-06-de",
+                "test-20-it",
+                "test-22-it",
+                "test-33-en"
+              ]
+            },
+            "arithmetic": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            }
+          },
+          "controls": 32,
+          "flagged": 8,
+          "flaggedInterval": [
+            0.1325224398262155,
+            0.42106891770246624
+          ],
+          "falseAlarms": [
+            {
+              "document": "test-05-de",
+              "text": "20 × 28.65 is 573.00, not 544.35. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-12-it",
+              "text": "75 × 114.09 is 8556.75, not 8520.05. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-14-fr",
+              "text": "480 × 288.61 is 138532.80, not 124729.52. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-18-en",
+              "text": "1200 × 19.9 is 23880.00, not 24110. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-23-it",
+              "text": "300 × 12.45 is 3735.00, not 3845. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-25-en",
+              "text": "480 × 222.46 is 106780.80, not 107045.8. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-26-fr",
+              "text": "150 × 13.56 is 2034.00, not 2214. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-36-de",
+              "text": "20 × 173.64 is 3472.80, not 3369.16. Check for tax, delivery or discounts."
+            }
+          ]
+        },
+        "rulesWithLines": {
+          "planted": {
+            "typed_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 37,
+              "cases": 37,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "typed_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 32,
+              "cases": 32,
+              "missed": []
+            },
+            "rfq_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "expired": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "line_sum": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            },
+            "arithmetic": {
+              "found": 4,
+              "cases": 4,
+              "missed": []
+            }
+          },
+          "controls": 32,
+          "flagged": 0,
+          "flaggedInterval": [
+            0,
+            0.1071827150573635
+          ],
+          "falseAlarms": []
+        },
+        "endToEnd": {
+          "planted": {
+            "typed_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "typed_total": {
+              "found": 37,
+              "cases": 37,
+              "missed": []
+            },
+            "typed_lead_time": {
+              "found": 28,
+              "cases": 32,
+              "missed": [
+                "test-04-fr",
+                "test-16-it",
+                "test-30-en",
+                "test-39-en"
+              ]
+            },
+            "typed_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_moq": {
+              "found": 20,
+              "cases": 20,
+              "missed": []
+            },
+            "rfq_deadline": {
+              "found": 28,
+              "cases": 32,
+              "missed": [
+                "test-04-fr",
+                "test-16-it",
+                "test-30-en",
+                "test-39-en"
+              ]
+            },
+            "rfq_currency": {
+              "found": 40,
+              "cases": 40,
+              "missed": []
+            },
+            "expired": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "typed_unit_price": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "rfq_quantity": {
+              "found": 24,
+              "cases": 24,
+              "missed": []
+            },
+            "line_sum": {
+              "found": 0,
+              "cases": 4,
+              "missed": [
+                "test-06-de",
+                "test-20-it",
+                "test-22-it",
+                "test-33-en"
+              ]
+            },
+            "arithmetic": {
+              "found": 3,
+              "cases": 4,
+              "missed": [
+                "test-07-de"
+              ]
+            }
+          },
+          "controls": 32,
+          "flagged": 10,
+          "flaggedInterval": [
+            0.17952352116618736,
+            0.4856699969803239
+          ],
+          "falseAlarms": [
+            {
+              "document": "test-05-de",
+              "text": "20 × 28.65 is 573.00, not 544.35. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-09-it",
+              "text": "Total price: the document says 89695.9, but the supplier typed 85211.10."
+            },
+            {
+              "document": "test-12-it",
+              "text": "75 × 114.09 is 8556.75, not 8520.05. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-14-fr",
+              "text": "480 × 288.61 is 138532.80, not 124729.52. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-18-en",
+              "text": "1200 × 19.9 is 23880.00, not 24110. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-19-en",
+              "text": "Total price: the document says 133902, but the supplier typed 133962.00."
+            },
+            {
+              "document": "test-23-it",
+              "text": "300 × 12.45 is 3735.00, not 3845. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-25-en",
+              "text": "480 × 222.46 is 106780.80, not 107045.8. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-26-fr",
+              "text": "150 × 13.56 is 2034.00, not 2214. Check for tax, delivery or discounts."
+            },
+            {
+              "document": "test-36-de",
+              "text": "Total price: the document says 3472.8, but the supplier typed 3369.16."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

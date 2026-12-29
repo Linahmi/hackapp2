@@ -71,6 +71,7 @@ else {
           result.latencyMs = Math.round(performance.now() - start)
         } catch (error) {
           // The app falls back at once. Here a used-up minute is waited out, so that it does not mix two models in one score.
+          if (/per day limit/i.test(error?.message)) stop("The key has used up its requests for today. Nothing was saved. Run again tomorrow.")
           if (/quota/i.test(error?.message) && waits++ < 5) {
             pausedUntil = Date.now() + 45_000
             await pause()
