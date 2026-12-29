@@ -18,7 +18,7 @@
  *   - AuditEvent is append-only; never update or delete rows from it
  */
 
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   boolean,
   index,
@@ -652,6 +652,8 @@ export const supplierSelection = pgTable(
     index("supplier_selection_request_id_idx").on(t.requestId),
     index("supplier_selection_quotation_id_idx").on(t.quotationId),
     index("supplier_selection_status_idx").on(t.status),
+    // Two people, or two clicks, must not both select a supplier.
+    uniqueIndex("supplier_selection_active_unique_idx").on(t.requestId).where(sql`${t.status} <> 'REJECTED'`),
   ],
 );
 

@@ -7,7 +7,7 @@ let approvers: object[] = []
 let row: object = {}
 const mail = mock<(message: { subject: string; text: string }) => Promise<object>>(async () => ({ ok: true }))
 const notify = mock<(notification: { payload: object }) => Promise<void>>(async () => {})
-let batchFails = false
+let batchError: unknown = null
 const audit = mock(async () => {})
 
 // Any write that is awaited outside db.batch throws.
@@ -28,7 +28,7 @@ mock.module("@/db", () => ({
     update: write,
     batch: async (queries: unknown[]) => {
       batches.push(queries)
-      if (batchFails) throw new Error("connection lost")
+      if (batchError) throw batchError
     },
     query: {
       quotation: {
@@ -149,7 +149,18 @@ test("without approvers the buyer is told the step that helps, and nothing is wr
 })
 
 test("a failed write is not reported or audited as a selection", async () => {
-  batchFails = true
+  batchError = new Error("connection lost")
   await expect(select()).rejects.toThrow("connection lost")
   expect(audit).not.toHaveBeenCalled()
+})
+
+test("the loser of two selections at the same moment is told so", async () => {
+  for (const error of [{ code: "23505" }, { cause: { code: "23505" } }]) {
+    batchError = Object.assign(new Error("duplicate key"), error)
+    const res = await select()
+    expect(res.status).toBe(409)
+    expect((await res.json()).error).toContain("same moment")
+    expect(audit).not.toHaveBeenCalled()
+    expect(mail).not.toHaveBeenCalled()
+  }
 })

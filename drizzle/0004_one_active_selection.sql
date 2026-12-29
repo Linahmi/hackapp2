@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "supplier_selection_active_unique_idx" ON "supplier_selection" USING btree ("request_id") WHERE "supplier_selection"."status" <> 'REJECTED';

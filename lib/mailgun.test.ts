@@ -37,10 +37,11 @@ afterAll(() => {
 
 const email = { to: "supplier@example.test", subject: "RFQ", text: "Hello" }
 
+const now = String(Math.floor(Date.now() / 1000))
 const sign = (key: string) => ({
-  timestamp: "1700000000",
+  timestamp: now,
   token: "webhook-token",
-  signature: createHmac("sha256", key).update("1700000000webhook-token").digest("hex"),
+  signature: createHmac("sha256", key).update(`${now}webhook-token`).digest("hex"),
 })
 
 beforeEach(() => {

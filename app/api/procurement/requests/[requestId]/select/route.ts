@@ -146,23 +146,25 @@ export async function POST(
   const needsApproval = requiredApprovers.length > 0;
 
   // One batch is one transaction: a failure midway must not leave a half-made selection.
-  await db.batch([
-    db.insert(supplierSelection).values({
-      id: selectionId,
-      requestId,
-      quotationId: parsed.data.quotationId,
-      selectedBy: session.user.id,
-      justification: parsed.data.justification,
-      status: needsApproval ? "PENDING_APPROVAL" : "APPROVED",
-    }),
+  const insertSelection = db.insert(supplierSelection).values({
+    id: selectionId,
+    requestId,
+    quotationId: parsed.data.quotationId,
+    selectedBy: session.user.id,
+    justification: parsed.data.justification,
+    status: needsApproval ? "PENDING_APPROVAL" : "APPROVED",
+  });
+  const writes = db.batch([
+    // The old selection goes first: the database allows one active selection per request.
     ...(existing
-      ? [
+      ? ([
           db
             .update(supplierSelection)
             .set({ status: "REJECTED" })
             .where(eq(supplierSelection.id, existing.id)),
-        ]
-      : []),
+          insertSelection,
+        ] as const)
+      : ([insertSelection] as const)),
     db
       .update(quotation)
       .set({ status: "SELECTED" })
@@ -197,6 +199,16 @@ export async function POST(
         ),
       ),
   ]);
+  try {
+    await writes;
+  } catch (err) {
+    const code = (err as { code?: string }).code ?? (err as { cause?: { code?: string } }).cause?.code;
+    if (code !== "23505") throw err;
+    return Response.json(
+      { error: "Another supplier was selected for this request at the same moment. Reload the page to see it." },
+      { status: 409 },
+    );
+  }
 
   await logAuditEvent({
     requestId,
