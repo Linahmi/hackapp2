@@ -95,3 +95,5 @@ The test is evaluated once.
 - The seasonal phase is drawn once per world. The temporary shock starts at an order uniform in 20 to 60, like the abrupt change.
 - The first order of a simulated world has no earlier order, so the global rate is then the late share of the training worlds.
 - The best hazard on public validation is the lowest one offered, 1/500. The grid was not extended. With a hazard of 0 the method is plain shrinkage.
+
+After the test: no change to data, methods, settings or rule.

@@ -1,0 +1,9824 @@
+{
+ "data_source": "public: BPI Challenge 2019, DOI 10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1, CC BY 4.0; and a simulation",
+ "public": {
+  "limit_days": 25,
+  "orders": 75964,
+  "cancelled_left_out": 1665,
+  "periods": {
+   "train": {
+    "orders": 21146,
+    "suppliers": 1243,
+    "late_share": 0.2752,
+    "orders_by_known_history": {
+     "0": 266,
+     "1-5": 1373,
+     "0-5": 1639,
+     "6-20": 3450,
+     "21+": 16057
+    }
+   },
+   "validation": {
+    "orders": 8170,
+    "suppliers": 906,
+    "late_share": 0.2809,
+    "orders_by_known_history": {
+     "0": 34,
+     "1-5": 207,
+     "0-5": 241,
+     "6-20": 692,
+     "21+": 7237
+    }
+   },
+   "test": {
+    "orders": 15816,
+    "suppliers": 1178,
+    "late_share": 0.3312,
+    "orders_by_known_history": {
+     "0": 133,
+     "1-5": 408,
+     "0-5": 541,
+     "6-20": 1192,
+     "21+": 14083
+    }
+   }
+  },
+  "validation": {
+   "chosen": {
+    "prior": [
+     0.4752838169019535,
+     0.7534754339098315
+    ],
+    "decay": 50,
+    "shrinkage with decay": 50,
+    "change points": 0.002,
+    "LightGBM": {
+     "trees": 100,
+     "leaves": 7
+    }
+   },
+   "brier": {
+    "global rate": 0.20222,
+    "plain average": 0.12219,
+    "last 10": 0.13565,
+    "decay": 0.12127,
+    "shrinkage": 0.12117,
+    "shrinkage with decay": 0.12028,
+    "change points": 0.12569,
+    "LightGBM": 0.12171
+   },
+   "best": "shrinkage with decay",
+   "best simple": "decay",
+   "trials": {
+    "decay": [
+     [
+      2,
+      0.14343
+     ],
+     [
+      5,
+      0.12949
+     ],
+     [
+      10,
+      0.12427
+     ],
+     [
+      20,
+      0.12201
+     ],
+     [
+      50,
+      0.12127
+     ],
+     [
+      100,
+      0.12139
+     ],
+     [
+      200,
+      0.12164
+     ]
+    ],
+    "shrinkage with decay": [
+     [
+      2,
+      0.1378
+     ],
+     [
+      5,
+      0.12752
+     ],
+     [
+      10,
+      0.12306
+     ],
+     [
+      20,
+      0.121
+     ],
+     [
+      50,
+      0.12028
+     ],
+     [
+      100,
+      0.12039
+     ],
+     [
+      200,
+      0.12064
+     ]
+    ],
+    "change points": [
+     [
+      0.1,
+      0.13956
+     ],
+     [
+      0.05,
+      0.13461
+     ],
+     [
+      0.02,
+      0.13014
+     ],
+     [
+      0.01,
+      0.12817
+     ],
+     [
+      0.005,
+      0.12684
+     ],
+     [
+      0.002,
+      0.12569
+     ]
+    ],
+    "LightGBM": [
+     [
+      {
+       "trees": 100,
+       "leaves": 7
+      },
+      0.12171
+     ],
+     [
+      {
+       "trees": 100,
+       "leaves": 31
+      },
+      0.1245
+     ],
+     [
+      {
+       "trees": 300,
+       "leaves": 7
+      },
+      0.1261
+     ],
+     [
+      {
+       "trees": 300,
+       "leaves": 31
+      },
+      0.12979
+     ]
+    ]
+   }
+  },
+  "test": {
+   "global rate": {
+    "all": {
+     "brier": [
+      0.2261,
+      0.2078,
+      0.2441
+     ],
+     "minus plain average": [
+      0.0656,
+      0.0537,
+      0.0787
+     ],
+     "minus decay": [
+      0.0645,
+      0.0521,
+      0.0777
+     ],
+     "minus shrinkage with decay": [
+      0.0667,
+      0.0542,
+      0.08
+     ],
+     "log_loss": 0.6464,
+     "calibration_error": 0.065
+    },
+    "0": {
+     "brier": [
+      0.3666,
+      0.307,
+      0.4186
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.074,
+      0.0433,
+      0.1009
+     ],
+     "log_loss": 0.9509,
+     "calibration_error": 0.366
+    },
+    "1-5": {
+     "brier": [
+      0.3027,
+      0.2752,
+      0.3313
+     ],
+     "minus plain average": [
+      0.0592,
+      0.0026,
+      0.1142
+     ],
+     "minus decay": [
+      0.059,
+      0.0026,
+      0.1136
+     ],
+     "minus shrinkage with decay": [
+      0.0939,
+      0.0515,
+      0.1349
+     ],
+     "log_loss": 0.8125,
+     "calibration_error": 0.229
+    },
+    "0-5": {
+     "brier": [
+      0.3184,
+      0.2922,
+      0.3455
+     ],
+     "minus plain average": [
+      0.0447,
+      0.0038,
+      0.0864
+     ],
+     "minus decay": [
+      0.0445,
+      0.0036,
+      0.0862
+     ],
+     "minus shrinkage with decay": [
+      0.089,
+      0.0584,
+      0.1214
+     ],
+     "log_loss": 0.8465,
+     "calibration_error": 0.263
+    },
+    "6-20": {
+     "brier": [
+      0.2877,
+      0.265,
+      0.31
+     ],
+     "minus plain average": [
+      0.1243,
+      0.0945,
+      0.155
+     ],
+     "minus decay": [
+      0.1245,
+      0.0947,
+      0.1554
+     ],
+     "minus shrinkage with decay": [
+      0.1268,
+      0.0985,
+      0.1563
+     ],
+     "log_loss": 0.78,
+     "calibration_error": 0.197
+    },
+    "21+": {
+     "brier": [
+      0.2174,
+      0.1987,
+      0.2377
+     ],
+     "minus plain average": [
+      0.0615,
+      0.0482,
+      0.0761
+     ],
+     "minus decay": [
+      0.0602,
+      0.0463,
+      0.0752
+     ],
+     "minus shrinkage with decay": [
+      0.0607,
+      0.0469,
+      0.0757
+     ],
+     "log_loss": 0.6274,
+     "calibration_error": 0.047
+    },
+    "calibration": [
+     {
+      "n": 15816,
+      "predicted": 0.266,
+      "observed": 0.331
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     0.0844,
+     0.0704,
+     0.0979
+    ],
+    "minus plain average, one order per supplier and day": [
+     0.0682,
+     0.0582,
+     0.0783
+    ]
+   },
+   "plain average": {
+    "all": {
+     "brier": [
+      0.1605,
+      0.1453,
+      0.1761
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0011,
+      -0.0033,
+      0.001
+     ],
+     "minus shrinkage with decay": [
+      0.0011,
+      -0.0011,
+      0.0034
+     ],
+     "log_loss": 0.5041,
+     "calibration_error": 0.0735
+    },
+    "0": {
+     "brier": [
+      0.3666,
+      0.307,
+      0.4186
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.074,
+      0.0433,
+      0.1009
+     ],
+     "log_loss": 0.9509,
+     "calibration_error": 0.366
+    },
+    "1-5": {
+     "brier": [
+      0.2435,
+      0.1997,
+      0.2888
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0002,
+      -0.0006,
+      0.0001
+     ],
+     "minus shrinkage with decay": [
+      0.0347,
+      0.0178,
+      0.0529
+     ],
+     "log_loss": 0.9782,
+     "calibration_error": 0.2184
+    },
+    "0-5": {
+     "brier": [
+      0.2738,
+      0.2395,
+      0.3092
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0002,
+      -0.0004,
+      0.0001
+     ],
+     "minus shrinkage with decay": [
+      0.0444,
+      0.03,
+      0.0589
+     ],
+     "log_loss": 0.9715,
+     "calibration_error": 0.2548
+    },
+    "6-20": {
+     "brier": [
+      0.1634,
+      0.1447,
+      0.1828
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0002,
+      -0.0003,
+      0.0006
+     ],
+     "minus shrinkage with decay": [
+      0.0025,
+      0.0002,
+      0.0049
+     ],
+     "log_loss": 0.5318,
+     "calibration_error": 0.0745
+    },
+    "21+": {
+     "brier": [
+      0.1559,
+      0.1395,
+      0.173
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0013,
+      -0.0037,
+      0.0008
+     ],
+     "minus shrinkage with decay": [
+      -0.0007,
+      -0.0031,
+      0.0014
+     ],
+     "log_loss": 0.4838,
+     "calibration_error": 0.0685
+    },
+    "calibration": [
+     {
+      "n": 6173,
+      "predicted": 0.034,
+      "observed": 0.094
+     },
+     {
+      "n": 2484,
+      "predicted": 0.149,
+      "observed": 0.259
+     },
+     {
+      "n": 2392,
+      "predicted": 0.249,
+      "observed": 0.354
+     },
+     {
+      "n": 909,
+      "predicted": 0.359,
+      "observed": 0.447
+     },
+     {
+      "n": 634,
+      "predicted": 0.448,
+      "observed": 0.461
+     },
+     {
+      "n": 673,
+      "predicted": 0.538,
+      "observed": 0.571
+     },
+     {
+      "n": 478,
+      "predicted": 0.646,
+      "observed": 0.699
+     },
+     {
+      "n": 761,
+      "predicted": 0.746,
+      "observed": 0.819
+     },
+     {
+      "n": 535,
+      "predicted": 0.849,
+      "observed": 0.83
+     },
+     {
+      "n": 777,
+      "predicted": 0.965,
+      "observed": 0.879
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "minus plain average, one order per supplier and day": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "last 10": {
+    "all": {
+     "brier": [
+      0.1706,
+      0.1536,
+      0.1881
+     ],
+     "minus plain average": [
+      0.0101,
+      0.0049,
+      0.0155
+     ],
+     "minus decay": [
+      0.009,
+      0.005,
+      0.0133
+     ],
+     "minus shrinkage with decay": [
+      0.0112,
+      0.0072,
+      0.0156
+     ],
+     "log_loss": 0.5784,
+     "calibration_error": 0.0895
+    },
+    "0": {
+     "brier": [
+      0.3666,
+      0.307,
+      0.4186
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.074,
+      0.0433,
+      0.1009
+     ],
+     "log_loss": 0.9509,
+     "calibration_error": 0.366
+    },
+    "1-5": {
+     "brier": [
+      0.2435,
+      0.1997,
+      0.2888
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0002,
+      -0.0006,
+      0.0001
+     ],
+     "minus shrinkage with decay": [
+      0.0347,
+      0.0178,
+      0.0529
+     ],
+     "log_loss": 0.9782,
+     "calibration_error": 0.2184
+    },
+    "0-5": {
+     "brier": [
+      0.2738,
+      0.2395,
+      0.3092
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0002,
+      -0.0004,
+      0.0001
+     ],
+     "minus shrinkage with decay": [
+      0.0444,
+      0.03,
+      0.0589
+     ],
+     "log_loss": 0.9715,
+     "calibration_error": 0.2548
+    },
+    "6-20": {
+     "brier": [
+      0.1639,
+      0.1447,
+      0.1836
+     ],
+     "minus plain average": [
+      0.0004,
+      -0.0038,
+      0.0045
+     ],
+     "minus decay": [
+      0.0006,
+      -0.0033,
+      0.0044
+     ],
+     "minus shrinkage with decay": [
+      0.0029,
+      -0.0017,
+      0.0073
+     ],
+     "log_loss": 0.5407,
+     "calibration_error": 0.084
+    },
+    "21+": {
+     "brier": [
+      0.1672,
+      0.1489,
+      0.1862
+     ],
+     "minus plain average": [
+      0.0113,
+      0.0055,
+      0.0171
+     ],
+     "minus decay": [
+      0.01,
+      0.0056,
+      0.0147
+     ],
+     "minus shrinkage with decay": [
+      0.0106,
+      0.0063,
+      0.0152
+     ],
+     "log_loss": 0.5665,
+     "calibration_error": 0.0879
+    },
+    "calibration": [
+     {
+      "n": 5772,
+      "predicted": 0.0,
+      "observed": 0.106
+     },
+     {
+      "n": 2735,
+      "predicted": 0.101,
+      "observed": 0.225
+     },
+     {
+      "n": 1502,
+      "predicted": 0.207,
+      "observed": 0.317
+     },
+     {
+      "n": 1144,
+      "predicted": 0.301,
+      "observed": 0.384
+     },
+     {
+      "n": 745,
+      "predicted": 0.401,
+      "observed": 0.452
+     },
+     {
+      "n": 866,
+      "predicted": 0.5,
+      "observed": 0.521
+     },
+     {
+      "n": 719,
+      "predicted": 0.603,
+      "observed": 0.606
+     },
+     {
+      "n": 618,
+      "predicted": 0.706,
+      "observed": 0.717
+     },
+     {
+      "n": 501,
+      "predicted": 0.805,
+      "observed": 0.78
+     },
+     {
+      "n": 1214,
+      "predicted": 0.958,
+      "observed": 0.853
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     0.0046,
+     0.0026,
+     0.0067
+    ],
+    "minus plain average, one order per supplier and day": [
+     0.0079,
+     0.0039,
+     0.0118
+    ]
+   },
+   "decay": {
+    "all": {
+     "brier": [
+      0.1617,
+      0.1462,
+      0.1776
+     ],
+     "minus plain average": [
+      0.0011,
+      -0.001,
+      0.0033
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0022,
+      0.0016,
+      0.0029
+     ],
+     "log_loss": 0.5101,
+     "calibration_error": 0.0751
+    },
+    "0": {
+     "brier": [
+      0.3666,
+      0.307,
+      0.4186
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.074,
+      0.0433,
+      0.1009
+     ],
+     "log_loss": 0.9509,
+     "calibration_error": 0.366
+    },
+    "1-5": {
+     "brier": [
+      0.2438,
+      0.1998,
+      0.2892
+     ],
+     "minus plain average": [
+      0.0002,
+      -0.0001,
+      0.0006
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0349,
+      0.018,
+      0.0531
+     ],
+     "log_loss": 0.9788,
+     "calibration_error": 0.2157
+    },
+    "0-5": {
+     "brier": [
+      0.274,
+      0.2397,
+      0.3095
+     ],
+     "minus plain average": [
+      0.0002,
+      -0.0001,
+      0.0004
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0445,
+      0.0302,
+      0.0591
+     ],
+     "log_loss": 0.972,
+     "calibration_error": 0.2527
+    },
+    "6-20": {
+     "brier": [
+      0.1633,
+      0.1449,
+      0.1827
+     ],
+     "minus plain average": [
+      -0.0002,
+      -0.0006,
+      0.0003
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0023,
+      0.0,
+      0.0045
+     ],
+     "log_loss": 0.5312,
+     "calibration_error": 0.0731
+    },
+    "21+": {
+     "brier": [
+      0.1572,
+      0.1404,
+      0.1752
+     ],
+     "minus plain average": [
+      0.0013,
+      -0.0008,
+      0.0037
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0006,
+      0.0004,
+      0.0007
+     ],
+     "log_loss": 0.4906,
+     "calibration_error": 0.0707
+    },
+    "calibration": [
+     {
+      "n": 6616,
+      "predicted": 0.035,
+      "observed": 0.099
+     },
+     {
+      "n": 2214,
+      "predicted": 0.15,
+      "observed": 0.285
+     },
+     {
+      "n": 1917,
+      "predicted": 0.251,
+      "observed": 0.352
+     },
+     {
+      "n": 1157,
+      "predicted": 0.347,
+      "observed": 0.427
+     },
+     {
+      "n": 721,
+      "predicted": 0.447,
+      "observed": 0.473
+     },
+     {
+      "n": 645,
+      "predicted": 0.543,
+      "observed": 0.594
+     },
+     {
+      "n": 491,
+      "predicted": 0.649,
+      "observed": 0.64
+     },
+     {
+      "n": 700,
+      "predicted": 0.749,
+      "observed": 0.824
+     },
+     {
+      "n": 546,
+      "predicted": 0.845,
+      "observed": 0.833
+     },
+     {
+      "n": 809,
+      "predicted": 0.963,
+      "observed": 0.884
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     -0.0003,
+     -0.0006,
+     0.0001
+    ],
+    "minus plain average, one order per supplier and day": [
+     -0.0002,
+     -0.0014,
+     0.001
+    ]
+   },
+   "shrinkage": {
+    "all": {
+     "brier": [
+      0.1586,
+      0.1436,
+      0.1739
+     ],
+     "minus plain average": [
+      -0.0019,
+      -0.0026,
+      -0.0013
+     ],
+     "minus decay": [
+      -0.003,
+      -0.0052,
+      -0.0011
+     ],
+     "minus shrinkage with decay": [
+      -0.0008,
+      -0.003,
+      0.0012
+     ],
+     "log_loss": 0.4889,
+     "calibration_error": 0.0681
+    },
+    "0": {
+     "brier": [
+      0.2926,
+      0.2637,
+      0.3178
+     ],
+     "minus plain average": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus decay": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.7801,
+     "calibration_error": 0.245
+    },
+    "1-5": {
+     "brier": [
+      0.2088,
+      0.1806,
+      0.2378
+     ],
+     "minus plain average": [
+      -0.0348,
+      -0.0528,
+      -0.0179
+     ],
+     "minus decay": [
+      -0.035,
+      -0.053,
+      -0.018
+     ],
+     "minus shrinkage with decay": [
+      -0.0001,
+      -0.0003,
+      0.0002
+     ],
+     "log_loss": 0.6177,
+     "calibration_error": 0.1259
+    },
+    "0-5": {
+     "brier": [
+      0.2294,
+      0.2076,
+      0.2514
+     ],
+     "minus plain average": [
+      -0.0444,
+      -0.059,
+      -0.0301
+     ],
+     "minus decay": [
+      -0.0446,
+      -0.0591,
+      -0.0303
+     ],
+     "minus shrinkage with decay": [
+      -0.0001,
+      -0.0003,
+      0.0001
+     ],
+     "log_loss": 0.6576,
+     "calibration_error": 0.1408
+    },
+    "6-20": {
+     "brier": [
+      0.1611,
+      0.1439,
+      0.179
+     ],
+     "minus plain average": [
+      -0.0023,
+      -0.0044,
+      -0.0001
+     ],
+     "minus decay": [
+      -0.0021,
+      -0.0043,
+      0.0001
+     ],
+     "minus shrinkage with decay": [
+      0.0002,
+      -0.0002,
+      0.0007
+     ],
+     "log_loss": 0.4982,
+     "calibration_error": 0.0539
+    },
+    "21+": {
+     "brier": [
+      0.1557,
+      0.1393,
+      0.1728
+     ],
+     "minus plain average": [
+      -0.0002,
+      -0.0003,
+      -0.0002
+     ],
+     "minus decay": [
+      -0.0015,
+      -0.0039,
+      0.0006
+     ],
+     "minus shrinkage with decay": [
+      -0.001,
+      -0.0033,
+      0.0011
+     ],
+     "log_loss": 0.4816,
+     "calibration_error": 0.0678
+    },
+    "calibration": [
+     {
+      "n": 5939,
+      "predicted": 0.038,
+      "observed": 0.089
+     },
+     {
+      "n": 2625,
+      "predicted": 0.149,
+      "observed": 0.253
+     },
+     {
+      "n": 2341,
+      "predicted": 0.248,
+      "observed": 0.337
+     },
+     {
+      "n": 1093,
+      "predicted": 0.364,
+      "observed": 0.472
+     },
+     {
+      "n": 721,
+      "predicted": 0.455,
+      "observed": 0.448
+     },
+     {
+      "n": 625,
+      "predicted": 0.549,
+      "observed": 0.621
+     },
+     {
+      "n": 502,
+      "predicted": 0.651,
+      "observed": 0.721
+     },
+     {
+      "n": 834,
+      "predicted": 0.746,
+      "observed": 0.813
+     },
+     {
+      "n": 563,
+      "predicted": 0.852,
+      "observed": 0.835
+     },
+     {
+      "n": 573,
+      "predicted": 0.946,
+      "observed": 0.904
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     -0.0139,
+     -0.0181,
+     -0.0097
+    ],
+    "minus plain average, one order per supplier and day": [
+     -0.0027,
+     -0.0036,
+     -0.002
+    ]
+   },
+   "shrinkage with decay": {
+    "all": {
+     "brier": [
+      0.1595,
+      0.144,
+      0.1752
+     ],
+     "minus plain average": [
+      -0.0011,
+      -0.0034,
+      0.0011
+     ],
+     "minus decay": [
+      -0.0022,
+      -0.0029,
+      -0.0016
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.492,
+     "calibration_error": 0.0666
+    },
+    "0": {
+     "brier": [
+      0.2926,
+      0.2637,
+      0.3178
+     ],
+     "minus plain average": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus decay": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.7801,
+     "calibration_error": 0.245
+    },
+    "1-5": {
+     "brier": [
+      0.2088,
+      0.1807,
+      0.2379
+     ],
+     "minus plain average": [
+      -0.0347,
+      -0.0529,
+      -0.0178
+     ],
+     "minus decay": [
+      -0.0349,
+      -0.0531,
+      -0.018
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6175,
+     "calibration_error": 0.1253
+    },
+    "0-5": {
+     "brier": [
+      0.2294,
+      0.2077,
+      0.2514
+     ],
+     "minus plain average": [
+      -0.0444,
+      -0.0589,
+      -0.03
+     ],
+     "minus decay": [
+      -0.0445,
+      -0.0591,
+      -0.0302
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6575,
+     "calibration_error": 0.1416
+    },
+    "6-20": {
+     "brier": [
+      0.1609,
+      0.1439,
+      0.1786
+     ],
+     "minus plain average": [
+      -0.0025,
+      -0.0049,
+      -0.0002
+     ],
+     "minus decay": [
+      -0.0023,
+      -0.0045,
+      -0.0
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.497,
+     "calibration_error": 0.0531
+    },
+    "21+": {
+     "brier": [
+      0.1566,
+      0.1399,
+      0.1747
+     ],
+     "minus plain average": [
+      0.0007,
+      -0.0014,
+      0.0031
+     ],
+     "minus decay": [
+      -0.0006,
+      -0.0007,
+      -0.0004
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.4852,
+     "calibration_error": 0.066
+    },
+    "calibration": [
+     {
+      "n": 6272,
+      "predicted": 0.042,
+      "observed": 0.091
+     },
+     {
+      "n": 2407,
+      "predicted": 0.148,
+      "observed": 0.267
+     },
+     {
+      "n": 1893,
+      "predicted": 0.249,
+      "observed": 0.341
+     },
+     {
+      "n": 1340,
+      "predicted": 0.351,
+      "observed": 0.445
+     },
+     {
+      "n": 779,
+      "predicted": 0.447,
+      "observed": 0.466
+     },
+     {
+      "n": 652,
+      "predicted": 0.548,
+      "observed": 0.621
+     },
+     {
+      "n": 554,
+      "predicted": 0.653,
+      "observed": 0.681
+     },
+     {
+      "n": 738,
+      "predicted": 0.747,
+      "observed": 0.824
+     },
+     {
+      "n": 610,
+      "predicted": 0.846,
+      "observed": 0.838
+     },
+     {
+      "n": 571,
+      "predicted": 0.941,
+      "observed": 0.907
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     -0.0142,
+     -0.0185,
+     -0.0101
+    ],
+    "minus plain average, one order per supplier and day": [
+     -0.0031,
+     -0.0046,
+     -0.0017
+    ]
+   },
+   "change points": {
+    "all": {
+     "brier": [
+      0.16,
+      0.1444,
+      0.1761
+     ],
+     "minus plain average": [
+      -0.0005,
+      -0.0041,
+      0.0029
+     ],
+     "minus decay": [
+      -0.0016,
+      -0.0039,
+      0.0006
+     ],
+     "minus shrinkage with decay": [
+      0.0006,
+      -0.0015,
+      0.0026
+     ],
+     "log_loss": 0.4952,
+     "calibration_error": 0.0714
+    },
+    "0": {
+     "brier": [
+      0.2926,
+      0.2637,
+      0.3178
+     ],
+     "minus plain average": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus decay": [
+      -0.074,
+      -0.1009,
+      -0.0433
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.7801,
+     "calibration_error": 0.245
+    },
+    "1-5": {
+     "brier": [
+      0.2089,
+      0.1808,
+      0.2379
+     ],
+     "minus plain average": [
+      -0.0347,
+      -0.0528,
+      -0.0178
+     ],
+     "minus decay": [
+      -0.0349,
+      -0.053,
+      -0.0179
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      -0.0001,
+      0.0001
+     ],
+     "log_loss": 0.6177,
+     "calibration_error": 0.1256
+    },
+    "0-5": {
+     "brier": [
+      0.2295,
+      0.2077,
+      0.2514
+     ],
+     "minus plain average": [
+      -0.0443,
+      -0.0589,
+      -0.03
+     ],
+     "minus decay": [
+      -0.0445,
+      -0.0591,
+      -0.0302
+     ],
+     "minus shrinkage with decay": [
+      0.0,
+      -0.0001,
+      0.0001
+     ],
+     "log_loss": 0.6576,
+     "calibration_error": 0.1418
+    },
+    "6-20": {
+     "brier": [
+      0.1605,
+      0.1432,
+      0.1782
+     ],
+     "minus plain average": [
+      -0.003,
+      -0.0066,
+      0.0002
+     ],
+     "minus decay": [
+      -0.0028,
+      -0.0062,
+      0.0002
+     ],
+     "minus shrinkage with decay": [
+      -0.0004,
+      -0.003,
+      0.0014
+     ],
+     "log_loss": 0.4964,
+     "calibration_error": 0.0549
+    },
+    "21+": {
+     "brier": [
+      0.1573,
+      0.1397,
+      0.1752
+     ],
+     "minus plain average": [
+      0.0014,
+      -0.0022,
+      0.0053
+     ],
+     "minus decay": [
+      0.0001,
+      -0.0021,
+      0.0024
+     ],
+     "minus shrinkage with decay": [
+      0.0007,
+      -0.0015,
+      0.003
+     ],
+     "log_loss": 0.4889,
+     "calibration_error": 0.0712
+    },
+    "calibration": [
+     {
+      "n": 6701,
+      "predicted": 0.041,
+      "observed": 0.096
+     },
+     {
+      "n": 2229,
+      "predicted": 0.146,
+      "observed": 0.28
+     },
+     {
+      "n": 1680,
+      "predicted": 0.249,
+      "observed": 0.357
+     },
+     {
+      "n": 1274,
+      "predicted": 0.354,
+      "observed": 0.445
+     },
+     {
+      "n": 754,
+      "predicted": 0.446,
+      "observed": 0.497
+     },
+     {
+      "n": 649,
+      "predicted": 0.547,
+      "observed": 0.592
+     },
+     {
+      "n": 592,
+      "predicted": 0.648,
+      "observed": 0.671
+     },
+     {
+      "n": 796,
+      "predicted": 0.747,
+      "observed": 0.822
+     },
+     {
+      "n": 644,
+      "predicted": 0.847,
+      "observed": 0.843
+     },
+     {
+      "n": 497,
+      "predicted": 0.948,
+      "observed": 0.907
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     -0.014,
+     -0.0184,
+     -0.0096
+    ],
+    "minus plain average, one order per supplier and day": [
+     -0.0031,
+     -0.0061,
+     -0.0005
+    ]
+   },
+   "LightGBM": {
+    "all": {
+     "brier": [
+      0.1607,
+      0.1454,
+      0.1765
+     ],
+     "minus plain average": [
+      0.0002,
+      -0.0013,
+      0.0017
+     ],
+     "minus decay": [
+      -0.001,
+      -0.0024,
+      0.0004
+     ],
+     "minus shrinkage with decay": [
+      0.0012,
+      -0.0002,
+      0.0026
+     ],
+     "log_loss": 0.493,
+     "calibration_error": 0.0547
+    },
+    "0": {
+     "brier": [
+      0.2869,
+      0.2631,
+      0.3088
+     ],
+     "minus plain average": [
+      -0.0797,
+      -0.1115,
+      -0.0438
+     ],
+     "minus decay": [
+      -0.0797,
+      -0.1115,
+      -0.0438
+     ],
+     "minus shrinkage with decay": [
+      -0.0057,
+      -0.0129,
+      0.0013
+     ],
+     "log_loss": 0.7682,
+     "calibration_error": 0.2261
+    },
+    "1-5": {
+     "brier": [
+      0.2138,
+      0.1815,
+      0.2478
+     ],
+     "minus plain average": [
+      -0.0297,
+      -0.0424,
+      -0.0181
+     ],
+     "minus decay": [
+      -0.03,
+      -0.0427,
+      -0.0182
+     ],
+     "minus shrinkage with decay": [
+      0.005,
+      -0.0025,
+      0.0128
+     ],
+     "log_loss": 0.6334,
+     "calibration_error": 0.1194
+    },
+    "0-5": {
+     "brier": [
+      0.2318,
+      0.2077,
+      0.2565
+     ],
+     "minus plain average": [
+      -0.042,
+      -0.0541,
+      -0.0301
+     ],
+     "minus decay": [
+      -0.0422,
+      -0.0543,
+      -0.0303
+     ],
+     "minus shrinkage with decay": [
+      0.0023,
+      -0.0035,
+      0.0086
+     ],
+     "log_loss": 0.6666,
+     "calibration_error": 0.1023
+    },
+    "6-20": {
+     "brier": [
+      0.1631,
+      0.1456,
+      0.1808
+     ],
+     "minus plain average": [
+      -0.0003,
+      -0.0032,
+      0.0023
+     ],
+     "minus decay": [
+      -0.0002,
+      -0.003,
+      0.0023
+     ],
+     "minus shrinkage with decay": [
+      0.0022,
+      -0.0001,
+      0.0042
+     ],
+     "log_loss": 0.5004,
+     "calibration_error": 0.0439
+    },
+    "21+": {
+     "brier": [
+      0.1578,
+      0.1409,
+      0.1753
+     ],
+     "minus plain average": [
+      0.0019,
+      0.0004,
+      0.0032
+     ],
+     "minus decay": [
+      0.0006,
+      -0.0011,
+      0.002
+     ],
+     "minus shrinkage with decay": [
+      0.0011,
+      -0.0005,
+      0.0025
+     ],
+     "log_loss": 0.4858,
+     "calibration_error": 0.0562
+    },
+    "calibration": [
+     {
+      "n": 5245,
+      "predicted": 0.044,
+      "observed": 0.073
+     },
+     {
+      "n": 2618,
+      "predicted": 0.149,
+      "observed": 0.28
+     },
+     {
+      "n": 2818,
+      "predicted": 0.243,
+      "observed": 0.282
+     },
+     {
+      "n": 1018,
+      "predicted": 0.356,
+      "observed": 0.457
+     },
+     {
+      "n": 1137,
+      "predicted": 0.442,
+      "observed": 0.471
+     },
+     {
+      "n": 503,
+      "predicted": 0.542,
+      "observed": 0.616
+     },
+     {
+      "n": 403,
+      "predicted": 0.638,
+      "observed": 0.663
+     },
+     {
+      "n": 998,
+      "predicted": 0.755,
+      "observed": 0.818
+     },
+     {
+      "n": 649,
+      "predicted": 0.846,
+      "observed": 0.844
+     },
+     {
+      "n": 427,
+      "predicted": 0.926,
+      "observed": 0.897
+     }
+    ],
+    "minus plain average, suppliers count equally": [
+     -0.013,
+     -0.0166,
+     -0.0095
+    ],
+    "minus plain average, one order per supplier and day": [
+     -0.0007,
+     -0.002,
+     0.0005
+    ]
+   }
+  },
+  "test_by_month": {
+   "2018-10": {
+    "orders": 5329,
+    "late_share": 0.2381,
+    "global rate": 0.1823,
+    "plain average": 0.1198,
+    "last 10": 0.1289,
+    "decay": 0.1203,
+    "shrinkage": 0.1181,
+    "shrinkage with decay": 0.1186,
+    "change points": 0.1185,
+    "LightGBM": 0.1187
+   },
+   "2018-11": {
+    "orders": 6403,
+    "late_share": 0.2788,
+    "global rate": 0.2013,
+    "plain average": 0.1339,
+    "last 10": 0.1437,
+    "decay": 0.1342,
+    "shrinkage": 0.1327,
+    "shrinkage with decay": 0.1329,
+    "change points": 0.1324,
+    "LightGBM": 0.1328
+   },
+   "2018-12": {
+    "orders": 4084,
+    "late_share": 0.535,
+    "global rate": 0.3223,
+    "plain average": 0.2554,
+    "last 10": 0.2674,
+    "decay": 0.2586,
+    "shrinkage": 0.2522,
+    "shrinkage with decay": 0.2544,
+    "change points": 0.2576,
+    "LightGBM": 0.2593
+   }
+  },
+  "coverage_of_90%_range_for_next_10_orders": {
+   "orders": {
+    "all": 10161,
+    "0-5": 12,
+    "6-20": 41,
+    "21+": 10108
+   },
+   "plain average": {
+    "all": [
+     0.8124,
+     0.7837,
+     0.8379
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9024,
+     0.6755,
+     1.0
+    ],
+    "21+": [
+     0.8125,
+     0.7847,
+     0.8385
+    ]
+   },
+   "last 10": {
+    "all": [
+     0.8436,
+     0.8147,
+     0.8707
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9512,
+     0.8261,
+     1.0
+    ],
+    "21+": [
+     0.8437,
+     0.813,
+     0.8703
+    ]
+   },
+   "decay": {
+    "all": [
+     0.8182,
+     0.7883,
+     0.8455
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9024,
+     0.6755,
+     1.0
+    ],
+    "21+": [
+     0.8184,
+     0.7882,
+     0.8463
+    ]
+   },
+   "shrinkage": {
+    "all": [
+     0.8115,
+     0.7821,
+     0.8369
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9024,
+     0.6755,
+     1.0
+    ],
+    "21+": [
+     0.8116,
+     0.7832,
+     0.8384
+    ]
+   },
+   "shrinkage with decay": {
+    "all": [
+     0.8192,
+     0.79,
+     0.8462
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9024,
+     0.6755,
+     1.0
+    ],
+    "21+": [
+     0.8194,
+     0.7893,
+     0.8467
+    ]
+   },
+   "change points": {
+    "all": [
+     0.8267,
+     0.7995,
+     0.853
+    ],
+    "0-5": [
+     0.4167,
+     0.0,
+     1.0
+    ],
+    "6-20": [
+     0.9024,
+     0.6755,
+     1.0
+    ],
+    "21+": [
+     0.8269,
+     0.7978,
+     0.8538
+    ]
+   }
+  }
+ },
+ "simulation": {
+  "validation": {
+   "chosen": {
+    "prior": [
+     1.5586622413029263,
+     4.017147685338784
+    ],
+    "decay": 10,
+    "shrinkage with decay": 10,
+    "change points": 0.02,
+    "LightGBM": {
+     "trees": 100,
+     "leaves": 31
+    }
+   },
+   "brier": {
+    "global rate": 0.18839,
+    "plain average": 0.1907,
+    "last 10": 0.19202,
+    "decay": 0.18815,
+    "shrinkage": 0.17538,
+    "shrinkage with decay": 0.17334,
+    "change points": 0.17283,
+    "LightGBM": 0.17039
+   },
+   "best": "LightGBM",
+   "best simple": "decay",
+   "trials": {
+    "decay": [
+     [
+      2,
+      0.19511
+     ],
+     [
+      5,
+      0.18866
+     ],
+     [
+      10,
+      0.18815
+     ],
+     [
+      20,
+      0.18873
+     ],
+     [
+      50,
+      0.1897
+     ],
+     [
+      100,
+      0.19016
+     ],
+     [
+      200,
+      0.19042
+     ]
+    ],
+    "shrinkage with decay": [
+     [
+      2,
+      0.1766
+     ],
+     [
+      5,
+      0.17377
+     ],
+     [
+      10,
+      0.17334
+     ],
+     [
+      20,
+      0.17375
+     ],
+     [
+      50,
+      0.17452
+     ],
+     [
+      100,
+      0.17491
+     ],
+     [
+      200,
+      0.17514
+     ]
+    ],
+    "change points": [
+     [
+      0.1,
+      0.17403
+     ],
+     [
+      0.05,
+      0.17295
+     ],
+     [
+      0.02,
+      0.17283
+     ],
+     [
+      0.01,
+      0.17312
+     ],
+     [
+      0.005,
+      0.17348
+     ],
+     [
+      0.002,
+      0.17391
+     ]
+    ],
+    "LightGBM": [
+     [
+      {
+       "trees": 100,
+       "leaves": 7
+      },
+      0.17113
+     ],
+     [
+      {
+       "trees": 100,
+       "leaves": 31
+      },
+      0.17039
+     ],
+     [
+      {
+       "trees": 300,
+       "leaves": 7
+      },
+      0.1705
+     ],
+     [
+      {
+       "trees": 300,
+       "leaves": 31
+      },
+      0.17039
+     ]
+    ]
+   }
+  },
+  "alarm_limits": {
+   "change points": 0.7578379903100619,
+   "last 10 against the rest": 0.47552675124103694
+  },
+  "test": {
+   "stable": {
+    "global rate": {
+     "brier": [
+      0.1887,
+      0.1871,
+      0.1903
+     ],
+     "minus plain average": [
+      -0.0085,
+      -0.0095,
+      -0.0076
+     ],
+     "minus decay": [
+      -0.0098,
+      -0.0107,
+      -0.0089
+     ],
+     "log_loss": 0.565,
+     "calibration_error": 0.0008,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1894,
+        0.1879,
+        0.1911
+       ],
+       "minus plain average": [
+        -0.0578,
+        -0.0599,
+        -0.0557
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1894,
+        0.1878,
+        0.191
+       ],
+       "minus plain average": [
+        -0.0482,
+        -0.0499,
+        -0.0464
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1884,
+        0.1868,
+        0.19
+       ],
+       "minus plain average": [
+        0.0058,
+        0.0049,
+        0.0066
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1882,
+        0.1866,
+        0.1898
+       ],
+       "minus plain average": [
+        0.017,
+        0.0162,
+        0.0177
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.1972,
+      0.1955,
+      0.1989
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0013,
+      -0.0014,
+      -0.0012
+     ],
+     "log_loss": 0.6625,
+     "calibration_error": 0.0322,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2473,
+        0.2446,
+        0.2502
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2376,
+        0.2352,
+        0.2401
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1827,
+        0.1812,
+        0.1842
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1713,
+        0.1699,
+        0.1726
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.2029,
+      0.2012,
+      0.2047
+     ],
+     "minus plain average": [
+      0.0057,
+      0.0056,
+      0.0058
+     ],
+     "minus decay": [
+      0.0044,
+      0.0043,
+      0.0045
+     ],
+     "log_loss": 0.6878,
+     "calibration_error": 0.0777,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2473,
+        0.2446,
+        0.2502
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2376,
+        0.2352,
+        0.2401
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1863,
+        0.1848,
+        0.1879
+       ],
+       "minus plain average": [
+        0.0036,
+        0.0034,
+        0.0039
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1848,
+        0.1833,
+        0.1863
+       ],
+       "minus plain average": [
+        0.0135,
+        0.0133,
+        0.0138
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1985,
+      0.1968,
+      0.2002
+     ],
+     "minus plain average": [
+      0.0013,
+      0.0012,
+      0.0014
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6671,
+     "calibration_error": 0.0439,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2473,
+        0.2447,
+        0.2501
+       ],
+       "minus plain average": [
+        0.0001,
+        -0.0,
+        0.0001
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2376,
+        0.2353,
+        0.2402
+       ],
+       "minus plain average": [
+        0.0,
+        -0.0,
+        0.0001
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1835,
+        0.182,
+        0.185
+       ],
+       "minus plain average": [
+        0.0008,
+        0.0007,
+        0.0009
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1743,
+        0.173,
+        0.1758
+       ],
+       "minus plain average": [
+        0.0031,
+        0.003,
+        0.0032
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.1775,
+      0.1761,
+      0.1789
+     ],
+     "minus plain average": [
+      -0.0197,
+      -0.0203,
+      -0.0192
+     ],
+     "minus decay": [
+      -0.021,
+      -0.0216,
+      -0.0205
+     ],
+     "log_loss": 0.535,
+     "calibration_error": 0.0073,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1843,
+        0.1828,
+        0.1857
+       ],
+       "minus plain average": [
+        -0.063,
+        -0.0649,
+        -0.0613
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1851,
+        0.1837,
+        0.1865
+       ],
+       "minus plain average": [
+        -0.0525,
+        -0.054,
+        -0.051
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1765,
+        0.1751,
+        0.178
+       ],
+       "minus plain average": [
+        -0.0061,
+        -0.0065,
+        -0.0059
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1708,
+        0.1694,
+        0.1721
+       ],
+       "minus plain average": [
+        -0.0005,
+        -0.0005,
+        -0.0005
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1782,
+      0.1768,
+      0.1796
+     ],
+     "minus plain average": [
+      -0.019,
+      -0.0196,
+      -0.0184
+     ],
+     "minus decay": [
+      -0.0203,
+      -0.0209,
+      -0.0197
+     ],
+     "log_loss": 0.5371,
+     "calibration_error": 0.0091,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1841,
+        0.1827,
+        0.1856
+       ],
+       "minus plain average": [
+        -0.0632,
+        -0.065,
+        -0.0614
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.185,
+        0.1836,
+        0.1864
+       ],
+       "minus plain average": [
+        -0.0526,
+        -0.0542,
+        -0.0511
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1766,
+        0.1752,
+        0.1781
+       ],
+       "minus plain average": [
+        -0.006,
+        -0.0064,
+        -0.0057
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1729,
+        0.1715,
+        0.1742
+       ],
+       "minus plain average": [
+        0.0016,
+        0.0015,
+        0.0017
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1781,
+      0.1767,
+      0.1795
+     ],
+     "minus plain average": [
+      -0.0191,
+      -0.0197,
+      -0.0185
+     ],
+     "minus decay": [
+      -0.0204,
+      -0.021,
+      -0.0198
+     ],
+     "log_loss": 0.5367,
+     "calibration_error": 0.0076,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1892,
+        0.1878,
+        0.1906
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1841,
+        0.1827,
+        0.1856
+       ],
+       "minus plain average": [
+        -0.0631,
+        -0.065,
+        -0.0614
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.185,
+        0.1836,
+        0.1864
+       ],
+       "minus plain average": [
+        -0.0526,
+        -0.0542,
+        -0.0511
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1766,
+        0.1752,
+        0.1781
+       ],
+       "minus plain average": [
+        -0.006,
+        -0.0064,
+        -0.0057
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1726,
+        0.1713,
+        0.174
+       ],
+       "minus plain average": [
+        0.0014,
+        0.0013,
+        0.0015
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1797,
+      0.1783,
+      0.1813
+     ],
+     "minus plain average": [
+      -0.0174,
+      -0.018,
+      -0.0168
+     ],
+     "minus decay": [
+      -0.0187,
+      -0.0193,
+      -0.0182
+     ],
+     "log_loss": 0.5408,
+     "calibration_error": 0.0226,
+     "bands": {
+      "0": {
+       "brier": [
+        0.189,
+        0.1873,
+        0.1907
+       ],
+       "minus plain average": [
+        -0.0002,
+        -0.0005,
+        0.0002
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1851,
+        0.1836,
+        0.1867
+       ],
+       "minus plain average": [
+        -0.0622,
+        -0.064,
+        -0.0604
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1857,
+        0.1842,
+        0.1873
+       ],
+       "minus plain average": [
+        -0.0519,
+        -0.0534,
+        -0.0503
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.178,
+        0.1766,
+        0.1795
+       ],
+       "minus plain average": [
+        -0.0046,
+        -0.005,
+        -0.0043
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1755,
+        0.174,
+        0.177
+       ],
+       "minus plain average": [
+        0.0042,
+        0.004,
+        0.0044
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.1679,
+      0.1666,
+      0.1693
+     ],
+     "minus plain average": [
+      -0.0292,
+      -0.03,
+      -0.0286
+     ],
+     "minus decay": [
+      -0.0306,
+      -0.0312,
+      -0.0299
+     ],
+     "log_loss": 0.5084,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1679,
+        0.1666,
+        0.1693
+       ],
+       "minus plain average": [
+        -0.0212,
+        -0.0219,
+        -0.0205
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1679,
+        0.1666,
+        0.1693
+       ],
+       "minus plain average": [
+        -0.0793,
+        -0.0814,
+        -0.0774
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1679,
+        0.1666,
+        0.1693
+       ],
+       "minus plain average": [
+        -0.0697,
+        -0.0714,
+        -0.068
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1679,
+        0.1666,
+        0.1693
+       ],
+       "minus plain average": [
+        -0.0147,
+        -0.0152,
+        -0.0143
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1679,
+        0.1666,
+        0.1693
+       ],
+       "minus plain average": [
+        -0.0033,
+        -0.0034,
+        -0.0032
+       ]
+      }
+     }
+    }
+   },
+   "abrupt": {
+    "global rate": {
+     "brier": [
+      0.2128,
+      0.2116,
+      0.2139
+     ],
+     "minus plain average": [
+      -0.0092,
+      -0.0099,
+      -0.0083
+     ],
+     "minus decay": [
+      -0.0001,
+      -0.0008,
+      0.0007
+     ],
+     "log_loss": 0.6154,
+     "calibration_error": 0.1243,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1885
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1868,
+        0.1849,
+        0.1886
+       ],
+       "minus plain average": [
+        -0.0538,
+        -0.0558,
+        -0.0517
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1868,
+        0.1849,
+        0.1886
+       ],
+       "minus plain average": [
+        -0.0449,
+        -0.0465,
+        -0.0431
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1861,
+        0.1842,
+        0.1879
+       ],
+       "minus plain average": [
+        0.0056,
+        0.0048,
+        0.0065
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2654,
+        0.2648,
+        0.266
+       ],
+       "minus plain average": [
+        0.0117,
+        0.011,
+        0.0124
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.2219,
+      0.2205,
+      0.2233
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0091,
+      0.0089,
+      0.0092
+     ],
+     "log_loss": 0.7184,
+     "calibration_error": 0.1306,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1885
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2406,
+        0.2376,
+        0.2435
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2316,
+        0.2289,
+        0.2342
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1804,
+        0.1786,
+        0.1822
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2537,
+        0.2528,
+        0.2546
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.2155,
+      0.2141,
+      0.2168
+     ],
+     "minus plain average": [
+      -0.0064,
+      -0.0066,
+      -0.0062
+     ],
+     "minus decay": [
+      0.0027,
+      0.0026,
+      0.0028
+     ],
+     "log_loss": 0.7137,
+     "calibration_error": 0.08,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1885
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2406,
+        0.2376,
+        0.2435
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2316,
+        0.2289,
+        0.2342
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1838,
+        0.182,
+        0.1856
+       ],
+       "minus plain average": [
+        0.0034,
+        0.0032,
+        0.0036
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2311,
+        0.2304,
+        0.2318
+       ],
+       "minus plain average": [
+        -0.0226,
+        -0.023,
+        -0.0221
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.2129,
+      0.2115,
+      0.2142
+     ],
+     "minus plain average": [
+      -0.0091,
+      -0.0092,
+      -0.0089
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6981,
+     "calibration_error": 0.0622,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1885
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2407,
+        0.2378,
+        0.2436
+       ],
+       "minus plain average": [
+        0.0002,
+        0.0001,
+        0.0002
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2318,
+        0.2291,
+        0.2343
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0002
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1811,
+        0.1794,
+        0.1829
+       ],
+       "minus plain average": [
+        0.0007,
+        0.0006,
+        0.0008
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2257,
+        0.2249,
+        0.2264
+       ],
+       "minus plain average": [
+        -0.0281,
+        -0.0284,
+        -0.0277
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.2038,
+      0.2027,
+      0.2048
+     ],
+     "minus plain average": [
+      -0.0181,
+      -0.0187,
+      -0.0176
+     ],
+     "minus decay": [
+      -0.0091,
+      -0.0096,
+      -0.0085
+     ],
+     "log_loss": 0.5956,
+     "calibration_error": 0.1262,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1886
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1814,
+        0.1797,
+        0.183
+       ],
+       "minus plain average": [
+        -0.0592,
+        -0.061,
+        -0.0574
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1823,
+        0.1807,
+        0.1839
+       ],
+       "minus plain average": [
+        -0.0494,
+        -0.0508,
+        -0.0478
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1742,
+        0.1726,
+        0.1758
+       ],
+       "minus plain average": [
+        -0.0062,
+        -0.0066,
+        -0.0059
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2549,
+        0.2541,
+        0.2557
+       ],
+       "minus plain average": [
+        0.0012,
+        0.0011,
+        0.0013
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1962,
+      0.1951,
+      0.1972
+     ],
+     "minus plain average": [
+      -0.0257,
+      -0.0263,
+      -0.0251
+     ],
+     "minus decay": [
+      -0.0166,
+      -0.0172,
+      -0.0161
+     ],
+     "log_loss": 0.5777,
+     "calibration_error": 0.0839,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1886
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1813,
+        0.1796,
+        0.1829
+       ],
+       "minus plain average": [
+        -0.0593,
+        -0.0611,
+        -0.0575
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1822,
+        0.1806,
+        0.1838
+       ],
+       "minus plain average": [
+        -0.0494,
+        -0.0509,
+        -0.0479
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1743,
+        0.1727,
+        0.1759
+       ],
+       "minus plain average": [
+        -0.0061,
+        -0.0066,
+        -0.0057
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2321,
+        0.2315,
+        0.2328
+       ],
+       "minus plain average": [
+        -0.0216,
+        -0.022,
+        -0.0212
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.195,
+      0.194,
+      0.1961
+     ],
+     "minus plain average": [
+      -0.0269,
+      -0.0275,
+      -0.0263
+     ],
+     "minus decay": [
+      -0.0178,
+      -0.0183,
+      -0.0173
+     ],
+     "log_loss": 0.5751,
+     "calibration_error": 0.0694,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1853,
+        0.1886
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1813,
+        0.1796,
+        0.1829
+       ],
+       "minus plain average": [
+        -0.0593,
+        -0.0611,
+        -0.0575
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1822,
+        0.1806,
+        0.1838
+       ],
+       "minus plain average": [
+        -0.0494,
+        -0.0509,
+        -0.0479
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1743,
+        0.1727,
+        0.1759
+       ],
+       "minus plain average": [
+        -0.0061,
+        -0.0065,
+        -0.0057
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2286,
+        0.228,
+        0.2293
+       ],
+       "minus plain average": [
+        -0.0251,
+        -0.0255,
+        -0.0246
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1924,
+      0.1913,
+      0.1934
+     ],
+     "minus plain average": [
+      -0.0295,
+      -0.0301,
+      -0.0289
+     ],
+     "minus decay": [
+      -0.0205,
+      -0.021,
+      -0.0199
+     ],
+     "log_loss": 0.5696,
+     "calibration_error": 0.0209,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1862,
+        0.1842,
+        0.1882
+       ],
+       "minus plain average": [
+        -0.0007,
+        -0.001,
+        -0.0003
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.182,
+        0.1803,
+        0.1837
+       ],
+       "minus plain average": [
+        -0.0586,
+        -0.0603,
+        -0.0567
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1827,
+        0.1809,
+        0.1845
+       ],
+       "minus plain average": [
+        -0.0489,
+        -0.0504,
+        -0.0474
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1756,
+        0.1739,
+        0.1773
+       ],
+       "minus plain average": [
+        -0.0048,
+        -0.0052,
+        -0.0044
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2188,
+        0.2181,
+        0.2195
+       ],
+       "minus plain average": [
+        -0.0349,
+        -0.0353,
+        -0.0344
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.178,
+      0.1771,
+      0.1789
+     ],
+     "minus plain average": [
+      -0.0439,
+      -0.0446,
+      -0.0432
+     ],
+     "minus decay": [
+      -0.0348,
+      -0.0355,
+      -0.0342
+     ],
+     "log_loss": 0.5319,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1654,
+        0.1638,
+        0.1668
+       ],
+       "minus plain average": [
+        -0.0215,
+        -0.0222,
+        -0.0209
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1654,
+        0.1638,
+        0.1668
+       ],
+       "minus plain average": [
+        -0.0752,
+        -0.0771,
+        -0.0732
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1654,
+        0.1638,
+        0.1668
+       ],
+       "minus plain average": [
+        -0.0663,
+        -0.0679,
+        -0.0646
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1654,
+        0.1639,
+        0.1669
+       ],
+       "minus plain average": [
+        -0.015,
+        -0.0155,
+        -0.0144
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2032,
+        0.2026,
+        0.2039
+       ],
+       "minus plain average": [
+        -0.0505,
+        -0.051,
+        -0.05
+       ]
+      }
+     }
+    }
+   },
+   "gradual": {
+    "global rate": {
+     "brier": [
+      0.1955,
+      0.1935,
+      0.1974
+     ],
+     "minus plain average": [
+      0.0022,
+      0.0011,
+      0.0034
+     ],
+     "minus decay": [
+      0.0069,
+      0.0058,
+      0.0079
+     ],
+     "log_loss": 0.5798,
+     "calibration_error": 0.0284,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1871,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.189,
+        0.1869,
+        0.191
+       ],
+       "minus plain average": [
+        -0.0523,
+        -0.0547,
+        -0.0499
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.189,
+        0.187,
+        0.1909
+       ],
+       "minus plain average": [
+        -0.0436,
+        -0.0456,
+        -0.0416
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.188,
+        0.186,
+        0.19
+       ],
+       "minus plain average": [
+        0.0069,
+        0.006,
+        0.0078
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2095,
+        0.2066,
+        0.2122
+       ],
+       "minus plain average": [
+        0.0434,
+        0.0418,
+        0.0451
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.1933,
+      0.191,
+      0.1953
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0046,
+      0.0045,
+      0.0048
+     ],
+     "log_loss": 0.6498,
+     "calibration_error": 0.0339,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1871,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2413,
+        0.2377,
+        0.2447
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2326,
+        0.2293,
+        0.2356
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1811,
+        0.179,
+        0.1832
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1661,
+        0.1637,
+        0.1685
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.1915,
+      0.1893,
+      0.1935
+     ],
+     "minus plain average": [
+      -0.0018,
+      -0.002,
+      -0.0017
+     ],
+     "minus decay": [
+      0.0028,
+      0.0027,
+      0.0029
+     ],
+     "log_loss": 0.6542,
+     "calibration_error": 0.0467,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1871,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2413,
+        0.2377,
+        0.2447
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2326,
+        0.2293,
+        0.2356
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1848,
+        0.1827,
+        0.1869
+       ],
+       "minus plain average": [
+        0.0037,
+        0.0035,
+        0.0039
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.157,
+        0.1548,
+        0.1591
+       ],
+       "minus plain average": [
+        -0.0091,
+        -0.0095,
+        -0.0087
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1887,
+      0.1865,
+      0.1906
+     ],
+     "minus plain average": [
+      -0.0046,
+      -0.0048,
+      -0.0045
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6386,
+     "calibration_error": 0.0194,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1871,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2415,
+        0.2379,
+        0.2449
+       ],
+       "minus plain average": [
+        0.0002,
+        0.0001,
+        0.0002
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2327,
+        0.2295,
+        0.2358
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0002
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.182,
+        0.1799,
+        0.1841
+       ],
+       "minus plain average": [
+        0.0009,
+        0.0008,
+        0.001
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1512,
+        0.149,
+        0.1532
+       ],
+       "minus plain average": [
+        -0.0149,
+        -0.0153,
+        -0.0145
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.1755,
+      0.1736,
+      0.1773
+     ],
+     "minus plain average": [
+      -0.0178,
+      -0.0184,
+      -0.0172
+     ],
+     "minus decay": [
+      -0.0132,
+      -0.0137,
+      -0.0126
+     ],
+     "log_loss": 0.5288,
+     "calibration_error": 0.0333,
+     "bands": {
+      "0": {
+       "brier": [
+        0.189,
+        0.1872,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.183,
+        0.181,
+        0.1849
+       ],
+       "minus plain average": [
+        -0.0583,
+        -0.0603,
+        -0.0563
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.184,
+        0.1821,
+        0.1858
+       ],
+       "minus plain average": [
+        -0.0486,
+        -0.0502,
+        -0.0469
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1754,
+        0.1735,
+        0.1773
+       ],
+       "minus plain average": [
+        -0.0057,
+        -0.006,
+        -0.0054
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.167,
+        0.1645,
+        0.1693
+       ],
+       "minus plain average": [
+        0.0009,
+        0.0008,
+        0.001
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1719,
+      0.1702,
+      0.1736
+     ],
+     "minus plain average": [
+      -0.0213,
+      -0.022,
+      -0.0207
+     ],
+     "minus decay": [
+      -0.0167,
+      -0.0173,
+      -0.0161
+     ],
+     "log_loss": 0.5207,
+     "calibration_error": 0.0481,
+     "bands": {
+      "0": {
+       "brier": [
+        0.189,
+        0.1872,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1829,
+        0.181,
+        0.1848
+       ],
+       "minus plain average": [
+        -0.0584,
+        -0.0604,
+        -0.0564
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1839,
+        0.182,
+        0.1857
+       ],
+       "minus plain average": [
+        -0.0487,
+        -0.0503,
+        -0.047
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1757,
+        0.1738,
+        0.1775
+       ],
+       "minus plain average": [
+        -0.0054,
+        -0.0058,
+        -0.005
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1562,
+        0.154,
+        0.1582
+       ],
+       "minus plain average": [
+        -0.0099,
+        -0.0104,
+        -0.0095
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1717,
+      0.17,
+      0.1734
+     ],
+     "minus plain average": [
+      -0.0216,
+      -0.0222,
+      -0.0209
+     ],
+     "minus decay": [
+      -0.0169,
+      -0.0175,
+      -0.0163
+     ],
+     "log_loss": 0.5198,
+     "calibration_error": 0.0406,
+     "bands": {
+      "0": {
+       "brier": [
+        0.189,
+        0.1872,
+        0.1907
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1829,
+        0.181,
+        0.1848
+       ],
+       "minus plain average": [
+        -0.0584,
+        -0.0604,
+        -0.0564
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1839,
+        0.182,
+        0.1857
+       ],
+       "minus plain average": [
+        -0.0487,
+        -0.0503,
+        -0.047
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1757,
+        0.1737,
+        0.1775
+       ],
+       "minus plain average": [
+        -0.0055,
+        -0.0058,
+        -0.0051
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1556,
+        0.1534,
+        0.1576
+       ],
+       "minus plain average": [
+        -0.0105,
+        -0.0109,
+        -0.0101
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1721,
+      0.1702,
+      0.1738
+     ],
+     "minus plain average": [
+      -0.0212,
+      -0.0218,
+      -0.0205
+     ],
+     "minus decay": [
+      -0.0166,
+      -0.0171,
+      -0.016
+     ],
+     "log_loss": 0.5206,
+     "calibration_error": 0.0156,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1887,
+        0.1865,
+        0.1909
+       ],
+       "minus plain average": [
+        -0.0002,
+        -0.0006,
+        0.0002
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1839,
+        0.1818,
+        0.1859
+       ],
+       "minus plain average": [
+        -0.0575,
+        -0.0594,
+        -0.0554
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1847,
+        0.1826,
+        0.1867
+       ],
+       "minus plain average": [
+        -0.0479,
+        -0.0495,
+        -0.0462
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1772,
+        0.1752,
+        0.1791
+       ],
+       "minus plain average": [
+        -0.004,
+        -0.0043,
+        -0.0036
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1544,
+        0.1522,
+        0.1565
+       ],
+       "minus plain average": [
+        -0.0117,
+        -0.0121,
+        -0.0113
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.1584,
+      0.1567,
+      0.1601
+     ],
+     "minus plain average": [
+      -0.0348,
+      -0.0355,
+      -0.0341
+     ],
+     "minus decay": [
+      -0.0302,
+      -0.0308,
+      -0.0296
+     ],
+     "log_loss": 0.4827,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1668,
+        0.165,
+        0.1686
+       ],
+       "minus plain average": [
+        -0.0221,
+        -0.0229,
+        -0.0214
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1668,
+        0.165,
+        0.1686
+       ],
+       "minus plain average": [
+        -0.0745,
+        -0.0766,
+        -0.0723
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1668,
+        0.165,
+        0.1686
+       ],
+       "minus plain average": [
+        -0.0658,
+        -0.0675,
+        -0.0639
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1668,
+        0.165,
+        0.1686
+       ],
+       "minus plain average": [
+        -0.0143,
+        -0.0147,
+        -0.0138
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1417,
+        0.1397,
+        0.1435
+       ],
+       "minus plain average": [
+        -0.0244,
+        -0.025,
+        -0.0239
+       ]
+      }
+     }
+    }
+   },
+   "seasonal": {
+    "global rate": {
+     "brier": [
+      0.1942,
+      0.1882,
+      0.2003
+     ],
+     "minus plain average": [
+      -0.0068,
+      -0.0083,
+      -0.0053
+     ],
+     "minus decay": [
+      -0.0035,
+      -0.005,
+      -0.002
+     ],
+     "log_loss": 0.5745,
+     "calibration_error": 0.0345,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1883,
+        0.218
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1732,
+        0.1591,
+        0.1879
+       ],
+       "minus plain average": [
+        -0.0476,
+        -0.0512,
+        -0.0443
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1781,
+        0.164,
+        0.1929
+       ],
+       "minus plain average": [
+        -0.0397,
+        -0.0426,
+        -0.0369
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1978,
+        0.1869,
+        0.209
+       ],
+       "minus plain average": [
+        0.0048,
+        0.0029,
+        0.0067
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2068,
+        0.2053,
+        0.2084
+       ],
+       "minus plain average": [
+        0.0146,
+        0.014,
+        0.0151
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.201,
+      0.1949,
+      0.2076
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0033,
+      0.0031,
+      0.0035
+     ],
+     "log_loss": 0.6641,
+     "calibration_error": 0.0428,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1883,
+        0.218
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2208,
+        0.2044,
+        0.2379
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2178,
+        0.2019,
+        0.2346
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.193,
+        0.1831,
+        0.2027
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1923,
+        0.1907,
+        0.1938
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.1979,
+      0.1918,
+      0.2045
+     ],
+     "minus plain average": [
+      -0.0031,
+      -0.0035,
+      -0.0026
+     ],
+     "minus decay": [
+      0.0002,
+      0.0,
+      0.0005
+     ],
+     "log_loss": 0.6684,
+     "calibration_error": 0.0806,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1883,
+        0.218
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2208,
+        0.2044,
+        0.2379
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2178,
+        0.2019,
+        0.2346
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1856,
+        0.1763,
+        0.1949
+       ],
+       "minus plain average": [
+        -0.0074,
+        -0.0091,
+        -0.0058
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1905,
+        0.1891,
+        0.1919
+       ],
+       "minus plain average": [
+        -0.0018,
+        -0.0023,
+        -0.0012
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1977,
+      0.1916,
+      0.2043
+     ],
+     "minus plain average": [
+      -0.0033,
+      -0.0035,
+      -0.0031
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6566,
+     "calibration_error": 0.0466,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1883,
+        0.218
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2207,
+        0.2043,
+        0.2379
+       ],
+       "minus plain average": [
+        -0.0001,
+        -0.0002,
+        -0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2177,
+        0.2018,
+        0.2345
+       ],
+       "minus plain average": [
+        -0.0001,
+        -0.0002,
+        -0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1861,
+        0.1767,
+        0.1957
+       ],
+       "minus plain average": [
+        -0.0068,
+        -0.0078,
+        -0.0059
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1893,
+        0.1878,
+        0.1908
+       ],
+       "minus plain average": [
+        -0.0029,
+        -0.0033,
+        -0.0026
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.1862,
+      0.1808,
+      0.1918
+     ],
+     "minus plain average": [
+      -0.0148,
+      -0.0163,
+      -0.0134
+     ],
+     "minus decay": [
+      -0.0115,
+      -0.013,
+      -0.0102
+     ],
+     "log_loss": 0.5551,
+     "calibration_error": 0.0142,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1884,
+        0.218
+       ],
+       "minus plain average": [
+        -0.0,
+        -0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1795,
+        0.1663,
+        0.1934
+       ],
+       "minus plain average": [
+        -0.0414,
+        -0.0462,
+        -0.0368
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1833,
+        0.1701,
+        0.1971
+       ],
+       "minus plain average": [
+        -0.0345,
+        -0.0386,
+        -0.0306
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1843,
+        0.1747,
+        0.1938
+       ],
+       "minus plain average": [
+        -0.0086,
+        -0.0103,
+        -0.0071
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1911,
+        0.1896,
+        0.1926
+       ],
+       "minus plain average": [
+        -0.0012,
+        -0.0013,
+        -0.001
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1833,
+      0.1779,
+      0.1888
+     ],
+     "minus plain average": [
+      -0.0177,
+      -0.0193,
+      -0.0163
+     ],
+     "minus decay": [
+      -0.0144,
+      -0.016,
+      -0.0131
+     ],
+     "log_loss": 0.5479,
+     "calibration_error": 0.0069,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1884,
+        0.218
+       ],
+       "minus plain average": [
+        -0.0,
+        -0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1798,
+        0.1667,
+        0.1937
+       ],
+       "minus plain average": [
+        -0.041,
+        -0.046,
+        -0.0364
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1836,
+        0.1704,
+        0.1974
+       ],
+       "minus plain average": [
+        -0.0342,
+        -0.0383,
+        -0.0303
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1789,
+        0.1696,
+        0.1882
+       ],
+       "minus plain average": [
+        -0.0141,
+        -0.0164,
+        -0.0119
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1874,
+        0.186,
+        0.1889
+       ],
+       "minus plain average": [
+        -0.0049,
+        -0.0052,
+        -0.0045
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1829,
+      0.1775,
+      0.1885
+     ],
+     "minus plain average": [
+      -0.0181,
+      -0.0196,
+      -0.0167
+     ],
+     "minus decay": [
+      -0.0148,
+      -0.0163,
+      -0.0135
+     ],
+     "log_loss": 0.5473,
+     "calibration_error": 0.0072,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2024,
+        0.1884,
+        0.218
+       ],
+       "minus plain average": [
+        -0.0,
+        -0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1797,
+        0.1666,
+        0.1937
+       ],
+       "minus plain average": [
+        -0.0411,
+        -0.046,
+        -0.0365
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1835,
+        0.1703,
+        0.1973
+       ],
+       "minus plain average": [
+        -0.0342,
+        -0.0384,
+        -0.0304
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1789,
+        0.1696,
+        0.1882
+       ],
+       "minus plain average": [
+        -0.0141,
+        -0.0164,
+        -0.0119
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1864,
+        0.185,
+        0.1878
+       ],
+       "minus plain average": [
+        -0.0059,
+        -0.0063,
+        -0.0055
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1775,
+      0.1721,
+      0.1831
+     ],
+     "minus plain average": [
+      -0.0235,
+      -0.025,
+      -0.0222
+     ],
+     "minus decay": [
+      -0.0202,
+      -0.0216,
+      -0.019
+     ],
+     "log_loss": 0.5331,
+     "calibration_error": 0.0072,
+     "bands": {
+      "0": {
+       "brier": [
+        0.2053,
+        0.188,
+        0.2244
+       ],
+       "minus plain average": [
+        0.0028,
+        -0.0003,
+        0.0064
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1702,
+        0.1569,
+        0.1841
+       ],
+       "minus plain average": [
+        -0.0507,
+        -0.0549,
+        -0.0469
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.176,
+        0.1621,
+        0.1903
+       ],
+       "minus plain average": [
+        -0.0417,
+        -0.0447,
+        -0.039
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1762,
+        0.1667,
+        0.1858
+       ],
+       "minus plain average": [
+        -0.0168,
+        -0.0199,
+        -0.0139
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1802,
+        0.1787,
+        0.1817
+       ],
+       "minus plain average": [
+        -0.0121,
+        -0.0127,
+        -0.0115
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.1511,
+      0.1465,
+      0.1557
+     ],
+     "minus plain average": [
+      -0.0499,
+      -0.0523,
+      -0.0477
+     ],
+     "minus decay": [
+      -0.0466,
+      -0.0489,
+      -0.0446
+     ],
+     "log_loss": 0.4623,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1513,
+        0.1404,
+        0.1627
+       ],
+       "minus plain average": [
+        -0.0512,
+        -0.057,
+        -0.0458
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1489,
+        0.1379,
+        0.1607
+       ],
+       "minus plain average": [
+        -0.0719,
+        -0.0782,
+        -0.0662
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1493,
+        0.1383,
+        0.1609
+       ],
+       "minus plain average": [
+        -0.0685,
+        -0.0741,
+        -0.0634
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1504,
+        0.1426,
+        0.1583
+       ],
+       "minus plain average": [
+        -0.0426,
+        -0.0459,
+        -0.0393
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1535,
+        0.1524,
+        0.1545
+       ],
+       "minus plain average": [
+        -0.0388,
+        -0.0395,
+        -0.0381
+       ]
+      }
+     }
+    }
+   },
+   "few orders": {
+    "global rate": {
+     "brier": [
+      0.1842,
+      0.1786,
+      0.1897
+     ],
+     "minus plain average": [
+      -0.0091,
+      -0.0111,
+      -0.007
+     ],
+     "minus decay": [
+      -0.0101,
+      -0.0121,
+      -0.0081
+     ],
+     "log_loss": 0.5543,
+     "calibration_error": 0.0106,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1874,
+        0.1858,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1871,
+        0.1837,
+        0.1904
+       ],
+       "minus plain average": [
+        -0.0711,
+        -0.0755,
+        -0.0668
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1872,
+        0.1849,
+        0.1896
+       ],
+       "minus plain average": [
+        -0.0415,
+        -0.0439,
+        -0.039
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1848,
+        0.178,
+        0.1913
+       ],
+       "minus plain average": [
+        0.0056,
+        0.0028,
+        0.0085
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1802,
+        0.1702,
+        0.1902
+       ],
+       "minus plain average": [
+        0.0104,
+        0.0076,
+        0.0133
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.1933,
+      0.1875,
+      0.1988
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.001,
+      -0.0012,
+      -0.0007
+     ],
+     "log_loss": 0.6482,
+     "calibration_error": 0.0842,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1874,
+        0.1858,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2582,
+        0.2522,
+        0.2639
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2287,
+        0.2248,
+        0.2325
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1793,
+        0.1725,
+        0.1853
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1699,
+        0.1604,
+        0.1795
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.1979,
+      0.1919,
+      0.2034
+     ],
+     "minus plain average": [
+      0.0046,
+      0.004,
+      0.0051
+     ],
+     "minus decay": [
+      0.0036,
+      0.0032,
+      0.004
+     ],
+     "log_loss": 0.6682,
+     "calibration_error": 0.1002,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1874,
+        0.1858,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2582,
+        0.2522,
+        0.2639
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2287,
+        0.2248,
+        0.2325
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1817,
+        0.1749,
+        0.1877
+       ],
+       "minus plain average": [
+        0.0024,
+        0.0018,
+        0.003
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1819,
+        0.1716,
+        0.1919
+       ],
+       "minus plain average": [
+        0.012,
+        0.0105,
+        0.0135
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1943,
+      0.1885,
+      0.1997
+     ],
+     "minus plain average": [
+      0.001,
+      0.0007,
+      0.0012
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.652,
+     "calibration_error": 0.0899,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1874,
+        0.1858,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2583,
+        0.2523,
+        0.264
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0003
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2288,
+        0.2249,
+        0.2326
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1799,
+        0.1731,
+        0.1858
+       ],
+       "minus plain average": [
+        0.0006,
+        0.0002,
+        0.001
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1723,
+        0.1627,
+        0.1818
+       ],
+       "minus plain average": [
+        0.0025,
+        0.0019,
+        0.003
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.1756,
+      0.1701,
+      0.1805
+     ],
+     "minus plain average": [
+      -0.0177,
+      -0.0188,
+      -0.0166
+     ],
+     "minus decay": [
+      -0.0187,
+      -0.0198,
+      -0.0177
+     ],
+     "log_loss": 0.5311,
+     "calibration_error": 0.0178,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1875,
+        0.1859,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1812,
+        0.178,
+        0.1843
+       ],
+       "minus plain average": [
+        -0.077,
+        -0.0809,
+        -0.0731
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1838,
+        0.1815,
+        0.1861
+       ],
+       "minus plain average": [
+        -0.0449,
+        -0.0472,
+        -0.0426
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1733,
+        0.1668,
+        0.1791
+       ],
+       "minus plain average": [
+        -0.006,
+        -0.007,
+        -0.005
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1693,
+        0.1599,
+        0.1787
+       ],
+       "minus plain average": [
+        -0.0006,
+        -0.0009,
+        -0.0002
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1762,
+      0.1708,
+      0.181
+     ],
+     "minus plain average": [
+      -0.0171,
+      -0.0184,
+      -0.016
+     ],
+     "minus decay": [
+      -0.0181,
+      -0.0193,
+      -0.017
+     ],
+     "log_loss": 0.5329,
+     "calibration_error": 0.0204,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1875,
+        0.1859,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1812,
+        0.178,
+        0.1843
+       ],
+       "minus plain average": [
+        -0.077,
+        -0.0809,
+        -0.0731
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1838,
+        0.1815,
+        0.1861
+       ],
+       "minus plain average": [
+        -0.0449,
+        -0.0472,
+        -0.0426
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1735,
+        0.1672,
+        0.1792
+       ],
+       "minus plain average": [
+        -0.0057,
+        -0.007,
+        -0.0046
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1709,
+        0.1615,
+        0.1803
+       ],
+       "minus plain average": [
+        0.001,
+        0.0003,
+        0.0017
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1761,
+      0.1707,
+      0.1809
+     ],
+     "minus plain average": [
+      -0.0172,
+      -0.0184,
+      -0.0161
+     ],
+     "minus decay": [
+      -0.0182,
+      -0.0194,
+      -0.0171
+     ],
+     "log_loss": 0.5326,
+     "calibration_error": 0.0195,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1875,
+        0.1859,
+        0.1891
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1812,
+        0.178,
+        0.1842
+       ],
+       "minus plain average": [
+        -0.077,
+        -0.0809,
+        -0.0731
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1838,
+        0.1815,
+        0.1861
+       ],
+       "minus plain average": [
+        -0.045,
+        -0.0472,
+        -0.0426
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1734,
+        0.1671,
+        0.1791
+       ],
+       "minus plain average": [
+        -0.0059,
+        -0.007,
+        -0.0048
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1708,
+        0.1614,
+        0.1802
+       ],
+       "minus plain average": [
+        0.0009,
+        0.0003,
+        0.0016
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1778,
+      0.1722,
+      0.183
+     ],
+     "minus plain average": [
+      -0.0155,
+      -0.0167,
+      -0.0144
+     ],
+     "minus decay": [
+      -0.0165,
+      -0.0176,
+      -0.0154
+     ],
+     "log_loss": 0.5366,
+     "calibration_error": 0.0199,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1869,
+        0.1849,
+        0.1889
+       ],
+       "minus plain average": [
+        -0.0005,
+        -0.0009,
+        -0.0002
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1823,
+        0.1788,
+        0.1857
+       ],
+       "minus plain average": [
+        -0.0759,
+        -0.0797,
+        -0.0721
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1842,
+        0.1817,
+        0.1868
+       ],
+       "minus plain average": [
+        -0.0445,
+        -0.0467,
+        -0.0422
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1748,
+        0.1685,
+        0.1807
+       ],
+       "minus plain average": [
+        -0.0045,
+        -0.0058,
+        -0.0032
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1742,
+        0.1642,
+        0.184
+       ],
+       "minus plain average": [
+        0.0043,
+        0.0032,
+        0.0055
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.1646,
+      0.1593,
+      0.1693
+     ],
+     "minus plain average": [
+      -0.0288,
+      -0.0302,
+      -0.0274
+     ],
+     "minus decay": [
+      -0.0298,
+      -0.0312,
+      -0.0285
+     ],
+     "log_loss": 0.4999,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1652,
+        0.1637,
+        0.1668
+       ],
+       "minus plain average": [
+        -0.0222,
+        -0.0229,
+        -0.0215
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1644,
+        0.1614,
+        0.1674
+       ],
+       "minus plain average": [
+        -0.0938,
+        -0.0979,
+        -0.0896
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1648,
+        0.1625,
+        0.167
+       ],
+       "minus plain average": [
+        -0.064,
+        -0.0664,
+        -0.0615
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1634,
+        0.1575,
+        0.1691
+       ],
+       "minus plain average": [
+        -0.0158,
+        -0.0174,
+        -0.0143
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1657,
+        0.1564,
+        0.1751
+       ],
+       "minus plain average": [
+        -0.0042,
+        -0.0049,
+        -0.0035
+       ]
+      }
+     }
+    }
+   },
+   "rare bad suppliers": {
+    "global rate": {
+     "brier": [
+      0.1217,
+      0.1188,
+      0.1249
+     ],
+     "minus plain average": [
+      0.0152,
+      0.0121,
+      0.0183
+     ],
+     "minus decay": [
+      0.0145,
+      0.0114,
+      0.0176
+     ],
+     "log_loss": 0.4082,
+     "calibration_error": 0.0028,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1399,
+        0.1381,
+        0.142
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.121,
+        0.118,
+        0.1243
+       ],
+       "minus plain average": [
+        -0.0092,
+        -0.0129,
+        -0.0056
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1242,
+        0.1214,
+        0.1273
+       ],
+       "minus plain average": [
+        -0.0077,
+        -0.0108,
+        -0.0046
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1205,
+        0.1175,
+        0.1238
+       ],
+       "minus plain average": [
+        0.0237,
+        0.0205,
+        0.027
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1205,
+        0.1175,
+        0.1237
+       ],
+       "minus plain average": [
+        0.0296,
+        0.0265,
+        0.0329
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.1065,
+      0.1058,
+      0.1073
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      -0.0007,
+      -0.0007,
+      -0.0007
+     ],
+     "log_loss": 0.4152,
+     "calibration_error": 0.0413,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1399,
+        0.1381,
+        0.142
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1303,
+        0.1284,
+        0.1324
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1319,
+        0.1302,
+        0.1337
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0968,
+        0.0963,
+        0.0974
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.0908,
+        0.0904,
+        0.0913
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.1096,
+      0.1088,
+      0.1104
+     ],
+     "minus plain average": [
+      0.003,
+      0.003,
+      0.0031
+     ],
+     "minus decay": [
+      0.0023,
+      0.0023,
+      0.0024
+     ],
+     "log_loss": 0.4381,
+     "calibration_error": 0.0717,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1399,
+        0.1381,
+        0.142
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1303,
+        0.1284,
+        0.1324
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1319,
+        0.1302,
+        0.1337
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0988,
+        0.0983,
+        0.0994
+       ],
+       "minus plain average": [
+        0.002,
+        0.0019,
+        0.0021
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.098,
+        0.0975,
+        0.0985
+       ],
+       "minus plain average": [
+        0.0071,
+        0.007,
+        0.0072
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1072,
+      0.1065,
+      0.108
+     ],
+     "minus plain average": [
+      0.0007,
+      0.0007,
+      0.0007
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.4198,
+     "calibration_error": 0.0522,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1399,
+        0.1381,
+        0.142
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1303,
+        0.1285,
+        0.1324
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0002
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1319,
+        0.1303,
+        0.1337
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0,
+        0.0001
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0973,
+        0.0968,
+        0.0978
+       ],
+       "minus plain average": [
+        0.0004,
+        0.0004,
+        0.0005
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.0925,
+        0.092,
+        0.0929
+       ],
+       "minus plain average": [
+        0.0016,
+        0.0016,
+        0.0017
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.103,
+      0.1024,
+      0.1036
+     ],
+     "minus plain average": [
+      -0.0036,
+      -0.0041,
+      -0.003
+     ],
+     "minus decay": [
+      -0.0043,
+      -0.0048,
+      -0.0038
+     ],
+     "log_loss": 0.3629,
+     "calibration_error": 0.0404,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1402,
+        0.1384,
+        0.1423
+       ],
+       "minus plain average": [
+        0.0003,
+        0.0003,
+        0.0003
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.116,
+        0.115,
+        0.1171
+       ],
+       "minus plain average": [
+        -0.0143,
+        -0.0161,
+        -0.0126
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.12,
+        0.1189,
+        0.1212
+       ],
+       "minus plain average": [
+        -0.0119,
+        -0.0134,
+        -0.0104
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0979,
+        0.0974,
+        0.0984
+       ],
+       "minus plain average": [
+        0.001,
+        0.0007,
+        0.0013
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.091,
+        0.0906,
+        0.0915
+       ],
+       "minus plain average": [
+        0.0002,
+        0.0001,
+        0.0002
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1052,
+      0.1046,
+      0.1059
+     ],
+     "minus plain average": [
+      -0.0013,
+      -0.002,
+      -0.0007
+     ],
+     "minus decay": [
+      -0.002,
+      -0.0027,
+      -0.0014
+     ],
+     "log_loss": 0.3699,
+     "calibration_error": 0.0638,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1402,
+        0.1384,
+        0.1423
+       ],
+       "minus plain average": [
+        0.0003,
+        0.0003,
+        0.0003
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1167,
+        0.1157,
+        0.1178
+       ],
+       "minus plain average": [
+        -0.0136,
+        -0.0155,
+        -0.0118
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1206,
+        0.1194,
+        0.1218
+       ],
+       "minus plain average": [
+        -0.0113,
+        -0.0128,
+        -0.0098
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1002,
+        0.0997,
+        0.1008
+       ],
+       "minus plain average": [
+        0.0034,
+        0.0029,
+        0.0038
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.0948,
+        0.0944,
+        0.0953
+       ],
+       "minus plain average": [
+        0.004,
+        0.0038,
+        0.0042
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1043,
+      0.1037,
+      0.105
+     ],
+     "minus plain average": [
+      -0.0022,
+      -0.0028,
+      -0.0016
+     ],
+     "minus decay": [
+      -0.0029,
+      -0.0035,
+      -0.0024
+     ],
+     "log_loss": 0.3671,
+     "calibration_error": 0.0554,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1402,
+        0.1384,
+        0.1423
+       ],
+       "minus plain average": [
+        0.0003,
+        0.0003,
+        0.0003
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1165,
+        0.1155,
+        0.1176
+       ],
+       "minus plain average": [
+        -0.0138,
+        -0.0156,
+        -0.0121
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1204,
+        0.1193,
+        0.1217
+       ],
+       "minus plain average": [
+        -0.0115,
+        -0.013,
+        -0.01
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0991,
+        0.0986,
+        0.0997
+       ],
+       "minus plain average": [
+        0.0023,
+        0.0019,
+        0.0026
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.0934,
+        0.093,
+        0.0939
+       ],
+       "minus plain average": [
+        0.0026,
+        0.0025,
+        0.0027
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.0969,
+      0.0961,
+      0.0977
+     ],
+     "minus plain average": [
+      -0.0097,
+      -0.0103,
+      -0.009
+     ],
+     "minus decay": [
+      -0.0104,
+      -0.011,
+      -0.0097
+     ],
+     "log_loss": 0.3442,
+     "calibration_error": 0.0163,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1287,
+        0.1264,
+        0.1312
+       ],
+       "minus plain average": [
+        -0.0113,
+        -0.0117,
+        -0.0108
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1037,
+        0.1023,
+        0.1052
+       ],
+       "minus plain average": [
+        -0.0266,
+        -0.0284,
+        -0.0247
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1079,
+        0.1064,
+        0.1095
+       ],
+       "minus plain average": [
+        -0.024,
+        -0.0256,
+        -0.0224
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0928,
+        0.0921,
+        0.0934
+       ],
+       "minus plain average": [
+        -0.0041,
+        -0.0046,
+        -0.0035
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.09,
+        0.0895,
+        0.0905
+       ],
+       "minus plain average": [
+        -0.0009,
+        -0.001,
+        -0.0007
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.0891,
+      0.0886,
+      0.0895
+     ],
+     "minus plain average": [
+      -0.0175,
+      -0.018,
+      -0.017
+     ],
+     "minus decay": [
+      -0.0182,
+      -0.0187,
+      -0.0177
+     ],
+     "log_loss": 0.3208,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.0891,
+        0.0886,
+        0.0895
+       ],
+       "minus plain average": [
+        -0.0509,
+        -0.053,
+        -0.049
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.0891,
+        0.0886,
+        0.0895
+       ],
+       "minus plain average": [
+        -0.0412,
+        -0.0431,
+        -0.0395
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.0891,
+        0.0886,
+        0.0895
+       ],
+       "minus plain average": [
+        -0.0428,
+        -0.0445,
+        -0.0413
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.0891,
+        0.0886,
+        0.0895
+       ],
+       "minus plain average": [
+        -0.0078,
+        -0.008,
+        -0.0075
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.0891,
+        0.0886,
+        0.0895
+       ],
+       "minus plain average": [
+        -0.0018,
+        -0.0018,
+        -0.0017
+       ]
+      }
+     }
+    }
+   },
+   "streaks": {
+    "global rate": {
+     "brier": [
+      0.188,
+      0.1861,
+      0.1898
+     ],
+     "minus plain average": [
+      0.0149,
+      0.0141,
+      0.0158
+     ],
+     "minus decay": [
+      0.0207,
+      0.0199,
+      0.0215
+     ],
+     "log_loss": 0.5633,
+     "calibration_error": 0.001,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1888,
+        0.1872,
+        0.1904
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1888,
+        0.1863,
+        0.1911
+       ],
+       "minus plain average": [
+        0.0175,
+        0.016,
+        0.0191
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1888,
+        0.1865,
+        0.191
+       ],
+       "minus plain average": [
+        0.0146,
+        0.0134,
+        0.0159
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1876,
+        0.1855,
+        0.1895
+       ],
+       "minus plain average": [
+        0.0121,
+        0.011,
+        0.0133
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1876,
+        0.1857,
+        0.1893
+       ],
+       "minus plain average": [
+        0.0179,
+        0.0172,
+        0.0187
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.1731,
+      0.1712,
+      0.1748
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0058,
+      0.0057,
+      0.0059
+     ],
+     "log_loss": 0.5744,
+     "calibration_error": 0.0401,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1888,
+        0.1872,
+        0.1904
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1712,
+        0.1686,
+        0.1737
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1742,
+        0.1717,
+        0.1764
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1754,
+        0.1735,
+        0.1774
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1696,
+        0.1678,
+        0.1713
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.176,
+      0.1741,
+      0.1777
+     ],
+     "minus plain average": [
+      0.0029,
+      0.0028,
+      0.0031
+     ],
+     "minus decay": [
+      0.0087,
+      0.0086,
+      0.0088
+     ],
+     "log_loss": 0.5938,
+     "calibration_error": 0.0906,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1888,
+        0.1872,
+        0.1904
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1712,
+        0.1686,
+        0.1737
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1742,
+        0.1717,
+        0.1764
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1771,
+        0.1751,
+        0.179
+       ],
+       "minus plain average": [
+        0.0016,
+        0.0012,
+        0.002
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1767,
+        0.1749,
+        0.1784
+       ],
+       "minus plain average": [
+        0.0071,
+        0.0069,
+        0.0073
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.1673,
+      0.1655,
+      0.169
+     ],
+     "minus plain average": [
+      -0.0058,
+      -0.0059,
+      -0.0057
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.5593,
+     "calibration_error": 0.0372,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1888,
+        0.1872,
+        0.1904
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1686,
+        0.166,
+        0.171
+       ],
+       "minus plain average": [
+        -0.0026,
+        -0.0027,
+        -0.0025
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.172,
+        0.1696,
+        0.1742
+       ],
+       "minus plain average": [
+        -0.0022,
+        -0.0023,
+        -0.0021
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1678,
+        0.1659,
+        0.1695
+       ],
+       "minus plain average": [
+        -0.0077,
+        -0.0079,
+        -0.0075
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1621,
+        0.1604,
+        0.1637
+       ],
+       "minus plain average": [
+        -0.0075,
+        -0.0077,
+        -0.0073
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.166,
+      0.1644,
+      0.1675
+     ],
+     "minus plain average": [
+      -0.0071,
+      -0.0075,
+      -0.0066
+     ],
+     "minus decay": [
+      -0.0013,
+      -0.0016,
+      -0.0009
+     ],
+     "log_loss": 0.5057,
+     "calibration_error": 0.0109,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1872,
+        0.1905
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1576,
+        0.1557,
+        0.1593
+       ],
+       "minus plain average": [
+        -0.0137,
+        -0.015,
+        -0.0124
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1628,
+        0.161,
+        0.1644
+       ],
+       "minus plain average": [
+        -0.0114,
+        -0.0125,
+        -0.0103
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1667,
+        0.1649,
+        0.1684
+       ],
+       "minus plain average": [
+        -0.0087,
+        -0.0092,
+        -0.0083
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1686,
+        0.1668,
+        0.1702
+       ],
+       "minus plain average": [
+        -0.001,
+        -0.0011,
+        -0.001
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1618,
+      0.1603,
+      0.1633
+     ],
+     "minus plain average": [
+      -0.0112,
+      -0.0118,
+      -0.0107
+     ],
+     "minus decay": [
+      -0.0054,
+      -0.0059,
+      -0.005
+     ],
+     "log_loss": 0.4958,
+     "calibration_error": 0.0235,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1872,
+        0.1905
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1571,
+        0.1553,
+        0.1588
+       ],
+       "minus plain average": [
+        -0.0141,
+        -0.0154,
+        -0.0128
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1624,
+        0.1607,
+        0.1641
+       ],
+       "minus plain average": [
+        -0.0118,
+        -0.0129,
+        -0.0106
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1615,
+        0.1598,
+        0.1631
+       ],
+       "minus plain average": [
+        -0.014,
+        -0.0146,
+        -0.0133
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1616,
+        0.16,
+        0.1632
+       ],
+       "minus plain average": [
+        -0.008,
+        -0.0082,
+        -0.0077
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1604,
+      0.1588,
+      0.1619
+     ],
+     "minus plain average": [
+      -0.0127,
+      -0.0132,
+      -0.0121
+     ],
+     "minus decay": [
+      -0.0069,
+      -0.0074,
+      -0.0064
+     ],
+     "log_loss": 0.4917,
+     "calibration_error": 0.0133,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1889,
+        0.1872,
+        0.1905
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1575,
+        0.1557,
+        0.1592
+       ],
+       "minus plain average": [
+        -0.0137,
+        -0.015,
+        -0.0124
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1628,
+        0.161,
+        0.1644
+       ],
+       "minus plain average": [
+        -0.0114,
+        -0.0125,
+        -0.0103
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1597,
+        0.1581,
+        0.1613
+       ],
+       "minus plain average": [
+        -0.0157,
+        -0.0164,
+        -0.015
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1587,
+        0.157,
+        0.1602
+       ],
+       "minus plain average": [
+        -0.0109,
+        -0.0112,
+        -0.0107
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.1536,
+      0.1521,
+      0.1551
+     ],
+     "minus plain average": [
+      -0.0194,
+      -0.02,
+      -0.0189
+     ],
+     "minus decay": [
+      -0.0137,
+      -0.0141,
+      -0.0132
+     ],
+     "log_loss": 0.4751,
+     "calibration_error": 0.0223,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1886,
+        0.1866,
+        0.1905
+       ],
+       "minus plain average": [
+        -0.0002,
+        -0.0006,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1513,
+        0.1495,
+        0.153
+       ],
+       "minus plain average": [
+        -0.0199,
+        -0.0213,
+        -0.0185
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1575,
+        0.1557,
+        0.1592
+       ],
+       "minus plain average": [
+        -0.0166,
+        -0.0178,
+        -0.0155
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1531,
+        0.1515,
+        0.1545
+       ],
+       "minus plain average": [
+        -0.0224,
+        -0.0231,
+        -0.0217
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1503,
+        0.1487,
+        0.1518
+       ],
+       "minus plain average": [
+        -0.0193,
+        -0.0196,
+        -0.019
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.1274,
+      0.1261,
+      0.1286
+     ],
+     "minus plain average": [
+      -0.0456,
+      -0.0463,
+      -0.0449
+     ],
+     "minus decay": [
+      -0.0399,
+      -0.0404,
+      -0.0393
+     ],
+     "log_loss": 0.4071,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1668,
+        0.1651,
+        0.1684
+       ],
+       "minus plain average": [
+        -0.022,
+        -0.0227,
+        -0.0214
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1252,
+        0.1237,
+        0.1266
+       ],
+       "minus plain average": [
+        -0.046,
+        -0.0474,
+        -0.0446
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1321,
+        0.1307,
+        0.1335
+       ],
+       "minus plain average": [
+        -0.042,
+        -0.0432,
+        -0.0408
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1251,
+        0.1238,
+        0.1263
+       ],
+       "minus plain average": [
+        -0.0503,
+        -0.0512,
+        -0.0495
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.125,
+        0.1238,
+        0.1262
+       ],
+       "minus plain average": [
+        -0.0446,
+        -0.0451,
+        -0.044
+       ]
+      }
+     }
+    }
+   },
+   "temporary shock": {
+    "global rate": {
+     "brier": [
+      0.196,
+      0.1943,
+      0.1977
+     ],
+     "minus plain average": [
+      -0.0086,
+      -0.0094,
+      -0.0078
+     ],
+     "minus decay": [
+      -0.0086,
+      -0.0093,
+      -0.0078
+     ],
+     "log_loss": 0.5808,
+     "calibration_error": 0.0125,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1881,
+        0.1864,
+        0.1898
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1879,
+        0.186,
+        0.1899
+       ],
+       "minus plain average": [
+        -0.0535,
+        -0.0554,
+        -0.0516
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.188,
+        0.186,
+        0.1899
+       ],
+       "minus plain average": [
+        -0.0446,
+        -0.0462,
+        -0.043
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1875,
+        0.1856,
+        0.1895
+       ],
+       "minus plain average": [
+        0.0061,
+        0.0052,
+        0.0069
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2125,
+        0.2112,
+        0.2138
+       ],
+       "minus plain average": [
+        0.0127,
+        0.0121,
+        0.0133
+       ]
+      }
+     }
+    },
+    "plain average": {
+     "brier": [
+      0.2046,
+      0.2028,
+      0.2064
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0001,
+      -0.0,
+      0.0001
+     ],
+     "log_loss": 0.6795,
+     "calibration_error": 0.0395,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1881,
+        0.1864,
+        0.1898
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2414,
+        0.2384,
+        0.2445
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2326,
+        0.2298,
+        0.2354
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1815,
+        0.1796,
+        0.1833
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1998,
+        0.1986,
+        0.201
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "last 10": {
+     "brier": [
+      0.2096,
+      0.2077,
+      0.2115
+     ],
+     "minus plain average": [
+      0.005,
+      0.0049,
+      0.0051
+     ],
+     "minus decay": [
+      0.0051,
+      0.005,
+      0.0051
+     ],
+     "log_loss": 0.701,
+     "calibration_error": 0.0871,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1881,
+        0.1864,
+        0.1898
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2414,
+        0.2384,
+        0.2445
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2326,
+        0.2298,
+        0.2354
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1851,
+        0.1833,
+        0.187
+       ],
+       "minus plain average": [
+        0.0037,
+        0.0035,
+        0.0039
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.2111,
+        0.2098,
+        0.2125
+       ],
+       "minus plain average": [
+        0.0114,
+        0.011,
+        0.0117
+       ]
+      }
+     }
+    },
+    "decay": {
+     "brier": [
+      0.2045,
+      0.2027,
+      0.2064
+     ],
+     "minus plain average": [
+      -0.0001,
+      -0.0001,
+      0.0
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "log_loss": 0.6791,
+     "calibration_error": 0.0468,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1881,
+        0.1864,
+        0.1898
+       ],
+       "minus plain average": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.2417,
+        0.2387,
+        0.2447
+       ],
+       "minus plain average": [
+        0.0002,
+        0.0001,
+        0.0003
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.2327,
+        0.2299,
+        0.2355
+       ],
+       "minus plain average": [
+        0.0002,
+        0.0001,
+        0.0002
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1823,
+        0.1805,
+        0.1842
+       ],
+       "minus plain average": [
+        0.0009,
+        0.0008,
+        0.001
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1986,
+        0.1973,
+        0.1998
+       ],
+       "minus plain average": [
+        -0.0012,
+        -0.0014,
+        -0.0011
+       ]
+      }
+     }
+    },
+    "shrinkage": {
+     "brier": [
+      0.1859,
+      0.1843,
+      0.1874
+     ],
+     "minus plain average": [
+      -0.0187,
+      -0.0192,
+      -0.0182
+     ],
+     "minus decay": [
+      -0.0187,
+      -0.0192,
+      -0.0182
+     ],
+     "log_loss": 0.5558,
+     "calibration_error": 0.0128,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1882,
+        0.1864,
+        0.1899
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1824,
+        0.1805,
+        0.1842
+       ],
+       "minus plain average": [
+        -0.0591,
+        -0.0607,
+        -0.0574
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1834,
+        0.1815,
+        0.1851
+       ],
+       "minus plain average": [
+        -0.0492,
+        -0.0506,
+        -0.0478
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1753,
+        0.1736,
+        0.177
+       ],
+       "minus plain average": [
+        -0.0062,
+        -0.0065,
+        -0.0059
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1989,
+        0.1977,
+        0.2001
+       ],
+       "minus plain average": [
+        -0.0008,
+        -0.0009,
+        -0.0008
+       ]
+      }
+     }
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1851,
+      0.1836,
+      0.1867
+     ],
+     "minus plain average": [
+      -0.0194,
+      -0.02,
+      -0.0189
+     ],
+     "minus decay": [
+      -0.0194,
+      -0.0199,
+      -0.0189
+     ],
+     "log_loss": 0.5533,
+     "calibration_error": 0.0033,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1882,
+        0.1864,
+        0.1899
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1823,
+        0.1805,
+        0.1841
+       ],
+       "minus plain average": [
+        -0.0591,
+        -0.0608,
+        -0.0575
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1833,
+        0.1815,
+        0.1851
+       ],
+       "minus plain average": [
+        -0.0493,
+        -0.0507,
+        -0.0479
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1755,
+        0.1738,
+        0.1772
+       ],
+       "minus plain average": [
+        -0.006,
+        -0.0064,
+        -0.0056
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1967,
+        0.1955,
+        0.198
+       ],
+       "minus plain average": [
+        -0.0031,
+        -0.0032,
+        -0.0029
+       ]
+      }
+     }
+    },
+    "change points": {
+     "brier": [
+      0.1849,
+      0.1833,
+      0.1864
+     ],
+     "minus plain average": [
+      -0.0197,
+      -0.0202,
+      -0.0192
+     ],
+     "minus decay": [
+      -0.0197,
+      -0.0202,
+      -0.0192
+     ],
+     "log_loss": 0.5524,
+     "calibration_error": 0.0069,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1882,
+        0.1864,
+        0.1899
+       ],
+       "minus plain average": [
+        0.0001,
+        0.0001,
+        0.0001
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1823,
+        0.1805,
+        0.1841
+       ],
+       "minus plain average": [
+        -0.0591,
+        -0.0608,
+        -0.0575
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1833,
+        0.1815,
+        0.1851
+       ],
+       "minus plain average": [
+        -0.0493,
+        -0.0507,
+        -0.0479
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1754,
+        0.1737,
+        0.1772
+       ],
+       "minus plain average": [
+        -0.006,
+        -0.0064,
+        -0.0057
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1959,
+        0.1946,
+        0.1972
+       ],
+       "minus plain average": [
+        -0.0039,
+        -0.0041,
+        -0.0037
+       ]
+      }
+     }
+    },
+    "LightGBM": {
+     "brier": [
+      0.184,
+      0.1822,
+      0.1857
+     ],
+     "minus plain average": [
+      -0.0206,
+      -0.0212,
+      -0.0201
+     ],
+     "minus decay": [
+      -0.0206,
+      -0.0211,
+      -0.0201
+     ],
+     "log_loss": 0.5505,
+     "calibration_error": 0.0127,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1877,
+        0.1856,
+        0.1898
+       ],
+       "minus plain average": [
+        -0.0004,
+        -0.0008,
+        -0.0
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1831,
+        0.1812,
+        0.1851
+       ],
+       "minus plain average": [
+        -0.0583,
+        -0.06,
+        -0.0566
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1839,
+        0.1819,
+        0.1858
+       ],
+       "minus plain average": [
+        -0.0486,
+        -0.05,
+        -0.0473
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1769,
+        0.1752,
+        0.1787
+       ],
+       "minus plain average": [
+        -0.0045,
+        -0.0049,
+        -0.0042
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1911,
+        0.1894,
+        0.1927
+       ],
+       "minus plain average": [
+        -0.0087,
+        -0.0093,
+        -0.0081
+       ]
+      }
+     }
+    },
+    "oracle": {
+     "brier": [
+      0.166,
+      0.1644,
+      0.1676
+     ],
+     "minus plain average": [
+      -0.0386,
+      -0.0392,
+      -0.038
+     ],
+     "minus decay": [
+      -0.0386,
+      -0.0391,
+      -0.038
+     ],
+     "log_loss": 0.5041,
+     "calibration_error": 0.0,
+     "bands": {
+      "0": {
+       "brier": [
+        0.1662,
+        0.1645,
+        0.1679
+       ],
+       "minus plain average": [
+        -0.0219,
+        -0.0226,
+        -0.0213
+       ]
+      },
+      "1-5": {
+       "brier": [
+        0.1662,
+        0.1645,
+        0.1679
+       ],
+       "minus plain average": [
+        -0.0753,
+        -0.0772,
+        -0.0734
+       ]
+      },
+      "0-5": {
+       "brier": [
+        0.1662,
+        0.1645,
+        0.1679
+       ],
+       "minus plain average": [
+        -0.0664,
+        -0.068,
+        -0.0648
+       ]
+      },
+      "6-20": {
+       "brier": [
+        0.1662,
+        0.1645,
+        0.1679
+       ],
+       "minus plain average": [
+        -0.0153,
+        -0.0157,
+        -0.0148
+       ]
+      },
+      "21+": {
+       "brier": [
+        0.1656,
+        0.164,
+        0.1671
+       ],
+       "minus plain average": [
+        -0.0342,
+        -0.0346,
+        -0.0338
+       ]
+      }
+     }
+    }
+   },
+   "mean of regimes": {
+    "global rate": {
+     "brier": [
+      0.1851,
+      0.184,
+      0.1863
+     ],
+     "minus plain average": [
+      -0.0012,
+      -0.0018,
+      -0.0007
+     ],
+     "minus decay": [
+      0.0012,
+      0.0007,
+      0.0018
+     ]
+    },
+    "plain average": {
+     "brier": [
+      0.1864,
+      0.1851,
+      0.1876
+     ],
+     "minus plain average": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "minus decay": [
+      0.0025,
+      0.0024,
+      0.0025
+     ]
+    },
+    "last 10": {
+     "brier": [
+      0.1876,
+      0.1864,
+      0.1889
+     ],
+     "minus plain average": [
+      0.0013,
+      0.0011,
+      0.0013
+     ],
+     "minus decay": [
+      0.0037,
+      0.0037,
+      0.0038
+     ]
+    },
+    "decay": {
+     "brier": [
+      0.1839,
+      0.1826,
+      0.1851
+     ],
+     "minus plain average": [
+      -0.0025,
+      -0.0025,
+      -0.0024
+     ],
+     "minus decay": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "shrinkage": {
+     "brier": [
+      0.1717,
+      0.1706,
+      0.1727
+     ],
+     "minus plain average": [
+      -0.0147,
+      -0.015,
+      -0.0144
+     ],
+     "minus decay": [
+      -0.0122,
+      -0.0125,
+      -0.0119
+     ]
+    },
+    "shrinkage with decay": {
+     "brier": [
+      0.1698,
+      0.1687,
+      0.1708
+     ],
+     "minus plain average": [
+      -0.0166,
+      -0.0169,
+      -0.0163
+     ],
+     "minus decay": [
+      -0.0141,
+      -0.0144,
+      -0.0139
+     ]
+    },
+    "change points": {
+     "brier": [
+      0.1692,
+      0.1681,
+      0.1702
+     ],
+     "minus plain average": [
+      -0.0172,
+      -0.0175,
+      -0.0169
+     ],
+     "minus decay": [
+      -0.0147,
+      -0.015,
+      -0.0144
+     ]
+    },
+    "LightGBM": {
+     "brier": [
+      0.1668,
+      0.1657,
+      0.1678
+     ],
+     "minus plain average": [
+      -0.0196,
+      -0.0199,
+      -0.0193
+     ],
+     "minus decay": [
+      -0.0171,
+      -0.0174,
+      -0.0169
+     ]
+    },
+    "oracle": {
+     "brier": [
+      0.1503,
+      0.1494,
+      0.1512
+     ],
+     "minus plain average": [
+      -0.0361,
+      -0.0365,
+      -0.0356
+     ],
+     "minus decay": [
+      -0.0336,
+      -0.034,
+      -0.0332
+     ]
+    }
+   }
+  },
+  "noticing": {
+   "global rate": {
+    "median orders to notice": 36.0,
+    "noticed within 10": 0.2793,
+    "strays by more than 0.2 when stable": 0.1483
+   },
+   "plain average": {
+    "median orders to notice": 38.0,
+    "noticed within 10": 0.0507,
+    "strays by more than 0.2 when stable": 0.011
+   },
+   "last 10": {
+    "median orders to notice": 5.0,
+    "noticed within 10": 0.933,
+    "strays by more than 0.2 when stable": 0.1202
+   },
+   "decay": {
+    "median orders to notice": 9.0,
+    "noticed within 10": 0.6343,
+    "strays by more than 0.2 when stable": 0.0243
+   },
+   "shrinkage": {
+    "median orders to notice": 42.0,
+    "noticed within 10": 0.0328,
+    "strays by more than 0.2 when stable": 0.0042
+   },
+   "shrinkage with decay": {
+    "median orders to notice": 12.0,
+    "noticed within 10": 0.4018,
+    "strays by more than 0.2 when stable": 0.008
+   },
+   "change points": {
+    "median orders to notice": 9.0,
+    "noticed within 10": 0.5593,
+    "strays by more than 0.2 when stable": 0.0109
+   },
+   "LightGBM": {
+    "median orders to notice": 3.0,
+    "noticed within 10": 0.9367,
+    "strays by more than 0.2 when stable": 0.0335
+   },
+   "oracle": {
+    "median orders to notice": 0.0,
+    "noticed within 10": 1.0,
+    "strays by more than 0.2 when stable": 0.0
+   }
+  },
+  "alarms": {
+   "change points": {
+    "suppliers with an alarm: stable": [
+     0.0957,
+     0.0887,
+     0.1027
+    ],
+    "abrupt": {
+     "alarm before the change": 0.0262,
+     "detected within 40 orders": 0.4664,
+     "median delay when detected": 9.0
+    },
+    "suppliers with an alarm: gradual": [
+     0.1427,
+     0.1325,
+     0.152
+    ],
+    "suppliers with an alarm: seasonal": [
+     0.7178,
+     0.7062,
+     0.7302
+    ],
+    "suppliers with an alarm: rare bad suppliers": [
+     0.0887,
+     0.0817,
+     0.096
+    ],
+    "suppliers with an alarm: streaks": [
+     0.7973,
+     0.7878,
+     0.807
+    ],
+    "suppliers with an alarm: temporary shock": [
+     0.5527,
+     0.5405,
+     0.5648
+    ]
+   },
+   "last 10 against the rest": {
+    "suppliers with an alarm: stable": [
+     0.1105,
+     0.1035,
+     0.118
+    ],
+    "abrupt": {
+     "alarm before the change": 0.0573,
+     "detected within 40 orders": 0.7703,
+     "median delay when detected": 10.0
+    },
+    "suppliers with an alarm: gradual": [
+     0.3387,
+     0.326,
+     0.3508
+    ],
+    "suppliers with an alarm: seasonal": [
+     0.6288,
+     0.6165,
+     0.6407
+    ],
+    "suppliers with an alarm: rare bad suppliers": [
+     0.0115,
+     0.0087,
+     0.0142
+    ],
+    "suppliers with an alarm: streaks": [
+     0.6202,
+     0.6087,
+     0.6315
+    ],
+    "suppliers with an alarm: temporary shock": [
+     0.6395,
+     0.6253,
+     0.6523
+    ]
+   }
+  },
+  "coverage_of_90%_interval_for_the_rate": {
+   "stable": {
+    "plain average": {
+     "3": {
+      "covers": 0.9152,
+      "width": 0.5716
+     },
+     "10": {
+      "covers": 0.8952,
+      "width": 0.3698
+     },
+     "50": {
+      "covers": 0.8945,
+      "width": 0.1805
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9167,
+      "width": 0.5721
+     },
+     "10": {
+      "covers": 0.8972,
+      "width": 0.3698
+     },
+     "50": {
+      "covers": 0.8982,
+      "width": 0.3688
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9255,
+      "width": 0.5885
+     },
+     "10": {
+      "covers": 0.9413,
+      "width": 0.4228
+     },
+     "50": {
+      "covers": 0.9775,
+      "width": 0.3238
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.9275,
+      "width": 0.4501
+     },
+     "10": {
+      "covers": 0.9192,
+      "width": 0.3323
+     },
+     "50": {
+      "covers": 0.898,
+      "width": 0.1756
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.9315,
+      "width": 0.4565
+     },
+     "10": {
+      "covers": 0.9443,
+      "width": 0.3656
+     },
+     "50": {
+      "covers": 0.9678,
+      "width": 0.2957
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.934,
+      "width": 0.4582
+     },
+     "10": {
+      "covers": 0.9472,
+      "width": 0.3692
+     },
+     "50": {
+      "covers": 0.9708,
+      "width": 0.3069
+     }
+    }
+   },
+   "abrupt": {
+    "plain average": {
+     "3": {
+      "covers": 0.9245,
+      "width": 0.5704
+     },
+     "10": {
+      "covers": 0.9002,
+      "width": 0.3655
+     },
+     "50": {
+      "covers": 0.236,
+      "width": 0.1981
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9248,
+      "width": 0.5705
+     },
+     "10": {
+      "covers": 0.9002,
+      "width": 0.3655
+     },
+     "50": {
+      "covers": 0.7992,
+      "width": 0.4048
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9348,
+      "width": 0.5874
+     },
+     "10": {
+      "covers": 0.943,
+      "width": 0.4185
+     },
+     "50": {
+      "covers": 0.706,
+      "width": 0.362
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.936,
+      "width": 0.4488
+     },
+     "10": {
+      "covers": 0.9223,
+      "width": 0.3299
+     },
+     "50": {
+      "covers": 0.2202,
+      "width": 0.191
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.9383,
+      "width": 0.4553
+     },
+     "10": {
+      "covers": 0.945,
+      "width": 0.3634
+     },
+     "50": {
+      "covers": 0.522,
+      "width": 0.3266
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.9383,
+      "width": 0.4568
+     },
+     "10": {
+      "covers": 0.9482,
+      "width": 0.367
+     },
+     "50": {
+      "covers": 0.6828,
+      "width": 0.3769
+     }
+    }
+   },
+   "gradual": {
+    "plain average": {
+     "3": {
+      "covers": 0.9278,
+      "width": 0.5684
+     },
+     "10": {
+      "covers": 0.899,
+      "width": 0.3671
+     },
+     "50": {
+      "covers": 0.38,
+      "width": 0.1798
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9282,
+      "width": 0.5686
+     },
+     "10": {
+      "covers": 0.9012,
+      "width": 0.3675
+     },
+     "50": {
+      "covers": 0.8905,
+      "width": 0.3567
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9372,
+      "width": 0.5856
+     },
+     "10": {
+      "covers": 0.9397,
+      "width": 0.4203
+     },
+     "50": {
+      "covers": 0.9037,
+      "width": 0.3189
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.9342,
+      "width": 0.4484
+     },
+     "10": {
+      "covers": 0.9157,
+      "width": 0.3309
+     },
+     "50": {
+      "covers": 0.3247,
+      "width": 0.1751
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.9382,
+      "width": 0.4547
+     },
+     "10": {
+      "covers": 0.9372,
+      "width": 0.3646
+     },
+     "50": {
+      "covers": 0.7962,
+      "width": 0.294
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.9402,
+      "width": 0.4565
+     },
+     "10": {
+      "covers": 0.942,
+      "width": 0.3675
+     },
+     "50": {
+      "covers": 0.7808,
+      "width": 0.3088
+     }
+    }
+   },
+   "seasonal": {
+    "plain average": {
+     "3": {
+      "covers": 0.9085,
+      "width": 0.5578
+     },
+     "10": {
+      "covers": 0.746,
+      "width": 0.353
+     },
+     "50": {
+      "covers": 0.3095,
+      "width": 0.1909
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9088,
+      "width": 0.5573
+     },
+     "10": {
+      "covers": 0.7478,
+      "width": 0.3533
+     },
+     "50": {
+      "covers": 0.7222,
+      "width": 0.3528
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.92,
+      "width": 0.5744
+     },
+     "10": {
+      "covers": 0.8408,
+      "width": 0.4058
+     },
+     "50": {
+      "covers": 0.5867,
+      "width": 0.3358
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.808,
+      "width": 0.451
+     },
+     "10": {
+      "covers": 0.6915,
+      "width": 0.3278
+     },
+     "50": {
+      "covers": 0.2873,
+      "width": 0.1844
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.8112,
+      "width": 0.4575
+     },
+     "10": {
+      "covers": 0.754,
+      "width": 0.3623
+     },
+     "50": {
+      "covers": 0.489,
+      "width": 0.3039
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.8155,
+      "width": 0.4596
+     },
+     "10": {
+      "covers": 0.7767,
+      "width": 0.3699
+     },
+     "50": {
+      "covers": 0.6677,
+      "width": 0.3579
+     }
+    }
+   },
+   "few orders": {
+    "plain average": {
+     "3": {
+      "covers": 0.9321,
+      "width": 0.5678
+     },
+     "10": {
+      "covers": 0.8945,
+      "width": 0.3683
+     },
+     "50": {
+      "covers": 0.9044,
+      "width": 0.177
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9335,
+      "width": 0.568
+     },
+     "10": {
+      "covers": 0.8962,
+      "width": 0.3688
+     },
+     "50": {
+      "covers": 0.8529,
+      "width": 0.3673
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9396,
+      "width": 0.5851
+     },
+     "10": {
+      "covers": 0.9481,
+      "width": 0.4229
+     },
+     "50": {
+      "covers": 0.9632,
+      "width": 0.3197
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.9348,
+      "width": 0.4484
+     },
+     "10": {
+      "covers": 0.9106,
+      "width": 0.3312
+     },
+     "50": {
+      "covers": 0.8824,
+      "width": 0.1728
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.9348,
+      "width": 0.4548
+     },
+     "10": {
+      "covers": 0.9213,
+      "width": 0.365
+     },
+     "50": {
+      "covers": 0.9338,
+      "width": 0.2914
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.9389,
+      "width": 0.4564
+     },
+     "10": {
+      "covers": 0.9302,
+      "width": 0.3695
+     },
+     "50": {
+      "covers": 0.9485,
+      "width": 0.3056
+     }
+    }
+   },
+   "rare bad suppliers": {
+    "plain average": {
+     "3": {
+      "covers": 0.9615,
+      "width": 0.5101
+     },
+     "10": {
+      "covers": 0.945,
+      "width": 0.2839
+     },
+     "50": {
+      "covers": 0.8927,
+      "width": 0.1331
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9617,
+      "width": 0.5101
+     },
+     "10": {
+      "covers": 0.9437,
+      "width": 0.2842
+     },
+     "50": {
+      "covers": 0.9443,
+      "width": 0.2843
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.962,
+      "width": 0.5284
+     },
+     "10": {
+      "covers": 0.9625,
+      "width": 0.3338
+     },
+     "50": {
+      "covers": 0.9825,
+      "width": 0.2467
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.8688,
+      "width": 0.4257
+     },
+     "10": {
+      "covers": 0.8818,
+      "width": 0.2878
+     },
+     "50": {
+      "covers": 0.8893,
+      "width": 0.1361
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.8773,
+      "width": 0.4328
+     },
+     "10": {
+      "covers": 0.8955,
+      "width": 0.3238
+     },
+     "50": {
+      "covers": 0.9232,
+      "width": 0.2488
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.8813,
+      "width": 0.434
+     },
+     "10": {
+      "covers": 0.903,
+      "width": 0.3229
+     },
+     "50": {
+      "covers": 0.9458,
+      "width": 0.2554
+     }
+    }
+   },
+   "streaks": {
+    "plain average": {
+     "3": {
+      "covers": 0.9332,
+      "width": 0.5176
+     },
+     "10": {
+      "covers": 0.6782,
+      "width": 0.3338
+     },
+     "50": {
+      "covers": 0.3352,
+      "width": 0.1745
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9337,
+      "width": 0.5174
+     },
+     "10": {
+      "covers": 0.6795,
+      "width": 0.3338
+     },
+     "50": {
+      "covers": 0.6723,
+      "width": 0.3306
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9472,
+      "width": 0.5352
+     },
+     "10": {
+      "covers": 0.767,
+      "width": 0.3859
+     },
+     "50": {
+      "covers": 0.6393,
+      "width": 0.31
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.804,
+      "width": 0.4416
+     },
+     "10": {
+      "covers": 0.6118,
+      "width": 0.3185
+     },
+     "50": {
+      "covers": 0.3075,
+      "width": 0.1712
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.8062,
+      "width": 0.4485
+     },
+     "10": {
+      "covers": 0.6667,
+      "width": 0.3535
+     },
+     "50": {
+      "covers": 0.5478,
+      "width": 0.289
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.8092,
+      "width": 0.4505
+     },
+     "10": {
+      "covers": 0.7452,
+      "width": 0.3727
+     },
+     "50": {
+      "covers": 0.7428,
+      "width": 0.3457
+     }
+    }
+   },
+   "temporary shock": {
+    "plain average": {
+     "3": {
+      "covers": 0.924,
+      "width": 0.5701
+     },
+     "10": {
+      "covers": 0.8982,
+      "width": 0.3661
+     },
+     "50": {
+      "covers": 0.5072,
+      "width": 0.197
+     }
+    },
+    "last 10": {
+     "3": {
+      "covers": 0.9273,
+      "width": 0.5705
+     },
+     "10": {
+      "covers": 0.897,
+      "width": 0.3664
+     },
+     "50": {
+      "covers": 0.6617,
+      "width": 0.3956
+     }
+    },
+    "decay": {
+     "3": {
+      "covers": 0.9338,
+      "width": 0.5872
+     },
+     "10": {
+      "covers": 0.941,
+      "width": 0.4191
+     },
+     "50": {
+      "covers": 0.6355,
+      "width": 0.3609
+     }
+    },
+    "shrinkage": {
+     "3": {
+      "covers": 0.9303,
+      "width": 0.4487
+     },
+     "10": {
+      "covers": 0.9168,
+      "width": 0.3306
+     },
+     "50": {
+      "covers": 0.5143,
+      "width": 0.1897
+     }
+    },
+    "shrinkage with decay": {
+     "3": {
+      "covers": 0.9333,
+      "width": 0.4552
+     },
+     "10": {
+      "covers": 0.9413,
+      "width": 0.3639
+     },
+     "50": {
+      "covers": 0.6325,
+      "width": 0.3215
+     }
+    },
+    "change points": {
+     "3": {
+      "covers": 0.9353,
+      "width": 0.4567
+     },
+     "10": {
+      "covers": 0.9438,
+      "width": 0.3676
+     },
+     "50": {
+      "covers": 0.7173,
+      "width": 0.3817
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "checks": {
+   "global rate": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": false,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": false
+   },
+   "last 10": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": false,
+    "no regime worse by more than 0.005": false
+   },
+   "decay": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": true
+   },
+   "shrinkage": {
+    "better on public data": true,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": true
+   },
+   "shrinkage with decay": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": true
+   },
+   "change points": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": true
+   },
+   "LightGBM": {
+    "better on public data": false,
+    "not worse with 0-5 known orders": true,
+    "better in the simulation": true,
+    "no regime worse by more than 0.005": true
+   }
+  },
+  "deserve to replace the plain average": [
+   "shrinkage"
+  ],
+  "best on validation": "shrinkage with decay",
+  "recommended": "shrinkage"
+ },
+ "public_with_other_limits": {
+  "14": {
+   "limit_days": 14,
+   "orders": 75964,
+   "cancelled_left_out": 1455,
+   "periods": {
+    "train": {
+     "orders": 23245,
+     "suppliers": 1262,
+     "late_share": 0.5153,
+     "orders_by_known_history": {
+      "0": 237,
+      "1-5": 1298,
+      "0-5": 1535,
+      "6-20": 3469,
+      "21+": 18241
+     }
+    },
+    "validation": {
+     "orders": 10120,
+     "suppliers": 976,
+     "late_share": 0.5198,
+     "orders_by_known_history": {
+      "0": 44,
+      "1-5": 303,
+      "0-5": 347,
+      "6-20": 857,
+      "21+": 8916
+     }
+    },
+    "test": {
+     "orders": 15943,
+     "suppliers": 1179,
+     "late_share": 0.5409,
+     "orders_by_known_history": {
+      "0": 121,
+      "1-5": 400,
+      "0-5": 521,
+      "6-20": 1148,
+      "21+": 14274
+     }
+    }
+   },
+   "validation": {
+    "chosen": {
+     "prior": [
+      0.6635146844782646,
+      0.4319155176057907
+     ],
+     "decay": 50,
+     "shrinkage with decay": 50,
+     "change points": 0.002,
+     "LightGBM": {
+      "trees": 100,
+      "leaves": 7
+     }
+    },
+    "brier": {
+     "global rate": 0.24976,
+     "plain average": 0.15481,
+     "last 10": 0.16942,
+     "decay": 0.15299,
+     "shrinkage": 0.15278,
+     "shrinkage with decay": 0.15095,
+     "change points": 0.15738,
+     "LightGBM": 0.15255
+    },
+    "best": "shrinkage with decay",
+    "best simple": "decay",
+    "trials": {
+     "decay": [
+      [
+       2,
+       0.17995
+      ],
+      [
+       5,
+       0.1629
+      ],
+      [
+       10,
+       0.15645
+      ],
+      [
+       20,
+       0.1538
+      ],
+      [
+       50,
+       0.15299
+      ],
+      [
+       100,
+       0.15318
+      ],
+      [
+       200,
+       0.15369
+      ]
+     ],
+     "shrinkage with decay": [
+      [
+       2,
+       0.17255
+      ],
+      [
+       5,
+       0.15978
+      ],
+      [
+       10,
+       0.15419
+      ],
+      [
+       20,
+       0.15173
+      ],
+      [
+       50,
+       0.15095
+      ],
+      [
+       100,
+       0.15115
+      ],
+      [
+       200,
+       0.15166
+      ]
+     ],
+     "change points": [
+      [
+       0.1,
+       0.17505
+      ],
+      [
+       0.05,
+       0.1692
+      ],
+      [
+       0.02,
+       0.16367
+      ],
+      [
+       0.01,
+       0.16083
+      ],
+      [
+       0.005,
+       0.15896
+      ],
+      [
+       0.002,
+       0.15738
+      ]
+     ],
+     "LightGBM": [
+      [
+       {
+        "trees": 100,
+        "leaves": 7
+       },
+       0.15255
+      ],
+      [
+       {
+        "trees": 100,
+        "leaves": 31
+       },
+       0.15513
+      ],
+      [
+       {
+        "trees": 300,
+        "leaves": 7
+       },
+       0.15598
+      ],
+      [
+       {
+        "trees": 300,
+        "leaves": 31
+       },
+       0.16233
+      ]
+     ]
+    }
+   },
+   "test": {
+    "global rate": {
+     "all": {
+      "brier": [
+       0.2495,
+       0.2486,
+       0.2503
+      ],
+      "minus plain average": [
+       0.0915,
+       0.0793,
+       0.1042
+      ],
+      "minus decay": [
+       0.0926,
+       0.0806,
+       0.1052
+      ],
+      "minus shrinkage with decay": [
+       0.0942,
+       0.082,
+       0.1068
+      ],
+      "log_loss": 0.6921,
+      "calibration_error": 0.032
+     },
+     "calibration": null
+    },
+    "plain average": {
+     "all": {
+      "brier": [
+       0.158,
+       0.1452,
+       0.17
+      ],
+      "minus plain average": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus decay": [
+       0.0011,
+       -0.0012,
+       0.0035
+      ],
+      "minus shrinkage with decay": [
+       0.0027,
+       0.0004,
+       0.0052
+      ],
+      "log_loss": 0.4878,
+      "calibration_error": 0.0412
+     },
+     "calibration": null
+    },
+    "last 10": {
+     "all": {
+      "brier": [
+       0.1718,
+       0.1571,
+       0.1854
+      ],
+      "minus plain average": [
+       0.0138,
+       0.0086,
+       0.0193
+      ],
+      "minus decay": [
+       0.0149,
+       0.0111,
+       0.019
+      ],
+      "minus shrinkage with decay": [
+       0.0165,
+       0.0126,
+       0.0206
+      ],
+      "log_loss": 0.5509,
+      "calibration_error": 0.0701
+     },
+     "calibration": null
+    },
+    "decay": {
+     "all": {
+      "brier": [
+       0.1568,
+       0.1441,
+       0.1689
+      ],
+      "minus plain average": [
+       -0.0011,
+       -0.0035,
+       0.0012
+      ],
+      "minus decay": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus shrinkage with decay": [
+       0.0016,
+       0.0011,
+       0.0021
+      ],
+      "log_loss": 0.4855,
+      "calibration_error": 0.0379
+     },
+     "calibration": null
+    },
+    "shrinkage": {
+     "all": {
+      "brier": [
+       0.1565,
+       0.1438,
+       0.1687
+      ],
+      "minus plain average": [
+       -0.0015,
+       -0.002,
+       -0.001
+      ],
+      "minus decay": [
+       -0.0003,
+       -0.0027,
+       0.002
+      ],
+      "minus shrinkage with decay": [
+       0.0013,
+       -0.001,
+       0.0036
+      ],
+      "log_loss": 0.4769,
+      "calibration_error": 0.0334
+     },
+     "calibration": null
+    },
+    "shrinkage with decay": {
+     "all": {
+      "brier": [
+       0.1552,
+       0.1426,
+       0.1673
+      ],
+      "minus plain average": [
+       -0.0027,
+       -0.0052,
+       -0.0004
+      ],
+      "minus decay": [
+       -0.0016,
+       -0.0021,
+       -0.0011
+      ],
+      "minus shrinkage with decay": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "log_loss": 0.4737,
+      "calibration_error": 0.0287
+     },
+     "calibration": null
+    },
+    "change points": {
+     "all": {
+      "brier": [
+       0.1581,
+       0.1449,
+       0.17
+      ],
+      "minus plain average": [
+       0.0001,
+       -0.0045,
+       0.0052
+      ],
+      "minus decay": [
+       0.0012,
+       -0.0022,
+       0.0056
+      ],
+      "minus shrinkage with decay": [
+       0.0028,
+       -0.0006,
+       0.0071
+      ],
+      "log_loss": 0.4809,
+      "calibration_error": 0.0318
+     },
+     "calibration": null
+    },
+    "LightGBM": {
+     "all": {
+      "brier": [
+       0.155,
+       0.1424,
+       0.1672
+      ],
+      "minus plain average": [
+       -0.0029,
+       -0.0045,
+       -0.0014
+      ],
+      "minus decay": [
+       -0.0018,
+       -0.0034,
+       -0.0
+      ],
+      "minus shrinkage with decay": [
+       -0.0002,
+       -0.0018,
+       0.0015
+      ],
+      "log_loss": 0.4723,
+      "calibration_error": 0.0368
+     },
+     "calibration": null
+    }
+   }
+  },
+  "45": {
+   "limit_days": 45,
+   "orders": 75964,
+   "cancelled_left_out": 1801,
+   "periods": {
+    "train": {
+     "orders": 16510,
+     "suppliers": 1183,
+     "late_share": 0.1045,
+     "orders_by_known_history": {
+      "0": 274,
+      "1-5": 1464,
+      "0-5": 1738,
+      "6-20": 3298,
+      "21+": 11474
+     }
+    },
+    "validation": {
+     "orders": 4256,
+     "suppliers": 712,
+     "late_share": 0.1353,
+     "orders_by_known_history": {
+      "0": 18,
+      "1-5": 112,
+      "0-5": 130,
+      "6-20": 423,
+      "21+": 3703
+     }
+    },
+    "test": {
+     "orders": 11734,
+     "suppliers": 1078,
+     "late_share": 0.1318,
+     "orders_by_known_history": {
+      "0": 95,
+      "1-5": 368,
+      "0-5": 463,
+      "6-20": 1000,
+      "21+": 10271
+     }
+    }
+   },
+   "validation": {
+    "chosen": {
+     "prior": [
+      0.2517237483696422,
+      1.1060289888366963
+     ],
+     "decay": 20,
+     "shrinkage with decay": 20,
+     "change points": 0.002,
+     "LightGBM": {
+      "trees": 100,
+      "leaves": 7
+     }
+    },
+    "brier": {
+     "global rate": 0.11801,
+     "plain average": 0.07787,
+     "last 10": 0.08322,
+     "decay": 0.07694,
+     "shrinkage": 0.07735,
+     "shrinkage with decay": 0.07651,
+     "change points": 0.07837,
+     "LightGBM": 0.08136
+    },
+    "best": "shrinkage with decay",
+    "best simple": "decay",
+    "trials": {
+     "decay": [
+      [
+       2,
+       0.08924
+      ],
+      [
+       5,
+       0.08086
+      ],
+      [
+       10,
+       0.07785
+      ],
+      [
+       20,
+       0.07694
+      ],
+      [
+       50,
+       0.07715
+      ],
+      [
+       100,
+       0.07746
+      ],
+      [
+       200,
+       0.07766
+      ]
+     ],
+     "shrinkage with decay": [
+      [
+       2,
+       0.08557
+      ],
+      [
+       5,
+       0.07998
+      ],
+      [
+       10,
+       0.0774
+      ],
+      [
+       20,
+       0.07651
+      ],
+      [
+       50,
+       0.07667
+      ],
+      [
+       100,
+       0.07696
+      ],
+      [
+       200,
+       0.07715
+      ]
+     ],
+     "change points": [
+      [
+       0.1,
+       0.08595
+      ],
+      [
+       0.05,
+       0.08356
+      ],
+      [
+       0.02,
+       0.08139
+      ],
+      [
+       0.01,
+       0.08012
+      ],
+      [
+       0.005,
+       0.07904
+      ],
+      [
+       0.002,
+       0.07837
+      ]
+     ],
+     "LightGBM": [
+      [
+       {
+        "trees": 100,
+        "leaves": 7
+       },
+       0.08136
+      ],
+      [
+       {
+        "trees": 100,
+        "leaves": 31
+       },
+       0.08447
+      ],
+      [
+       {
+        "trees": 300,
+        "leaves": 7
+       },
+       0.08619
+      ],
+      [
+       {
+        "trees": 300,
+        "leaves": 31
+       },
+       0.09227
+      ]
+     ]
+    }
+   },
+   "test": {
+    "global rate": {
+     "all": {
+      "brier": [
+       0.1151,
+       0.0974,
+       0.1355
+      ],
+      "minus plain average": [
+       0.0248,
+       0.0116,
+       0.0373
+      ],
+      "minus decay": [
+       0.0254,
+       0.0132,
+       0.0379
+      ],
+      "minus shrinkage with decay": [
+       0.0291,
+       0.0203,
+       0.0399
+      ],
+      "log_loss": 0.393,
+      "calibration_error": 0.024
+     },
+     "calibration": null
+    },
+    "plain average": {
+     "all": {
+      "brier": [
+       0.0903,
+       0.0758,
+       0.1076
+      ],
+      "minus plain average": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus decay": [
+       0.0006,
+       -0.001,
+       0.0026
+      ],
+      "minus shrinkage with decay": [
+       0.0043,
+       0.0002,
+       0.0117
+      ],
+      "log_loss": 0.3196,
+      "calibration_error": 0.0395
+     },
+     "calibration": null
+    },
+    "last 10": {
+     "all": {
+      "brier": [
+       0.094,
+       0.0791,
+       0.1111
+      ],
+      "minus plain average": [
+       0.0037,
+       0.0007,
+       0.0068
+      ],
+      "minus decay": [
+       0.0043,
+       0.0024,
+       0.0064
+      ],
+      "minus shrinkage with decay": [
+       0.008,
+       0.0041,
+       0.0137
+      ],
+      "log_loss": 0.3501,
+      "calibration_error": 0.0488
+     },
+     "calibration": null
+    },
+    "decay": {
+     "all": {
+      "brier": [
+       0.0897,
+       0.0756,
+       0.1062
+      ],
+      "minus plain average": [
+       -0.0006,
+       -0.0026,
+       0.001
+      ],
+      "minus decay": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus shrinkage with decay": [
+       0.0037,
+       0.0008,
+       0.0094
+      ],
+      "log_loss": 0.3238,
+      "calibration_error": 0.0395
+     },
+     "calibration": null
+    },
+    "shrinkage": {
+     "all": {
+      "brier": [
+       0.0868,
+       0.0739,
+       0.1016
+      ],
+      "minus plain average": [
+       -0.0035,
+       -0.0093,
+       -0.0006
+      ],
+      "minus decay": [
+       -0.003,
+       -0.0075,
+       -0.0
+      ],
+      "minus shrinkage with decay": [
+       0.0008,
+       -0.0007,
+       0.0027
+      ],
+      "log_loss": 0.2958,
+      "calibration_error": 0.0313
+     },
+     "calibration": null
+    },
+    "shrinkage with decay": {
+     "all": {
+      "brier": [
+       0.086,
+       0.0731,
+       0.101
+      ],
+      "minus plain average": [
+       -0.0043,
+       -0.0117,
+       -0.0002
+      ],
+      "minus decay": [
+       -0.0037,
+       -0.0094,
+       -0.0008
+      ],
+      "minus shrinkage with decay": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "log_loss": 0.2961,
+      "calibration_error": 0.0279
+     },
+     "calibration": null
+    },
+    "change points": {
+     "all": {
+      "brier": [
+       0.087,
+       0.0737,
+       0.102
+      ],
+      "minus plain average": [
+       -0.0033,
+       -0.0112,
+       0.0014
+      ],
+      "minus decay": [
+       -0.0027,
+       -0.009,
+       0.0008
+      ],
+      "minus shrinkage with decay": [
+       0.001,
+       -0.0001,
+       0.0022
+      ],
+      "log_loss": 0.298,
+      "calibration_error": 0.033
+     },
+     "calibration": null
+    },
+    "LightGBM": {
+     "all": {
+      "brier": [
+       0.0874,
+       0.0742,
+       0.1027
+      ],
+      "minus plain average": [
+       -0.0029,
+       -0.0073,
+       -0.0002
+      ],
+      "minus decay": [
+       -0.0023,
+       -0.0055,
+       -0.0
+      ],
+      "minus shrinkage with decay": [
+       0.0014,
+       -0.0011,
+       0.0048
+      ],
+      "log_loss": 0.294,
+      "calibration_error": 0.021
+     },
+     "calibration": null
+    }
+   }
+  }
+ }
+}
