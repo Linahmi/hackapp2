@@ -1,10 +1,8 @@
-import { createHash } from "node:crypto";
 import { z } from "zod";
 
 import type { DocumentExtraction } from "@/db/procurement-schema";
 import {
   AUDIT_EVENT_TYPES,
-  createDocumentExtraction,
   getDocumentExtraction,
   getQuotationWithRequest,
   isApproverForRequest,
@@ -14,11 +12,13 @@ import {
 } from "@/db/queries";
 import { auth } from "@/lib/auth";
 import { checkDocument, documentFields, documentValuesSchema } from "@/lib/quotation-checks";
-import { extractQuotationDocument, QUOTATION_PROMPT_VERSION } from "@/lib/quotation-extraction";
-import { readAttachment } from "@/lib/storage";
+
+import { readQuotationDocument, type QuotationRow } from "../../read-document";
+
+/** Two models may each take 60 seconds, plus the file download. */
+export const maxDuration = 180;
 
 type Context = { params: Promise<{ quotationId: string }> };
-type QuotationRow = NonNullable<Awaited<ReturnType<typeof getQuotationWithRequest>>>;
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
@@ -56,31 +56,15 @@ export async function POST(request: Request, context: Context) {
   if (access instanceof Response) return access;
   const { isOwner, row } = access;
 
-  const existing = await getDocumentExtraction(row.id);
-  if (existing) return respond(existing, row, isOwner && !(await isQuotationSelected(row.id)));
-  if (!isOwner) return fail("The buyer has not checked this document yet.", 403);
-  if (!row.attachmentUrl) return fail("This quotation has no document.", 404);
-
-  const file = await readAttachment(row.attachmentUrl);
-  if (!file.ok) return fail(file.error, 422);
-
-  let result: Awaited<ReturnType<typeof extractQuotationDocument>>;
-  try {
-    result = await extractQuotationDocument({ data: file.data, mediaType: file.mediaType });
-  } catch {
-    return fail("The document could not be read. Try again.", 502);
+  if (!isOwner) {
+    const existing = await getDocumentExtraction(row.id);
+    return existing ? respond(existing, row, false) : fail("The buyer has not checked this document yet.", 403);
   }
 
-  const saved = await createDocumentExtraction({
-    evidence: result.evidence,
-    extracted: result.values,
-    fileHash: createHash("sha256").update(file.data).digest("hex"),
-    model: result.model,
-    promptVersion: QUOTATION_PROMPT_VERSION,
-    quotationId: row.id,
-  });
+  const result = await readQuotationDocument(row);
+  if (!result.ok) return fail(result.error, result.status);
   // The quotation may have been selected while the model was reading.
-  return respond(saved, row, !(await isQuotationSelected(row.id)));
+  return respond(result.extraction, row, !(await isQuotationSelected(row.id)));
 }
 
 /** Saves the values the buyer confirmed. The supplier's own quotation is never changed. */

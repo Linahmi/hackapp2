@@ -1,4 +1,11 @@
+import { after } from "next/server";
+
 import { submitSupplierQuotation } from "@/lib/procurement-quotations";
+
+import { readSubmittedDocument } from "../read-document";
+
+/** The document is read after the response: two models may each take 60 seconds, plus the file download. */
+export const maxDuration = 180;
 
 function getIpAddress(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -32,6 +39,9 @@ export async function POST(request: Request) {
       { status: result.status },
     );
   }
+
+  // A response link works once, so a supplier can start at most one paid read per RFQ.
+  after(() => readSubmittedDocument(result.quotationId));
 
   return Response.json(result);
 }

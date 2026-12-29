@@ -9,13 +9,13 @@ let stored: Record<string, unknown> | undefined
 let selected = false
 let file: object = { ok: true, data: new Uint8Array([1]), mediaType: "application/pdf" }
 const extract = mock(async () => ({ values, evidence: {}, model: "m" }))
-const audit = mock<(event: { metadata: { corrections: object[] } }) => Promise<void>>(async () => {})
+const audit = mock<(event: { type: string; metadata: Record<string, unknown> }) => Promise<void>>(async () => {})
 
 mock.module("@/lib/auth", () => ({ auth: { api: { getSession: async () => user && { user: { id: user } } } } }))
 mock.module("@/lib/storage", () => ({ readAttachment: async () => file }))
 mock.module("@/lib/quotation-extraction", () => ({ extractQuotationDocument: extract, QUOTATION_PROMPT_VERSION: "v" }))
 mock.module("@/db/queries", () => ({
-  AUDIT_EVENT_TYPES: {},
+  AUDIT_EVENT_TYPES: { QUOTATION_DOCUMENT_READ: "read", QUOTATION_DOCUMENT_REVIEWED: "reviewed" },
   createDocumentExtraction: async (data: object) => (stored = { ...data, reviewed: null, reviewedAt: null }),
   getDocumentExtraction: async () => stored,
   getQuotationWithRequest: async () => ({
@@ -65,6 +65,9 @@ test("a document is read once and compared with the typed quotation", async () =
   expect(first.checks).toHaveLength(1)
   await call(POST)
   expect(extract).toHaveBeenCalledTimes(1)
+  expect(audit.mock.calls.map(([event]) => [event.type, event.metadata])).toEqual([
+    ["read", { quotationId: id, model: "m", promptVersion: "v", conflicts: ["totalPrice"] }],
+  ])
 })
 
 test("nothing is stored when the file or the model fails", async () => {
@@ -83,7 +86,7 @@ test("confirming validates the values, keeps the original and records the correc
   const saved = await (await call(PUT, { ...values, totalPrice: 10 })).json()
   expect(saved).toMatchObject({ checks: [], values: { totalPrice: 10 } })
   expect(stored).toMatchObject({ extracted: { totalPrice: 100 } })
-  expect(audit.mock.calls[0][0].metadata.corrections).toEqual([{ field: "totalPrice", extracted: 100, corrected: 10 }])
+  expect(audit.mock.calls.at(-1)![0].metadata.corrections).toEqual([{ field: "totalPrice", extracted: 100, corrected: 10 }])
 })
 
 test("a selected quotation's document values can be read but no longer changed", async () => {
@@ -93,7 +96,7 @@ test("a selected quotation's document values can be read but no longer changed",
   expect(res.status).toBe(409)
   expect((await res.json()).error).toContain("already selected")
   expect(stored).toMatchObject({ reviewed: null })
-  expect(audit).not.toHaveBeenCalled()
+  expect(audit.mock.calls.map(([event]) => event.type)).toEqual(["read"])
   expect(await (await call(POST)).json()).toMatchObject({ canReview: false, values })
 })
 
