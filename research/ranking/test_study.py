@@ -78,6 +78,7 @@ def test_periods_and_lists_do_not_overlap(rows):
     assert test[-1] + window < data.OBSERVED[1]
     keys = [set(zip(r.snapshot, r.spend_area)) for r in rows]
     assert not keys[0] & keys[1]
+    assert not {"late", "grade", "repriced_later", "value"} & set(study.COLUMNS)
 
 
 def test_models_learn_the_signal_and_shuffled_labels_do_not(rows):

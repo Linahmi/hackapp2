@@ -32,7 +32,7 @@ SPLITS = {
     "test": pd.date_range("2018-10-15", "2018-12-31", freq="7D"),
 }
 FEATURES = {
-    "value": ["value", "value_tier"],
+    "value": ["value_tier"],  # not the exact value: see amendment 1 in PROTOCOL.md
     "progress": ["wait_days", "events_so_far", "days_since_event", "changes", "confirmed", "invoiced", "had_requisition", "created_by_batch"],
     "purchase order": ["document_items", "document_received"],
     "vendor history": ["vendor_delay_rate", "vendor_history", "vendor_median_wait", "vendor_open_items", "vendor_days_since_receipt"],
@@ -105,9 +105,11 @@ def labels(items_open, events, t):
 def build(items, events, dates, tiers=None):
     """One row per open item and snapshot. `tiers` are the value limits learned from training."""
     frames = []
+    # Hindsight, only used to describe the results: never a feature.
+    repriced = events[events.activity.isin(["Change Price", "Change Quantity"])].groupby("item").time.max()
     for t in dates:
         frame = features(items, events, t)
-        frames.append(frame.assign(late=labels(frame, events, t)))
+        frames.append(frame.assign(late=labels(frame, events, t), repriced_later=frame.index.map(repriced) > t))
     rows = pd.concat(frames).reset_index()
     if tiers is None:
         tiers = rows.value.quantile([1 / 3, 2 / 3]).to_numpy()
@@ -256,9 +258,9 @@ def shuffled_auc(train, rows, ranker, seeds=5, **params):
     return float(np.mean([roc_auc_score(rows.late, booster.predict(booster.prepare(rows))) for *_, booster in fits]))
 
 
-def compare(rows, scores, reference):
+def compare(rows, scores, references):
     lists = {"random order": random_order(rows), **{n: evaluate(rows, s) for n, s in scores.items()}}
-    return {name: {**interval(m), f"minus {reference}": interval(m - lists[reference])} for name, m in lists.items()}
+    return {name: {**interval(m), **{f"minus {r}": interval(m - lists[r]) for r in references}} for name, m in lists.items()}
 
 
 def period(rows):
@@ -273,6 +275,7 @@ def breakdown(rows, scores, train):
     seen = set(train.vendor)
     parts = {"vendors in training": rows.vendor.isin(seen), "vendors not in training": ~rows.vendor.isin(seen),
              "vendors without any history": rows.vendor_history == 0,
+             "value certain at the snapshot": ~rows.repriced_later.astype(bool),
              "items not in training": ~rows["item"].isin(train["item"])}
     parts |= {f"category: {c}": rows.category == c for c in sorted(rows.category.unique())}
     result = {}
@@ -285,7 +288,7 @@ def breakdown(rows, scores, train):
     return result
 
 
-def final(train, validation, test, chosen, best_model, best_rule):
+def final(train, test, chosen, best_model, best_rule):
     """Everything that reads the test period. Nothing is chosen from it."""
     scores = {n: np.asarray(f(test)) for n, f in RULES.items()}
     out, probabilities, timing = {}, {"constant training rate": np.full(len(test), train.late.mean()),
@@ -311,15 +314,17 @@ def final(train, validation, test, chosen, best_model, best_rule):
                 "first_item": {COLUMNS[i]: {"value": str(test[COLUMNS[i]].iloc[top]), "points": round(parts[top, i], 3)} for i in order},
                 "mean_absolute_contribution": dict(sorted(((c, round(float(v), 3)) for c, v in zip(COLUMNS, np.abs(parts[:, :-1]).mean(axis=0))), key=lambda x: -x[1])[:10]),
             }
-    out["comparison"] = compare(test, scores, best_rule)
+    out["comparison"] = compare(test, scores, dict.fromkeys([best_rule, "production-style heuristic"]))
     out["calibration"] = {n: calibration(test.late, p) for n, p in probabilities.items()}
     out["timing"] = timing
     months = pd.concat({n: evaluate(test, scores[n])["ndcg@10"] for n in (best_model, best_rule)}, axis=1)
     out["by_month"] = {str(m): {"lists": len(g), **g.mean().round(4).to_dict()}
                        for m, g in months.groupby(months.index.get_level_values(0).to_period("M"))}
     out["breakdown"] = breakdown(test, {n: scores[n] for n in (best_model, best_rule)}, train)
-    ranked = test.assign(s=scores[best_model]).sort_values(["s", "tie"], ascending=[False, True]).groupby("group")
-    out["distinct_purchase_orders_in_top_10"] = round(ranked.head(10).groupby("group").document.nunique().mean(), 2)
+    out["distinct_purchase_orders_in_top_10"] = {}
+    for n in (best_model, best_rule):
+        top = test.assign(s=scores[n]).sort_values(["s", "tie"], ascending=[False, True]).groupby("group").head(10)
+        out["distinct_purchase_orders_in_top_10"][n] = round(top.groupby("group").document.nunique()[top.groupby("group").size() == 10].mean(), 2)
 
     fit, params = MODELS[best_model][0], chosen[best_model][1]
     rule = evaluate(test, scores[best_rule])[["ndcg@10"]]
@@ -368,7 +373,7 @@ def main():
     if args.final:
         test, _ = build(items, events, SPLITS["test"], tiers)
         result["periods"]["test"] = period(test)
-        result["test"] = final(train, validation, test, chosen, best_model, best_rule)
+        result["test"] = final(train, test, chosen, best_model, best_rule)
         Path(__file__).with_name("results.json").write_text(json.dumps(result, indent=1, default=float) + "\n", encoding="utf-8")
 
 

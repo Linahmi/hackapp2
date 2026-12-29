@@ -50,7 +50,7 @@ Only events up to the snapshot. Three traps, and how they are avoided:
 
 - "Vendor creates invoice" carries the supplier's own date. The buyer learns it later, when the invoice is recorded. These events are removed.
 - A vendor's delay rate only counts items whose 25 days (11 + 14) were over at the snapshot.
-- The value is the value at the snapshot, not the final one.
+- The value is the value at the snapshot, not the final one. *(Wrong: see amendment 1.)*
 
 The vendor's identity is not a feature, only its history. Attributes stored once per item (category, spend area) are assumed not to have changed.
 
@@ -71,4 +71,16 @@ Test is evaluated once.
 
 ## Amendments
 
-None.
+**1. The value is partly hindsight (before the test period was evaluated).** Seen by then: validation results of all rules and models.
+
+In the training period, 21,003 "Change Price" and "Change Quantity" events move the recorded value only 6 times. So the log carries the final order value back to the first event, and the value at the snapshot cannot be recovered. A value of 0 is also ten times as common among items deleted later. Changes:
+
+- The exact value is no longer a model feature. The models only see the value tier.
+- The tier stays in the grade and in every method that weighs value, rules included, so no method gains an advantage from it.
+- Added on test: a comparison limited to items with no price or quantity change after the snapshot. Their value was certainly known.
+
+On validation, the classifier without any value feature scored 0.814 and with it 0.825, so the first results did not rest on this.
+
+**2. The shuffled-label check uses AUC, not NDCG (same moment).** After shuffling, a model still orders items by something, for example value. Any such fixed order has an NDCG far from the random mean, in either direction, without any leak. Chance is 0.5 for AUC whatever the order.
+
+**3. More breakdowns (same moment).** Vendors without any history at the snapshot, and items that were not in training.
