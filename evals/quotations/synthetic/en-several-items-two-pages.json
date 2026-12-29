@@ -6,5 +6,6 @@
   "leadTimeDays": 30,
   "moq": null,
   "validUntil": null,
-  "paymentTerms": "14 days from invoice"
+  "paymentTerms": "14 days from invoice",
+  "meta": {"language": "en", "format": "pdf", "source": "synthetic"}
 }

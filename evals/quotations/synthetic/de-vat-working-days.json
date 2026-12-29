@@ -6,5 +6,6 @@
   "leadTimeDays": 14,
   "moq": null,
   "validUntil": "2027-02-28",
-  "paymentTerms": "30 Tage netto"
+  "paymentTerms": "30 Tage netto",
+  "meta": {"language": "de", "format": "pdf", "source": "synthetic"}
 }
