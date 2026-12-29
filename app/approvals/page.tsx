@@ -33,6 +33,20 @@ function fmt(value: string | number, currency: string) {
   })} ${currency}`
 }
 
+/** The amount to approve, and what the supplier typed when the attached document states more. */
+function amounts({ policy, selection }: ApprovalItem) {
+  const quotation = selection.quotation
+  if (!quotation) return { price: null, typed: null }
+  // Approvals recorded before document checks have no assessedTotal.
+  const assessed = policy?.assessedTotal ?? Number(quotation.totalPrice)
+  return {
+    price: fmt(assessed, quotation.currency),
+    typed: assessed !== Number(quotation.totalPrice)
+      ? `Supplier typed ${fmt(quotation.totalPrice, quotation.currency)}`
+      : null,
+  }
+}
+
 function DecisionModal({
   approval,
   onClose,
@@ -48,9 +62,7 @@ function DecisionModal({
   const [comment, setComment] = useState("")
 
   const supplierName = approval.selection.quotation?.supplier?.name ?? "Unknown supplier"
-  const price = approval.selection.quotation
-    ? fmt(approval.selection.quotation.totalPrice, approval.selection.quotation.currency)
-    : null
+  const { price, typed } = amounts(approval)
 
   return (
     <div
@@ -70,7 +82,7 @@ function DecisionModal({
             {supplierName}
           </h2>
           {price && (
-            <p className="mt-0.5 text-[13px]" style={{ color: "var(--p-ink-2)" }}>{price}</p>
+            <p className="mt-0.5 text-[13px]" style={{ color: "var(--p-ink-2)" }}>{price}{typed && ` · ${typed}`}</p>
           )}
           {approval.selection.request?.title && (
             <p className="mt-0.5 text-[12px]" style={{ color: "var(--p-muted)" }}>
@@ -85,7 +97,7 @@ function DecisionModal({
           style={{ background: "var(--p-surface-alt)", border: "1px solid var(--p-border)" }}
         >
           <p className="text-[10px] uppercase tracking-[0.06em] mb-1.5" style={{ color: "var(--p-muted)" }}>
-            Buyer's justification
+            Buyer&apos;s justification
           </p>
           <p className="text-[12px] leading-relaxed" style={{ color: "var(--p-ink)" }}>
             {approval.selection.justification}
@@ -166,19 +178,15 @@ export default function ApprovalsPage() {
   const [modalItem, setModalItem] = useState<ApprovalItem | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    try {
-      const res = await fetch("/api/approvals")
-      if (!res.ok) throw new Error("Failed to load approvals")
-      const data = (await res.json()) as { approvals: ApprovalItem[] }
-      setApprovals(data.approvals ?? [])
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load")
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+  const load = useCallback(() =>
+    fetch("/api/approvals")
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed to load approvals")
+        const data = (await res.json()) as { approvals: ApprovalItem[] }
+        setApprovals(data.approvals ?? [])
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : "Failed to load"))
+      .finally(() => setLoading(false)), [])
 
   useEffect(() => { load() }, [load])
 
@@ -195,11 +203,13 @@ export default function ApprovalsPage() {
         const data = (await res.json().catch(() => null)) as { error?: string } | null
         if (res.status === 409) {
           setModalItem(null)
+          setLoading(true)
           await load()
         }
         throw new Error(data?.error ?? "Decision failed")
       }
       setModalItem(null)
+      setLoading(true)
       await load()
     } catch (e) {
       setError(e instanceof Error ? e.message : "Decision failed")
@@ -241,7 +251,7 @@ export default function ApprovalsPage() {
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Scales size={36} style={{ color: "var(--p-faint)" }} />
             <p className="text-sm font-medium" style={{ color: "var(--p-muted)" }}>No pending approvals</p>
-            <p className="text-xs" style={{ color: "var(--p-muted)" }}>You're all caught up.</p>
+            <p className="text-xs" style={{ color: "var(--p-muted)" }}>You&apos;re all caught up.</p>
           </div>
         )}
 
@@ -249,9 +259,7 @@ export default function ApprovalsPage() {
           <div className="flex flex-col gap-3">
             {approvals.map((item) => {
               const supplierName = item.selection.quotation?.supplier?.name ?? "Unknown supplier"
-              const price = item.selection.quotation
-                ? fmt(item.selection.quotation.totalPrice, item.selection.quotation.currency)
-                : null
+              const { price, typed } = amounts(item)
 
               return (
                 <div
@@ -277,9 +285,12 @@ export default function ApprovalsPage() {
                       )}
                     </div>
                     {price && (
-                      <span className="font-mono text-[13px] font-semibold flex-shrink-0" style={{ color: "var(--p-accent)" }}>
-                        {price}
-                      </span>
+                      <div className="flex-shrink-0 text-right">
+                        <span className="font-mono text-[13px] font-semibold" style={{ color: "var(--p-accent)" }}>
+                          {price}
+                        </span>
+                        {typed && <p className="text-[11px]" style={{ color: "var(--p-muted)" }}>{typed}</p>}
+                      </div>
                     )}
                   </div>
 

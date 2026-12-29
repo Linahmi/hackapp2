@@ -1,10 +1,11 @@
-import { and, desc, eq, gt, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, ne, notExists } from "drizzle-orm";
 
 import { db } from "../index";
 import {
   documentExtraction,
   quotation,
   supplierResponseToken,
+  supplierSelection,
   type DocumentExtraction,
   type NewDocumentExtraction,
   type NewQuotation,
@@ -183,11 +184,23 @@ export function policyDocument(row: {
   };
 }
 
+// The selection decides, not quotation.status, which stays SELECTED after an approver rejects.
+const activeSelection = (quotationId: string) =>
+  db
+    .select({ id: supplierSelection.id })
+    .from(supplierSelection)
+    .where(and(eq(supplierSelection.quotationId, quotationId), ne(supplierSelection.status, "REJECTED")));
+
+export async function isQuotationSelected(quotationId: string) {
+  return (await activeSelection(quotationId).limit(1)).length > 0;
+}
+
+/** Saves nothing once the quotation is selected: approval was decided on the values known then. */
 export async function reviewDocumentExtraction(quotationId: string, reviewed: DocumentValues, reviewedBy: string) {
   const [row] = await db
     .update(documentExtraction)
     .set({ reviewed, reviewedAt: new Date(), reviewedBy })
-    .where(eq(documentExtraction.quotationId, quotationId))
+    .where(and(eq(documentExtraction.quotationId, quotationId), notExists(activeSelection(quotationId))))
     .returning();
   return row;
 }

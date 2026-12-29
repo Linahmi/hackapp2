@@ -14,7 +14,7 @@ import type { PolicyEvaluation } from "@/lib/procurement-policy";
 export type { Approval, ApprovalDecision };
 
 export type ApprovalWithContext = Approval & {
-  /** Policy result recorded when the selection was submitted. */
+  /** Policy result recorded when the selection was submitted. Older records have no assessedTotal. */
   policy: PolicyEvaluation | null;
   selection: {
     id: string;

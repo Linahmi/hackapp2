@@ -114,16 +114,19 @@ export async function POST(
 
   let requiredApprovers = await getRequiredApprovers(
     session.user.id,
-    quotationRow.totalPrice,
+    String(policy.assessedTotal),
     quotationRow.currency,
   );
   if (policy.requiresApproval && requiredApprovers.length === 0) {
     // Policy outranks personal thresholds: ask every configured approver.
     requiredApprovers = await listApproversForOwner(session.user.id);
     if (requiredApprovers.length === 0) {
+      const onlyUnconfirmed = policy.escalations.every((e) => e.level < 3 || e.rule === "DOC-001");
       return Response.json(
         {
-          error: `This award needs approval from: ${policy.escalations[0].escalateTo}. Add an approver in Settings, then select the supplier again.`,
+          error: onlyUnconfirmed
+            ? `The attached document is not confirmed. Open "Check document" and confirm its values, then select the supplier again. If approval is still needed, add an approver in Settings.`
+            : `This award needs approval from: ${policy.escalations[0].escalateTo}. Add an approver in Settings, then select the supplier again.`,
           policy,
         },
         { status: 422 },
@@ -225,6 +228,11 @@ export async function POST(
     .filter(Boolean)
     .join(" — ") || buyerName;
   const emailFrom = buildMailgunSender(fromName);
+  const formatAmount = (amount: number) =>
+    `${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quotationRow.currency}`;
+  const assessedAmount = formatAmount(policy.assessedTotal);
+  const typedTotal = Number(quotationRow.totalPrice);
+  const differs = policy.assessedTotal !== typedTotal;
   const approvalsUrl = `${(env.NEXT_PUBLIC_APP_URL ?? env.BETTER_AUTH_URL).replace(/\/$/, "")}/approvals`;
 
   await Promise.all(
@@ -237,7 +245,9 @@ export async function POST(
           requestId,
           requestTitle: requestRow.title,
           supplierName: quotationRow.supplier.name,
-          totalPrice: quotationRow.totalPrice,
+          // The amount to approve; the notification list shows totalPrice.
+          totalPrice: policy.assessedTotal.toFixed(2),
+          ...(differs && { typedTotalPrice: quotationRow.totalPrice }),
           currency: quotationRow.currency,
           submittedBy: buyerName,
         },
@@ -247,13 +257,14 @@ export async function POST(
         from: emailFrom,
         replyTo: companySettings?.senderEmail ?? undefined,
         to: a.approverUser.email,
-        subject: `Approval requested - ${quotationRow.supplier.name} (${Number(quotationRow.totalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quotationRow.currency})`,
+        subject: `Approval requested - ${quotationRow.supplier.name} (${assessedAmount})`,
         text: [
           `Hi ${a.approverUser.name},`,
           ``,
           `${buyerName} has selected ${quotationRow.supplier.name} for "${requestRow.title}" and requires your approval.`,
           ``,
-          `Amount: ${Number(quotationRow.totalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quotationRow.currency}`,
+          `Amount: ${assessedAmount}`,
+          ...(differs ? [`The supplier typed ${formatAmount(typedTotal)}, but the attached document gives the higher amount above.`] : []),
           ``,
           `Policy checks:`,
           ...policy.escalations.map((e) => `- ${e.reason} (${e.rule}, ${e.escalateTo})`),

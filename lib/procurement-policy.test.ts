@@ -1,14 +1,15 @@
 import { expect, test } from "bun:test"
 
-import { evaluateAwardPolicy } from "./procurement-policy"
+import { evaluateAwardPolicy, type PolicyDocument } from "./procurement-policy"
+import type { DocumentValues } from "./quotation-checks"
 
 const today = new Date("2026-01-10T12:00:00Z")
 const run = (
   totalPrice: string,
-  over: { currency?: string; leadTimeDays?: number; quotes?: number; request?: object; status?: "ACTIVE" | "BLACKLISTED"; unitPrice?: string } = {},
+  over: { currency?: string; document?: PolicyDocument; leadTimeDays?: number; quotes?: number; request?: object; status?: "ACTIVE" | "BLACKLISTED"; unitPrice?: string } = {},
 ) =>
   evaluateAwardPolicy({
-    document: { attached: false, extracted: null, reviewed: null },
+    document: over.document ?? { attached: false, extracted: null, reviewed: null },
     quotation: { currency: over.currency ?? "CHF", leadTimeDays: over.leadTimeDays ?? null, totalPrice, unitPrice: over.unitPrice ?? String(Number(totalPrice) / ((over.request as { quantity?: number } | undefined)?.quantity ?? 1)) },
     quotesReceived: over.quotes ?? 3,
     request: over.request ?? null,
@@ -89,4 +90,62 @@ test("a total that does not match unit price x quantity is noted, never blocked"
   expect(total("1000.00", "10.00", 100)).toBe(0)
   expect(total("100.00", "33.33", 3)).toBe(0) // rounded unit price
   expect(total("1200.00", "10.00")).toBe(0) // quantity unknown
+})
+
+const read = (totalPrice: number | null, currency: string | null = "CHF"): DocumentValues => ({
+  currency, leadTimeDays: null, moq: null, paymentTerms: null, quantity: null, totalPrice, unitPrice: null, validUntil: null,
+})
+const checked = (extracted: DocumentValues | null, reviewed: DocumentValues | null = extracted): PolicyDocument => ({ attached: true, extracted, reviewed })
+
+test("an attached document can raise the assessed amount, never lower it", () => {
+  // typed, document, assessed, tier, DOC rules, needs approval
+  const cases: [string, PolicyDocument, number, string, string[], boolean][] = [
+    ["24000", checked(read(25500)), 25500, "AT-007", ["DOC-005"], true],
+    ["23500", checked(read(24500)), 24500, "AT-006", ["DOC-005"], false],
+    ["24000", checked(read(24999.99)), 24999.99, "AT-006", ["DOC-005"], false],
+    ["24000", checked(read(25000)), 25000, "AT-007", ["DOC-005"], true],
+    ["24000", checked(read(24000)), 24000, "AT-006", [], false],
+    ["24000", checked(read(24000.01)), 24000.01, "AT-006", [], false], // one cent of rounding
+    ["24000", checked(read(20000)), 24000, "AT-006", ["DOC-005"], false],
+    ["26000", checked(read(20000)), 26000, "AT-007", ["DOC-005"], true],
+    ["24000", checked(read(25500, null)), 25500, "AT-007", ["DOC-005"], true], // currency not stated
+    // not read, not confirmed
+    ["100", checked(null), 100, "AT-006", ["DOC-001"], true],
+    ["100", checked(read(100), null), 100, "AT-006", ["DOC-001"], true],
+    ["24000", checked(read(25500), null), 25500, "AT-007", ["DOC-001", "DOC-005"], true],
+    // the model found no total, whatever the buyer typed in
+    ["100", checked(read(null)), 100, "AT-006", ["DOC-002"], true],
+    ["100", checked(read(null), read(100)), 100, "AT-006", ["DOC-002"], true],
+    // other currency, read or confirmed: never compared
+    ["100", checked(read(90000, "EUR")), 100, "AT-006", ["DOC-003"], true],
+    ["100", checked(read(90000, "EUR"), read(90000)), 90000, "AT-007", ["DOC-003", "DOC-005"], true],
+    ["100", checked(read(100), read(100, "EUR")), 100, "AT-006", ["DOC-003"], true],
+    // lowered, by more than a cent, or removed by the buyer
+    ["20000", checked(read(24000), read(20000)), 24000, "AT-006", ["DOC-004", "DOC-005"], true],
+    ["24000", checked(read(25500), read(24000)), 25500, "AT-007", ["DOC-004", "DOC-005"], true],
+    ["100", checked(read(100), read(99.99)), 100, "AT-006", [], false],
+    ["100", checked(read(100), read(99.98)), 100, "AT-006", ["DOC-004"], true],
+    ["100", checked(read(100), read(null)), 100, "AT-006", ["DOC-004"], true],
+    // raised by the buyer
+    ["24000", checked(read(24000), read(25500)), 25500, "AT-007", ["DOC-005"], true],
+  ]
+  for (const [typed, document, assessed, tier, docRules, approval] of cases) {
+    const r = run(typed, { document })
+    const rules = [...r.escalations, ...r.notes].map((x) => x.rule).filter((rule) => rule.startsWith("DOC"))
+    expect([typed, r.assessedTotal, r.tier?.rule, rules, r.requiresApproval]).toEqual([typed, assessed, tier, docRules, approval])
+  }
+})
+
+test("the budget is checked against the document total, and the note names both amounts", () => {
+  const request = { budget: { amount: 24000, currency: "CHF", type: "total" } }
+  const r = run("23500", { document: checked(read(24500)), request })
+  expect(roles(r)).toContain("ER-001:Procurement Manager")
+  expect(r.notes[0].text).toContain("CHF 24,500")
+  expect(r.notes[0].text).toContain("CHF 23,500")
+})
+
+test("without an attachment nothing about a document is assessed", () => {
+  const r = run("24000", { document: { attached: false, extracted: read(90000), reviewed: null } })
+  expect(r).toEqual(run("24000"))
+  expect(r.assessedTotal).toBe(24000)
 })
