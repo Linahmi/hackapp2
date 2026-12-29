@@ -237,16 +237,28 @@ function words(value: string) {
     .filter(Boolean)
 }
 
-function foldSearchText(value: string) {
-  return value
+/** Scoring asks about 200 questions of the same page text: keep the last long answer, not one per question. */
+function rememberLast<T>(compute: (value: string) => T) {
+  let last: { result: T; value: string } | undefined
+  return (value: string) => {
+    if (value.length < 500) return compute(value)
+    if (last?.value !== value) last = { result: compute(value), value }
+    return last.result
+  }
+}
+
+const foldSearchText = rememberLast((value) =>
+  value
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-}
+)
 
-function searchWords(value: string) {
-  return foldSearchText(normalizeText(value)).match(/[a-z0-9]+/g) ?? []
-}
+const searchWords = rememberLast(
+  (value): string[] => foldSearchText(normalizeText(value)).match(/[a-z0-9]+/g) ?? []
+)
+
+const searchWordSet = rememberLast((value) => new Set(searchWords(value)))
 
 function toTitleCase(value: string) {
   return words(value)
@@ -472,9 +484,7 @@ function searchableSpecs(specifications: string[]) {
   )
 }
 
-function compactText(value: string) {
-  return foldSearchText(value).replace(/[^a-z0-9]+/g, "")
-}
+const compactText = rememberLast((value) => foldSearchText(value).replace(/[^a-z0-9]+/g, ""))
 
 function normalizeDomain(url: string) {
   try {
@@ -700,7 +710,7 @@ function textMatches(haystack: string, needle: string, mode: "any" | "all" = "an
 
 function hasAnyTerm(content: string, terms: string[]) {
   const normalizedContent = foldSearchText(content)
-  const contentWords = new Set(searchWords(content))
+  const contentWords = searchWordSet(content)
 
   return terms.some((term) => {
     const normalizedTerm = foldSearchText(term).trim()

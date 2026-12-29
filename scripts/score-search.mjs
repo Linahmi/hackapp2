@@ -1,0 +1,134 @@
+// Compares ways of ordering the captured supplier results, using the committed signals and grades.
+// Free, offline, no key.
+//   bun run scripts/score-search.mjs                        dev requests
+//   bun run scripts/score-search.mjs --split test           test requests: once per finished version
+//   bun run scripts/score-search.mjs --second-grades <csv>  agreement between two graders, columns id,grade
+//   add --json <file> to save the numbers
+import { procurementRelevance, weightedScore } from "../lib/procurement-search"
+import {
+  bootstrapInterval,
+  mean,
+  ndcg,
+  precisionAt,
+  quadraticKappa,
+  reciprocalRank,
+  seededRandom,
+} from "../lib/supplier-ranking"
+
+const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined)
+const folder = "evals/search"
+const readGrades = async (path) =>
+  new Map(
+    (await Bun.file(path).text())
+      .split(/\r?\n/)
+      .slice(1)
+      .map((line) => line.split(/[,;]/).map((cell) => cell.trim()))
+      .filter(([id, grade]) => id && grade)
+      .map(([id, grade]) => {
+        if (!/^[0-3]$/.test(grade)) throw new Error(`${path}: grade "${grade}" of ${id} is not 0, 1, 2 or 3`)
+        return [id, Number(grade)]
+      }),
+  )
+const grades = await readGrades(`${folder}/grades.csv`)
+
+const secondPath = option("--second-grades")
+if (secondPath) {
+  const second = [...(await readGrades(secondPath))]
+  const unknown = second.filter(([id]) => !grades.has(id)).map(([id]) => id)
+  if (unknown.length || !second.length) throw new Error(`No first grade for: ${unknown.join(", ") || "an empty file"}`)
+  const pairs = second.map(([id, grade]) => [grades.get(id), grade])
+  const share = (test) => `${pairs.filter(test).length}/${pairs.length}`
+  const kappa = quadraticKappa(pairs)
+  console.log(`quadratic-weighted kappa ${kappa === null ? "undefined (no variation)" : kappa.toFixed(2)}`)
+  console.log(`same grade ${share(([a, b]) => a === b)}, within one ${share(([a, b]) => Math.abs(a - b) <= 1)}`)
+  console.log(`same side of "worth contacting" (2 or more) ${share(([a, b]) => a >= 2 === b >= 2)}`)
+  console.log("first grade (rows) by second grade (columns)")
+  for (const a of [0, 1, 2, 3]) console.log(`  ${a}: ${[0, 1, 2, 3].map((b) => pairs.filter((p) => p[0] === a && p[1] === b).length).join("  ")}`)
+  process.exit(0)
+}
+
+const split = option("--split") ?? "dev"
+const requests = (await Bun.file(`${folder}/requests.json`).json()).filter((r) => r.split === split)
+if (!requests.length) throw new Error(`No requests in split ${split}`)
+const candidates = (await Bun.file(`${folder}/candidates.json`).json()).map((c) => {
+  if (!grades.has(c.id)) throw new Error(`No grade for ${c.id}`)
+  return { ...c, grade: grades.get(c.id) }
+})
+
+const keep = (c) => procurementRelevance({ metrics: c.signals })
+const byScore = (score) => (pool) => pool.map((c) => [score(c), c]).sort((a, b) => b[0] - a[0]).map(([, c]) => c)
+const filtered = (order) => (pool) => order(pool.filter(keep))
+const signalNames = Object.keys(candidates[0].signals)
+// Rounded like the app, so that ties fall the same way.
+const app = (signals, exaScore) => Math.round(Number(weightedScore(signals, exaScore ?? undefined).toFixed(2)) * 100)
+const rankFusion = (c) => c.appearances.reduce((sum, [, rank]) => sum + 1 / (60 + rank), 0)
+const bestRank = (c) => -Math.min(...c.appearances.map(([, rank]) => rank))
+
+const rankers = {
+  "app score": filtered(byScore((c) => app(c.signals, c.exaScore))),
+  "app score, no filter": byScore((c) => app(c.signals, c.exaScore)),
+  "Exa order (rank fusion)": byScore(rankFusion),
+  "Exa order (best rank)": byScore(bestRank),
+  "resource fit only": filtered(byScore((c) => c.signals.resourceFit)),
+  "equal weights": filtered(byScore((c) => mean(Object.values(c.signals)))),
+  ...Object.fromEntries(
+    signalNames.map((name) => [`app without ${name}`, filtered(byScore((c) => app({ ...c.signals, [name]: 0 }, c.exaScore)))]),
+  ),
+}
+
+const metrics = {
+  "NDCG@8": (ranked, pool) => ndcg(ranked, pool, 8),
+  "NDCG@3": (ranked, pool) => ndcg(ranked, pool, 3),
+  "P@3": (ranked) => precisionAt(ranked, 3),
+  MRR: (ranked) => reciprocalRank(ranked),
+}
+const pools = requests.map((r) => candidates.filter((c) => c.request === r.id))
+const evaluate = (order) =>
+  Object.fromEntries(Object.entries(metrics).map(([name, metric]) => [name, pools.map((pool) => metric(order(pool).slice(0, 8), pool))]))
+
+const random = seededRandom(7)
+const shuffles = Array.from({ length: 200 }, () => evaluate(byScore(() => random())))
+const perRequest = {
+  ...Object.fromEntries(Object.entries(rankers).map(([name, order]) => [name, evaluate(order)])),
+  "random (mean of 200)": Object.fromEntries(
+    Object.keys(metrics).map((m) => [m, pools.map((_, i) => mean(shuffles.map((s) => s[m][i])))]),
+  ),
+}
+
+const summary = (values) => ({ mean: mean(values), interval: bootstrapInterval(values) })
+const show = ({ mean: m, interval: [low, high] }, sign = "") =>
+  `${sign && m >= 0 ? sign : ""}${m.toFixed(3)} [${low.toFixed(2)}, ${high.toFixed(2)}]`.padEnd(23)
+const results = {}
+const names = Object.keys(metrics)
+console.log(`${split}: ${requests.length} requests, ${pools.flat().length} pages, AI grades, mean and 95% bootstrap interval over requests\n`)
+console.log(`${"".padEnd(30)}${names.map((n) => n.padEnd(23)).join("")}`)
+for (const [ranker, values] of Object.entries(perRequest)) {
+  results[ranker] = Object.fromEntries(names.map((n) => [n, summary(values[n])]))
+  console.log(`${ranker.padEnd(30)}${names.map((n) => show(results[ranker][n])).join("")}`)
+}
+
+console.log("\npaired difference to the app score")
+const differences = {}
+for (const [ranker, values] of Object.entries(perRequest)) {
+  if (ranker === "app score") continue
+  differences[ranker] = Object.fromEntries(names.map((n) => [n, summary(values[n].map((v, i) => v - perRequest["app score"][n][i]))]))
+  console.log(`${ranker.padEnd(30)}${names.map((n) => show(differences[ranker][n], "+")).join("")}`)
+}
+
+const all = pools.flat()
+const count = (list, test) => ({ n: list.length, count: list.filter(test).length })
+const filter = {
+  relevantRemoved: count(all.filter((c) => c.grade >= 2), (c) => !keep(c)),
+  uselessRemoved: count(all.filter((c) => c.grade === 0), (c) => !keep(c)),
+}
+console.log(`\nfilter: removes ${filter.relevantRemoved.count} of ${filter.relevantRemoved.n} pages graded 2 or 3, and ${filter.uselessRemoved.count} of ${filter.uselessRemoved.n} graded 0`)
+const variants = [1, 2, 3, 4].map((v) => {
+  const found = all.filter((c) => c.appearances.some(([variant]) => variant === v))
+  return { variant: v, pages: found.length, meanGrade: mean(found.map((c) => c.grade)), useless: found.filter((c) => c.grade === 0).length }
+})
+for (const v of variants) console.log(`query variant ${v.variant}: mean grade ${v.meanGrade.toFixed(2)}, ${v.useless} useless of ${v.pages} pages`)
+
+if (option("--json")) {
+  const saved = { split, requests: requests.map((r) => r.id), grades: "AI-graded", results, differences, filter, variants, perRequest }
+  await Bun.write(option("--json"), `${JSON.stringify(saved, null, 1)}\n`)
+}
