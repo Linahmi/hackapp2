@@ -18,3 +18,43 @@ jobs:
       - run: bun run test
       - run: bunx next typegen
       - run: bunx tsc --noEmit
+
+  migrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply every migration to an empty database
+        run: |
+          tags=$(jq -r '.entries[].tag' drizzle/meta/_journal.json)
+          for tag in $tags; do
+            echo "Applying $tag"
+            psql --no-psqlrc --quiet --single-transaction -v ON_ERROR_STOP=1 -f "drizzle/$tag.sql"
+          done
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - run: bun install --frozen-lockfile
+      - run: bunx drizzle-kit check
+      - name: Check that no schema change is missing a migration
+        run: |
+          bunx drizzle-kit generate
+          git status --short drizzle
+          test -z "$(git status --porcelain drizzle)"
