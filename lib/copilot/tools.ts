@@ -506,6 +506,7 @@ export function createCopilotTools(ctx: CopilotContext) {
         const quotation = row.quotations.find((q) => q.id === idOf(input.ref))
         if (!quotation) throw new NotFound()
         if (!isOwner) return { error: "Only the buyer who owns the request selects a supplier." }
+        if (row.selection && row.selection.status !== "REJECTED") return { error: `A supplier is already selected for this request. The state of that choice is: ${words(row.selection.status)}.` }
         const quotesReceived = new Set(row.quotations.map((q) => q.supplierId)).size
         const policy = evaluateAwardPolicy({ document: quotation.document, quotation, quotesReceived, request: row.structuredData, supplier: quotation.supplier, today })
         if (policy.blockedReason) return { error: clean(policy.blockedReason, 300) }

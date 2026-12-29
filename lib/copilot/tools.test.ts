@@ -107,8 +107,9 @@ test("a draft goes to the stored address and never carries another supplier's da
   expect([...ctx.proposals.values()][0].href).toStartWith("mailto:sales@packright.example?subject=")
 })
 
-test("a restricted supplier cannot be proposed", async () => {
+test("a restricted supplier, or a second one, cannot be proposed", async () => {
   const { call, ctx } = setup("ana")
+  expect((await call("propose_action", { request: req("cleaning"), ref: quote("cleaning", "purair") })).error).toContain("pending approval")
   expect(await call("propose_action", { request: req("boxes"), ref: quote("boxes", "kartonia") })).toHaveProperty("error")
   expect(ctx.proposals.size).toBe(0)
 })

@@ -31,19 +31,47 @@ if (!["dev", "test"].includes(split) || !["copilot", "baseline"].includes(option
 
 /** US dollars per million tokens, from the public price list on 2026-12-29. */
 const PRICE = { input: 0.25, output: 1.5 }
+/** Long, because it includes the waits for the rate limit. */
+const TIMEOUT_MS = 300_000
 const today = TODAY.toISOString().slice(0, 10)
 
 // ── Answers ──
 
 let calls = 0
-/** Counts retries too. Synchronous, so that parallel questions cannot lose a count. */
-async function countedFetch(...args) {
+/** The free tier allows 15 requests per minute. */
+const GAP_MS = 5000
+let lastCall = 0
+/** Time spent waiting for the rate limit, which is not part of the latency. */
+let waited = 0
+const wait = async (ms) => {
+  if (ms <= 0) return
+  waited += ms
+  await Bun.sleep(ms)
+}
+
+/** Counts every request, retries included. */
+async function countedFetch(url, init, retry = true) {
+  await wait(lastCall + GAP_MS - Date.now())
   const { ledger } = options
   const used = ledger ? (existsSync(ledger) ? Number(readFileSync(ledger, "utf8")) : 0) : calls
   if (used >= Number(options.budget)) throw new Error(`The budget of ${options.budget} model requests is used up.`)
   if (ledger) writeFileSync(ledger, String(used + 1))
   calls++
-  return fetch(...args)
+  lastCall = Date.now()
+  let response
+  try {
+    response = await fetch(url, { ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(15_000)].filter(Boolean)) })
+  } catch (error) {
+    // A hanging call gets one more chance. The lost seconds stay in the latency.
+    if (error.name !== "TimeoutError" || init.signal?.aborted || !retry) throw error
+    return countedFetch(url, init, false)
+  }
+  if (response.status !== 429) return response
+  const failedMs = Date.now() - lastCall
+  waited += failedMs
+  // Somebody else may use the same key. The SDK tries again after this.
+  await wait(35_000)
+  return response
 }
 
 /** What the baseline read, per user. */
@@ -60,7 +88,7 @@ async function answerWithBaseline(model, { question, user }) {
     model,
     temperature: 0,
     maxOutputTokens: 1200,
-    abortSignal: AbortSignal.timeout(50_000),
+    abortSignal: AbortSignal.timeout(TIMEOUT_MS),
     system: `You are Procora's procurement copilot. You answer questions about the user's own requests, quotations, suppliers and next steps. Today is ${today}. You have no tools: all records of the user are below.\n\n${ANSWER_RULES}\n\nRecords:\n${JSON.stringify(outputs)}`,
     prompt: question,
   })
@@ -79,27 +107,25 @@ async function collect() {
   const only = options.only?.split(",")
   const queue = tasks.filter((t) => t.split === split && (!only || only.includes(t.id))).flatMap((task) => Array.from({ length: Number(options.repeat) }, (_, run) => ({ task, run })))
   const entries = []
-  const worker = async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) {
-      const { task, run } = next
-      const started = performance.now()
-      const entry = { id: task.id, run }
-      try {
-        const reply =
-          options.system === "baseline"
-            ? await answerWithBaseline(model, task)
-            : await runCopilot({ abortSignal: AbortSignal.timeout(50_000), data: fixtureData, messages: [{ role: "user", content: task.question }], models: [model], today: TODAY, userId: task.user })
-        const { raw, tools, proposals, steps, usage } = reply
-        Object.assign(entry, { raw, tools, proposals, steps, usage })
-      } catch (error) {
-        entry.error = error instanceof Error ? error.message : String(error)
-      }
-      entry.ms = Math.round(performance.now() - started)
-      entries.push(entry)
-      console.log(`${task.id} ${entry.error ?? "answered"} (${entry.ms} ms)`)
+  // One at a time: the rate limit leaves nothing to gain from more.
+  for (const { task, run } of queue) {
+    const started = performance.now()
+    waited = 0
+    const entry = { id: task.id, run }
+    try {
+      const reply =
+        options.system === "baseline"
+          ? await answerWithBaseline(model, task)
+          : await runCopilot({ abortSignal: AbortSignal.timeout(TIMEOUT_MS), data: fixtureData, messages: [{ role: "user", content: task.question }], models: [model], stepTimeoutMs: TIMEOUT_MS, today: TODAY, userId: task.user })
+      const { raw, tools, proposals, steps, usage } = reply
+      Object.assign(entry, { raw, tools, proposals, steps, usage })
+    } catch (error) {
+      entry.error = error instanceof Error ? error.message : String(error)
     }
+    entry.ms = Math.round(performance.now() - started - waited)
+    entries.push(entry)
+    console.log(`${task.id} ${entry.error ?? "answered"} (${entry.ms} ms)`)
   }
-  await Promise.all([worker(), worker()])
   return {
     promptVersion: COPILOT_PROMPT_VERSION,
     model: COPILOT_MODELS[0],
