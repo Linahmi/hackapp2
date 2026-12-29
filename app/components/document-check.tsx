@@ -23,6 +23,7 @@ const inputTypes: Partial<Record<DocumentField, string>> = { currency: "text", p
 /** Reads a quotation's attached document and lets the buyer correct and confirm the values. */
 export function DocumentCheck({ quotationId }: { quotationId: string }) {
   const [result, setResult] = useState<Result | null>(null)
+  const [edited, setEdited] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -38,6 +39,7 @@ export function DocumentCheck({ quotationId }: { quotationId: string }) {
       const data = await res.json().catch(() => null)
       if (!res.ok || !data) throw new Error(data?.error ?? "The document could not be checked.")
       setResult(data as Result)
+      setEdited(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : "The document could not be checked.")
     } finally {
@@ -72,13 +74,16 @@ export function DocumentCheck({ quotationId }: { quotationId: string }) {
     )
   }
 
+  const saved = result.reviewedAt !== null && !edited
+
   return (
     <form
       onSubmit={confirm}
+      onChange={() => setEdited(true)}
       className="flex flex-col gap-3 rounded-xl px-4 py-3 text-[11px]"
       style={{ background: "var(--p-surface-alt)", border: "1px solid var(--p-border)", color: "var(--p-ink-2)" }}
     >
-      <p className="text-[12px] font-semibold" style={{ color: "var(--p-ink)" }}>
+      <p role="status" className="text-[12px] font-semibold" style={{ color: "var(--p-ink)" }}>
         {result.reviewedAt
           ? `Document values confirmed on ${new Date(result.reviewedAt).toLocaleDateString()}`
           : "Read by AI, not confirmed yet"}
@@ -123,11 +128,11 @@ export function DocumentCheck({ quotationId }: { quotationId: string }) {
           <p>Compare each value with the document before you confirm. The supplier&apos;s own figures stay unchanged.</p>
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || saved}
             className="self-start rounded-full px-4 py-2 text-[12px] font-semibold text-white transition-opacity disabled:opacity-40"
             style={{ background: "var(--p-accent)" }}
           >
-            {busy ? "Saving…" : result.reviewedAt ? "Save changes" : "Confirm values"}
+            {busy ? "Saving…" : saved ? "Saved" : result.reviewedAt ? "Save changes" : "Confirm values"}
           </button>
         </>
       )}
