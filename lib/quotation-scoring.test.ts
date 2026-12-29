@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { readdirSync, readFileSync } from "node:fs"
 
 import { documentFields, type DocumentValues } from "./quotation-checks"
-import { breakdown, buildReport, matchRun, outcomeOf, readLabels, reportMarkdown, runSchema, scoreRows, wilson, type Label, type Run } from "./quotation-scoring"
+import { breakdown, buildReport, conflictCaseSchema, matchRun, measureRun, outcomeOf, percentile, readLabels, reportMarkdown, runSchema, scoreConflicts, scoreRows, wilson, type Label, type Run } from "./quotation-scoring"
 
 const full: DocumentValues = {
   currency: "CHF", leadTimeDays: 14, moq: null, paymentTerms: "30 Tage netto", quantity: 50, totalPrice: 15620, unitPrice: 312.4, validUntil: null,
@@ -20,6 +20,27 @@ test("the committed synthetic labels are valid and complete", () => {
   expect(Object.keys(labels)).toHaveLength(7)
   // The script lets results of synthetic documents be written outside private/.
   expect(Object.values(labels).every((l) => l.meta?.source === "synthetic")).toBe(true)
+})
+
+test("the generated benchmark is valid, synthetic and matches its generator", () => {
+  const run = Bun.spawnSync(["bun", "run", "evals/quotations/generate.mjs", "--check"])
+  expect(run.stderr.toString()).not.toContain("differs from the generator")
+  expect(run.exitCode).toBe(0)
+  for (const [split, count] of [["dev", 20], ["test", 40]] as const) {
+    const folder = `evals/quotations/synthetic/${split}`
+    const names = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile()).map((f) => f.name)
+    const texts = Object.fromEntries(names.filter((n) => n.endsWith(".json")).map((n) => [n, readFileSync(`${folder}/${n}`, "utf8")]))
+    const { labels, errors } = readLabels(names, texts)
+    expect(errors).toEqual([])
+    expect(Object.keys(labels)).toHaveLength(count)
+    expect(Object.values(labels).every((l) => l.meta?.source === "synthetic")).toBe(true)
+    const cases = conflictCaseSchema.array().parse(JSON.parse(readFileSync(`evals/quotations/conflicts/${split}.json`, "utf8")))
+    const byName = Object.fromEntries(Object.entries(labels).map(([n, l]) => [n.replace(/\.\w+$/, ""), { values: l, lines: l.lines }]))
+    // With perfect reading every planted conflict must be found and no consistent document flagged.
+    const { planted, falseAlarms } = scoreConflicts(cases, byName)
+    expect(Object.values(planted).flatMap((p) => p.missed)).toEqual([])
+    expect(falseAlarms).toEqual([])
+  }
 })
 
 test("flat labels without metadata are valid, in any extension case", () => {
@@ -127,4 +148,22 @@ test("the report warns about an old prompt and compares only unchanged documents
   const markdown = reportMarkdown(report)
   expect(markdown).toContain('- b.pdf, Currency: wrong, expected "CHF", got "EUR"')
   expect(reportMarkdown(buildReport({ rows, run, promptVersion: "v3", previous }))).toBe(markdown)
+})
+
+test("a warning about something else does not count as finding the conflict", () => {
+  const quotation = { currency: "CHF", unitPrice: "312.40", totalPrice: "15620.00", leadTimeDays: 14, moq: null }
+  const base = { document: "a", today: "2027-01-01", quotation, request: {} }
+  const cases = [{ ...base, conflict: null }, { ...base, conflict: "typed_total", quotation: { ...quotation, totalPrice: "1" } }]
+  expect(scoreConflicts(cases, { a: { values: full } })).toMatchObject({ controls: 1, flagged: 0, planted: { typed_total: { found: 1, cases: 1 } } })
+  const misread = scoreConflicts(cases, { a: { values: { ...full, currency: "EUR", totalPrice: null } } })
+  expect(misread).toMatchObject({ flagged: 1, planted: { typed_total: { found: 0, missed: ["a"] } } })
+  expect(scoreConflicts(cases, { a: { values: null } }).planted.typed_total.found).toBe(0)
+})
+
+test("time and cost come from the recorded usage", () => {
+  expect([percentile([3, 1, 2], 0.5), percentile([1, 2, 3, 4], 0.95), percentile([], 0.5)]).toEqual([2, 4, null])
+  const read = { sha256: "", readAt: "2027-01-01T00:00:00Z", values: null, evidence: null, error: null, usage: { inputTokens: 1e6, outputTokens: 1e6 } }
+  const cost = (model: string) => measureRun({ promptVersion: "v", documents: { a: { ...read, model } } }).costUsd
+  expect(cost("gemini-3.1-flash-lite-preview")).toBeCloseTo(1.75)
+  expect(cost("unknown-model")).toBeNull()
 })
