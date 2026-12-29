@@ -219,7 +219,7 @@ function scoreLines(rows: Row[]) {
 // ── Speed and cost ──
 
 /** US dollars per million tokens, paid tier, from https://ai.google.dev/gemini-api/docs/pricing on 2026-12-29. */
-const PRICES: Record<string, { input: number; output: number }> = {
+export const PRICES: Record<string, { input: number; output: number }> = {
   "gemini-3.1-flash-lite": { input: 0.25, output: 1.5 },
   "gemini-2.5-flash-lite": { input: 0.1, output: 0.4 },
 }

@@ -7,9 +7,11 @@ import {
   getDocumentExtraction,
   getQuotationWithRequest,
   logAuditEvent,
+  recordAiRun,
 } from "@/db/queries";
+import { newTrace } from "@/lib/ai-trace";
 import { checkDocument } from "@/lib/quotation-checks";
-import { extractQuotationDocument, QUOTATION_PROMPT_VERSION } from "@/lib/quotation-extraction";
+import { extractQuotationDocument, QUOTATION_PROMPT_VERSION, readingAttempts } from "@/lib/quotation-extraction";
 import { readAttachment } from "@/lib/storage";
 
 export type QuotationRow = NonNullable<Awaited<ReturnType<typeof getQuotationWithRequest>>>;
@@ -26,15 +28,20 @@ export async function readQuotationDocument(row: QuotationRow): Promise<ReadResu
   const file = await readAttachment(row.attachmentUrl);
   if (!file.ok) return fail(file.error, 422);
 
+  // The stored extraction gets the id of its run.
+  const id = randomUUID();
+  const trace = newTrace();
   let result: Awaited<ReturnType<typeof extractQuotationDocument>>;
   try {
-    result = await extractQuotationDocument({ data: file.data, mediaType: file.mediaType });
+    result = await extractQuotationDocument({ data: file.data, mediaType: file.mediaType }, readingAttempts, trace);
   } catch {
     return fail("The document could not be read. Try again.", 502);
+  } finally {
+    const { request } = row.campaign;
+    recordAiRun({ id, task: "document", userId: request.userId, requestId: request.id, quotationId: row.id, input: file.data, promptVersion: QUOTATION_PROMPT_VERSION, trace });
   }
 
   // shortcut: two reads started within the same seconds both pay for the model, a claim column would prevent it.
-  const id = randomUUID();
   const extraction = await createDocumentExtraction({
     id,
     evidence: { ...result.evidence, lines: result.lines },

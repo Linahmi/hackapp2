@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { MockLanguageModelV3 } from "ai/test"
 
 import { fixtureData, id, TODAY } from "@/evals/copilot/fixture"
+import { newTrace } from "../ai-trace"
 import { MAX_STEPS, runCopilot } from "./agent"
 
 type Generate = MockLanguageModelV3["doGenerate"]
@@ -54,6 +55,14 @@ test("the second model takes over without the first one's drafts", async () => {
       return reply(call("draft_follow_up", { request: chairs, to, question: null }))
     },
   })
-  expect((await ask("ana", broken, scripted(say("Hello.")))).proposals).toEqual([])
+  const trace = newTrace()
+  const models = [broken, scripted(say("Hello."))]
+  const result = await runCopilot({ data: fixtureData, messages: [{ role: "user", content: "Question" }], models, today: TODAY, trace, userId: "ana" })
+  expect(result.proposals).toEqual([])
+  // The first model was billed for the step it finished.
+  expect(trace).toMatchObject({
+    attempts: [{ error: "Error", inputTokens: 10, outputTokens: 5 }, { error: null, inputTokens: 10, outputTokens: 5 }],
+    checks: { unverifiedNumbers: 0, unknownRefs: 0, abstained: false },
+  })
   expect(ask("ana", new MockLanguageModelV3({ doGenerate: async () => Promise.reject(new Error("down")) }))).rejects.toThrow("down")
 })

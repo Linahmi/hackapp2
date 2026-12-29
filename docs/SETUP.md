@@ -85,7 +85,24 @@ Pick one. Both need the owning account, unless you use a new, separate Neon proj
    SELECT request_id, count(*) FROM supplier_selection WHERE status <> 'REJECTED' GROUP BY 1 HAVING count(*) > 1;
    ```
 
+**Pending: `0005_ai_run`.** It adds one table and changes nothing else. The code works before it: each AI run then only logs that it was not recorded.
+
 `bun run db:reset` does not reset a database: `drizzle-kit drop` removes migration files from the repository. Do not use it.
+
+## AI run records
+
+Each run of the three AI tasks (reading a request, reading a document, the copilot) leaves one row in `ai_run`: models tried, error types, tokens, time and check results. It holds no text, only a SHA-256 of the input. That is not anonymous: whoever knows or guesses a short text can recognise it. Deleting a user, request or quotation keeps the row without that link.
+
+- A document's stored extraction has the same id as its run.
+- The copilot's response contains `runId`.
+- A request is saved after it was read, so match `input_hash` with `encode(sha256(convert_to(trim(raw_prompt), 'UTF8')), 'hex')`.
+
+To see failures, fallbacks, time, tokens and cost, export the rows and run the report. It never connects to a database.
+
+```bash
+psql -At -c "SELECT coalesce(json_agg(r), '[]') FROM (SELECT task, prompt_version AS \"promptVersion\", status, attempts, latency_ms AS \"latencyMs\", checks FROM ai_run) r" "$DIRECT_URL" > runs.json
+bun run scripts/ai-run-report.mjs runs.json
+```
 
 ## Mailgun
 

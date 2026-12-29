@@ -12,6 +12,7 @@ mock.module("@/db/queries", () => ({
   AUDIT_EVENT_TYPES: {},
   createRequest: spend,
   logAuditEvent: spend,
+  recordAiRun: () => {},
   updateRequestStatus: spend,
   upsertSupplier: spend,
   upsertSupplierMatches: spend,
@@ -30,6 +31,7 @@ mock.module("@/lib/procurement-workflow", () => ({
 mock.module("@/lib/procurement-extraction", () => ({
   createEmptyProcurementExtraction: () => ({}),
   extractProcurementRequirements: spend,
+  PROCUREMENT_EXTRACTION_PROMPT_VERSION: "v",
   procurementFieldSchema: z.string(),
 }))
 process.env.GOOGLE_GENERATIVE_AI_API_KEY = "fake"

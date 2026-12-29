@@ -9,6 +9,7 @@ export * from "./requests";
 export * from "./suppliers";
 export * from "./campaigns";
 export * from "./audit";
+export * from "./ai-runs";
 export * from "./quotations";
 export * from "./settings";
 export * from "./notifications";

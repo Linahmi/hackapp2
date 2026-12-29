@@ -1,6 +1,7 @@
 import { google } from "@ai-sdk/google"
 import { generateText, stepCountIs, type LanguageModel, type ModelMessage } from "ai"
 
+import { addAttempt, newTrace, type AiTrace } from "../ai-trace"
 import { createCopilotTools, type CopilotContext, type CopilotData, type Proposal, type Source } from "./tools"
 import { ABSTAIN_PHRASE, verifyAnswer, type VerifiedAnswer } from "./verify"
 
@@ -45,6 +46,7 @@ export async function runCopilot({
   stepTimeoutMs = STEP_TIMEOUT_MS,
   models = COPILOT_MODELS.map((id) => google(id)),
   today = new Date(),
+  trace = newTrace(),
   userId,
 }: {
   abortSignal?: AbortSignal
@@ -53,6 +55,8 @@ export async function runCopilot({
   models?: Exclude<LanguageModel, string>[]
   today?: Date
   stepTimeoutMs?: number
+  /** Filled in for the run record, also when every model fails. */
+  trace?: AiTrace
   /** From the session. */
   userId: string
 }): Promise<CopilotResult> {
@@ -61,6 +65,9 @@ export async function runCopilot({
   for (const model of models) {
     // A new context per attempt, so a failed one leaves no sources or proposals behind.
     const ctx: CopilotContext = { data, userId, today, userText, sources: new Map(), proposals: new Map() }
+    const startedAt = performance.now()
+    // Counted per step, because a later step can fail after earlier ones were billed.
+    const used = { inputTokens: 0, outputTokens: 0 }
     try {
       const result = await generateText({
         model,
@@ -73,6 +80,10 @@ export async function runCopilot({
         messages: messages as ModelMessage[],
         tools: createCopilotTools(ctx),
         stopWhen: stepCountIs(MAX_STEPS),
+        onStepFinish: ({ usage }) => {
+          used.inputTokens += usage.inputTokens ?? 0
+          used.outputTokens += usage.outputTokens ?? 0
+        },
         // The last step must answer with what was found.
         prepareStep: ({ stepNumber }) => (stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" } : {}),
       })
@@ -84,8 +95,11 @@ export async function runCopilot({
         }),
       )
       const text = result.text.trim() || "No answer was found within the limits. Ask about one request or supplier at a time."
+      const verified = verifyAnswer(text, ctx.sources, [today.toISOString().slice(0, 10), ...tools.map((t) => t.output)])
+      trace.checks = { unverifiedNumbers: verified.unverifiedNumbers.length, unknownRefs: verified.unknownRefs.length, abstained: verified.abstained }
+      addAttempt(trace, model.modelId, startedAt, used)
       return {
-        ...verifyAnswer(text, ctx.sources, [today.toISOString().slice(0, 10), ...tools.map((t) => t.output)]),
+        ...verified,
         tools,
         proposals: [...ctx.proposals.values()],
         raw: { text, known: [...ctx.sources.values()] },
@@ -95,6 +109,7 @@ export async function runCopilot({
       }
     } catch (error) {
       lastError = error
+      addAttempt(trace, model.modelId, startedAt, used, error)
       if (abortSignal?.aborted) break
       console.warn(`[copilot] ${model.modelId} failed`, error instanceof Error ? error.message : error)
     }

@@ -16,6 +16,7 @@ jobs:
           bun-version: 1.3.10
       - run: bun install --frozen-lockfile
       - run: bun run test
+      - run: bun run scripts/replay-evals.mjs
       - run: bunx next typegen
       - run: bunx tsc --noEmit
       - run: bunx eslint app components db lib mastra stores scripts

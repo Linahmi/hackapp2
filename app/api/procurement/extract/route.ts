@@ -1,7 +1,12 @@
+import { randomUUID } from "node:crypto"
+
+import { recordAiRun } from "@/db/queries"
+import { newTrace } from "@/lib/ai-trace"
 import { auth } from "@/lib/auth"
 import {
   createEmptyProcurementExtraction,
   extractProcurementRequirements,
+  PROCUREMENT_EXTRACTION_PROMPT_VERSION,
   procurementFieldSchema,
 } from "@/lib/procurement-extraction"
 import { z } from "zod"
@@ -50,11 +55,12 @@ export async function POST(request: Request) {
     )
   }
 
+  const trace = newTrace()
   try {
     const extraction = await extractProcurementRequirements(
       prompt,
       parsed.data.unresolvedFields,
-      { mode: parsed.data.mode ?? "fast" }
+      { mode: parsed.data.mode ?? "fast", trace }
     )
     return Response.json(extraction)
   } catch (error) {
@@ -63,5 +69,8 @@ export async function POST(request: Request) {
       { error: "Requirement extraction failed" },
       { status: 502 }
     )
+  } finally {
+    // The request is only saved later, by the search. Its text has the same hash.
+    recordAiRun({ id: randomUUID(), task: "request", userId: session.user.id, input: prompt, promptVersion: PROCUREMENT_EXTRACTION_PROMPT_VERSION, trace })
   }
 }

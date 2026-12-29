@@ -1,6 +1,7 @@
 import { google } from "@ai-sdk/google"
 import { generateText, Output } from "ai"
 import { z } from "zod"
+import { addAttempt, newTrace, type AiTrace } from "@/lib/ai-trace"
 import { countryFromCode, validateLocationCandidate } from "@/lib/procurement-location-validation"
 
 export const procurementFieldKeys = [
@@ -495,11 +496,13 @@ async function extractWithHostedStructuredModel({
   prompt,
   targetFields,
   today,
+  trace,
 }: {
   mode: ProcurementExtractionMode
   prompt: string
   targetFields?: ProcurementFieldKey[]
   today: string
+  trace: AiTrace
 }) {
   const targetFieldInstruction = targetFields?.length
     ? `Prioritize these unresolved or uncertain fields, but still return any other clearly detected fields: ${targetFields.join(", ")}.`
@@ -508,8 +511,9 @@ async function extractWithHostedStructuredModel({
   let lastError: unknown
 
   for (const modelId of modelIdsForMode(mode)) {
+    const startedAt = performance.now()
     try {
-      const { output } = await generateText({
+      const { output, usage } = await generateText({
         model: google(modelId),
         temperature: 0,
         maxRetries: 1,
@@ -548,9 +552,13 @@ Return no chain-of-thought, no explanations, and no fields outside the schema.`,
         },
       })
 
-      return extractionFromAnswer(output, prompt)
+      const extraction = extractionFromAnswer(output, prompt)
+      trace.checks.dropped = output.budget?.currency && !extraction.budget?.currency ? ["currency"] : []
+      addAttempt(trace, modelId, startedAt, usage)
+      return extraction
     } catch (error) {
       lastError = error
+      addAttempt(trace, modelId, startedAt, undefined, error)
     }
   }
 
@@ -599,7 +607,7 @@ export function createEmptyProcurementExtraction(): ProcurementRequirementExtrac
 export async function extractProcurementRequirements(
   prompt: string,
   targetFields?: ProcurementFieldKey[],
-  options: { mode?: ProcurementExtractionMode; today?: string } = {}
+  options: { mode?: ProcurementExtractionMode; today?: string; trace?: AiTrace } = {}
 ) {
   const trimmedPrompt = prompt.trim()
 
@@ -609,12 +617,18 @@ export async function extractProcurementRequirements(
 
   const today = options.today ?? new Date().toISOString().slice(0, 10)
   const mode = options.mode ?? "fast"
+  const trace = options.trace ?? newTrace()
 
   if (mode === "fast") {
+    const startedAt = performance.now()
     try {
       const fastParsed = await extractWithFastSlmEndpoint(trimmedPrompt, targetFields, today)
-      if (fastParsed) return normalizeExtraction(fastParsed, trimmedPrompt)
+      if (fastParsed) {
+        addAttempt(trace, "fast-parser", startedAt)
+        return normalizeExtraction(fastParsed, trimmedPrompt)
+      }
     } catch (error) {
+      addAttempt(trace, "fast-parser", startedAt, undefined, error)
       console.warn("Fast procurement SLM parser failed", error)
     }
 
@@ -626,7 +640,10 @@ export async function extractProcurementRequirements(
     prompt: trimmedPrompt,
     targetFields,
     today,
+    trace,
   })
 
-  return normalizeExtraction(parsed, trimmedPrompt)
+  const extraction = normalizeExtraction(parsed, trimmedPrompt)
+  if (parsed.location && !extraction.location) trace.checks.dropped?.push("location")
+  return extraction
 }
