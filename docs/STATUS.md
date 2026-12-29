@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-29, with phase 2 integrated on `feat/phase-2` and not deployed.
+As of 2026-12-29. Phase 2 is live on procora.ch.
 
 ## Works, and how it was checked
 
@@ -8,7 +8,7 @@ As of 2026-12-29, with phase 2 integrated on `feat/phase-2` and not deployed.
 |---|---|
 | RFQ email, supplier form, PDF upload, AI reading, buyer confirmation | Each used **once** on the live site on 2026-12-29, with one fictional PDF |
 | Sending through Mailgun: endpoint per region, sign-in, errors | Automated tests against a local fake server |
-| Delivery events: signature and status changes | Automated tests with a replaced database. **Never received a real event** |
+| Delivery events: signature and status changes | Automated tests, and one real RFQ marked delivered and opened on the live site on 2026-12-29 |
 | Award policy, document checks, selection in one transaction | Automated tests with a replaced database |
 | Request and document access rules | Automated tests with a replaced database |
 | Migrations match the schema files | `drizzle-kit check` and `generate`, run locally |
@@ -17,10 +17,8 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 
 ## Built but unproven
 
-- **Delivery tracking.** The signing key is not set, so all events are refused and campaigns stay on `SENDING`. The message id mismatch that would have hidden every event is fixed, but no real event has been received yet.
 - **Reading real quotations.** Only fictional documents exist. Accuracy on real ones is unknown.
 - **Approvals.** We have no record of a full approval on the live site.
-- **The CI migration job.** It has not run yet. It proves nothing until its first green run on GitHub.
 - **Backup and restore.** Never tried.
 
 ## Known bugs

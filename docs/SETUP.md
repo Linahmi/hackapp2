@@ -13,7 +13,7 @@ The project is `hackapp2`, live at `procora.ch`. The production branch is `ui-gr
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | set | check | Sign-in only trusts the origin in `BETTER_AUTH_URL`, so previews need their own value |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `EXA_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` | set | check | The app does not start without them |
 | `STORAGE_*` (six) | set | not set | Uploads do not work in previews |
-| `MAILGUN_WEBHOOK_SIGNING_KEY` | **missing** | not needed | See [Mailgun](#mailgun) |
+| `MAILGUN_WEBHOOK_SIGNING_KEY` | set | not needed | See [Mailgun](#mailgun) |
 | `MAILGUN_FROM`, `MAILGUN_API_BASE` | not set | not set | Not needed |
 
 "check" means this document does not know which environments the value covers. `lib/env.ts` defines every variable, and `.env.example` explains them. A changed variable only applies to deployments made after the change.

@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useTransition,
 } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -396,6 +397,8 @@ export function AIPrompt() {
     useState<ProcurementRequirementExtraction | null>(null)
   const [isExtracting, setIsExtracting] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // True until the search page is on screen: a second submit would start a second paid search.
+  const [isOpeningSearch, startOpeningSearch] = useTransition()
   const [extractionError, setExtractionError] = useState<string | null>(null)
   const [ignoredFields, setIgnoredFields] = useState<Set<ProcurementFieldKey>>(
     () => new Set()
@@ -418,7 +421,7 @@ export function AIPrompt() {
   const trimmedInput = rawText.trim()
   const currentExtraction = trimmedInput ? extraction : null
   const completionPercentage = currentExtraction?.completionPercentage ?? 0
-  const canSubmit = Boolean(trimmedInput && currentExtraction?.readyToSubmit && !isSubmitting)
+  const canSubmit = Boolean(trimmedInput && currentExtraction?.readyToSubmit && !isSubmitting && !isOpeningSearch)
   const enabledMissingFields = useMemo(
     () => getEnabledMissingFields(currentExtraction, ignoredFields),
     [currentExtraction, ignoredFields]
@@ -703,8 +706,8 @@ export function AIPrompt() {
       setIsExtracting(false)
     }
 
-    router.push(
-      `/search?id=${id}&mode=procurement&q=${encodeURIComponent(trimmedInput)}`
+    startOpeningSearch(() =>
+      router.push(`/search?id=${id}&mode=procurement&q=${encodeURIComponent(trimmedInput)}`)
     )
   }
 
