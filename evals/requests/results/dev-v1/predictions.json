@@ -1,0 +1,1301 @@
+{
+ "promptVersion": "request-v1",
+ "mode": "verify",
+ "today": "2027-01-11",
+ "requests": {
+  "d01": {
+   "sha256": "8bcf3b2845de78879813b08950a375bbf941ec1189d8d01b02eb22bb07ba9f38",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2995,
+   "calls": 1,
+   "inputTokens": 477,
+   "outputTokens": 1250,
+   "reading": {
+    "resourceType": "laptops",
+    "quantity": 20,
+    "budget": {
+     "amount": 30000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-26",
+    "location": "Zurich",
+    "country": "Switzerland",
+    "priority": "high",
+    "specifications": [
+     "16 GB RAM",
+     "512 GB SSD"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d02": {
+   "sha256": "77b2d3bef0795d4f3e8ee4ea7f440cb204fb2c43d65e0dd29feeaefef88f2ce4",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2735,
+   "calls": 1,
+   "inputTokens": 450,
+   "outputTokens": 1137,
+   "reading": {
+    "resourceType": "monitors",
+    "quantity": 50,
+    "budget": {
+     "amount": 250,
+     "currency": "USD",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-02-01",
+    "location": "Boston",
+    "country": "United States",
+    "priority": "urgent",
+    "specifications": [
+     "27 inch",
+     "4k"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.95,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d03": {
+   "sha256": "f8651d2cf610d09986489351daabdaec5c5f17c872b88c618e7e02906d805d1a",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3894,
+   "calls": 1,
+   "inputTokens": 494,
+   "outputTokens": 1218,
+   "reading": {
+    "resourceType": "conference tables",
+    "quantity": 12,
+    "budget": {
+     "amount": 18000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-04-30",
+    "location": "Berlin",
+    "country": "Germany",
+    "priority": "low priority",
+    "specifications": [
+     "seating 8 people",
+     "oak finish"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.9,
+     "specifications": 1,
+     "location": 1,
+     "priority": 0.9,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d04": {
+   "sha256": "4715da9bfd036b82c6de1684141708b406a5b443e2cafa631d19a8b9976a18ee",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 4286,
+   "calls": 1,
+   "inputTokens": 456,
+   "outputTokens": 1129,
+   "reading": {
+    "resourceType": "headsets",
+    "quantity": 100,
+    "budget": {
+     "amount": 8000,
+     "currency": null,
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-01",
+    "location": "Geneva",
+    "country": "Switzerland",
+    "priority": "high priority",
+    "specifications": [
+     "noise cancelling"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 0.9,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d05": {
+   "sha256": "757f05b322f245fde7ada2b3a3ccdf6a3bbb43280a8dab45f5b36bc83c5e268b",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2738,
+   "calls": 3,
+   "inputTokens": 431,
+   "outputTokens": 524,
+   "reading": {
+    "resourceType": "office chairs",
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": null,
+    "location": null,
+    "country": null,
+    "priority": null,
+    "specifications": [],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0,
+     "specifications": 0,
+     "location": 0,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d06": {
+   "sha256": "f78d89f9dd0e26b4d394526bc7781b883cdc335d8fe614ee33d958ba095e4b86",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3647,
+   "calls": 3,
+   "inputTokens": 469,
+   "outputTokens": 1161,
+   "reading": {
+    "resourceType": "ergonomic chairs",
+    "quantity": 15,
+    "budget": {
+     "amount": 4500,
+     "currency": "GBP",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-12",
+    "location": null,
+    "country": null,
+    "priority": "urgent",
+    "specifications": [
+     "adjustable height"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 0.95,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 0.95,
+     "location": 0,
+     "priority": 0.95,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d07": {
+   "sha256": "1c6f7294bdda6505cf7a7bff62c30968c8108f45df06d3b1bd9478207b7780c4",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2372,
+   "calls": 3,
+   "inputTokens": 522,
+   "outputTokens": 1152,
+   "reading": {
+    "resourceType": "laser printers",
+    "quantity": 8,
+    "budget": {
+     "amount": 6400,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-05",
+    "location": "Brussels",
+    "country": "Belgium",
+    "priority": "normal",
+    "specifications": [
+     "A3",
+     "duplex"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d08": {
+   "sha256": "eaff08bdaf46bc926d1e9bfa4fc32b8d495c3656c2ebd1ae1df3cd16fc91b9a8",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2669,
+   "calls": 1,
+   "inputTokens": 477,
+   "outputTokens": 1248,
+   "reading": {
+    "resourceType": "standing desks",
+    "quantity": 35,
+    "budget": {
+     "amount": 17500,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-31",
+    "location": "Basel",
+    "country": "Switzerland",
+    "priority": "high",
+    "specifications": [
+     "electric",
+     "160x80 cm"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0.9,
+     "budget": 0.95,
+     "deliveryDate": 0.95,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d09": {
+   "sha256": "156d3b545d14197c8e6d904367a234898cf04c830d24816b33fdd91277b6f439",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 10518,
+   "calls": 3,
+   "inputTokens": 1437,
+   "outputTokens": 4156,
+   "reading": null,
+   "error": "No object generated: could not parse the response.",
+   "raw": null
+  },
+  "d10": {
+   "sha256": "3eacdf4969fec07ea57d4716a9d9b51f9ee99afe68c8cec07df993cf5c6fb73e",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2438,
+   "calls": 1,
+   "inputTokens": 478,
+   "outputTokens": 1142,
+   "reading": {
+    "resourceType": "tablets",
+    "quantity": 45,
+    "budget": {
+     "amount": 21000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-20",
+    "location": "Madrid",
+    "country": "Spain",
+    "priority": "high",
+    "specifications": [
+     "10 inch"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0.95,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d11": {
+   "sha256": "e2a7d88f9d9f44ba5fc1c189c6fed7d265e9231c0b5a56b82722e5d7bf04af05",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3696,
+   "calls": 1,
+   "inputTokens": 485,
+   "outputTokens": 1176,
+   "reading": {
+    "resourceType": "projectors",
+    "quantity": 15,
+    "budget": {
+     "amount": 12000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-10",
+    "location": "Paris",
+    "country": "France",
+    "priority": "medium priority",
+    "specifications": [
+     "4000 lumens"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 0.99,
+     "quantity": 0.99,
+     "budget": 0.99,
+     "deliveryDate": 0.99,
+     "specifications": 0.99,
+     "location": 0.99,
+     "priority": 0.99,
+     "constraints": 0.99
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d12": {
+   "sha256": "901c0b9a3067dec31d9b0d73165aec2faf57d7f6406974273fdac3656fb13b9d",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1143,
+   "calls": 1,
+   "inputTokens": 447,
+   "outputTokens": 347,
+   "reading": {
+    "resourceType": null,
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": null,
+    "location": null,
+    "country": null,
+    "priority": null,
+    "specifications": [],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 0,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0,
+     "specifications": 0,
+     "location": 0,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": []
+   },
+   "error": null,
+   "raw": null
+  },
+  "d13": {
+   "sha256": "528072642c34ff842dd4a81b166b895a05418ea91547d128f35f219b5c131985",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2338,
+   "calls": 1,
+   "inputTokens": 463,
+   "outputTokens": 1210,
+   "reading": {
+    "resourceType": "nitrile gloves",
+    "quantity": 40,
+    "budget": {
+     "amount": 9,
+     "currency": "GBP",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-01-22",
+    "location": null,
+    "country": null,
+    "priority": "ASAP",
+    "specifications": [
+     "size M",
+     "100 per box"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d14": {
+   "sha256": "89a3739d876318c44e8760279f2d74449d45a9d797c1e23dd773ddc46bb82fff",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2919,
+   "calls": 1,
+   "inputTokens": 461,
+   "outputTokens": 1142,
+   "reading": {
+    "resourceType": "rugged phones",
+    "quantity": 25,
+    "budget": {
+     "amount": 15000,
+     "currency": "USD",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-04-01",
+    "location": null,
+    "country": null,
+    "priority": "low priority",
+    "specifications": [
+     "IP68"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d15": {
+   "sha256": "1afeb059ebcfb889cb141bad4c9cfb08b92261a0f8e092c6b2561a9b91d9fab9",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2743,
+   "calls": 1,
+   "inputTokens": 479,
+   "outputTokens": 1195,
+   "reading": {
+    "resourceType": "ordinateurs portables",
+    "quantity": 25,
+    "budget": {
+     "amount": 35000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-28",
+    "location": "Lausanne",
+    "country": "Switzerland",
+    "priority": "haute",
+    "specifications": [
+     "16 Go de RAM"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d16": {
+   "sha256": "1b04ed31cdba653438920734c4fb01fe793df6a58dce4238b3e41fd4934538ea",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3800,
+   "calls": 1,
+   "inputTokens": 448,
+   "outputTokens": 1113,
+   "reading": {
+    "resourceType": "écrans",
+    "quantity": 10,
+    "budget": {
+     "amount": 200,
+     "currency": "EUR",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-01-25",
+    "location": null,
+    "country": null,
+    "priority": "urgent",
+    "specifications": [
+     "24 pouces"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d17": {
+   "sha256": "ec50ee9cdc1eb191ce8cae408a131353af382c58299be24107178e612c0caf12",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2739,
+   "calls": 1,
+   "inputTokens": 507,
+   "outputTokens": 1177,
+   "reading": {
+    "resourceType": "machines à café automatiques",
+    "quantity": 6,
+    "budget": {
+     "amount": 9000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-15",
+    "location": null,
+    "country": null,
+    "priority": "low",
+    "specifications": [
+     "réservoir de 4 litres minimum"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.9,
+     "specifications": 1,
+     "location": 0,
+     "priority": 0.95,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d18": {
+   "sha256": "cf85775f6d4f8d181ec1baaedb2da3e83dfb6a619eb586e4ecfc747f7b66e02d",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1891,
+   "calls": 1,
+   "inputTokens": 443,
+   "outputTokens": 747,
+   "reading": {
+    "resourceType": "chaises de réunion empilables",
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": "ASAP",
+    "location": null,
+    "country": null,
+    "priority": "urgent",
+    "specifications": [
+     "empilables"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0.8,
+     "specifications": 1,
+     "location": 0,
+     "priority": 0.95,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d19": {
+   "sha256": "b7d56fdee41e2b0d860a4388debdf7153a5c1a1889fceb917797aa5cd628ad75",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 4516,
+   "calls": 1,
+   "inputTokens": 467,
+   "outputTokens": 1243,
+   "reading": {
+    "resourceType": "casques de chantier",
+    "quantity": 80,
+    "budget": {
+     "amount": 2000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-19",
+    "location": "Paris",
+    "country": "France",
+    "priority": "normale",
+    "specifications": [
+     "jaunes",
+     "norme EN 397"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d20": {
+   "sha256": "cc92ff1b08c4a69feaf068386bcc3dc614d516b7ac0f94800e0142c2ad12071e",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3302,
+   "calls": 2,
+   "inputTokens": 467,
+   "outputTokens": 1043,
+   "reading": {
+    "resourceType": "tabourets hauts en bois",
+    "quantity": 35,
+    "budget": {
+     "amount": 3500,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-04-01",
+    "location": null,
+    "country": null,
+    "priority": "basse",
+    "specifications": [
+     "bois"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.9,
+     "specifications": 0.9,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d21": {
+   "sha256": "75371e31687f42fa6ffda4ea3aca39877ce3e4a751aabffdec5448a5aafb56d0",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2531,
+   "calls": 2,
+   "inputTokens": 472,
+   "outputTokens": 1209,
+   "reading": {
+    "resourceType": "Bürostühle",
+    "quantity": 40,
+    "budget": {
+     "amount": 12000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-15",
+    "location": "Zurich",
+    "country": "Switzerland",
+    "priority": "hohe Priorität",
+    "specifications": [
+     "mit Armlehnen"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d22": {
+   "sha256": "c3d1f43b16ab3e190f41feef8549ee18d7caec9b526eda5973945d7dabfd902a",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3666,
+   "calls": 1,
+   "inputTokens": 463,
+   "outputTokens": 1263,
+   "reading": {
+    "resourceType": "Server",
+    "quantity": 5,
+    "budget": {
+     "amount": 4500,
+     "currency": "EUR",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-02-22/2027-02-28",
+    "location": null,
+    "country": null,
+    "priority": "dringend",
+    "specifications": [
+     "128 GB RAM",
+     "2x 2TB NVMe"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.9,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d23": {
+   "sha256": "2fc8c11a5e63de6cc0c130179d7c7145a347ecae732ca9480c0802ed58ac93f0",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3190,
+   "calls": 1,
+   "inputTokens": 475,
+   "outputTokens": 1078,
+   "reading": {
+    "resourceType": "höhenverstellbare Tische",
+    "quantity": 8,
+    "budget": {
+     "amount": 6000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-28",
+    "location": null,
+    "country": null,
+    "priority": "normal",
+    "specifications": [
+     "höhenverstellbar"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.95,
+     "specifications": 1,
+     "location": 0,
+     "priority": 0.9,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d24": {
+   "sha256": "a872545c9f92ccc6c12d871154c79516c9ffa18614b40a76569eaff7f30b6ff7",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3381,
+   "calls": 1,
+   "inputTokens": 486,
+   "outputTokens": 1199,
+   "reading": {
+    "resourceType": "Drucker",
+    "quantity": 3,
+    "budget": {
+     "amount": 1500,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-05",
+    "location": "Bern",
+    "country": "Switzerland",
+    "priority": "Normale Priorität",
+    "specifications": [
+     "HP LaserJet 4002"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d25": {
+   "sha256": "e67077ad4e74dcaad02d4694004856610262105e270fb309a68182dac5caea38",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2524,
+   "calls": 1,
+   "inputTokens": 468,
+   "outputTokens": 1202,
+   "reading": {
+    "resourceType": "Kaffeebohnen",
+    "quantity": 200,
+    "budget": {
+     "amount": 14,
+     "currency": "EUR",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-01-21",
+    "location": null,
+    "country": null,
+    "priority": "dringend",
+    "specifications": [
+     "Arabica",
+     "ganze Bohnen"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d26": {
+   "sha256": "1bb95e95640175731719813fc2569c9c3ee8a3d7832738f1c13a1380a5e5cbda",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2259,
+   "calls": 1,
+   "inputTokens": 436,
+   "outputTokens": 624,
+   "reading": {
+    "resourceType": "Laptops",
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": null,
+    "location": "Basel",
+    "country": "Switzerland",
+    "priority": null,
+    "specifications": [],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0,
+     "specifications": 0,
+     "location": 1,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "location"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d27": {
+   "sha256": "ba61ac26afeb86c8938222d0d887e555720089146e3b427929a170b658298d3e",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2514,
+   "calls": 1,
+   "inputTokens": 474,
+   "outputTokens": 1160,
+   "reading": {
+    "resourceType": "monitor",
+    "quantity": 18,
+    "budget": {
+     "amount": 5400,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-26",
+    "location": null,
+    "country": null,
+    "priority": "alta",
+    "specifications": [
+     "27 pollici"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d28": {
+   "sha256": "e9002a91968f34c3066851f183620512806aa7c246ea4e5d07656f3ff9e211f4",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2239,
+   "calls": 1,
+   "inputTokens": 449,
+   "outputTokens": 1038,
+   "reading": {
+    "resourceType": "sedie ergonomiche",
+    "quantity": 12,
+    "budget": {
+     "amount": 350,
+     "currency": "CHF",
+     "basis": "per_unit"
+    },
+    "deliveryDate": "2027-01-31",
+    "location": null,
+    "country": null,
+    "priority": "urgente",
+    "specifications": [
+     "ergonomiche"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 0.95,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d29": {
+   "sha256": "d46458b81058d7d1e9f33c9e13f2eeabef83ea2ddd4afee11eb3eb124cf90c5c",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 1894,
+   "calls": 1,
+   "inputTokens": 453,
+   "outputTokens": 728,
+   "reading": {
+    "resourceType": "stampanti multifunzione a colori",
+    "quantity": null,
+    "budget": {
+     "amount": 3000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": null,
+    "location": null,
+    "country": null,
+    "priority": null,
+    "specifications": [
+     "a colori"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0,
+     "budget": 1,
+     "deliveryDate": 0,
+     "specifications": 1,
+     "location": 0,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "budget",
+     "specifications"
+    ]
+   },
+   "error": null,
+   "raw": null
+  },
+  "d30": {
+   "sha256": "aac6cff0a0a38251bc75a57e62bb1bceb727d9aa6de58924b1493564c8d76493",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2445,
+   "calls": 1,
+   "inputTokens": 465,
+   "outputTokens": 1168,
+   "reading": {
+    "resourceType": "scrivanie e cassettiere",
+    "quantity": 30,
+    "budget": {
+     "amount": 7500,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-04-01",
+    "location": null,
+    "country": null,
+    "priority": "nessuna fretta",
+    "specifications": [
+     "bianche"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 0,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": null
+  }
+ }
+}
