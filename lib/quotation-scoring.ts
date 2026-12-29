@@ -79,6 +79,8 @@ export const runSchema = z.object({
       lines: documentLinesSchema.nullable().optional(),
       evidence: z.record(z.string(), z.object({ quote: z.string(), page: z.number().nullable() }).nullable()).nullable(),
       error: z.string().nullable(),
+      /** The model's own answer, before grounding. Older runs do not have it. */
+      raw: z.unknown().optional(),
       /** Whole wait, with retries and the fallback model. */
       latencyMs: z.number().optional(),
       usage: z.object({ inputTokens: z.number(), outputTokens: z.number() }).optional(),
