@@ -81,6 +81,13 @@ export function ProcuraTopBar({ rfqId, title }: { rfqId?: string; title?: string
             Requests
           </Link>
           <Link
+            href="/copilot"
+            className="px-3.5 py-[5px] text-[12px] font-medium rounded-lg no-underline transition-opacity hover:opacity-70"
+            style={{ color: "var(--p-ink-2)" }}
+          >
+            Copilot
+          </Link>
+          <Link
             href="/"
             className="px-3.5 py-[5px] text-[12px] font-medium rounded-lg no-underline transition-opacity hover:opacity-85"
             style={{ background: "var(--p-ink)", color: "white" }}
