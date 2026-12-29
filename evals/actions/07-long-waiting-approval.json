@@ -1,0 +1,110 @@
+{
+  "rationale": "A buyer has waited 20 days for a CHF 5,000 decision; the larger document arrived yesterday.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1",
+    "review_quotation:q2"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-09T09:00:00.000Z",
+        "quotation": {
+          "id": "q1",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-07T09:00:00.000Z",
+          "supplier": {
+            "name": "Acme",
+            "status": "ACTIVE"
+          },
+          "supplierId": "acme",
+          "totalPrice": "5000.00",
+          "unitPrice": "5000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Whiteboards",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Servers",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q2",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "150000.00",
+            "unitPrice": "150000.00"
+          },
+          {
+            "id": "q3",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "160000.00",
+            "unitPrice": "160000.00"
+          },
+          {
+            "id": "q4",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "170000.00",
+            "unitPrice": "170000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

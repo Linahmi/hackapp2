@@ -1,0 +1,65 @@
+{
+  "rationale": "A supplier with a dead link cannot answer at all; the other one still can.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "extend_link:m1",
+    "chase_rfq:m2"
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Office chairs",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 40000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-12-27T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-11-27T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@acme.example",
+            "supplierId": "acme"
+          },
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-18T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-19T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@borel.example",
+            "supplierId": "borel"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

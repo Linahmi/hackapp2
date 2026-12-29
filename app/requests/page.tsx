@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Package } from "phosphor-react"
+import { ActionList } from "@/app/components/action-list"
 import { ProcuraTopBar } from "@/app/components/procura-topbar"
 
 type RequestItem = {
@@ -83,6 +84,8 @@ export default function RequestsPage() {
             All your procurement requests and their current status.
           </p>
         </div>
+
+        <ActionList />
 
         {loading && (
           <div className="flex items-center justify-center py-20">

@@ -1,0 +1,77 @@
+{
+  "rationale": "A colleague's award is stopped until this user decides; the reminder can wait another day.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1",
+    "chase_rfq:m1"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-25T09:00:00.000Z",
+        "quotation": {
+          "id": "q1",
+          "currency": "USD",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-23T09:00:00.000Z",
+          "supplier": {
+            "name": "Acme",
+            "status": "ACTIVE"
+          },
+          "supplierId": "acme",
+          "totalPrice": "60000.00",
+          "unitPrice": "60000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Laptops",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Desks",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 8000,
+            "currency": "USD",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@borel.example",
+            "supplierId": "borel"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "rationale": "The link on a CHF 900,000 RFQ dies tomorrow; the CHF 3,000 values can be confirmed any day.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "extend_link:m1",
+    "review_quotation:q1"
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Solar panels",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 900000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-12-30T21:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-11-30T21:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@acme.example",
+            "supplierId": "acme"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Badges",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 3000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-24T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "3000.00",
+            "unitPrice": "3000.00"
+          }
+        ]
+      }
+    ]
+  }
+}
