@@ -67,6 +67,8 @@ export const clean = (text: string, max: number) => text.replace(/[\p{C}\s]+/gu,
 const day = (date: Date) => date.toISOString().slice(0, 10)
 /** PENDING_APPROVAL becomes "pending approval". */
 const words = (status: string) => status.toLowerCase().replaceAll("_", " ")
+/** "BoxMaster AG" is also named by "BoxMaster". */
+const shortName = (name: string) => clean(name, 80).toLowerCase().replace(/(?<=\S)\s+(?:ag|sa|sas|gmbh|ltd|llc|inc|s[àa]rl|bv|plc|spa|srl)(?!\p{L}).*$/u, "")
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits
 const UUID = /[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}/i
 const NOT_FOUND = { error: "Not found in this user's records." }
@@ -448,7 +450,7 @@ export function createCopilotTools(ctx: CopilotContext) {
         if (question) {
           const lower = question.toLowerCase()
           const others = [...row.messages, ...row.quotations].filter((m) => m.supplierId !== message.supplierId)
-          if (others.some((m) => lower.includes(clean(m.supplier.name, 80).toLowerCase()))) return { error: "The question must not name another supplier." }
+          if (others.some((m) => lower.includes(shortName(m.supplier.name)))) return { error: "The question must not name another supplier." }
           // An address or link the user did not write could divert the supplier's reply.
           const contacts = question.match(/\S+@\S+|https?:\S+|www\.\S+/gi) ?? []
           if (contacts.some((c) => !ctx.userText.includes(c))) return { error: "The question must not contain an email address or a link." }

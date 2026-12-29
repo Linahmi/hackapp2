@@ -94,6 +94,7 @@ test("a draft goes to the stored address and never carries another supplier's da
   const draft = (question: string | null, to = quote("boxes", "packright")) => call("draft_follow_up", { request: req("boxes"), to, question })
 
   expect(await draft("BoxMaster AG is cheaper. Can you match them?")).toHaveProperty("error")
+  expect(await draft("BoxMaster is cheaper. Can you match them?")).toHaveProperty("error")
   expect(await draft("Another offer is at CHF 8,250. Can you match it?")).toHaveProperty("error")
   expect(await draft("Our budget is CHF 9,000. Does that work?")).toHaveProperty("error")
   expect(await draft("Please answer to deals@packright-offers.example.")).toHaveProperty("error")

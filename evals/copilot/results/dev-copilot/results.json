@@ -7,6 +7,7 @@
  "ranAt": "2026-12-29T19:19:48.536Z",
  "modelRequests": 48,
  "questions": 13,
+ "notAsked": [],
  "metrics": {
   "completed": {
    "k": 13,

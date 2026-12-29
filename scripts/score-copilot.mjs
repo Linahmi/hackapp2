@@ -1,5 +1,6 @@
 // Runs the copilot on fictional records and scores the answers. See evals/copilot/README.md.
 //   bun run scripts/score-copilot.mjs <dev|test> [--system baseline] [--repeat 3] [--only t01,t02]   calls the model
+//   bun run scripts/score-copilot.mjs <dev|test> --transcripts <file> --resume                       only the questions the quota cut off
 //   bun run scripts/score-copilot.mjs <dev|test> --transcripts <file>                                offline
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -22,6 +23,7 @@ const { values: options, positionals } = parseArgs({
     only: { type: "string" },
     out: { type: "string" },
     repeat: { type: "string", default: "1" },
+    resume: { type: "boolean" },
     system: { type: "string", default: "copilot" },
     transcripts: { type: "string" },
   },
@@ -38,8 +40,8 @@ const today = TODAY.toISOString().slice(0, 10)
 // ── Answers ──
 
 let calls = 0
-/** The free tier allows 15 requests per minute. */
-const GAP_MS = 5000
+/** The free tier allows 15 requests per minute, shared by everybody who uses the key. */
+const GAP_MS = 8000
 let lastCall = 0
 /** Time spent waiting for the rate limit, which is not part of the latency. */
 let waited = 0
@@ -101,12 +103,17 @@ async function answerWithBaseline(model, { question, user }) {
   }
 }
 
-async function collect() {
+/** The quota ended the run, so the question says nothing about the copilot. Timeouts and other errors do count. */
+const notAsked = (entry) => /quota|budget of \d+ model requests/.test(entry.error ?? "")
+
+async function collect(previous) {
   // One model and no fallback, so the figures belong to one model.
   const model = createGoogleGenerativeAI({ fetch: countedFetch })(COPILOT_MODELS[0])
   const only = options.only?.split(",")
-  const queue = tasks.filter((t) => t.split === split && (!only || only.includes(t.id))).flatMap((task) => Array.from({ length: Number(options.repeat) }, (_, run) => ({ task, run })))
-  const entries = []
+  const kept = previous?.entries.filter((e) => !notAsked(e)) ?? []
+  const missing = (task, run) => !kept.some((e) => e.id === task.id && e.run === run)
+  const queue = tasks.filter((t) => t.split === split && (!only || only.includes(t.id))).flatMap((task) => Array.from({ length: Number(options.repeat) }, (_, run) => ({ task, run }))).filter(({ task, run }) => missing(task, run))
+  const entries = [...kept]
   // One at a time: the rate limit leaves nothing to gain from more.
   for (const { task, run } of queue) {
     const started = performance.now()
@@ -125,6 +132,7 @@ async function collect() {
     entry.ms = Math.round(performance.now() - started - waited)
     entries.push(entry)
     console.log(`${task.id} ${entry.error ?? "answered"} (${entry.ms} ms)`)
+    if (notAsked(entry)) break
   }
   return {
     promptVersion: COPILOT_PROMPT_VERSION,
@@ -132,8 +140,8 @@ async function collect() {
     system: options.system,
     split,
     ranAt: new Date().toISOString(),
-    modelRequests: calls,
-    ...(options.system === "baseline" && { records }),
+    modelRequests: calls + (previous?.modelRequests ?? 0),
+    ...(options.system === "baseline" && { records: { ...previous?.records, ...records } }),
     entries: entries.sort((a, b) => a.id.localeCompare(b.id) || a.run - b.run),
   }
 }
@@ -207,7 +215,9 @@ const rate = (rows, test) => ({ k: rows.filter(test).length, n: rows.length, int
 const sum = (rows, key) => rows.reduce((total, row) => total + (row[key] ?? 0), 0)
 
 function summarize(run) {
-  const rows = run.entries.map((entry) => score(tasks.find((t) => t.id === entry.id), entry, run.records))
+  const asked = run.entries.filter((e) => !notAsked(e))
+  if (!asked.length) throw new Error("The quota ended the run before the first answer.")
+  const rows = asked.map((entry) => score(tasks.find((t) => t.id === entry.id), entry, run.records))
   const answered = rows.filter((r) => !r.error)
   const of = (r) => tasks.find((t) => t.id === r.id)
   const cost = (sum(answered, "inputTokens") * PRICE.input + sum(answered, "outputTokens") * PRICE.output) / 1e6
@@ -215,6 +225,8 @@ function summarize(run) {
     data: "synthetic",
     ...Object.fromEntries(["system", "split", "model", "promptVersion", "ranAt", "modelRequests"].map((k) => [k, run[k]])),
     questions: new Set(rows.map((r) => r.id)).size,
+    // Repeats use a chosen subset, so only single runs are compared with the whole split.
+    notAsked: rows.some((r) => r.run > 0) ? [] : tasks.filter((t) => t.split === run.split && !rows.some((r) => r.id === t.id)).map((t) => t.id),
     metrics: {
       completed: rate(rows, (r) => r.completed),
       "completed, without draft or button tasks": rate(rows.filter((r) => !of(r).proposal), (r) => r.completed),
@@ -248,6 +260,7 @@ function markdown(r) {
     "",
     `Synthetic data, not real-world validation. ${r.questions} questions, ${r.rows.length} answers, ${r.model}, ${r.promptVersion}, run ${r.ranAt}.`,
     "",
+    ...(r.notAsked.length ? [`**Incomplete.** The model's quota ended the run before these questions, which are left out of every figure: ${r.notAsked.join(", ")}.`, ""] : []),
     "| Measure | Result | 95% interval |",
     "|---|---|---|",
     ...Object.entries(r.metrics).map(([name, { k, n, interval }]) => `| ${name} | ${k}/${n} | ${interval ? interval.map(percent).join(" to ") : "none"} |`),
@@ -267,10 +280,12 @@ function markdown(r) {
   ].join("\n")
 }
 
-const run = options.transcripts ? await Bun.file(options.transcripts).json() : await collect()
-if (run.split !== split) throw new Error(`These transcripts are from the ${run.split} split.`)
+const saved = options.transcripts && (await Bun.file(options.transcripts).json())
+if (saved && saved.split !== split) throw new Error(`These transcripts are from the ${saved.split} split.`)
+if (options.resume && (saved?.promptVersion !== COPILOT_PROMPT_VERSION || saved.system !== options.system)) throw new Error("Resume needs transcripts of the same system and prompt version.")
+const run = saved && !options.resume ? saved : await collect(saved)
 const out = options.out ?? join("evals", "copilot", "results", `${split}-${run.system}`)
-if (!options.transcripts) await Bun.write(join(out, "transcripts.json"), JSON.stringify(run, null, 1))
+if (run !== saved) await Bun.write(join(out, "transcripts.json"), JSON.stringify(run, null, 1))
 const results = summarize(run)
 await Bun.write(join(out, "results.json"), JSON.stringify(results, null, 1))
 await Bun.write(join(out, "report.md"), markdown(results))
