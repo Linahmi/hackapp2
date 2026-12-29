@@ -37,4 +37,5 @@ test("kappa and bootstrap", () => {
 test("companies in a trade directory are different suppliers", () => {
   expect(supplierKey("https://www.wlw.com/en/company/a-1/products/x")).toBe("wlw.com/a-1")
   expect(supplierKey("https://www.shop.example/de/p1")).toBe("shop.example")
+  expect(supplierKey("not a url")).toBe("not a url")
 })

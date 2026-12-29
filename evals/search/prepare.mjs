@@ -8,6 +8,7 @@ import { supplierKey } from "../../lib/supplier-ranking"
 const here = import.meta.dir
 const hash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 12)
 const clip = (text, n) => (text ?? "").replace(/\s+/g, " ").trim().slice(0, n)
+const before = new Map((await Bun.file(`${here}/candidates.json`).json().catch(() => [])).map((c) => [c.id, c]))
 const candidates = []
 const sheet = []
 
@@ -35,8 +36,9 @@ for (const { id: requestId, request } of await Bun.file(`${here}/requests.json`)
       supplier: hash(supplier),
       appearances, // [query variant, rank], both from 1
       exaScore: pages[0].score ?? null,
-      appScore: scored.score,
-      keptByFilter: procurementRelevance(scored),
+      score: scored.score,
+      relevant: procurementRelevance(scored),
+      previous: before.get(id)?.previous, // score and filter of the version before this benchmark, frozen
       signals: scored.metrics,
     })
     const longest = pages.map((page) => page.summary ?? "").sort((a, b) => b.length - a.length)[0]

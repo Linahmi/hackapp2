@@ -4,7 +4,7 @@
 //   bun run scripts/score-search.mjs --split test           test requests: once per finished version
 //   bun run scripts/score-search.mjs --second-grades <csv>  agreement between two graders, columns id,grade
 //   add --json <file> to save the numbers
-import { procurementRelevance, weightedScore } from "../lib/procurement-search"
+import { orderSuppliers, procurementRelevance, weightedScore } from "../lib/procurement-search"
 import {
   bootstrapInterval,
   mean,
@@ -55,9 +55,12 @@ const candidates = (await Bun.file(`${folder}/candidates.json`).json()).map((c) 
   return { ...c, grade: grades.get(c.id) }
 })
 
-const keep = (c) => procurementRelevance({ metrics: c.signals })
+const relevant = (c) => procurementRelevance({ metrics: c.signals })
 const byScore = (score) => (pool) => pool.map((c) => [score(c), c]).sort((a, b) => b[0] - a[0]).map(([, c]) => c)
-const filtered = (order) => (pool) => order(pool.filter(keep))
+// The app's own ordering, with another score: relevant pages first, one page per company.
+const appOrder = (score) => (pool) =>
+  orderSuppliers(pool.map((c) => ({ c, metrics: c.signals, score: score(c) })), ({ c }) => c.supplier).map(({ c }) => c)
+const onePerCompany = (order) => (pool) => order(pool).filter((c, i, list) => list.findIndex((o) => o.supplier === c.supplier) === i)
 const signalNames = Object.keys(candidates[0].signals)
 // Rounded like the app, so that ties fall the same way.
 const app = (signals, exaScore) => Math.round(Number(weightedScore(signals, exaScore ?? undefined).toFixed(2)) * 100)
@@ -65,14 +68,16 @@ const rankFusion = (c) => c.appearances.reduce((sum, [, rank]) => sum + 1 / (60 
 const bestRank = (c) => -Math.min(...c.appearances.map(([, rank]) => rank))
 
 const rankers = {
-  "app score": filtered(byScore((c) => app(c.signals, c.exaScore))),
-  "app score, no filter": byScore((c) => app(c.signals, c.exaScore)),
+  app: appOrder((c) => app(c.signals, c.exaScore)),
+  "app before this work": (pool) => byScore((c) => c.previous.score)(pool.filter((c) => c.previous.kept)),
+  "app, weak pages dropped": (pool) => appOrder((c) => app(c.signals, c.exaScore))(pool.filter(relevant)),
   "Exa order (rank fusion)": byScore(rankFusion),
   "Exa order (best rank)": byScore(bestRank),
-  "resource fit only": filtered(byScore((c) => c.signals.resourceFit)),
-  "equal weights": filtered(byScore((c) => mean(Object.values(c.signals)))),
+  "Exa fusion, one per company": onePerCompany(byScore(rankFusion)),
+  "resource fit only": appOrder((c) => c.signals.resourceFit),
+  "equal weights": appOrder((c) => mean(Object.values(c.signals))),
   ...Object.fromEntries(
-    signalNames.map((name) => [`app without ${name}`, filtered(byScore((c) => app({ ...c.signals, [name]: 0 }, c.exaScore)))]),
+    signalNames.map((name) => [`app without ${name}`, appOrder((c) => app({ ...c.signals, [name]: 0 }, c.exaScore))]),
   ),
 }
 
@@ -107,21 +112,21 @@ for (const [ranker, values] of Object.entries(perRequest)) {
   console.log(`${ranker.padEnd(30)}${names.map((n) => show(results[ranker][n])).join("")}`)
 }
 
-console.log("\npaired difference to the app score")
+console.log("\npaired difference to the app")
 const differences = {}
 for (const [ranker, values] of Object.entries(perRequest)) {
-  if (ranker === "app score") continue
-  differences[ranker] = Object.fromEntries(names.map((n) => [n, summary(values[n].map((v, i) => v - perRequest["app score"][n][i]))]))
+  if (ranker === "app") continue
+  differences[ranker] = Object.fromEntries(names.map((n) => [n, summary(values[n].map((v, i) => v - perRequest.app[n][i]))]))
   console.log(`${ranker.padEnd(30)}${names.map((n) => show(differences[ranker][n], "+")).join("")}`)
 }
 
 const all = pools.flat()
 const count = (list, test) => ({ n: list.length, count: list.filter(test).length })
-const filter = {
-  relevantRemoved: count(all.filter((c) => c.grade >= 2), (c) => !keep(c)),
-  uselessRemoved: count(all.filter((c) => c.grade === 0), (c) => !keep(c)),
+const weak = {
+  goodDemoted: count(all.filter((c) => c.grade >= 2), (c) => !relevant(c)),
+  uselessDemoted: count(all.filter((c) => c.grade === 0), (c) => !relevant(c)),
 }
-console.log(`\nfilter: removes ${filter.relevantRemoved.count} of ${filter.relevantRemoved.n} pages graded 2 or 3, and ${filter.uselessRemoved.count} of ${filter.uselessRemoved.n} graded 0`)
+console.log(`\nweak evidence, shown last: ${weak.goodDemoted.count} of ${weak.goodDemoted.n} pages graded 2 or 3, and ${weak.uselessDemoted.count} of ${weak.uselessDemoted.n} graded 0`)
 const variants = [1, 2, 3, 4].map((v) => {
   const found = all.filter((c) => c.appearances.some(([variant]) => variant === v))
   return { variant: v, pages: found.length, meanGrade: mean(found.map((c) => c.grade)), useless: found.filter((c) => c.grade === 0).length }
@@ -129,6 +134,6 @@ const variants = [1, 2, 3, 4].map((v) => {
 for (const v of variants) console.log(`query variant ${v.variant}: mean grade ${v.meanGrade.toFixed(2)}, ${v.useless} useless of ${v.pages} pages`)
 
 if (option("--json")) {
-  const saved = { split, requests: requests.map((r) => r.id), grades: "AI-graded", results, differences, filter, variants, perRequest }
+  const saved = { split, requests: requests.map((r) => r.id), grades: "AI-graded", results, differences, weak, variants, perRequest }
   await Bun.write(option("--json"), `${JSON.stringify(saved, null, 1)}\n`)
 }

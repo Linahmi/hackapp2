@@ -1,13 +1,16 @@
-/** Offline measures for the supplier search benchmark (evals/search). Nothing in the app calls them. */
-
-export type Judged = { grade: number; supplier: string }
-
-/** One company per key. Trade directories host many companies under one domain, so their company path counts. */
+/**
+ * One company per key. Trade directories host many companies under one domain, so their company path counts.
+ * shortcut: only "/company/<name>" paths are known, add other marketplaces when two sellers get merged.
+ */
 export function supplierKey(url: string) {
+  if (!URL.canParse(url)) return url
   const { hostname, pathname } = new URL(url)
   const company = pathname.match(/\/company\/([^/]+)/)?.[1]
   return hostname.replace(/^www\./, "") + (company ? `/${company}` : "")
 }
+
+/** Below: offline measures for the supplier search benchmark (evals/search). Nothing in the app calls them. */
+export type Judged = { grade: number; supplier: string }
 
 const gain = (grade: number) => 2 ** grade - 1
 const discounted = (grades: number[]) => grades.reduce((sum, grade, i) => sum + gain(grade) / Math.log2(i + 2), 0)

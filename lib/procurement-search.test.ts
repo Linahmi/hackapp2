@@ -35,7 +35,7 @@ mock.module("exa-js", () => ({
   },
 }))
 process.env.EXA_API_KEY = "test"
-const { runProcurementSearch } = await import("./procurement-search")
+const { rankCandidates, runProcurementSearch } = await import("./procurement-search")
 
 const field = { confidence: 1, required: true }
 const request = {
@@ -57,10 +57,30 @@ const request = {
   readyToSubmit: true,
 }
 
-// The snapshot was written by the code as it was before scoring was split from fetching.
 test("a full search returns the recorded response", async () => {
   expect(await runProcurementSearch(request)).toMatchSnapshot()
   expect(
     await runProcurementSearch({ ...request, ignoredFields: ["location", "specifications", "budget"], searchSettings: { resultCount: 2 } }),
   ).toMatchSnapshot()
+})
+
+const wanted = { constraints: [], ignoredFields: [], resourceType: "laptops", specifications: [] }
+
+test("pages with weak evidence come last instead of disappearing", () => {
+  const weak = page("https://weak.example.com", "Weak", "Notizbuecher")
+  const urls = rankCandidates([weak, page("https://good.example.com", "Good", shop)], wanted).map((r) => r.url)
+  expect(urls).toEqual(["https://good.example.com", "https://weak.example.com"])
+})
+
+test("one company takes one place", () => {
+  const results = [page("https://a.example.com/1", "A", shop), page("https://a.example.com/2", "A", shop), page("https://b.example.com", "B", shop)]
+  expect(rankCandidates(results, wanted).map((r) => r.domain)).toEqual(["a.example.com", "b.example.com"])
+})
+
+test("location names are not found inside other words", () => {
+  const signals = (text: string, location: string, locationCountry: string) =>
+    rankCandidates([page("https://shop.example.com", "Shop", text)], { ...wanted, location, locationCountry })[0].metricEvidence?.locationFit?.matchedSignals
+  expect(signals("Laptop 16GB, high usage, state of the art", "Leeds", "United Kingdom")).toEqual([])
+  expect(signals("Laptop 16GB, high usage, state of the art", "Austin", "United States")).toEqual([])
+  expect(signals("Offices in the UK", "Leeds", "United Kingdom")).toEqual(["uk"])
 })

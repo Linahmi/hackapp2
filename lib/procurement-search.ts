@@ -7,6 +7,7 @@ import {
   procurementFieldSchema,
   requiredProcurementFieldKeys,
 } from "@/lib/procurement-extraction"
+import { supplierKey } from "@/lib/supplier-ranking"
 
 const MIN_CRITICAL_CONFIDENCE = 0.55
 const DEFAULT_RESULT_COUNT = 8
@@ -1052,8 +1053,9 @@ function locationFitScore(
     ...splitLocationTerms(request.locationRegion),
   ])
   const requestedCountryTerms = countryTerms(request.locationCountry)
-  const placeMatches = requestedPlaceTerms.filter((term) => textMatches(content, term))
-  const countryMatches = requestedCountryTerms.filter((term) => textMatches(content, term))
+  // Whole names only: "gb" is not found in "16GB", nor "South Holland" in "south".
+  const placeMatches = uniqueMatchedTerms(content, requestedPlaceTerms)
+  const countryMatches = uniqueMatchedTerms(content, requestedCountryTerms)
   const domainCountry = countryFromUrl(result.url)
   const domainCountryMatches = countriesEquivalent(domainCountry, request.locationCountry)
   const hasDeliveryLocationSignal = hasAnyTerm(content, deliveryLocationSignalTerms)
@@ -1470,7 +1472,7 @@ export function scoreResult(
   }
 }
 
-export function procurementRelevance(result: ProcurementSupplierResult) {
+export function procurementRelevance(result: Pick<ProcurementSupplierResult, "metrics">) {
   return (
     result.metrics.resourceFit >= 0.55 ||
     result.metrics.bulkFit >= 0.65 ||
@@ -1573,19 +1575,35 @@ export async function fetchCandidates(
   return { queryVariants, searchResponses }
 }
 
-/** The free part: score, dedupe, filter and sort what the searches returned. */
+/**
+ * Best score first, one page per company, pages with weak evidence last.
+ * Weak pages used to be dropped: that removed 32 of the 88 good pages in the development requests (evals/search).
+ */
+export function orderSuppliers<T extends { metrics: ProcurementSearchMetrics; score: number }>(
+  results: T[],
+  supplierOf: (result: T) => string
+) {
+  const sorted = [...results].sort(
+    (a, b) => Number(procurementRelevance(b)) - Number(procurementRelevance(a)) || b.score - a.score
+  )
+  const seen = new Set<string>()
+  return sorted.filter((result) => {
+    const supplier = supplierOf(result)
+    return !seen.has(supplier) && seen.add(supplier)
+  })
+}
+
+/** The free part: score, dedupe and sort what the searches returned. */
 export function rankCandidates(
   exaResults: ExaResult[],
   normalized: NormalizedProcurementRequest,
   resultCount = DEFAULT_RESULT_COUNT
 ) {
   const warnings = buildWarnings(normalized)
-  return dedupeResults(
-    exaResults.map((result) => scoreResult(result, normalized, warnings))
-  )
-    .filter(procurementRelevance)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, resultCount)
+  return orderSuppliers(
+    dedupeResults(exaResults.map((result) => scoreResult(result, normalized, warnings))),
+    (result) => supplierKey(result.url)
+  ).slice(0, resultCount)
 }
 
 export async function runProcurementSearch(
