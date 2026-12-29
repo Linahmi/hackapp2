@@ -5,6 +5,7 @@
     "decide_approval:a1",
     "review_quotation:q2"
   ],
+  "grades": [3, 2],
   "snapshot": {
     "approvals": [
       {

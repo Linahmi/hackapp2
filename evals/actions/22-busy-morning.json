@@ -1,0 +1,338 @@
+{
+  "rationale": "What lapses tomorrow first, then what holds up others, then suppliers who cannot answer. Small and undated work comes last.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_offer:q1",
+    "decide_approval:a1",
+    "extend_link:m1",
+    "collect_quotation:r3",
+    "compare_requests:r5",
+    "chase_rfq:m2",
+    "review_quotation:q5"
+  ],
+  "grades": [
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-25T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "USD",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-23T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "150000.00",
+          "unitPrice": "150000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Cooling units",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Forklift",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "USD",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 60000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 60000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "60000.00",
+            "unitPrice": "60000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "USD",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "64000.00",
+            "unitPrice": "64000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Network switches",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 90000,
+            "currency": "USD",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-12-28T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-11-28T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "supplierEmail": "sales@cadre.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r3",
+        "title": "Packaging line",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q3",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-27T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "130000.00",
+            "unitPrice": "130000.00"
+          },
+          {
+            "id": "q4",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-27T09:00:00.000Z",
+            "supplier": {
+              "name": "Epsilon",
+              "status": "ACTIVE"
+            },
+            "supplierId": "epsilon",
+            "totalPrice": "140000.00",
+            "unitPrice": "140000.00"
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "title": "Meeting screens",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 6000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "resourceType": "monitors"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m3",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-16T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-17T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "supplierEmail": "sales@acme.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r5",
+        "title": "Screens for the lab",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 5000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "resourceType": "monitor"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m4",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-20T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-21T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "supplierEmail": "sales@borel.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r6",
+        "title": "Uniforms",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 15000,
+            "currency": "USD",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Zorn",
+              "status": "ACTIVE"
+            },
+            "supplierId": "zorn",
+            "supplierEmail": "sales@zorn.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r7",
+        "title": "Coffee machine",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q5",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Fabre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "fabre",
+            "totalPrice": "8000.00",
+            "unitPrice": "8000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

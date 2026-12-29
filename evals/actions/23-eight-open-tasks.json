@@ -1,0 +1,390 @@
+{
+  "rationale": "The largest approval, the order that will be late and the unclear amount need work today. Routine reminders close the list.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a2",
+    "find_alternatives:r1",
+    "review_quotation:q3",
+    "decide_offer:q5",
+    "decide_approval:a1",
+    "ask_supplier:q6",
+    "chase_rfq:m1",
+    "chase_rfq:m2"
+  ],
+  "grades": [
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-28T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-26T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "700.00",
+          "unitPrice": "700.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Door signs",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      },
+      {
+        "id": "a2",
+        "createdAt": "2026-12-27T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a2",
+          "currency": "EUR",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-25T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "800000.00",
+          "unitPrice": "800000.00"
+        },
+        "request": {
+          "id": "req-a2",
+          "title": "Solar panels",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Event tents",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {
+          "budget": {
+            "amount": 50000,
+            "currency": "USD",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-10"
+        },
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "USD",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 30,
+            "moq": null,
+            "submittedAt": "2026-12-27T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "45000.00",
+            "unitPrice": "45000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "USD",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 28,
+            "moq": null,
+            "submittedAt": "2026-12-27T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "47000.00",
+            "unitPrice": "47000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "CNC spindle",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q3",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 99000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 99000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "90000.00",
+            "unitPrice": "90000.00"
+          },
+          {
+            "id": "q4",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "96000.00",
+            "unitPrice": "96000.00"
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "title": "Hand tools",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q5",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 12000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-03",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 12000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-03",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-24T09:00:00.000Z",
+            "supplier": {
+              "name": "Epsilon",
+              "status": "ACTIVE"
+            },
+            "supplierId": "epsilon",
+            "totalPrice": "12000.00",
+            "unitPrice": "12000.00"
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "title": "Cleaning service",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m3",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-18T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-19T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Fabre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "fabre",
+            "supplierEmail": "sales@fabre.example"
+          }
+        ],
+        "quotations": [
+          {
+            "id": "q6",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": null,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-02-12",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": null,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-02-12",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Fabre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "fabre",
+            "totalPrice": "24000.00",
+            "unitPrice": "24000.00"
+          }
+        ]
+      },
+      {
+        "id": "r5",
+        "title": "Work gloves",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 20000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-20T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-21T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Gerber",
+              "status": "ACTIVE"
+            },
+            "supplierId": "gerber",
+            "supplierEmail": "sales@gerber.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r6",
+        "title": "Pallets",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 50000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Huber",
+              "status": "ACTIVE"
+            },
+            "supplierId": "huber",
+            "supplierEmail": "sales@huber.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

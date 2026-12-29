@@ -1,0 +1,100 @@
+{
+  "rationale": "One supplier can still deliver in time, so there is no delivery problem to act on. The approval is the only task.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1"
+  ],
+  "grades": [
+    3
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "EUR",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-24T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "26000.00",
+          "unitPrice": "26000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Air filters",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Lab stools",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {
+          "budget": {
+            "amount": 15000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-28"
+        },
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 45,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "12000.00",
+            "unitPrice": "12000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": 14,
+            "moq": null,
+            "submittedAt": "2026-12-26T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "14000.00",
+            "unitPrice": "14000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

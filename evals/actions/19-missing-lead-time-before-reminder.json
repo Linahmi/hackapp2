@@ -1,0 +1,124 @@
+{
+  "rationale": "Nobody can tell whether the offer meets the delivery date, and the date is close. The reminder concerns a small order without a date.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "ask_supplier:q1",
+    "chase_rfq:m2"
+  ],
+  "grades": [
+    3,
+    1
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Exhibition booth",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {
+          "budget": {
+            "amount": 20000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-23"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-19T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-20T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "supplierEmail": "sales@acme.example"
+          }
+        ],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 18000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-02-07",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 18000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-02-07",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "18000.00",
+            "unitPrice": "18000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Notebooks",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 1500,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-21T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-22T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "supplierEmail": "sales@borel.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

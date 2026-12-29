@@ -1,0 +1,98 @@
+{
+  "rationale": "A lapsed offer is lost, even a small one. A reminder for the large RFQ can go out tomorrow.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_offer:q1",
+    "chase_rfq:m1"
+  ],
+  "grades": [
+    3,
+    2
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Shredders",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 3000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 3000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "3000.00",
+            "unitPrice": "3000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Fleet leasing",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 600000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-23T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-24T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "supplierEmail": "sales@borel.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "rationale": "The approval has no known tier and has waited almost a week. The dying link endangers a delivery in ten days.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1",
+    "extend_link:m1",
+    "review_quotation:q1",
+    "collect_quotation:r3",
+    "chase_rfq:m2",
+    "compare_requests:r6"
+  ],
+  "grades": [
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-23T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "JPY",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-21T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "5000000.00",
+          "unitPrice": "5000000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Testing rig",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Stage lighting",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 35000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-08"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-12-30T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-11-30T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "supplierEmail": "sales@acme.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Storage cluster",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "CHF",
+                "unitPrice": null,
+                "totalPrice": 300000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "300000.00",
+            "unitPrice": "300000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "310000.00",
+            "unitPrice": "310000.00"
+          },
+          {
+            "id": "q3",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "320000.00",
+            "unitPrice": "320000.00"
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "title": "Generator rental",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q4",
+            "currency": "USD",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-20T09:00:00.000Z",
+            "supplier": {
+              "name": "Epsilon",
+              "status": "ACTIVE"
+            },
+            "supplierId": "epsilon",
+            "totalPrice": "30000.00",
+            "unitPrice": "30000.00"
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "title": "Mugs",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 2000,
+            "currency": "EUR",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-16T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-17T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Fabre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "fabre",
+            "supplierEmail": "sales@fabre.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r5",
+        "title": "Headsets for support",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 5000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "resourceType": "headsets"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m3",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-08T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-09T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Gerber",
+              "status": "ACTIVE"
+            },
+            "supplierId": "gerber",
+            "supplierEmail": "sales@gerber.example"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r6",
+        "title": "Headsets for sales",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 5000,
+            "currency": "EUR",
+            "type": "total"
+          },
+          "resourceType": "headset"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m4",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-26T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-27T09:00:00.000Z",
+            "status": "REPLIED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Huber",
+              "status": "ACTIVE"
+            },
+            "supplierId": "huber",
+            "supplierEmail": "sales@huber.example"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

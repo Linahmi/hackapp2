@@ -1,0 +1,101 @@
+{
+  "rationale": "Same request, same size: the offer that lapses tomorrow sets the deadline.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_offer:q2",
+    "decide_offer:q1"
+  ],
+  "grades": [
+    3,
+    2
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Badge printers",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 15000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-04",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 15000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-04",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-20T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "15000.00",
+            "unitPrice": "15000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 16000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 16000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-30",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "16000.00",
+            "unitPrice": "16000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

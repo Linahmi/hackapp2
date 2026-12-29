@@ -1,0 +1,130 @@
+{
+  "rationale": "The conflicting figures block a USD 70,000 decision now; the small offer has six days left.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "review_quotation:q1",
+    "decide_offer:q3"
+  ],
+  "grades": [
+    3,
+    1
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Delivery vans",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "USD",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 77000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 77000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-24T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "70000.00",
+            "unitPrice": "70000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "USD",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-24T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "74000.00",
+            "unitPrice": "74000.00"
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "title": "Office plants",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q3",
+            "currency": "USD",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 10000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-04",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "USD",
+                "unitPrice": null,
+                "totalPrice": 10000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2027-01-04",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-24T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "10000.00",
+            "unitPrice": "10000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

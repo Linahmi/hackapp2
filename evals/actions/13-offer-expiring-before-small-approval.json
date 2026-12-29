@@ -1,0 +1,132 @@
+{
+  "rationale": "A EUR 120,000 offer lapses in two days and cannot be brought back; the CHF 4,000 approval can wait a day.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_offer:q1",
+    "decide_approval:a1"
+  ],
+  "grades": [
+    3,
+    2
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-24T09:00:00.000Z",
+        "quotation": {
+          "id": "q-a1",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-22T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "4000.00",
+          "unitPrice": "4000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Desk lamps",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Warehouse racks",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 120000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-31",
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 120000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": "2026-12-31",
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-21T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "120000.00",
+            "unitPrice": "120000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-21T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "125000.00",
+            "unitPrice": "125000.00"
+          },
+          {
+            "id": "q3",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-22T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "131000.00",
+            "unitPrice": "131000.00"
+          }
+        ]
+      }
+    ]
+  }
+}
