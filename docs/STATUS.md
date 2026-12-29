@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-29, before the phase 2 merge.
+As of 2026-12-29, with phase 2 integrated on `feat/phase-2` and not deployed.
 
 ## Works, and how it was checked
 
@@ -13,7 +13,7 @@ As of 2026-12-29, before the phase 2 merge.
 | Request and document access rules | Automated tests with a replaced database |
 | Migrations match the schema files | `drizzle-kit check` and `generate`, run locally |
 
-No automated test uses a real database, a browser, Mailgun, R2 or Gemini.
+No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 
 ## Built but unproven
 
@@ -46,10 +46,23 @@ No automated test uses a real database, a browser, Mailgun, R2 or Gemini.
 - Real quotations with labels, to measure extraction.
 - An isolated preview environment.
 - End-to-end tests.
-- Lint in CI, planned once lint is clean.
 
 ## Phase 2 results
 
-<!-- COORDINATOR: fill in after integration. -->
+| Part | State |
+|---|---|
+| Next steps on the requests page | Five kinds of action, ranked by money, urgency and blocked work, each with its reasons |
+| Approval on document totals | Limits use the highest of the typed, read and confirmed totals. An unconfirmed or unreadable document needs approval |
+| Extraction scoring | Ready for real quotations. **No accuracy figure exists yet** |
+| Delivery events | Message ids now match, malformed events are refused, and Mailgun retries after a database failure |
+| Lint | Clean, and checked in CI |
 
-_Not filled in yet._
+**Checks on 2026-12-29:** 22 test files, type check, lint and production build. A one-off run applied all migrations to an in-memory Postgres and went through award, approval, rejection, next steps, link extension and a delivery event using the real routes, with sign-in and email replaced. That script is not in the repository.
+
+**Ranking scenarios:** right first action in 11 of 12, against 7 of 12 for oldest first. The same AI agent wrote the rules and the expected orders, so this shows the rules do what was intended, not that they suit a buyer.
+
+**Known limits**
+
+- One large RFQ with several silent suppliers can still rank above a smaller approval. The list shows at most three silent suppliers per request and never cuts an approval.
+- A lower total that the model misreads and the buyer confirms raises no alarm.
+- The CSV and print exports show the typed total, not the amount used for the limits.
