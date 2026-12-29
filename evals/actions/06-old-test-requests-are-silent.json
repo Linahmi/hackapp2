@@ -1,0 +1,123 @@
+{
+  "rationale": "Requests from May to August are dead and must not hide the one live task.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "review_quotation:q2"
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Old test, May",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 900000,
+            "currency": "USD",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-06-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-05-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@acme.example",
+            "supplierId": "acme"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Old test, August",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2026-09-10T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-08-11T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@borel.example",
+            "supplierId": "borel"
+          }
+        ],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-08-21T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "300000.00",
+            "unitPrice": "300000.00"
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "title": "Monitors",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q2",
+            "currency": "CHF",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-28T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "9000.00",
+            "unitPrice": "9000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

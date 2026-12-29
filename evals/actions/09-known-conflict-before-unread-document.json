@@ -1,0 +1,79 @@
+{
+  "rationale": "Same amount and age: a known contradiction matters more than a document that is probably fine.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "review_quotation:q2",
+    "review_quotation:q1"
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Vans",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierId": "acme",
+            "totalPrice": "50000.00",
+            "unitPrice": "50000.00"
+          },
+          {
+            "id": "q2",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 58000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 58000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-25T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "50000.00",
+            "unitPrice": "50000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

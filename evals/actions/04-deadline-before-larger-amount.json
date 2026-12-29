@@ -1,0 +1,77 @@
+{
+  "rationale": "Delivery is due in 5 days, so the small order is about to fail; the larger one has no deadline.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "chase_rfq:m1",
+    "collect_quotation:r2"
+  ],
+  "snapshot": {
+    "approvals": [],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Trade fair banners",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 10000,
+            "currency": "CHF",
+            "type": "total"
+          },
+          "deliveryDate": "2027-01-03"
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-22T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-23T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@acme.example",
+            "supplierId": "acme"
+          }
+        ],
+        "quotations": []
+      },
+      {
+        "id": "r2",
+        "title": "Forklifts",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q1",
+            "currency": "CHF",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-27T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "200000.00",
+            "unitPrice": "200000.00"
+          }
+        ]
+      }
+    ]
+  }
+}

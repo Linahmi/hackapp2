@@ -1,0 +1,73 @@
+{
+  "rationale": "Both approvals block somebody, but only the smaller one misses its delivery date if it waits.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a2",
+    "decide_approval:a1"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-27T09:00:00.000Z",
+        "quotation": {
+          "id": "q1",
+          "currency": "USD",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-25T09:00:00.000Z",
+          "supplier": {
+            "name": "Acme",
+            "status": "ACTIVE"
+          },
+          "supplierId": "acme",
+          "totalPrice": "300000.00",
+          "unitPrice": "300000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Generators",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      },
+      {
+        "id": "a2",
+        "createdAt": "2026-12-28T09:00:00.000Z",
+        "quotation": {
+          "id": "q2",
+          "currency": "USD",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-26T09:00:00.000Z",
+          "supplier": {
+            "name": "Borel",
+            "status": "ACTIVE"
+          },
+          "supplierId": "borel",
+          "totalPrice": "20000.00",
+          "unitPrice": "20000.00"
+        },
+        "request": {
+          "id": "req-a2",
+          "title": "Event badges",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {
+            "deliveryDate": "2027-01-01"
+          }
+        }
+      }
+    ],
+    "requests": []
+  }
+}

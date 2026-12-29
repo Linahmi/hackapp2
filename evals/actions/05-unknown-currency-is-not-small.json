@@ -1,0 +1,71 @@
+{
+  "rationale": "JPY 50M has no approval tier, so nobody can assume it is small; CHF 2,000 certainly is.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a2",
+    "decide_approval:a1"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "quotation": {
+          "id": "q1",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-24T09:00:00.000Z",
+          "supplier": {
+            "name": "Acme",
+            "status": "ACTIVE"
+          },
+          "supplierId": "acme",
+          "totalPrice": "2000.00",
+          "unitPrice": "2000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Printer paper",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      },
+      {
+        "id": "a2",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "quotation": {
+          "id": "q2",
+          "currency": "JPY",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-24T09:00:00.000Z",
+          "supplier": {
+            "name": "Borel",
+            "status": "ACTIVE"
+          },
+          "supplierId": "borel",
+          "totalPrice": "50000000.00",
+          "unitPrice": "50000000.00"
+        },
+        "request": {
+          "id": "req-a2",
+          "title": "Tokyo fit-out",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": []
+  }
+}

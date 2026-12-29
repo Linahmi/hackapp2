@@ -1,0 +1,153 @@
+{
+  "rationale": "Five suppliers of one large RFQ are silent, but the approval is the only thing nobody else can do. Oldest reminder first after that.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "decide_approval:a1",
+    "chase_rfq:m1",
+    "chase_rfq:m2",
+    "chase_rfq:m3",
+    "chase_rfq:m4",
+    "chase_rfq:m5"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "quotation": {
+          "id": "q9",
+          "currency": "CHF",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-24T09:00:00.000Z",
+          "supplier": {
+            "name": "Zeta",
+            "status": "ACTIVE"
+          },
+          "supplierId": "zeta",
+          "totalPrice": "30000.00",
+          "unitPrice": "30000.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Meeting pods",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "ERP rollout",
+        "status": "RFQ_SENT",
+        "structuredData": {
+          "budget": {
+            "amount": 2000000,
+            "currency": "CHF",
+            "type": "total"
+          }
+        },
+        "hasActiveSelection": false,
+        "messages": [
+          {
+            "id": "m1",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-16T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-17T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Acme",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@acme.example",
+            "supplierId": "acme"
+          },
+          {
+            "id": "m2",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-17T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-18T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@borel.example",
+            "supplierId": "borel"
+          },
+          {
+            "id": "m3",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-19T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-20T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@cadre.example",
+            "supplierId": "cadre"
+          },
+          {
+            "id": "m4",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-20T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-21T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@delta.example",
+            "supplierId": "delta"
+          },
+          {
+            "id": "m5",
+            "responseTokens": [
+              {
+                "expiresAt": "2027-01-21T09:00:00.000Z",
+                "usedAt": null
+              }
+            ],
+            "sentAt": "2026-12-22T09:00:00.000Z",
+            "status": "DELIVERED",
+            "subject": "Request for quotation",
+            "supplier": {
+              "name": "Epsilon",
+              "status": "ACTIVE"
+            },
+            "supplierEmail": "sales@epsilon.example",
+            "supplierId": "epsilon"
+          }
+        ],
+        "quotations": []
+      }
+    ]
+  }
+}

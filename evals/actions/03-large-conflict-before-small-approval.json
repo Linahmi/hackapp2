@@ -1,0 +1,128 @@
+{
+  "rationale": "A mismatch on a EUR 3M offer risks far more than one more day on an EUR 800 approval.",
+  "today": "2026-12-29T09:00:00.000Z",
+  "expected": [
+    "review_quotation:q2",
+    "decide_approval:a1"
+  ],
+  "snapshot": {
+    "approvals": [
+      {
+        "id": "a1",
+        "createdAt": "2026-12-28T09:00:00.000Z",
+        "quotation": {
+          "id": "q1",
+          "currency": "EUR",
+          "document": {
+            "attached": false,
+            "extracted": null,
+            "reviewed": null
+          },
+          "leadTimeDays": null,
+          "moq": null,
+          "submittedAt": "2026-12-26T09:00:00.000Z",
+          "supplier": {
+            "name": "Acme",
+            "status": "ACTIVE"
+          },
+          "supplierId": "acme",
+          "totalPrice": "800.00",
+          "unitPrice": "800.00"
+        },
+        "request": {
+          "id": "req-a1",
+          "title": "Mouse pads",
+          "status": "SUPPLIER_SELECTED",
+          "structuredData": {}
+        }
+      }
+    ],
+    "requests": [
+      {
+        "id": "r1",
+        "title": "Data centre",
+        "status": "QUOTES_RECEIVED",
+        "structuredData": {},
+        "hasActiveSelection": false,
+        "messages": [],
+        "quotations": [
+          {
+            "id": "q2",
+            "currency": "EUR",
+            "document": {
+              "attached": true,
+              "extracted": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 3300000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              },
+              "reviewed": {
+                "currency": "EUR",
+                "unitPrice": null,
+                "totalPrice": 3300000,
+                "quantity": null,
+                "leadTimeDays": null,
+                "moq": null,
+                "validUntil": null,
+                "paymentTerms": null
+              }
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Borel",
+              "status": "ACTIVE"
+            },
+            "supplierId": "borel",
+            "totalPrice": "3000000.00",
+            "unitPrice": "3000000.00"
+          },
+          {
+            "id": "q3",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Cadre",
+              "status": "ACTIVE"
+            },
+            "supplierId": "cadre",
+            "totalPrice": "3100000.00",
+            "unitPrice": "3100000.00"
+          },
+          {
+            "id": "q4",
+            "currency": "EUR",
+            "document": {
+              "attached": false,
+              "extracted": null,
+              "reviewed": null
+            },
+            "leadTimeDays": null,
+            "moq": null,
+            "submittedAt": "2026-12-23T09:00:00.000Z",
+            "supplier": {
+              "name": "Delta",
+              "status": "ACTIVE"
+            },
+            "supplierId": "delta",
+            "totalPrice": "3200000.00",
+            "unitPrice": "3200000.00"
+          }
+        ]
+      }
+    ]
+  }
+}
