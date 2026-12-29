@@ -124,6 +124,9 @@ export type ProcurementRequirementExtraction = z.infer<
   typeof procurementRequirementExtractionSchema
 >
 
+/** Raise this with every prompt change, so results can be traced to a prompt. */
+export const PROCUREMENT_EXTRACTION_PROMPT_VERSION = "request-v1"
+
 const MIN_READY_CONFIDENCE = 0.55
 export type ProcurementExtractionMode = "fast" | "fallback" | "verify"
 
@@ -524,7 +527,7 @@ export function createEmptyProcurementExtraction(): ProcurementRequirementExtrac
 export async function extractProcurementRequirements(
   prompt: string,
   targetFields?: ProcurementFieldKey[],
-  options: { mode?: ProcurementExtractionMode } = {}
+  options: { mode?: ProcurementExtractionMode; today?: string } = {}
 ) {
   const trimmedPrompt = prompt.trim()
 
@@ -532,7 +535,7 @@ export async function extractProcurementRequirements(
     return createEmptyProcurementExtraction()
   }
 
-  const today = new Date().toISOString().slice(0, 10)
+  const today = options.today ?? new Date().toISOString().slice(0, 10)
   const mode = options.mode ?? "fast"
 
   if (mode === "fast") {
