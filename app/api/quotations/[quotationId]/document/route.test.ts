@@ -9,11 +9,12 @@ let stored: Record<string, unknown> | undefined
 let selected = false
 let file: object = { ok: true, data: new Uint8Array([1]), mediaType: "application/pdf" }
 const extract = mock(async () => ({ values, evidence: {}, model: "m" }))
+const record = mock<(run: Record<string, unknown>) => void>(() => {})
 const audit = mock<(event: { type: string; metadata: Record<string, unknown> }) => Promise<void>>(async () => {})
 
 mock.module("@/lib/auth", () => ({ auth: { api: { getSession: async () => user && { user: { id: user } } } } }))
 mock.module("@/lib/storage", () => ({ readAttachment: async () => file }))
-mock.module("@/lib/quotation-extraction", () => ({ extractQuotationDocument: extract, QUOTATION_PROMPT_VERSION: "v" }))
+mock.module("@/lib/quotation-extraction", () => ({ extractQuotationDocument: extract, QUOTATION_PROMPT_VERSION: "v", readingAttempts: [] }))
 mock.module("@/db/queries", () => ({
   AUDIT_EVENT_TYPES: { QUOTATION_DOCUMENT_READ: "read", QUOTATION_DOCUMENT_REVIEWED: "reviewed" },
   createDocumentExtraction: async (data: object) => (stored = { ...data, reviewed: null, reviewedAt: null }),
@@ -26,6 +27,7 @@ mock.module("@/db/queries", () => ({
   isQuotationSelected: async () => selected,
   isApproverForRequest: async (userId: string) => userId === "approver",
   logAuditEvent: audit,
+  recordAiRun: record,
   reviewDocumentExtraction: async (_: string, reviewed: object) => !selected && stored && (stored = { ...stored, reviewed, reviewedAt: new Date() }),
 }))
 const { POST, PUT } = await import("./route")
@@ -42,6 +44,7 @@ beforeEach(() => {
   file = { ok: true, data: new Uint8Array([1]), mediaType: "application/pdf" }
   extract.mockClear()
   audit.mockClear()
+  record.mockClear()
 })
 
 test("only the buyer can spend AI credit; an approver sees the stored result read-only", async () => {
@@ -65,6 +68,7 @@ test("a document is read once and compared with the typed quotation", async () =
   expect(first.checks).toHaveLength(1)
   await call(POST)
   expect(extract).toHaveBeenCalledTimes(1)
+  expect(record.mock.calls).toMatchObject([[{ id: stored!.id, task: "document", userId: "owner", requestId: "r", quotationId: id }]])
   expect(audit.mock.calls.map(([event]) => [event.type, event.metadata])).toEqual([
     ["read", { quotationId: id, model: "m", promptVersion: "v", conflicts: ["totalPrice"] }],
   ])
@@ -74,6 +78,7 @@ test("nothing is stored when the file or the model fails", async () => {
   expect((await call(POST, undefined, "not-a-uuid")).status).toBe(404)
   extract.mockImplementationOnce(async () => { throw new Error("model down") })
   expect((await call(POST)).status).toBe(502)
+  expect(record).toHaveBeenCalledTimes(1)
   file = { ok: false, error: "File storage is not configured." }
   expect((await call(POST)).status).toBe(422)
   expect(stored).toBeUndefined()

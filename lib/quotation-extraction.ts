@@ -2,6 +2,7 @@ import { google } from "@ai-sdk/google"
 import { generateText, Output } from "ai"
 import { z } from "zod"
 
+import { addAttempt, newTrace } from "./ai-trace"
 import { documentFields, documentValuesSchema, numbersIn, type DocumentField, type DocumentLines, type DocumentValues, type Evidence } from "./quotation-checks"
 
 export const QUOTATION_PROMPT_VERSION = "quotation-v3"
@@ -110,10 +111,17 @@ export function groundExtraction(raw: RawExtraction): QuotationExtraction {
   return { ...result, lines } as QuotationExtraction
 }
 
+/** Fields the model reported and groundExtraction refused. */
+export function droppedFields(raw: RawExtraction, { values, lines }: QuotationExtraction): string[] {
+  const dropped: string[] = documentFields.filter((field) => raw[field === "leadTimeDays" ? "leadTime" : field] && values[field] === null)
+  return raw.lines.length && !lines ? [...dropped, "lines"] : dropped
+}
+
 /** Reads one supplier file. The call has no tools, so text inside the file cannot trigger anything. */
-export async function extractQuotationDocument(file: { data: Uint8Array; mediaType: string }, attempts = readingAttempts) {
+export async function extractQuotationDocument(file: { data: Uint8Array; mediaType: string }, attempts = readingAttempts, trace = newTrace()) {
   let lastError: unknown
   for (const { modelId, timeoutMs } of attempts) {
+    const startedAt = performance.now()
     try {
       const { output, usage } = await generateText({
         model: google(modelId),
@@ -130,13 +138,17 @@ Every quote must be copied exactly as printed, in the document's own language, a
         messages: [{ role: "user", content: [{ type: "file", ...file }] }],
         providerOptions: { google: { structuredOutputs: true } },
       })
+      const extraction = groundExtraction(output)
+      trace.checks.dropped = droppedFields(output, extraction)
+      addAttempt(trace, modelId, startedAt, usage)
       return {
-        ...groundExtraction(output),
+        ...extraction,
         model: modelId,
         usage: { inputTokens: usage.inputTokens ?? 0, outputTokens: usage.outputTokens ?? 0 },
       }
     } catch (error) {
       lastError = error
+      addAttempt(trace, modelId, startedAt, undefined, error)
       console.warn(`[quotation-document] ${modelId} failed`, error)
     }
   }

@@ -33,6 +33,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import type { AiAttempt, AiChecks } from "@/lib/ai-trace";
 import type { DocumentField, DocumentLines, DocumentValues, Evidence } from "@/lib/quotation-checks";
 
 import { user } from "./schema";
@@ -465,6 +466,41 @@ export const auditEvent = pgTable(
   ],
 );
 
+/**
+ * One row per AI run, to follow a result back to the model, prompt and checks behind it.
+ * Never holds the input, a prompt, an answer or an error message. A document_extraction has the id of its run.
+ *
+ * Deleting a user, request or quotation keeps the row, without the link, so that totals stay right.
+ */
+export const aiRun = pgTable(
+  "ai_run",
+  {
+    id: uuid("id").primaryKey(),
+    task: text("task").$type<"request" | "document" | "copilot">().notNull(),
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+    requestId: uuid("request_id").references(() => procurementRequest.id, { onDelete: "set null" }),
+    quotationId: uuid("quotation_id").references(() => quotation.id, { onDelete: "set null" }),
+    // SHA-256 of the typed request, the file, or the conversation as JSON
+    inputHash: text("input_hash").notNull(),
+    promptVersion: text("prompt_version").notNull(),
+    // The model that answered. Null when every attempt failed
+    model: text("model"),
+    attempts: jsonb("attempts").$type<AiAttempt[]>().notNull(),
+    // Totals over all attempts
+    inputTokens: integer("input_tokens").notNull(),
+    outputTokens: integer("output_tokens").notNull(),
+    latencyMs: integer("latency_ms").notNull(),
+    checks: jsonb("checks").$type<AiChecks>().notNull(),
+    status: text("status").$type<"ok" | "failed">().notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [
+    index("ai_run_quotation_id_idx").on(t.quotationId),
+    index("ai_run_input_hash_idx").on(t.inputHash),
+    index("ai_run_created_at_idx").on(t.createdAt),
+  ],
+);
+
 // ─────────────────────────────────────────────────────────────
 // Relations (Drizzle relational query API)
 // ─────────────────────────────────────────────────────────────
@@ -775,6 +811,9 @@ export type NewDocumentExtraction = typeof documentExtraction.$inferInsert;
 
 export type AuditEvent = typeof auditEvent.$inferSelect;
 export type NewAuditEvent = typeof auditEvent.$inferInsert;
+
+export type AiRun = typeof aiRun.$inferSelect;
+export type NewAiRun = typeof aiRun.$inferInsert;
 
 export type CompanySettings = typeof companySettings.$inferSelect;
 export type NewCompanySettings = typeof companySettings.$inferInsert;
