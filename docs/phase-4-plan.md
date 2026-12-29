@@ -19,11 +19,11 @@ Today each arrow passes a plain value. Doubt is lost after the first step.
 | Document reading | A value is kept or dropped. Nothing says how likely it is to be right | `groundExtraction` in `lib/quotation-extraction.ts` |
 | Evaluation | The same AI wrote most cases, labels and code | `docs/BENCHMARKS.md` |
 | Supplier history | Plain counts and medians. Two answers and two hundred look alike apart from a sample-size note, and old records count as much as new ones | `lib/supplier-knowledge.ts` |
-| Action ranking | Fixed weights 35/35/30. On our scenarios, removing money scores the same or slightly better, so the weights are not justified by data | `lib/action-ranking.ts`, `evals/actions/README.md` |
+| Action ranking | Fixed weights 35/35/30. On our scenarios, removing money changes the scores very little (NDCG@5 0.943 against 0.938, first action right 74% against 78%), so the weights are not justified by data | `lib/action-ranking.ts`, `evals/actions/README.md` |
 | Feedback | Position is logged, but the order never varies, so the effect of a position cannot be separated from the quality of the action | `lib/feedback-report.ts` |
 | Copilot | The check proves that a number exists in the records, not that it describes the right thing | `lib/copilot/verify.ts` |
 | Hidden instructions | In the copilot, defended by the prompt and by having no tool that writes. Not measured on the test questions yet | `lib/copilot/agent.ts` |
-| Tracing | AI calls have no shared run id, so an action cannot be followed back through the calls that produced it | all AI calls |
+| Tracing | AI calls have no shared run id, and the app does not store their tokens or time, so an action cannot be followed back through the calls that produced it | all AI calls |
 | Structure | The search chat (Mastra) and the copilot are two separate agents with different rules | `mastra/`, `lib/copilot/` |
 
 ## Experiments, in order
