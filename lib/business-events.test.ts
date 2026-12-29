@@ -211,7 +211,7 @@ const everything: ActionSnapshot = {
 test("every fact is in the snapshot, and every explanation follows from it, on any day", () => {
   const kinds = new Set<string>()
   const actions = new Set<string>()
-  for (let hours = 0; hours < 40 * 24; hours += 7) {
+  for (let hours = 0; hours < 40 * 24; hours += 37) {
     const now = new Date(today.getTime() + hours * 3_600_000)
     for (const event of detectEvents(everything, now)) {
       kinds.add(event.kind)

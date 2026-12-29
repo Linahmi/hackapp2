@@ -145,12 +145,12 @@ function offerMoney({ quotation, policy }: Offer, typedBasis = "The amount"): Sh
   ])
 }
 
-function requestMoney(request: OwnRequest, today: Date): Share {
+function requestMoney(request: OwnRequest, offers: Offer[], today: Date): Share {
   const { budget, quantity } = requestData(request)
   const perUnit = budget?.type === "per_unit"
   const amount = (budget?.amount ?? 0) * (perUnit ? (quantity ?? 0) : 1)
   if (!budget?.currency || !(amount > 0)) {
-    const easiest = easiestOffer(usableOffers(request, today))
+    const easiest = easiestOffer(offers)
     return easiest ? offerMoney(easiest, "The lowest quotation") : [(UNKNOWN_AMOUNT_LEVEL - 2) / 4, "No amount is known yet."]
   }
   const policy = evaluateAwardPolicy({
@@ -222,11 +222,14 @@ type Candidate = Pick<RankedAction, "key" | "kind" | "reason" | "href" | "rfqMes
   facts?: Fact[]
 }
 
+/** One request with what several of its events need, computed once. */
+type Context = { request: OwnRequest; offers: Offer[]; money: Share }
+
 /** Turns one event into the action it calls for. Null when the event needs no action, or when another action covers it. */
 function candidateFor(
   event: BusinessEvent,
   related: (kind: BusinessEventKind) => BusinessEvent | undefined,
-  { approvals, requests }: { approvals: Map<string, ActionSnapshot["approvals"][number]>; requests: Map<string, OwnRequest> },
+  { approvals, contexts }: { approvals: Map<string, ActionSnapshot["approvals"][number]>; contexts: Map<string, Context> },
   today: Date,
 ): Candidate | null {
   const { id } = event.subject
@@ -244,9 +247,8 @@ function candidateFor(
     }
   }
 
-  const request = requests.get(event.requestId)!
+  const { request, offers, money: requestAmount } = contexts.get(event.requestId)!
   const compare = `/requests/${request.id}/compare`
-  const offers = usableOffers(request, today)
 
   // ── About one quotation ──
   if (event.subject.type === "quotation") {
@@ -321,7 +323,6 @@ function candidateFor(
     const message = request.messages.find((m) => m.id === id)!
     const { name } = message.supplier
     const expiresAt = linkExpiry(message)
-    const money = requestMoney(request, today)
 
     if (event.kind === "supplier_silent") {
       return {
@@ -329,7 +330,7 @@ function candidateFor(
         kind: "chase_rfq",
         reason: `${name} has not answered the RFQ after ${days(daysBetween(message.sentAt!, today))}.`,
         href: reminderLink(message, request.title),
-        money,
+        money: requestAmount,
         urgency: waiting(message.sentAt!, today),
         blocking: BLOCKING.chase,
       }
@@ -344,7 +345,7 @@ function candidateFor(
       reason: `${name} has not answered, and their response link ${when}.`,
       href: null,
       rfqMessageId: id,
-      money,
+      money: requestAmount,
       urgency: [expired ? 1 : 1 - left / (LINK_EXPIRING_DAYS + 1), `The link ${when}.`],
       blocking: expired ? BLOCKING.expired : BLOCKING.expiring,
     }
@@ -386,13 +387,13 @@ function candidateFor(
   }
 
   // duplicate_need, the only kind left
-  const earlier = requests.get(event.key.split(":").at(-1)!)!
+  const earlier = contexts.get(event.key.split(":").at(-1)!)!.request
   return {
     key: `compare_requests:${id}:${earlier.id}`,
     kind: "compare_requests",
     reason: `"${request.title}" looks like the same need as "${earlier.title}", which you sent out earlier.`,
     href: `/requests/${earlier.id}/compare`,
-    money: requestMoney(request, today),
+    money: requestAmount,
     urgency: waiting(event.occurredAt, today),
     blocking: BLOCKING.duplicate,
     facts: [titleFact(earlier)],
@@ -406,14 +407,19 @@ export function rankActions(snapshot: ActionSnapshot, today: Date): RankedAction
   const bySubject = new Map(events.map((e) => [`${e.kind}:${e.subject.id}`, e]))
   const byId = {
     approvals: new Map(snapshot.approvals.map((a) => [a.id, a])),
-    requests: new Map(snapshot.requests.map((r) => [r.id, r])),
+    contexts: new Map(
+      snapshot.requests.map((request) => {
+        const offers = usableOffers(request, today)
+        return [request.id, { request, offers, money: requestMoney(request, offers, today) }]
+      }),
+    ),
   }
 
   const actions = events.flatMap((event): RankedAction[] => {
     const candidate = candidateFor(event, (kind) => bySubject.get(`${kind}:${event.subject.id}`), byId, today)
     if (!candidate) return []
     const { money, urgency, blocking, facts = [], ...action } = candidate
-    const request = event.kind === "approval_waiting" ? byId.approvals.get(event.subject.id)!.request : byId.requests.get(event.requestId)!
+    const request = event.kind === "approval_waiting" ? byId.approvals.get(event.subject.id)!.request : byId.contexts.get(event.requestId)!.request
     const shares = { money, urgency: morePressing(urgency, deliveryUrgency(request, today)), blocking }
     const factors = (["money", "urgency", "blocking"] as const).map((name) => factor(name, shares[name]))
     const evidence = [...event.facts, ...facts, ...(shares.money[2] ?? []), ...(shares.urgency[2] ?? [])]
