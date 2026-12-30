@@ -65,3 +65,11 @@ If the answers of the two copilots hold fewer than 10 wrong figures together, ru
 - Numbers written as words ("two", "twice") and claims without a figure are not checked, now or then.
 - 48 questions are few. A difference of a few questions can be chance.
 - The author of the new questions knew how the check would work.
+
+## Amendments
+
+**1. How the figures are graded (2026-12-30, before any answer with claim checks to the test questions existed).** `scripts/grade-claims.mjs` removes the citations, shuffles the answers of all systems and numbers each figure. Two AI agents grade them separately instead of one. Where they disagree, the figure counts as unclear, and the disagreements are listed. A fourth grade, "no claim", is for figures that state no fact, such as "ISO 14001" repeated from the question. Before that, both graders are tried on practice answers with planted wrong figures.
+
+**2. The version compared (same day).** Both copilots use the instructions of `copilot-v2`. A later version, `copilot-v3`, is being tested on its own. If it is adopted, this result was measured on the version before it.
+
+**3. Trial of the graders (same day).** 13 practice answers with figures and 13 copies with one planted wrong figure each, 82 figures. Both graders called all 13 planted figures wrong and all others right, and agreed on every figure. This trial was easy: the copies stood in the same set as the originals, and all planted figures disagree plainly with the records. Four points that the graders found unclear are now settled in their instructions: other names for the same kind of figure, a total that does not say its kind, pairs such as "15 out of 4", and right figures in a doubtful sentence.

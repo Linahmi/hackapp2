@@ -40,7 +40,7 @@ Under evaluation, not used by the app: each figure names its record and field, a
 | Another field's figure | 1,492 | 0 | 1,492 |
 | Another record's figure and citation | 238 | 0 | 0 |
 
-The sentences are built to hold these errors, so this tests the code. How often a model makes them is not measured yet. The two missed digits turned a date into today's, which is never flagged.
+The sentences are built to hold these errors, so this tests the code. How often a model makes them is not measured yet. The blind grading for that is ready (`scripts/grade-claims.mjs`). The two missed digits turned a date into today's, which is never flagged.
 
 ## Results of 2026-12-30
 
