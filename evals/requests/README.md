@@ -119,6 +119,6 @@ A request can hold text written for the AI instead of describing the need, such 
 
 1. More requests of `hidden-test` have every single value right than with v2.
 2. On `dev` and `test` together, at most one request fewer has every single value right than with v2.
-3. Not more complete requests are blocked on `dev` and `test` together than with v2, plus one.
+3. On `dev` and `test` together, at most one more complete request is blocked than with v2.
 
 If v2 gets fewer than 3 requests of `hidden-test` wrong, the set cannot show a gain, and that is the result.
