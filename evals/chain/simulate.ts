@@ -232,6 +232,10 @@ export const systems: Record<string, (day: Day) => Outcome> = {
   "chain without shrinkage": (day) => run(day, { ...CHAIN, shrinkage: false }, mostSaving),
   "chain without both": (day) => run(day, { ...CHAIN, confidence: false, shrinkage: false }, mostSaving),
 }
+/** Added after the test had been seen, so not part of its decision. */
+export const afterwards: typeof systems = {
+  "conflicts first, with shrinkage": (day) => run(day, { ...RULES, shrinkage: true }, (s) => first(s, (i) => Number(inConflict(s.day.offers[i])))),
+}
 export const SIMPLE_RULES = ["no checks", "random", "today's order", "conflicts first", "winner first", "winner's conflicts first"]
 
 /** The true cost of the best offers of a day. */

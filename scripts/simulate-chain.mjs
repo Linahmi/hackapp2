@@ -1,7 +1,8 @@
 // The whole-chain simulation of evals/chain/PROTOCOL.md. Free and offline, one process per scenario.
 //   bun run scripts/simulate-chain.mjs choose   picks the best simple rule on days of their own
-//   bun run scripts/simulate-chain.mjs test     compares all systems in all scenarios, about a minute
-import { bestCost, randomFrom, scenarios, SIMPLE_RULES, simulateDay, systems } from "../evals/chain/simulate"
+//   bun run scripts/simulate-chain.mjs test     compares all systems in all scenarios, 2 to 3 minutes
+//   bun run scripts/simulate-chain.mjs after    a simpler system, added after the test had been seen
+import { afterwards, bestCost, randomFrom, scenarios, SIMPLE_RULES, simulateDay, systems } from "../evals/chain/simulate"
 
 const FOLDER = "evals/chain"
 const STEPS = Array.from({ length: 21 }, (_, i) => i / 20)
@@ -18,7 +19,7 @@ function measure(names, days) {
     const curve = STEPS.map(() => 0)
     const hits = STEPS.map(() => 0)
     const main = days.map((day) => {
-      const outcome = systems[name](day)
+      const outcome = (systems[name] ?? afterwards[name])(day)
       const at = STEPS.map((share) => Math.round(share * (outcome.regrets.length - 1)))
       at.forEach((n, i) => {
         curve[i] += outcome.regrets[n]
@@ -105,4 +106,12 @@ if (mode === "choose") {
     return [name, { [chosen]: percent(r.systems[chosen].regret[MAIN]), chain: percent(r.systems["full chain"].regret[MAIN]), difference: `${percent(d.difference)} [${percent(d.low)}, ${percent(d.high)}]` }]
   })))
   console.log(JSON.stringify({ decision, effort, "base case, full chain minus": base["full chain minus"] }, null, 1))
-} else throw new Error("Usage: simulate-chain.mjs <choose|test>")
+} else if (mode === "after") {
+  const [simple] = Object.keys(afterwards)
+  const results = Object.fromEntries(Object.entries(scenarios).map(([name, scenario]) => {
+    const { best, rows } = measure([simple, "full chain"], Array.from({ length: 3000 }, (_, i) => simulateDay(2_000_000 + i, scenario)))
+    return [name, { [simple]: rows[simple].curve, "full chain": rows["full chain"].curve, "full chain minus it": difference(rows["full chain"].main, rows[simple].main, best) }]
+  }))
+  await Bun.write(`${FOLDER}/results-after.json`, JSON.stringify({ data: "simulated, chosen after seeing the test", days: 3000, "share of documents checked": STEPS, scenarios: results }, null, 1) + "\n")
+  console.log(JSON.stringify(results, null, 0).replaceAll('},"', '},\n"'))
+} else throw new Error("Usage: simulate-chain.mjs <choose|test|after>")

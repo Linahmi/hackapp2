@@ -80,6 +80,8 @@ Each figure in a copilot answer must name the record **and the field** it comes 
 
 ### 6. The whole chain
 
+**Simulated part done.** It helps there, but almost only through shrinkage of supplier rates: [evals/chain](../evals/chain/README.md). Open: the same with measured readings.
+
 Same simulated cases through the full system, with uncertainty passed along and with it removed. **Measure:** cost of wrong decisions and the number of checks asked of the buyer. This answers the question at the top. If passing uncertainty along does not help, that is the finding.
 
 ## Built first: one trace
