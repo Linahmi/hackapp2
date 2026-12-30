@@ -277,7 +277,7 @@ export function createCopilotTools(ctx: CopilotContext) {
     }),
 
     get_request: tool({
-      description: "One request: what is needed, which suppliers were contacted, who has not answered, and which supplier is selected.",
+      description: "One request: what is needed, which suppliers were contacted, who has not answered, and which supplier is selected. It holds no prices, approval rules or number of quotations required: compare_quotations does.",
       inputSchema: z.object({ request }),
       outputSchema: requestOutput.or(errorSchema),
       execute: guard(requestOutput, async (input: { request: string }) => {
@@ -336,7 +336,7 @@ export function createCopilotTools(ctx: CopilotContext) {
     }),
 
     compare_quotations: tool({
-      description: "All quotations for one request, with price differences, delivery, the award policy result and the checks of the attached documents.",
+      description: "All quotations for one request, with price differences, delivery, the award policy (who must approve, how many quotations are required) and the checks of the attached documents.",
       inputSchema: z.object({ request }),
       outputSchema: compareOutput.or(errorSchema),
       execute: guard(compareOutput, async (input: { request: string }) => {
