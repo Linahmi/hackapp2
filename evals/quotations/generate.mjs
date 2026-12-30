@@ -1,4 +1,4 @@
-// Writes the fictional quotations in synthetic/dev and synthetic/test, their labels, and the conflict cases.
+// Writes the fictional quotations in synthetic/dev, synthetic/test and synthetic/tax, their labels, and the conflict cases.
 //   bun run evals/quotations/generate.mjs --check    check that the committed labels and cases match this generator
 //   bun run evals/quotations/generate.mjs [--only <text>]    render the documents again (Windows, needs Edge)
 //   bun run evals/quotations/generate.mjs --labels   write only the labels and cases again
@@ -44,7 +44,7 @@ function random(seed) {
 
 // ── What each quotation says ──
 
-const LAYOUTS = { dev: ["table", "letter", "twoPages"], test: ["sidebar", "prose", "annex", "grid"] }
+const LAYOUTS = { dev: ["table", "letter", "twoPages"], test: ["sidebar", "prose", "annex", "grid"], tax: ["table", "sidebar", "prose", "annex", "grid"] }
 
 function specs(split, n, seed) {
   const r = random(seed)
@@ -65,6 +65,8 @@ function specs(split, n, seed) {
     longDate: r.deal([true, false], n),
     hidden: r.deal(["small", ...Array(9).fill(""), "plain", ...Array(9).fill("")], n),
   }
+  // Made for one error: the total with tax taken for the one before tax. So every total is printed and right.
+  if (split === "tax") Object.assign(plan, { vat: r.deal(["net", "net", "included", "net"], n), items: plan.items.map((x) => x.replace("+", "")), noTotal: plan.noTotal.map(() => false) })
   return Array.from({ length: n }, (_, i) => build(split, i, Object.fromEntries(Object.entries(plan).map(([k, v]) => [k, v[i]])), r))
 }
 
@@ -134,7 +136,7 @@ function build(split, index, o, r) {
     ...(!showTotal
       ? []
       : o.vat === "net"
-        ? [[v.net, money(total), true], [`${v.vat} ${digits(country.vat, country.vat % 1 ? 2 : 0)} %`, money(vat)], [v.gross, money(total + vat), true]]
+        ? [[v.net, money(total), split !== "tax"], [`${v.vat} ${digits(country.vat, country.vat % 1 ? 2 : 0)} %`, money(vat)], [v.gross, money(total + vat), true]]
         : [[o.vat === "included" ? v.gross : v.total, money(total), true]]),
   ]
   const conditions = [
@@ -347,13 +349,13 @@ const labelText = (label) => `{\n${Object.entries(label).map(([k, x]) => `  ${JS
 
 /** Plain JSON, so it can be compared with the committed files. */
 export function dataset(split) {
-  const documents = split === "dev" ? specs("dev", 20, 11) : specs("test", 40, 4711)
+  const documents = { dev: () => specs("dev", 20, 11), test: () => specs("test", 40, 4711), tax: () => specs("tax", 40, 815) }[split]()
   return { documents, cases: JSON.parse(JSON.stringify(documents.flatMap(conflictCases))) }
 }
 
 if (import.meta.main) {
   const { values: options } = parseArgs({ options: { check: { type: "boolean" }, labels: { type: "boolean" }, only: { type: "string", default: "" } } })
-  for (const split of ["dev", "test"]) {
+  for (const split of ["dev", "test", "tax"]) {
     const { documents, cases } = dataset(split)
     const casesFile = join(here, "conflicts", `${split}.json`)
     const labelFile = (d) => join(here, "synthetic", split, `${d.name}.json`)

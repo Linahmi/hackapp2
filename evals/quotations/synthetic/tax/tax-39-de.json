@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 36.85,
+  "totalPrice": 5431.67,
+  "quantity": 150,
+  "leadTimeDays": 21,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":150,"unitPrice":36.85,"amount":5527.5}],"adjustments":[-165.83,70]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"8.1% CH; vat included; with discount delivery; lead days; numeric dates in the country's order"}
+}

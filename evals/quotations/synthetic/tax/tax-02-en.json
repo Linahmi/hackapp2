@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 8683.05,
+  "quantity": null,
+  "leadTimeDays": 14,
+  "moq": 5,
+  "validUntil": "2027-03-23",
+  "paymentTerms": "45 days after invoice date",
+  "lines": {"items":[{"quantity":75,"unitPrice":40.87,"amount":3065.25},{"quantity":60,"unitPrice":17.5,"amount":1050},{"quantity":20,"unitPrice":134.04,"amount":2680.8},{"quantity":150,"unitPrice":12.58,"amount":1887}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"23% IE; vat included; lead working; 4 items"}
+}

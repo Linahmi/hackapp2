@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 19.65,
+  "totalPrice": 4536.25,
+  "quantity": 250,
+  "leadTimeDays": 60,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "14 days net",
+  "lines": {"items":[{"quantity":250,"unitPrice":19.65,"amount":4912.5}],"adjustments":[-491.25,115]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"23% IE; vat net; with discount delivery; lead months"}
+}

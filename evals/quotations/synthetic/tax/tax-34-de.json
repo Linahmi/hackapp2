@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 24.54,
+  "totalPrice": 1472.4,
+  "quantity": 60,
+  "leadTimeDays": 12,
+  "moq": 10,
+  "validUntil": "2027-04-04",
+  "paymentTerms": "zahlbar innert 45 Tagen ohne Abzug",
+  "lines": {"items":[{"quantity":60,"unitPrice":24.54,"amount":1472.4}],"adjustments":[]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat included; lead working"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 24,
+  "totalPrice": 7200,
+  "quantity": 300,
+  "leadTimeDays": 14,
+  "moq": 10,
+  "validUntil": "2027-05-14",
+  "paymentTerms": "45 days after invoice date",
+  "lines": {"items":[{"quantity":300,"unitPrice":24,"amount":7200}],"adjustments":[]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.25% US; vat included; lead working"}
+}

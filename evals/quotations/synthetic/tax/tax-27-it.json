@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": null,
+  "totalPrice": 230298.5,
+  "quantity": null,
+  "leadTimeDays": 21,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":1200,"unitPrice":14.41,"amount":17292},{"quantity":1200,"unitPrice":176.67,"amount":212004},{"quantity":25,"unitPrice":34.9,"amount":872.5}],"adjustments":[130]},
+  "meta": {"language":"it","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.1% CH; vat included; with delivery; lead weeks; 3 items"}
+}

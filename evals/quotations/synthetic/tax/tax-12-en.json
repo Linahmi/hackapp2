@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 6.92,
+  "totalPrice": 83.04,
+  "quantity": 12,
+  "leadTimeDays": 35,
+  "moq": 5,
+  "validUntil": "2027-04-25",
+  "paymentTerms": "Cash in advance",
+  "lines": {"items":[{"quantity":12,"unitPrice":6.92,"amount":83.04}],"adjustments":[]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.25% US; vat net; lead weeks"}
+}

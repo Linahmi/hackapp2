@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": null,
+  "totalPrice": 58740.8,
+  "quantity": null,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": "2027-03-28",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":25,"unitPrice":26.88,"amount":672},{"quantity":1200,"unitPrice":17.74,"amount":21288},{"quantity":1200,"unitPrice":24.2,"amount":29040},{"quantity":1200,"unitPrice":11.76,"amount":14112}],"adjustments":[-6511.2,140]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"8.1% CH; vat net; with discount delivery; lead request; 4 items; numeric dates in the country's order"}
+}

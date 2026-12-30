@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 38.36,
+  "totalPrice": 9590,
+  "quantity": 250,
+  "leadTimeDays": 45,
+  "moq": 5,
+  "validUntil": "2027-04-08",
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":250,"unitPrice":38.36,"amount":9590}],"adjustments":[]},
+  "meta": {"language":"de","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"8.1% CH; vat net; lead days; numeric dates in the country's order"}
+}

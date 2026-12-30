@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": null,
+  "totalPrice": 22617.67,
+  "quantity": null,
+  "leadTimeDays": 14,
+  "moq": 12,
+  "validUntil": null,
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":60,"unitPrice":8.22,"amount":493.2},{"quantity":12,"unitPrice":43.65,"amount":523.8},{"quantity":300,"unitPrice":67.87,"amount":20361},{"quantity":12,"unitPrice":150.86,"amount":1810.32}],"adjustments":[-695.65,125]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"8.25% US; vat net; with discount delivery; lead word; 4 items; numeric dates in the country's order"}
+}

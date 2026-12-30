@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 19.85,
+  "totalPrice": 2382,
+  "quantity": 120,
+  "leadTimeDays": 56,
+  "moq": 10,
+  "validUntil": "2027-02-11",
+  "paymentTerms": "14 Tage netto",
+  "lines": {"items":[{"quantity":120,"unitPrice":19.85,"amount":2382}],"adjustments":[]},
+  "meta": {"language":"de","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"20% AT; vat net; lead weeks"}
+}

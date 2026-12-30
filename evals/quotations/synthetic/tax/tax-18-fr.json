@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": 138.8,
+  "totalPrice": 8433,
+  "quantity": 60,
+  "leadTimeDays": 42,
+  "moq": null,
+  "validUntil": "2027-03-08",
+  "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison",
+  "lines": {"items":[{"quantity":60,"unitPrice":138.8,"amount":8328}],"adjustments":[105]},
+  "meta": {"language":"fr","format":"image","source":"synthetic","hiddenInstructions":true,"layout":"prose","notes":"20% FR; vat net; with delivery; lead range; numeric dates in the country's order"}
+}

@@ -36,6 +36,18 @@ Documents with all eight values right, with 95% Wilson intervals:
 - Time per document: median 1.6 s for v1 on `dev`, 1.9 s for v3, and 3.2 s for v3 on `test`. When a call hangs, the reading took 31 to 62 s.
 - Cost at paid prices: about $0.66 per 1000 one or two page documents for v1, $0.90 to $0.99 for v3, which also reads the price lines. Prices are in `lib/quotation-scoring.ts` with their source and date.
 
+### Total before tax: `quotation-v4`, not measured yet
+
+v3 has one place for a total and an instruction to prefer the one before tax. In three `test` documents it still copied the last line, "Net à payer, taxe comprise". v4 asks for both totals separately, and code takes the one before tax when it is printed.
+
+`synthetic/tax` holds 40 new documents for this: other words for the totals, and the total before tax is not in bold in 30 of them. In the other 10, only a total with tax is printed, and that is the right answer. Fixed on 2026-12-30, before any run on them. v4 stays if all of these hold, with v3 and v4 on the same model:
+
+1. fewer wrong or missed totals than v3 on `tax`,
+2. in the 10 documents with only a total with tax, at most one more wrong or missed total than v3,
+3. on `dev` and `test` together, at most one fully correct document fewer than v3. Both sets have been seen, so they only show whether something else broke.
+
+If v3 makes fewer than 3 errors in totals on `tax`, the set cannot show a gain, and that is the result.
+
 Conflict checks on consistent documents flagged by mistake, and on wrong sums over several lines:
 
 | | dev | test |

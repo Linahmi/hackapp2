@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 24.35,
+  "totalPrice": 974,
+  "quantity": 40,
+  "leadTimeDays": null,
+  "moq": 12,
+  "validUntil": "2027-04-12",
+  "paymentTerms": "14 giorni netto",
+  "lines": {"items":[{"quantity":40,"unitPrice":24.35,"amount":974}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat included; lead date"}
+}

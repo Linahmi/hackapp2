@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": 274.16,
+  "totalPrice": 39890.28,
+  "quantity": 150,
+  "leadTimeDays": 10,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "One third deposit, balance 30 days after delivery",
+  "lines": {"items":[{"quantity":150,"unitPrice":274.16,"amount":41124}],"adjustments":[-1233.72]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"20% GB; vat net; with discount; lead days; numeric dates in the country's order"}
+}

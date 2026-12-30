@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": null,
+  "totalPrice": 185159.5,
+  "quantity": null,
+  "leadTimeDays": 42,
+  "moq": null,
+  "validUntil": "2027-02-16",
+  "paymentTerms": "zahlbar innert 45 Tagen ohne Abzug",
+  "lines": {"items":[{"quantity":12,"unitPrice":17.69,"amount":212.28},{"quantity":1200,"unitPrice":149.6,"amount":179520},{"quantity":250,"unitPrice":7.21,"amount":1802.5},{"quantity":120,"unitPrice":13.84,"amount":1660.8},{"quantity":12,"unitPrice":163.66,"amount":1963.92}],"adjustments":[]},
+  "meta": {"language":"de","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"19% DE; vat net; lead range; 5 items"}
+}
