@@ -37,10 +37,8 @@ The full chain earns its complexity when checks are scarce (0.21% against 0.26% 
 
 ## What this means for the app
 
-Nothing was changed. Two things are worth considering:
-
-1. **The app's order does not put conflicts first.** An unconfirmed document that disagrees with the typed total gets the same "blocking" points as one that agrees. That order has other aims too, such as long waits, which this simulation does not reward.
-2. **Shrink supplier rates from few orders**, as the [supplier study](../../research/supplier-drift/README.md) on public data also found.
+1. **Changed afterwards: disagreeing documents move up.** Until ranker `events-1`, an unconfirmed document that disagrees with the typed total got the same "blocking" points as one that agrees. `events-2` gives it 3 of 100 points more, the level that confirmed disagreements already had. On the 1,000 practice days, today's order then goes from 0.39% to 0.37% at 10% checked, and from 0.31% to 0.30% at 25%. That is a small part of the gap to conflicts first. The order has other aims too, such as long waits, which this simulation does not reward, so it was not tuned further. The table above is from `events-1`.
+2. **Worth considering: shrink supplier rates from few orders**, as the [supplier study](../../research/supplier-drift/README.md) on public data also found.
 
 ## Limits
 

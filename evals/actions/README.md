@@ -12,7 +12,9 @@ bun run scripts/score-actions.mjs
 
 It needs no database, network or key, always gives the same numbers, and writes them to `results.json`.
 
-## Results of ranker `events-1`
+## Results of ranker `events-2`
+
+Since `events-2`, a document that disagrees with the typed figures gets the higher blocking share (0.8 instead of 0.7) before it is confirmed too, not only after. Every number below is the same as with `events-1`, because **no scenario holds an unconfirmed document that disagrees**. So this set shows that nothing else moved, not that the change is right. The reason for it is a [simulation](../chain/README.md).
 
 The right set of actions is found in 27 of 27 scenarios. The order is measured on the 23 scenarios with two or more actions (100 pairs):
 

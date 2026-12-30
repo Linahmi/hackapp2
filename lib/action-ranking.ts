@@ -41,7 +41,7 @@ export { CHASE_AFTER_DAYS, LINK_EXPIRED_CUTOFF_DAYS, LINK_EXPIRING_DAYS, QUOTATI
 // ── Tuning: every weight is here, every detection threshold is in lib/business-events.ts ──
 
 /** Stored with the feedback. Change it with every change to the detection, the candidates or the scores. */
-export const RANKER_VERSION = "events-1"
+export const RANKER_VERSION = "events-2"
 
 /** Points per factor. They add up to 100. */
 export const WEIGHTS = { money: 35, urgency: 35, blocking: 30 } as const
@@ -281,7 +281,7 @@ function candidateFor(
         href: compare,
         money,
         urgency: morePressing(waiting(quotation.submittedAt, today), expiry),
-        blocking: reviewed ? BLOCKING.conflict : BLOCKING.unconfirmed,
+        blocking: conflict ? BLOCKING.conflict : BLOCKING.unconfirmed,
         facts: expiringEvent?.facts,
       }
     }
