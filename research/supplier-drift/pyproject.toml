@@ -1,0 +1,19 @@
+[project]
+name = "procora-supplier-drift-study"
+version = "0.1.0"
+description = "Offline study of how to predict whether a supplier's next order is late"
+requires-python = "==3.14.*"
+dependencies = [
+    "lightgbm==4.7.0",
+    "numpy==2.6.0",
+    "pandas==3.1.2",
+    "pyarrow==27.0.0",
+    "pytest==9.2.0",
+    "scikit-learn==1.10.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../ranking"]

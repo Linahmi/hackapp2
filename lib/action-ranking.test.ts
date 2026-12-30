@@ -83,6 +83,10 @@ test("a document asks for review until it is confirmed and agrees with the typed
   const [conflict] = review({ attached: true, extracted: values, reviewed: { ...values, totalPrice: 1200 } })
   expect(conflict.key).toBe("review_quotation:q1:conflict:totalPrice=1200")
   expect(conflict.reason).toContain("Total price")
+  // Before confirming too, a document that disagrees comes before one that agrees or was not read.
+  const blocking = (extracted: typeof values | null) => review({ attached: true, extracted, reviewed: null })[0].factors.find((f) => f.name === "blocking")!.points
+  expect(blocking({ ...values, totalPrice: 1200 })).toBeGreaterThan(blocking(values))
+  expect(blocking(null)).toBe(blocking(values))
   // An expired offer or a sum that includes tax is not a disagreement with the typed figures.
   expect(review({ attached: true, extracted: values, reviewed: { ...values, quantity: 90, validUntil: "2026-01-01" } })).toEqual([])
   const unread = { attached: true, extracted: null, reviewed: null }

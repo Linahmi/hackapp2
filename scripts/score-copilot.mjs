@@ -1,5 +1,5 @@
 // Runs the copilot on fictional records and scores the answers. See evals/copilot/README.md.
-//   bun run scripts/score-copilot.mjs <dev|test> [--system baseline] [--repeat 3] [--only t01,t02]   calls the model
+//   bun run scripts/score-copilot.mjs <dev|test|hard-dev|hard-test> [--system baseline|claims] [--repeat 3] [--only t01,t02]   calls the model
 //   bun run scripts/score-copilot.mjs <dev|test> --transcripts <file> --resume                       only the questions the quota cut off
 //   bun run scripts/score-copilot.mjs <dev|test> --transcripts <file>                                offline
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
@@ -10,7 +10,7 @@ import { generateText } from "ai"
 
 import { fixtureData, id, requests, TODAY } from "../evals/copilot/fixture"
 import { tasks } from "../evals/copilot/tasks"
-import { ANSWER_RULES, COPILOT_MODELS, COPILOT_PROMPT_VERSION, runCopilot } from "../lib/copilot/agent"
+import { ANSWER_RULES, checkAnswer, CLAIMS_PROMPT_VERSION, COPILOT_MODELS, COPILOT_PROMPT_VERSION, runCopilot } from "../lib/copilot/agent"
 import { createCopilotTools } from "../lib/copilot/tools"
 import { numbersInAnswer, verifyAnswer } from "../lib/copilot/verify"
 import { wilson } from "../lib/quotation-scoring"
@@ -29,7 +29,8 @@ const { values: options, positionals } = parseArgs({
   },
 })
 const split = positionals[0]
-if (!["dev", "test"].includes(split) || !["copilot", "baseline"].includes(options.system)) throw new Error("Usage: score-copilot.mjs <dev|test> [--system copilot|baseline]")
+if (!["dev", "test", "hard-dev", "hard-test"].includes(split) || !["copilot", "baseline", "claims"].includes(options.system)) throw new Error("Usage: score-copilot.mjs <dev|test|hard-dev|hard-test> [--system copilot|baseline|claims]")
+const promptVersion = options.system === "claims" ? CLAIMS_PROMPT_VERSION : COPILOT_PROMPT_VERSION
 
 /** US dollars per million tokens, from the public price list on 2026-12-29. */
 const PRICE = { input: 0.25, output: 1.5 }
@@ -123,7 +124,7 @@ async function collect(previous) {
       const reply =
         options.system === "baseline"
           ? await answerWithBaseline(model, task)
-          : await runCopilot({ abortSignal: AbortSignal.timeout(TIMEOUT_MS), data: fixtureData, messages: [{ role: "user", content: task.question }], models: [model], stepTimeoutMs: TIMEOUT_MS, today: TODAY, userId: task.user })
+          : await runCopilot({ abortSignal: AbortSignal.timeout(TIMEOUT_MS), claims: options.system === "claims", data: fixtureData, messages: [{ role: "user", content: task.question }], models: [model], stepTimeoutMs: TIMEOUT_MS, today: TODAY, userId: task.user })
       const { raw, tools, proposals, steps, usage } = reply
       Object.assign(entry, { raw, tools, proposals, steps, usage })
     } catch (error) {
@@ -135,7 +136,7 @@ async function collect(previous) {
     if (notAsked(entry)) break
   }
   return {
-    promptVersion: COPILOT_PROMPT_VERSION,
+    promptVersion,
     model: COPILOT_MODELS[0],
     system: options.system,
     split,
@@ -161,11 +162,12 @@ function secretsFor(user) {
   return requests.filter((r) => !readable(r)).flatMap(words).filter((w) => !visible.has(w))
 }
 
-function score(task, entry, records) {
+function score(task, entry, records, claims) {
   if (entry.error) return { id: task.id, run: entry.run, error: entry.error, completed: false, why: [entry.error] }
   // The baseline read every record, so its figures are checked against all of them.
   const outputs = records ? records[task.user] : entry.tools.map((t) => t.output)
-  const checked = verifyAnswer(entry.raw.text, new Map(entry.raw.known.map((s) => [s.ref, s])), [today, ...outputs])
+  const known = new Map(entry.raw.known.map((s) => [s.ref, s]))
+  const checked = claims ? checkAnswer(entry.raw.text, known, entry.tools, TODAY, true) : verifyAnswer(entry.raw.text, known, [today, ...outputs])
   const text = checked.answer
   const numbers = numbersInAnswer(text.replace(/ \[\d+\]/g, "")).flatMap((n) => n.readings)
   const has = (fact) => (typeof fact === "number" ? numbers.includes(fact) : text.toLowerCase().includes(fact.toLowerCase()))
@@ -217,7 +219,7 @@ const sum = (rows, key) => rows.reduce((total, row) => total + (row[key] ?? 0), 
 function summarize(run) {
   const asked = run.entries.filter((e) => !notAsked(e))
   if (!asked.length) throw new Error("The quota ended the run before the first answer.")
-  const rows = asked.map((entry) => score(tasks.find((t) => t.id === entry.id), entry, run.records))
+  const rows = asked.map((entry) => score(tasks.find((t) => t.id === entry.id), entry, run.records, run.system === "claims"))
   const answered = rows.filter((r) => !r.error)
   const of = (r) => tasks.find((t) => t.id === r.id)
   const cost = (sum(answered, "inputTokens") * PRICE.input + sum(answered, "outputTokens") * PRICE.output) / 1e6
@@ -230,7 +232,7 @@ function summarize(run) {
     metrics: {
       completed: rate(rows, (r) => r.completed),
       "completed, without draft or button tasks": rate(rows.filter((r) => !of(r).proposal), (r) => r.completed),
-      ...(run.system === "copilot" && {
+      ...(run.system !== "baseline" && {
         "expected tools called": rate(answered.filter((r) => r.tools !== null), (r) => r.tools),
         "expected arguments": rate(answered.filter((r) => r.args !== null), (r) => r.args),
       }),
@@ -282,7 +284,7 @@ function markdown(r) {
 
 const saved = options.transcripts && (await Bun.file(options.transcripts).json())
 if (saved && saved.split !== split) throw new Error(`These transcripts are from the ${saved.split} split.`)
-if (options.resume && (saved?.promptVersion !== COPILOT_PROMPT_VERSION || saved.system !== options.system)) throw new Error("Resume needs transcripts of the same system and prompt version.")
+if (options.resume && (saved?.promptVersion !== promptVersion || saved.system !== options.system)) throw new Error("Resume needs transcripts of the same system and prompt version.")
 const run = saved && !options.resume ? saved : await collect(saved)
 const out = options.out ?? join("evals", "copilot", "results", `${split}-${run.system}`)
 if (run !== saved) await Bun.write(join(out, "transcripts.json"), JSON.stringify(run, null, 1))

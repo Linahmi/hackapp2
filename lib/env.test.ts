@@ -9,6 +9,8 @@ const required = {
 }
 const names = [
   ...Object.keys(required),
+  "VERCEL_ENV",
+  "PREVIEW_DATABASE_URL",
   "BETTER_AUTH_SECRET",
   "BETTER_AUTH_URL",
   "NEXT_PUBLIC_APP_URL",
@@ -71,4 +73,13 @@ test("refuses malformed optional settings", async () => {
     await expect(load({ [name]: "" })).rejects.toThrow(name)
     delete process.env[name]
   }
+})
+
+test("a preview never gets the live database or the right to send email", async () => {
+  const live = { DATABASE_URL: "postgresql://live/db", MAILGUN_API_KEY: "key", MAILGUN_DOMAIN: "mg.test" }
+  const preview = await load({ ...live, VERCEL_ENV: "preview" })
+  expect(new URL(preview.DATABASE_URL).hostname).toEndWith(".invalid")
+  expect(preview.MAILGUN_API_KEY).toBeUndefined()
+  expect((await load({ PREVIEW_DATABASE_URL: "postgresql://preview/db" })).DATABASE_URL).toBe("postgresql://preview/db")
+  expect(await load({ VERCEL_ENV: "production" })).toMatchObject({ DATABASE_URL: live.DATABASE_URL, MAILGUN_API_KEY: "key" })
 })

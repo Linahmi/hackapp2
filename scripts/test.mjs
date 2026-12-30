@@ -1,5 +1,5 @@
 // One process per test file: bun's mock.module otherwise leaks between files.
-const files = [...new Bun.Glob("{app,db,lib}/**/*.test.ts").scanSync(".")];
+const files = [...new Bun.Glob("{app,db,evals,lib,research}/**/*.test.ts").scanSync(".")];
 const failed = (
   await Promise.all(
     files.map(async (file) => {

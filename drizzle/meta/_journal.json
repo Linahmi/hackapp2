@@ -29,6 +29,20 @@
       "when": 1798481293663,
       "tag": "0003_document_extraction",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798579272531,
+      "tag": "0004_one_active_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798586215678,
+      "tag": "0005_ai_run",
+      "breakpoints": true
     }
   ]
 }

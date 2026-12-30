@@ -50,10 +50,17 @@ let totalCalls = 0
 
 // The app picks the model and handles its failures itself, so the run is observed and capped at the network.
 const current = new AsyncLocalStorage()
+/** Answers from before request-v3 have no field for text aimed at the software. */
+function withFlaggedText(body) {
+  const response = JSON.parse(body)
+  const part = response.candidates?.[0]?.content?.parts?.find((p) => p.text?.startsWith("{"))
+  if (part) part.text = JSON.stringify({ textForSoftware: [], ...JSON.parse(part.text) })
+  return JSON.stringify(response)
+}
 const network = globalThis.fetch
 globalThis.fetch = async (url, init) => {
   const read = current.getStore()
-  if (read.replay) return new Response(read.replay, { headers: { "Content-Type": "application/json" } })
+  if (read.replay) return new Response(withFlaggedText(read.replay), { headers: { "Content-Type": "application/json" } })
   if (new URL(url).host !== "generativelanguage.googleapis.com") throw new Error(`Unexpected call to ${new URL(url).host}`)
   for (let wait = 30_000; ; wait *= 2) {
     if (totalCalls >= maxCalls) throw new Error(`Stopped at ${maxCalls} calls`)

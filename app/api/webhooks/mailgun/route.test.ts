@@ -6,7 +6,8 @@ import { AUDIT_EVENT_TYPES } from "@/db/procurement-schema"
 const KEY = "test-signing-key"
 let status = "QUEUED"
 let known = true
-const audit = mock(async (event: { type: string; metadata: { newStatus?: string } }) => event)
+const seen = new Set<string>()
+const audit = mock(async (event: { id: string; type: string; metadata: { newStatus?: string } }) => void seen.add(event.id))
 const lookup = mock(async (id: string) =>
   known ? { id, campaignId: "c", status, campaign: { requestId: "r" } } : undefined,
 )
@@ -22,6 +23,7 @@ mock.module("@/lib/env", () => ({ env: { MAILGUN_WEBHOOK_SIGNING_KEY: KEY } }))
 mock.module("@/db/queries", () => ({
   AUDIT_EVENT_TYPES,
   advanceMessageStatus: advance,
+  auditEventExists: async (id: string) => seen.has(id),
   deriveCampaignStatus: async () => "SENT",
   getMessageByMailgunId: lookup,
   logAuditEvent: audit,
@@ -29,7 +31,9 @@ mock.module("@/db/queries", () => ({
 }))
 const { POST } = await import("./route")
 
-const sign = ({ key = KEY, timestamp = String(Math.floor(Date.now() / 1000)), token = "token" } = {}) => ({
+// Mailgun uses each token once.
+let tokens = 0
+const sign = ({ key = KEY, timestamp = String(Math.floor(Date.now() / 1000)), token = `token-${tokens++}` } = {}) => ({
   timestamp,
   token,
   signature: createHmac("sha256", key).update(timestamp + token).digest("hex"),
@@ -104,20 +108,24 @@ test("a database failure is not acknowledged, so Mailgun retries", async () => {
   expect(status).toBe("DELIVERED")
 })
 
-// Records today's behaviour: the route checks neither the age nor the reuse of a signature.
-test("a stale signature is still accepted", async () => {
-  const signature = sign({ timestamp: "1700000000" })
-  expect((await post({ signature, "event-data": eventData("delivered") })).status).toBe(200)
+test("a signature works for 24 hours, so Mailgun's 8 hours of retries still arrive", async () => {
+  const hoursAgo = (hours: number) => String(Math.floor(Date.now() / 1000) - hours * 3600)
+  for (const timestamp of [hoursAgo(25), hoursAgo(-25), "1700000000", "", "soon"]) {
+    expect((await post({ signature: sign({ timestamp }), "event-data": eventData("delivered") })).status).toBe(403)
+  }
+  expect(lookup).not.toHaveBeenCalled()
+  expect((await post({ signature: sign({ timestamp: hoursAgo(9) }), "event-data": eventData("delivered") })).status).toBe(200)
   expect(status).toBe("DELIVERED")
 })
 
-test("a replayed webhook changes no status but is audited again", async () => {
-  const body = { signature: sign(), "event-data": eventData("delivered") }
-  await post(body)
-  status = "OPENED"
-  expect((await post(body)).status).toBe(200)
-  expect(status).toBe("OPENED")
-  expect(audit).toHaveBeenCalledTimes(2)
+test("a used signature is acknowledged but does nothing, even with another event under it", async () => {
+  const signature = sign()
+  await post({ signature, "event-data": eventData("delivered") })
+  for (const event of ["delivered", "complained"]) {
+    expect((await post({ signature, "event-data": eventData(event) })).status).toBe(200)
+  }
+  expect(status).toBe("DELIVERED")
+  expect(audit).toHaveBeenCalledTimes(1)
 })
 
 test("each status event writes its audit type and syncs the campaign", async () => {

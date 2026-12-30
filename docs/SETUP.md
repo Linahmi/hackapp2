@@ -8,8 +8,8 @@ The project is `hackapp2`, live at `procora.ch`. The production branch is `ui-gr
 
 | Variable | Production | Preview | Notes |
 |---|---|---|---|
-| `DATABASE_URL` | set | set, **same value** | See the warning below |
-| `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_REGION` | set | set, **same values** | `mg.procora.ch`, `eu` |
+| `DATABASE_URL` | set | set, ignored | Previews use `PREVIEW_DATABASE_URL`, which is **not set** |
+| `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_REGION` | set | set, key ignored | `mg.procora.ch`, `eu` |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | set | check | Sign-in only trusts the origin in `BETTER_AUTH_URL`, so previews need their own value |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `EXA_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` | set | check | The app does not start without them |
 | `STORAGE_*` (six) | set | not set | Uploads do not work in previews |
@@ -18,12 +18,9 @@ The project is `hackapp2`, live at `procora.ch`. The production branch is `ui-gr
 
 "check" means this document does not know which environments the value covers. `lib/env.ts` defines every variable, and `.env.example` explains them. A changed variable only applies to deployments made after the change.
 
-> **Previews are not isolated.** They read and write the live database and send real email. Until this is fixed, treat every preview as production.
+Previews never use the live database or send email: `lib/env.ts` ignores both settings when `VERCEL_ENV` is `preview`. To make a preview usable, give it its own database in `PREVIEW_DATABASE_URL` (see below). Previews built before this change still use the live settings, so do not open old ones.
 
-To isolate them:
-
-1. Give Preview its own `DATABASE_URL` (see below).
-2. Remove the `MAILGUN_*` variables from Preview. Sending then fails with a clear message.
+This depends on "Automatically expose System Environment Variables" in the Vercel project settings, which was on when checked on 2026-12-29.
 
 ### Rollback
 
@@ -61,8 +58,8 @@ Neither path has been tried on this project.
 
 Pick one. Both need the owning account, unless you use a new, separate Neon project.
 
-- **Simplest:** create a [schema-only branch](https://neon.com/docs/guides/branching-schema-only) (a beta feature) and set its connection string as the Preview `DATABASE_URL`. It copies tables without customer data. The console deletes it after 1 day by default, so change that.
-- **One branch per preview:** the [Neon integration for Vercel](https://neon.com/docs/guides/neon-managed-vercel-integration). It may require removing the existing `DATABASE_URL` first. Normal Neon branches include the parent's data, so previews would hold copies of real records.
+- **Simplest:** create a [schema-only branch](https://neon.com/docs/guides/branching-schema-only) (a beta feature) and set its connection string as `PREVIEW_DATABASE_URL` for Preview. It copies tables without customer data. The console deletes it after 1 day by default, so change that.
+- **One branch per preview:** the [Neon integration for Vercel](https://neon.com/docs/guides/neon-managed-vercel-integration). It sets `DATABASE_URL`, which previews ignore, so `lib/env.ts` would have to change. Normal Neon branches include the parent's data, so previews would hold copies of real records.
 
 ### Migrations
 
@@ -80,9 +77,32 @@ Pick one. Both need the owning account, unless you use a new, separate Neon proj
 
 4. Deploy the code that needs it.
 
-`0003_document_extraction` was applied this way on 2026-12-28. Nothing is pending.
+`0003_document_extraction` was applied this way on 2026-12-28.
+
+**Pending: `0004_one_active_selection`.** It allows one active selection per request, and fails if a request already has two. The code works before and after it. Check first, which must return no rows:
+
+   ```sql
+   SELECT request_id, count(*) FROM supplier_selection WHERE status <> 'REJECTED' GROUP BY 1 HAVING count(*) > 1;
+   ```
+
+**Pending: `0005_ai_run`.** It adds one table and changes nothing else. The code works before it: each AI run then only logs that it was not recorded.
 
 `bun run db:reset` does not reset a database: `drizzle-kit drop` removes migration files from the repository. Do not use it.
+
+## AI run records
+
+Each run of the three AI tasks (reading a request, reading a document, the copilot) leaves one row in `ai_run`: models tried, error types, tokens, time and check results. It holds no text, only a SHA-256 of the input. That is not anonymous: whoever knows or guesses a short text can recognise it. Deleting a user, request or quotation keeps the row without that link.
+
+- A document's stored extraction has the same id as its run.
+- The copilot's response contains `runId`.
+- A request is saved after it was read, so match `input_hash` with `encode(sha256(convert_to(trim(raw_prompt), 'UTF8')), 'hex')`.
+
+To see failures, fallbacks, time, tokens and cost, export the rows and run the report. It never connects to a database.
+
+```bash
+psql -At -c "SELECT coalesce(json_agg(r), '[]') FROM (SELECT task, prompt_version AS \"promptVersion\", status, attempts, latency_ms AS \"latencyMs\", checks FROM ai_run) r" "$DIRECT_URL" > runs.json
+bun run scripts/ai-run-report.mjs runs.json
+```
 
 ## Mailgun
 
@@ -123,8 +143,8 @@ Without working events, a sent campaign stays on `SENDING`.
 
 | Response | Meaning |
 |---|---|
-| 403 | Key missing or wrong |
-| 200, no change | The message was not found |
+| 403 | Key missing or wrong, or the signature is over 24 hours old |
+| 200, no change | The message was not found, or the event already arrived |
 | 503 | The database failed. Mailgun [sends the event again](https://documentation.mailgun.com/docs/mailgun/user-manual/webhooks/webhook-retries) |
 
 ## File storage

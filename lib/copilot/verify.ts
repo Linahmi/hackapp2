@@ -1,11 +1,11 @@
 /** Checks an answer against what the tools returned. Pure, so saved answers can be checked again offline. */
 import type { Source } from "./tools"
 
-const ID = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
-const KIND = "(?:request|quotation|supplier|message|action)"
+export const ID = "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
+export const KIND = "(?:request|quotation|supplier|message|action)"
 const REF = new RegExp(`${KIND}:[\\w:-]+`, "gi")
-/** "[quotation:x, request:y]", or a ref written without brackets. */
-const CITATION = new RegExp(`\\s*(?:[[(]\\s*(?:${KIND}:[^\\])]*)[\\])]|${KIND}:(?:\\w+:)?${ID})`, "gi")
+/** "[quotation:x, request:y]", or a ref written without brackets. A field can follow each: "quotation:x#typedTotal". */
+const CITATION = new RegExp(`\\s*(?:[[(]\\s*(?:(?:${KIND}:|(?:list_requests|next_actions)#)[^\\])]*)[\\])]|${KIND}:(?:\\w+:)?${ID}(?:#\\w+(?:\\.\\w+)*)?)`, "gi")
 
 export const ABSTAIN_PHRASE = "Your records do not show this"
 

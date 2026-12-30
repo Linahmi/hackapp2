@@ -1,6 +1,6 @@
 {
   "data": "synthetic scenarios; an AI wrote the expected orders and the grades",
-  "rankerVersion": "events-1",
+  "rankerVersion": "events-2",
   "weights": {
     "money": 35,
     "urgency": 35,

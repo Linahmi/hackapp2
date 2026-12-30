@@ -19,9 +19,12 @@
  *   clicked / unsubscribed / stored → audit-only, no status change
  */
 
+import { createHash } from "crypto";
+
 import {
   AUDIT_EVENT_TYPES,
   advanceMessageStatus,
+  auditEventExists,
   deriveCampaignStatus,
   getMessageByMailgunId,
   logAuditEvent,
@@ -71,8 +74,12 @@ export async function POST(request: Request) {
   }
 
   // ── Look up the RFQ message ─────────────────────────────────────────────────
+  // The signature covers only the timestamp and this token, which Mailgun uses once.
+  // A token that comes back is a repeat, or an old signature under a new event.
+  const auditId = createHash("sha256").update(body.signature.token).digest("hex").slice(0, 32);
   let message: Awaited<ReturnType<typeof getMessageByMailgunId>>;
   try {
+    if (await auditEventExists(auditId)) return Response.json({ ok: true });
     message = await getMessageByMailgunId(mailgunMessageId);
   } catch (err) {
     // Not acknowledged, so Mailgun sends the event again later.
@@ -141,6 +148,7 @@ export async function POST(request: Request) {
     default:
       // No status change for these events — record in audit trail and ack.
       await logAuditEvent({
+        id: auditId,
         requestId: message.campaign.requestId,
         campaignId: message.campaignId,
         type: AUDIT_EVENT_TYPES.WEBHOOK_RECEIVED,
@@ -183,6 +191,7 @@ export async function POST(request: Request) {
   };
 
   await logAuditEvent({
+    id: auditId,
     requestId: message.campaign.requestId,
     campaignId: message.campaignId,
     type: auditTypeMap[event] ?? AUDIT_EVENT_TYPES.WEBHOOK_RECEIVED,

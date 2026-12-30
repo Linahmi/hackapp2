@@ -53,16 +53,22 @@ const envSchema = z.object({
   STORAGE_PUBLIC_URL: z.string().url().optional(),
 });
 
+// A Vercel preview runs unfinished code. It never gets the live database or the right to send email,
+// even when Vercel gives it those settings. Without its own database, its queries fail.
+const isPreview = process.env.VERCEL_ENV === "preview";
+
 export const env = envSchema.parse({
   NODE_ENV: process.env.NODE_ENV,
-  DATABASE_URL: process.env.DATABASE_URL,
+  DATABASE_URL: isPreview
+    ? process.env.PREVIEW_DATABASE_URL || "postgresql://none:none@set-preview-database-url.invalid/none"
+    : process.env.DATABASE_URL,
   BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
   BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   EXA_API_KEY: process.env.EXA_API_KEY,
   GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
-  MAILGUN_API_KEY: process.env.MAILGUN_API_KEY,
+  MAILGUN_API_KEY: isPreview ? undefined : process.env.MAILGUN_API_KEY,
   MAILGUN_DOMAIN: process.env.MAILGUN_DOMAIN,
   MAILGUN_FROM: process.env.MAILGUN_FROM,
   MAILGUN_REGION: process.env.MAILGUN_REGION,

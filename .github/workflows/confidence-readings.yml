@@ -1,0 +1,70 @@
+# Readings for research/documents/PROTOCOL-confidence.md, about 700 Gemini requests. The free limit is 500 a day,
+# so it runs daily and continues where it stopped. GitHub runs the schedule only from the default branch.
+# Switch it off when it says that all readings are made: gh workflow disable confidence-readings.yml
+name: Confidence readings
+
+on:
+  schedule:
+    # The daily limit resets at midnight in California: 08:00 UTC in winter, 07:00 in summer.
+    - cron: "20 8 * * *"
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: Gemini requests allowed in this run
+        default: "400"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: confidence-readings
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # The live app uses the same key, so 100 requests a day stay free for it.
+      REQUESTS: ${{ inputs.requests || '400' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch that holds the study. Remove this line once it is merged.
+          ref: feat/phase-4
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - run: bun install --frozen-lockfile
+      - name: Download the public forms
+        run: |
+          git clone --quiet --filter=blob:none --no-checkout https://github.com/google-research-datasets/vrdu.git "$RUNNER_TEMP/vrdu"
+          git -C "$RUNNER_TEMP/vrdu" sparse-checkout set ad-buy-form
+          git -C "$RUNNER_TEMP/vrdu" checkout --quiet 04a4df7ac5cc694e51c48115c03fe428f0e240cc
+      - name: Fetch the readings made so far
+        id: restore
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+        run: bash research/documents/readings-artifact.sh restore "$RUNNER_TEMP/readings"
+      - name: Read
+        timeout-minutes: 300
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+        run: |
+          set -o pipefail
+          bun research/documents/confidence-readings.mjs "$RUNNER_TEMP/vrdu/ad-buy-form" "$RUNNER_TEMP/readings" "$REQUESTS" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Also after a failed or cut-off reading, but never after a failed fetch: that would hide the earlier readings.
+      - name: Encrypt the readings
+        if: always() && steps.restore.outcome == 'success'
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+        run: bash research/documents/readings-artifact.sh pack "$RUNNER_TEMP/readings" "$RUNNER_TEMP/readings.enc"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.restore.outcome == 'success'
+        with:
+          name: confidence-readings
+          path: ${{ runner.temp }}/readings.enc
+          if-no-files-found: error
+          retention-days: 90

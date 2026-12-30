@@ -394,8 +394,11 @@ export async function sendRfqEmail({
 // Webhook signature verification
 // ─────────────────────────────────────────────────────────────
 
+/** Mailgun retries for 8 hours, so a shorter limit could lose a real event. */
+const MAX_WEBHOOK_AGE_SECONDS = 24 * 60 * 60;
+
 /**
- * Verify a Mailgun webhook signature using HMAC-SHA256.
+ * Verify a Mailgun webhook signature using HMAC-SHA256, and that it is recent.
  * The signing key is distinct from the API key — find it in:
  *   Mailgun dashboard → Settings → Webhooks → Signing key
  *
@@ -416,6 +419,7 @@ export function verifyMailgunSignature(
   }
 
   const { timestamp, token, signature } = payload;
+  if (!(Math.abs(Date.now() / 1000 - Number(timestamp)) < MAX_WEBHOOK_AGE_SECONDS)) return false;
   const value = `${timestamp}${token}`;
   const expected = Buffer.from(
     createHmac("sha256", signingKey).update(value).digest("hex"),
