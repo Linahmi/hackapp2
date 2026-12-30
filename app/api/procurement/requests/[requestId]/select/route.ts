@@ -45,7 +45,8 @@ export async function POST(
   if (!requestRow) {
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
-  if (requestRow.userId && requestRow.userId !== session.user.id) {
+  // Without an owner, for example after their account was deleted, nobody may select.
+  if (requestRow.userId !== session.user.id) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 
