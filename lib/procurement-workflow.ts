@@ -2,6 +2,8 @@ import Exa from "exa-js"
 import { z } from "zod"
 
 import { procurementFieldSchema } from "@/lib/procurement-extraction"
+import { CONTACT_TERMS, pageLinks, QUOTE_TERMS } from "@/lib/supplier-links"
+import { supplierKey } from "@/lib/supplier-ranking"
 import type {
   NormalizedProcurementRequest,
   ProcurementSupplierResult,
@@ -227,8 +229,8 @@ export type ProcurementQuoteResponse = {
 }
 
 type ExaResult = {
+  extras?: { links?: string[] }
   highlights?: string[]
-  links?: string[]
   summary?: string
   text?: string
   title: string | null
@@ -237,7 +239,6 @@ type ExaResult = {
 
 type DetailEvidence = z.infer<typeof evidenceSchema> & {
   category: "product" | "pricing" | "delivery" | "compliance" | "contact" | "source"
-  links: string[]
 }
 
 const companyDetailsCache = new Map<string, { details: ProcurementCompanyDetails; expiresAt: number }>()
@@ -292,7 +293,6 @@ function resultSnippet(result: ExaResult) {
 function evidenceFromCompany(company: ProcurementSupplierResult): DetailEvidence {
   return {
     category: "source",
-    links: Object.values(company.links ?? {}).filter(Boolean),
     snippet: company.snippet,
     title: company.title,
     url: company.url,
@@ -312,7 +312,7 @@ function hasAnyTerm(content: string, terms: string[]) {
 
 function evidenceText(evidence: DetailEvidence[]) {
   return evidence
-    .map((item) => `${item.title} ${item.snippet} ${item.url} ${item.links.join(" ")}`)
+    .map((item) => `${item.title} ${item.snippet} ${item.url}`)
     .join(" ")
 }
 
@@ -344,8 +344,8 @@ function uniqueByUrl<T extends { url: string }>(items: T[]) {
 
 function classifyUrl(url: string): DetailEvidence["category"] {
   const lower = url.toLowerCase()
-  if (lower.includes("contact")) return "contact"
-  if (lower.includes("quote") || lower.includes("quotation") || lower.includes("rfq")) return "pricing"
+  if (CONTACT_TERMS.some((term) => lower.includes(term))) return "contact"
+  if (QUOTE_TERMS.some((term) => lower.includes(term))) return "pricing"
   if (lower.includes("delivery") || lower.includes("shipping") || lower.includes("versand")) return "delivery"
   if (lower.includes("compliance") || lower.includes("cert") || lower.includes("iso")) return "compliance"
   if (lower.includes("product") || lower.includes("catalog") || lower.includes("shop")) return "product"
@@ -413,20 +413,11 @@ async function fetchCompanyEvidence(
 ) {
   const domain = company.domain || domainFromUrl(company.url)
   const evidence: DetailEvidence[] = [evidenceFromCompany(company)]
-  const metadataLinks = Object.values(company.links ?? {}).filter(Boolean)
-
-  for (const link of metadataLinks) {
-    evidence.push({
-      category: classifyUrl(link),
-      links: [],
-      snippet: `${linkTitle(link)} from supplier search metadata.`,
-      title: linkTitle(link),
-      url: link,
-    })
-  }
+  // Kept apart from the evidence: nobody has read these pages, so they must not count for price, delivery or compliance.
+  const links = Object.values(company.links ?? {}).filter(Boolean)
 
   const apiKey = process.env.EXA_API_KEY
-  if (!apiKey) return uniqueByUrl(evidence)
+  if (!apiKey) return { evidence, links }
 
   const exa = new Exa(apiKey)
   const queries = buildDetailQueries(domain, request)
@@ -464,22 +455,12 @@ async function fetchCompanyEvidence(
     for (const result of response.value.results as ExaResult[]) {
       evidence.push({
         category,
-        links: result.links ?? [],
         snippet: resultSnippet(result),
         title: result.title?.trim() || domainFromUrl(result.url),
         url: result.url,
       })
 
-      for (const link of result.links ?? []) {
-        if (domainFromUrl(link) !== domain) continue
-        evidence.push({
-          category: classifyUrl(link),
-          links: [],
-          snippet: `${linkTitle(link)} discovered on ${result.title?.trim() || domain}.`,
-          title: linkTitle(link),
-          url: link,
-        })
-      }
+      links.push(...pageLinks(result).filter((link) => supplierKey(link) === supplierKey(company.url)))
     }
   })
 
@@ -487,22 +468,23 @@ async function fetchCompanyEvidence(
     console.error("Procurement company detail Exa searches failed", responses[0]?.reason)
   }
 
-  return uniqueByUrl(evidence)
+  return { evidence: uniqueByUrl(evidence), links }
 }
 
-function buyingLinks(evidence: DetailEvidence[]) {
-  const toLinks = (category: DetailEvidence["category"], terms: string[] = []) =>
+function buyingLinks(evidence: DetailEvidence[], pages: string[] = []) {
+  const links = pages.map((url) => ({ category: classifyUrl(url), snippet: "", title: linkTitle(url), url }))
+  const toLinks = (category: DetailEvidence["category"], terms: string[], items = [...evidence, ...links]) =>
     uniqueByUrl(
-      evidence
+      items
         .filter((item) => item.category === category || hasAnyTerm(item.url, terms))
         .map((item) => ({ title: item.title || linkTitle(item.url), url: item.url }))
     ).slice(0, 5)
 
   return {
     catalogPages: toLinks("product", ["catalog", "category"]),
-    contactPages: toLinks("contact", ["contact", "sales"]),
+    contactPages: toLinks("contact", [...CONTACT_TERMS, "sales"], [...links, ...evidence]),
     productPages: toLinks("product", ["product", "shop", "store"]),
-    quotePages: toLinks("pricing", ["quote", "rfq", "request"]),
+    quotePages: toLinks("pricing", [...QUOTE_TERMS, "request"], [...links, ...evidence]),
   }
 }
 
@@ -1051,8 +1033,8 @@ export async function getProcurementCompanyDetails(
   if (cached) return cached
 
   const domain = company.domain || domainFromUrl(company.url)
-  const evidence = await fetchCompanyEvidence(company, normalizedRequest)
-  const links = buyingLinks(evidence)
+  const { evidence, links: pages } = await fetchCompanyEvidence(company, normalizedRequest)
+  const links = buyingLinks(evidence, pages)
   const availability = availabilityDetails(normalizedRequest, evidence)
   const priceRange = priceDetails(normalizedRequest, evidence, links)
   const deliveryFit = deliveryDetails(normalizedRequest, company, evidence)
