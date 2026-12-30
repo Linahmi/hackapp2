@@ -84,3 +84,14 @@ Intervals: 95%, resampling documents 2,000 times, paired for differences.
 ## Amendments
 
 **1. Ties for the best single signal (2026-12-29, before any model reading).** A trial run on training forms, with the text rules in place of the model, showed that every single signal can accept nothing at 5% error. The best one is then the one that accepts most at 10%.
+
+**2. Rehearsal with invented readings (2026-12-30, before any model reading of train or valid).** The whole analysis, test part included, ran on readings made from the labels with errors put in by chance. **These are not results.** They only test the code:
+
+| Invented reader (header values) | Expected | Outcome |
+|---|---|---|
+| About 14% wrong, confidence and second reading tell something | A combination helps | Logistic regression accepts 91% at 5% error, the best single signal 87% |
+| About 13% wrong, always 100% confident, second reading identical | Those two signals accept nothing | 0% for both. The text check still works |
+| About 1% wrong | The limit becomes half the error rate, little to gain | Limit 1.1%, no combination is worth it |
+| Like the first, but about 5% of the readings failed | The study still runs | It does, and counts the unread documents |
+
+No rule, setting or line of code changed after it. The invented errors change a digit, or add a letter when there is none, so the text check finds them more easily than it will find real ones.
