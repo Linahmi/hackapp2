@@ -24,15 +24,17 @@ Documents with all eight values right, with 95% Wilson intervals:
 | The same, digital PDFs only | 9 of 10 (60% to 98%) | 0 of 20 (0% to 16%) |
 | Prompt v1 | 12 (39% to 78%) | 28 (55% to 82%) |
 | Prompt v2 | 19 (76% to 99%) | not run |
-| Prompt v3, current | 18 (70% to 97%) | **not run yet** |
+| Prompt v3, current | 18 (70% to 97%) | **32** (65% to 90%) |
 
-- **There is no test result for the current prompt.** The free key reached its limit of 500 requests a day during that run. v2 and v3 were made from errors seen on `dev`, so their `dev` figures are too good. Do not quote them as accuracy.
+- **v3 is not proven better than v1.** On `test`, 8 documents became right and 4 became wrong (exact McNemar p = 0.39). Both have 4 wrong totals. The runs also used different models: v1 the preview of Gemini 3.1 Flash-Lite, v3 its successor.
+- **New in v3: three totals were read with the 8.1% tax included** (test-03, 14 and 22), where the label is the total before tax. The line check notices two of them. This was seen in `test`, so a fix needs new test documents.
+- v2 and v3 were made from errors seen on `dev`, so their `dev` figures are too good. Do not quote them as accuracy.
 - An earlier v1 run on `dev` gave 11 of 20. It is not committed: the harness did not yet use the fallback model, so two calls that hung counted as unread. Expect a document or two of difference between runs.
 - v1 took a subtotal for the total when a discount or delivery followed, missed lead times written as words, and obeyed a line in the document that told it which currency and quantity to report. v3 has no such error on `dev`.
 - Both v3 errors on `dev` come from the older fallback model, after the first model did not answer in time. Since then the app asks the first model twice, after 20 seconds each. That change is not measured.
-- v1 on `test` also reported late payment interest as payment terms in 5 documents that state none. This was seen only in `test`, so the prompt was not changed for it.
-- Time per document: median 1.6 s for v1 on `dev`, 1.9 s for v3. When a call hangs, the reading took 31 to 62 s.
-- Cost at paid prices: about $0.66 per 1000 one or two page documents for v1, $0.90 for v3, which also reads the price lines. Prices are in `lib/quotation-scoring.ts` with their source and date.
+- v1 on `test` also reported late payment interest as payment terms in 5 documents that state none. This was seen only in `test`, so the prompt was not changed for it. v3 does it in 3.
+- Time per document: median 1.6 s for v1 on `dev`, 1.9 s for v3, and 3.2 s for v3 on `test`. When a call hangs, the reading took 31 to 62 s.
+- Cost at paid prices: about $0.66 per 1000 one or two page documents for v1, $0.90 to $0.99 for v3, which also reads the price lines. Prices are in `lib/quotation-scoring.ts` with their source and date.
 
 Conflict checks on consistent documents flagged by mistake, and on wrong sums over several lines:
 
@@ -40,9 +42,9 @@ Conflict checks on consistent documents flagged by mistake, and on wrong sums ov
 |---|---|---|
 | False alarms, correct values, without price lines | 5 of 16 | 8 of 32 |
 | False alarms, correct values, with price lines | 0 of 16 | 0 of 32 |
-| False alarms, values read by the model | v1: 8, v3: 1 of 16 | v1: 10 of 32 |
+| False alarms, values read by the model | v1: 8, v3: 1 of 16 | v1: 10, v3: 3 of 32 |
 | Wrong sum over several lines found, without price lines | 0 of 2 | 0 of 4 |
-| The same, with price lines | 2 of 2, also when read by v3 | 4 of 4 with correct values |
+| The same, with price lines | 2 of 2, also when read by v3 | 4 of 4, also when read by v3 |
 
 The app stores the price lines with the document and passes them to `checkDocument`. Documents read before that have none and use the older check.
 
@@ -62,7 +64,7 @@ uv run --with pypdf==7.4.2 evals/quotations/baseline/regex_reader.py evals/quota
 bun run evals/quotations/summarise.mjs
 ```
 
-The first checks that labels and cases still match the generator, the second is the missing test run (40 calls), the third runs the baseline and the last updates `results.json`. `generate.mjs` without options draws the documents again, which needs Windows and Edge; another browser version changes the files, and old predictions are then refused.
+The first checks that labels and cases still match the generator, the second is the test run (40 calls), the third runs the baseline and the last updates `results.json`. `generate.mjs` without options draws the documents again, which needs Windows and Edge; another browser version changes the files, and old predictions are then refused.
 
 ## Adding real documents
 
