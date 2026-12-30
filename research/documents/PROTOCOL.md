@@ -59,3 +59,7 @@ Main scores: official F1 on header fields, repaired F1 on rows. Intervals: 95%, 
 - The model may have seen these public forms, or this dataset, in training. That cannot be checked.
 - One kind of form in English and dollars. No unit price, currency, validity or payment terms, so nothing here says how well those are read.
 - The labels were made on recognised text, so a perfect reader cannot reach 100.
+
+## Frozen on 2026-12-30, before the test run
+
+The prompt stays `ad-buy-v1`. On the 30 practice forms it read 32 header values that the labels do not have, 14 of them agencies. All 32 are printed on the form. A prompt that avoids them would only copy gaps in the labels, so it was not changed. The official scores count these values as wrong.
