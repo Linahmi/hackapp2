@@ -18,7 +18,6 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 ## Built but unproven
 
 - **Reading real quotations.** Only fictional documents exist. Accuracy on real ones is unknown.
-- **The copilot on hard questions.** See [Benchmarks](BENCHMARKS.md).
 - **Reading documents in the background** after a supplier submits. Tested with a fake model, never on Vercel.
 - **Approvals.** We have no record of a full approval on the live site.
 - **Backup and restore.** Never tried.
