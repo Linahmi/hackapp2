@@ -1,0 +1,13 @@
+{
+ "data": "simulated",
+ "days": 1000,
+ "chosen": "conflicts first",
+ "scores": {
+  "no checks": 0.00451,
+  "random": 0.00374,
+  "today's order": 0.00307,
+  "conflicts first": 0.00209,
+  "winner first": 0.00413,
+  "winner's conflicts first": 0.00412
+ }
+}

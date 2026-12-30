@@ -90,3 +90,12 @@ A part of the chain is worth keeping if removing it makes the main measure worse
 - The error rates are assumed. When experiments 1 and 2 have measured readings and confidences, the base case is run again with those, as a separate result.
 - A check is always right and all checks cost the same. The buyer always does what the system proposes.
 - Only the total is misread, not the delivery time or the validity.
+
+## Details settled while building, before any system was compared
+
+- Lateness cost is known to every system in every scenario. It is a preference of the buyer, not a doubt.
+- When neither total is right, the chain takes the typed total divided by its mean error (0.9525).
+- Two equal totals count as certain for the chain.
+- Ties: the largest request first, then the cheapest offer. "Today's order" is computed once per day, from the values before any check.
+- The share of documents checked is rounded to whole documents per day, and the curve has steps of 5%.
+- Days in the unit tests, for choosing the rule and for the test use different seeds.
