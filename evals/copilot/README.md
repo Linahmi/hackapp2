@@ -28,6 +28,20 @@ What is measured:
 
 The expectations were committed before the first model run and have not been changed since.
 
+## Claim checks
+
+Under evaluation, not used by the app: each figure names its record and field, and code compares them. Design and decision rules: [PROTOCOL-claims.md](PROTOCOL-claims.md). `--system claims` runs it, and the splits `hard-dev` and `hard-test` hold its extra questions. `bun run scripts/plant-claims.mjs` plants wrong figures into sentences about the fictional records, without a model. The result is in `results/planted-claims.json`:
+
+| Planted | Sentences | Noticed by the present check | Noticed by the claim check |
+|---|---|---|---|
+| Nothing, the figure is right | 349 | 0 | 0 |
+| One digit changed | 349 | 286 | 347 |
+| Another record's figure | 238 | 0 | 238 |
+| Another field's figure | 1,492 | 0 | 1,492 |
+| Another record's figure and citation | 238 | 0 | 0 |
+
+The sentences are built to hold these errors, so this tests the code. How often a model makes them is not measured yet. The two missed digits turned a date into today's, which is never flagged.
+
 ## State on 2026-12-29
 
 - dev: three runs, used to tune. The last one is saved. After it, one tool rule was added: no second selection while one is active (seen in d09).

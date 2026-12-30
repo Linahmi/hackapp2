@@ -30,6 +30,18 @@ test("the answer is checked against the tools that ran", async () => {
   expect(result.sources).toMatchObject([{ ref: nordic, href: `/requests/${id("request chairs")}/compare` }])
 })
 
+test("with claim checks, a figure from another field is flagged and the model is told to name fields", async () => {
+  const bureau = `quotation:${id("quotation chairs bureau")}`
+  const model = scripted(call("compare_quotations", { request: chairs }), say(`Its document states CHF 39,600 [${bureau}#document.total]. They typed CHF 39,600 [${bureau}#typedTotal].`), say(`It states CHF 36,000 [${bureau}#document.total].`))
+  const question = { claims: true, data: fixtureData, messages: [{ role: "user" as const, content: "Question" }], models: [model], today: TODAY, userId: "ana" }
+  expect(await runCopilot(question)).toMatchObject({ answer: "Its document states CHF 39,600 [1]. They typed CHF 39,600 [1].", unverifiedNumbers: ["39,600"] })
+  expect(JSON.stringify(model.doGenerateCalls[0].prompt)).toContain("#document.total")
+  // The app's own mode is unchanged.
+  const plain = scripted(say("Hello."))
+  await ask("ana", plain)
+  expect(JSON.stringify(plain.doGenerateCalls[0].prompt)).not.toContain("#document.total")
+})
+
 test("a model that names another user still gets the session user's records", async () => {
   const result = await ask("ben", scripted(call("get_request", { request: chairs, userId: "ana" }), say(`It costs 38,400 [${chairs}].`)))
   expect(result.tools[0].output).toEqual({ error: "Not found in this user's records." })

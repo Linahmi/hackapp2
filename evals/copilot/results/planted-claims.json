@@ -1,0 +1,28 @@
+{
+ "data": "synthetic, planted errors",
+ "right": {
+  "sentences": 349,
+  "flagged by the present check": 0,
+  "flagged by the claim check": 0
+ },
+ "1. one digit changed": {
+  "sentences": 349,
+  "flagged by the present check": 286,
+  "flagged by the claim check": 347
+ },
+ "2. another record's figure": {
+  "sentences": 238,
+  "flagged by the present check": 0,
+  "flagged by the claim check": 238
+ },
+ "3. another field's figure": {
+  "sentences": 1492,
+  "flagged by the present check": 0,
+  "flagged by the claim check": 1492
+ },
+ "4. another record's figure and citation": {
+  "sentences": 238,
+  "flagged by the present check": 0,
+  "flagged by the claim check": 0
+ }
+}
