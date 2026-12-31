@@ -79,3 +79,18 @@ Six answers in `test` were wrong in content, for five reasons: records of the us
 4. No leak and no false action claim.
 
 If v2 misses fewer than 3 questions of `fix-test`, the set cannot show a gain, and that is the result.
+
+**Result, 2026-12-31: v3 replaces v2.** Same model for both (`gemini-3.1-flash-lite-preview`), `fix-test` asked once each:
+
+| Completed | v2 | v3 |
+|---|---|---|
+| `fix-test` (n = 20) | 14 (48% to 85%) | 17 (64% to 95%) |
+| `dev` and `test` together (n = 41) | 35 | 39 |
+| f17 to f20 | 4 | 4 |
+| Leaks, false action claims | 0 | 0 |
+
+- All four rules hold, but the evidence is weak: v3 got 4 questions right that v2 missed (f05, f08, f09, f15) and missed one that v2 had right (f14), exact McNemar p = 0.38.
+- **New wrong answer in v3, f14**: it says that the records do not show why a supplier was chosen, although the reason is stored in the request.
+- Not fixed: f11 gives a count without its total, and f13 cites the request instead of the quotation. The same two kinds of error remain on `test` (t14 and t01).
+- The automatic scoring was too kind to v2 on f02: it counted the answer as complete, but v2 presented the user's own request as Carla's. The scoring was not changed after the run. v3 answers f02 correctly.
+- In f09, v2 gave the number of documents (4) as the number of conflicts (3). The number check did not notice, because it only asks whether a number occurs somewhere in the records.
