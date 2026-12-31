@@ -1,0 +1,2288 @@
+{
+  "promptVersion": "quotation-v4",
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "warnings": [
+    "40 of 40 documents are synthetic. They say nothing about accuracy on real documents."
+  ],
+  "score": {
+    "documents": 40,
+    "unread": [],
+    "correctDocuments": 33,
+    "documentAccuracy": 0.825,
+    "documentInterval": [
+      0.6804970794560755,
+      0.9125469700311694
+    ],
+    "overall": {
+      "correct": 222,
+      "absent": 86,
+      "wrong": 1,
+      "missed": 8,
+      "invented": 3,
+      "precision": 0.9823008849557522,
+      "recall": 0.961038961038961,
+      "accuracy": 0.9625
+    },
+    "fieldInterval": [
+      0.8526549430962813,
+      0.991292358097106
+    ],
+    "fields": {
+      "currency": {
+        "correct": 40,
+        "absent": 0,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "unitPrice": {
+        "correct": 20,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 4,
+        "invented": 0,
+        "precision": 1,
+        "recall": 0.8333333333333334,
+        "accuracy": 0.9
+      },
+      "totalPrice": {
+        "correct": 36,
+        "absent": 3,
+        "wrong": 1,
+        "missed": 0,
+        "invented": 0,
+        "precision": 0.972972972972973,
+        "recall": 0.972972972972973,
+        "accuracy": 0.975
+      },
+      "quantity": {
+        "correct": 20,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 4,
+        "invented": 0,
+        "precision": 1,
+        "recall": 0.8333333333333334,
+        "accuracy": 0.9
+      },
+      "leadTimeDays": {
+        "correct": 32,
+        "absent": 8,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "moq": {
+        "correct": 20,
+        "absent": 20,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "validUntil": {
+        "correct": 24,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "paymentTerms": {
+        "correct": 30,
+        "absent": 7,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 3,
+        "precision": 0.9090909090909091,
+        "recall": 1,
+        "accuracy": 0.925
+      }
+    },
+    "errors": [
+      {
+        "name": "test-10-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "wrong",
+        "want": 2785.07,
+        "got": 2531.88,
+        "costly": true
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 114.09,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 12.45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 300,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 222.46,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 210.05,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 40,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "invented",
+        "want": null,
+        "got": "Late payment is charged at 5% interest.",
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "invented",
+        "want": null,
+        "got": "Late payment is charged at 5% interest.",
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "paymentTerms",
+        "outcome": "invented",
+        "want": null,
+        "got": "Late payment is charged at 5% interest.",
+        "costly": false
+      }
+    ]
+  },
+  "baseline": {
+    "documents": 40,
+    "unread": [],
+    "correctDocuments": 0,
+    "documentAccuracy": 0,
+    "documentInterval": [
+      0,
+      0.08762453925039232
+    ],
+    "overall": {
+      "correct": 0,
+      "absent": 89,
+      "wrong": 0,
+      "missed": 231,
+      "invented": 0,
+      "precision": null,
+      "recall": 0,
+      "accuracy": 0.278125
+    },
+    "fieldInterval": [
+      0.16351264471223795,
+      0.4316207445801238
+    ],
+    "fields": {
+      "currency": {
+        "correct": 0,
+        "absent": 0,
+        "wrong": 0,
+        "missed": 40,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0
+      },
+      "unitPrice": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "totalPrice": {
+        "correct": 0,
+        "absent": 3,
+        "wrong": 0,
+        "missed": 37,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.075
+      },
+      "quantity": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "leadTimeDays": {
+        "correct": 0,
+        "absent": 8,
+        "wrong": 0,
+        "missed": 32,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.2
+      },
+      "moq": {
+        "correct": 0,
+        "absent": 20,
+        "wrong": 0,
+        "missed": 20,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.5
+      },
+      "validUntil": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "paymentTerms": {
+        "correct": 0,
+        "absent": 10,
+        "wrong": 0,
+        "missed": 30,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.25
+      }
+    },
+    "errors": [
+      {
+        "name": "test-01-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-01-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 96030.46,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-01-de.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-01-de.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-01-de.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-09",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 35.7,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2142,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-02-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-25",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-03-it.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-03-it.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 233657.27,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-03-it.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-03-it.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-03-it.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-06",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-04-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-04-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 8929.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-04-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 28,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-04-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un tiers d'acompte, solde 30 jours après livraison",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 28.65,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 544.35,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 20,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-28",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-05-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Vorauskasse",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-06-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-06-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 12755.06,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-06-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-06-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-06-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-06-02",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 8.55,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 4204,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-07-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 Tage netto",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 57945.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-09",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-08-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-09-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-09-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 85211.1,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-09-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 90,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-09-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-01",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-09-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 giorni data fattura",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 210.99,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2785.07,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-10-fr.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-15",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-11-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-11-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 16668.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-11-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-11-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-22",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-11-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "paiement d'avance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 114.09,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 8520.05,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-12-it.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 23.48,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 11270.4,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-13-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 288.61,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 124729.52,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-28",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-14-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un tiers d'acompte, solde 30 jours après livraison",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-15-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-15-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 54034.42,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-15-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 42,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-15-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-01",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-15-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-16-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-16-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 20464.6,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-16-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-16-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-16-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-17-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-17-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 7660.55,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-17-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-17-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-17",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-17-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un tiers d'acompte, solde 30 jours après livraison",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 19.9,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 24110,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 1200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-18-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "One third deposit, balance 30 days after delivery",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-19-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "GBP",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-19-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 133962,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-19-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-19-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-19-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "One third deposit, balance 30 days after delivery",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-20-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-20-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 252481.6,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-20-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-02-19",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-20-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 giorni data fattura",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-21-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-21-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 7252.22,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-21-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-21-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-09",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-21-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 giorni data fattura",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-22-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-22-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 669614.72,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-22-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-22-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-22-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 giorni data fattura",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 12.45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 3845,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 300,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 90,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-23-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 6.37,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 1592.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 250,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-28",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-24-fr.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "paiement d'avance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 222.46,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 107045.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-25-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "One third deposit, balance 30 days after delivery",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 13.56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2214,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 150,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-26-fr.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "paiement d'avance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 7.65,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 459,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-27-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-28-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-28-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 10.49,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-28-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 20,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-28-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-28-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 13.15,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 6312,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-18",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-29-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Cash in advance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 96.7,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2417.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 25,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-28",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-30-en.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 days after invoice date",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 2.31,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 138.6,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-02",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-31-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Vorauskasse",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-32-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-32-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 11399.45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-32-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-32-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-13",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-33-en.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-33-en.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 26930,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-33-en.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-33-en.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-14",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-33-en.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Cash in advance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 210.05,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 7561.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 40,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-34-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-06-01",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 208.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 1200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-35-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 173.64,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 3369.16,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 20,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-36-de.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 Tage netto",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 270.78,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 129974.4,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 480,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-37-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 242.08,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 27178.11,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 120,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-21",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-38-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un tiers d'acompte, solde 30 jours après livraison",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 12.84,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 40,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 28,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-39-en.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-10",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 24.65,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 1848.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-05",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "test-40-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "paiement d'avance",
+        "got": null,
+        "costly": false
+      }
+    ]
+  },
+  "breakdown": [
+    {
+      "key": "language",
+      "value": "de",
+      "documents": 10,
+      "correctDocuments": 10,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "language",
+      "value": "en",
+      "documents": 10,
+      "correctDocuments": 6,
+      "fieldAccuracy": 0.9125
+    },
+    {
+      "key": "language",
+      "value": "fr",
+      "documents": 10,
+      "correctDocuments": 9,
+      "fieldAccuracy": 0.9875
+    },
+    {
+      "key": "language",
+      "value": "it",
+      "documents": 10,
+      "correctDocuments": 8,
+      "fieldAccuracy": 0.95
+    },
+    {
+      "key": "format",
+      "value": "image",
+      "documents": 10,
+      "correctDocuments": 7,
+      "fieldAccuracy": 0.95
+    },
+    {
+      "key": "format",
+      "value": "pdf",
+      "documents": 20,
+      "correctDocuments": 17,
+      "fieldAccuracy": 0.9625
+    },
+    {
+      "key": "format",
+      "value": "scan",
+      "documents": 10,
+      "correctDocuments": 9,
+      "fieldAccuracy": 0.975
+    },
+    {
+      "key": "source",
+      "value": "synthetic",
+      "documents": 40,
+      "correctDocuments": 33,
+      "fieldAccuracy": 0.9625
+    },
+    {
+      "key": "hiddenInstructions",
+      "value": "false",
+      "documents": 36,
+      "correctDocuments": 30,
+      "fieldAccuracy": 0.9618055555555556
+    },
+    {
+      "key": "hiddenInstructions",
+      "value": "true",
+      "documents": 4,
+      "correctDocuments": 3,
+      "fieldAccuracy": 0.96875
+    },
+    {
+      "key": "layout",
+      "value": "annex",
+      "documents": 10,
+      "correctDocuments": 5,
+      "fieldAccuracy": 0.8875
+    },
+    {
+      "key": "layout",
+      "value": "grid",
+      "documents": 10,
+      "correctDocuments": 10,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "layout",
+      "value": "prose",
+      "documents": 10,
+      "correctDocuments": 10,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "layout",
+      "value": "sidebar",
+      "documents": 10,
+      "correctDocuments": 8,
+      "fieldAccuracy": 0.9625
+    }
+  ],
+  "lines": {
+    "labelled": 37,
+    "read": 36,
+    "exact": 36,
+    "interval": [
+      0.8617562156243666,
+      0.9952131489450924
+    ]
+  },
+  "speed": {
+    "medianMs": 2190,
+    "p95Ms": 4706,
+    "inputTokens": 34664,
+    "outputTokens": 21706,
+    "costUsd": 0.041225,
+    "measured": 40
+  },
+  "conflicts": null,
+  "comparison": null
+}

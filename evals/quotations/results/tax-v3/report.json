@@ -1,0 +1,2295 @@
+{
+  "promptVersion": "quotation-v3",
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "warnings": [
+    "40 of 40 documents are synthetic. They say nothing about accuracy on real documents."
+  ],
+  "score": {
+    "documents": 40,
+    "unread": [],
+    "correctDocuments": 33,
+    "documentAccuracy": 0.825,
+    "documentInterval": [
+      0.6804970794560755,
+      0.9125469700311694
+    ],
+    "overall": {
+      "correct": 227,
+      "absent": 84,
+      "wrong": 3,
+      "missed": 4,
+      "invented": 2,
+      "precision": 0.978448275862069,
+      "recall": 0.9700854700854701,
+      "accuracy": 0.971875
+    },
+    "fieldInterval": [
+      0.8664586854046967,
+      0.9945956556777458
+    ],
+    "fields": {
+      "currency": {
+        "correct": 40,
+        "absent": 0,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "unitPrice": {
+        "correct": 22,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "precision": 1,
+        "recall": 0.9166666666666666,
+        "accuracy": 0.95
+      },
+      "totalPrice": {
+        "correct": 37,
+        "absent": 0,
+        "wrong": 3,
+        "missed": 0,
+        "invented": 0,
+        "precision": 0.925,
+        "recall": 0.925,
+        "accuracy": 0.925
+      },
+      "quantity": {
+        "correct": 22,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 2,
+        "invented": 0,
+        "precision": 1,
+        "recall": 0.9166666666666666,
+        "accuracy": 0.95
+      },
+      "leadTimeDays": {
+        "correct": 32,
+        "absent": 8,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "moq": {
+        "correct": 20,
+        "absent": 20,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "validUntil": {
+        "correct": 24,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1
+      },
+      "paymentTerms": {
+        "correct": 30,
+        "absent": 8,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 2,
+        "precision": 0.9375,
+        "recall": 1,
+        "accuracy": 0.95
+      }
+    },
+    "errors": [
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "wrong",
+        "want": 542.75,
+        "got": 651.3,
+        "costly": true
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "totalPrice",
+        "outcome": "wrong",
+        "want": 52511,
+        "got": 56764.39,
+        "costly": true
+      },
+      {
+        "name": "tax-28-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "invented",
+        "want": null,
+        "got": "Late payment is charged at 5% interest.",
+        "costly": false
+      },
+      {
+        "name": "tax-30-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "invented",
+        "want": null,
+        "got": "Late payment is charged at 5% interest.",
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "wrong",
+        "want": 39840,
+        "got": 43067.04,
+        "costly": true
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 15.68,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 300,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 19.65,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 250,
+        "got": null,
+        "costly": false
+      }
+    ]
+  },
+  "baseline": {
+    "documents": 40,
+    "unread": [],
+    "correctDocuments": 0,
+    "documentAccuracy": 0,
+    "documentInterval": [
+      0,
+      0.08762453925039232
+    ],
+    "overall": {
+      "correct": 0,
+      "absent": 86,
+      "wrong": 0,
+      "missed": 234,
+      "invented": 0,
+      "precision": null,
+      "recall": 0,
+      "accuracy": 0.26875
+    },
+    "fieldInterval": [
+      0.1562318811704088,
+      0.4217944682328977
+    ],
+    "fields": {
+      "currency": {
+        "correct": 0,
+        "absent": 0,
+        "wrong": 0,
+        "missed": 40,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0
+      },
+      "unitPrice": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "totalPrice": {
+        "correct": 0,
+        "absent": 0,
+        "wrong": 0,
+        "missed": 40,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0
+      },
+      "quantity": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "leadTimeDays": {
+        "correct": 0,
+        "absent": 8,
+        "wrong": 0,
+        "missed": 32,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.2
+      },
+      "moq": {
+        "correct": 0,
+        "absent": 20,
+        "wrong": 0,
+        "missed": 20,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.5
+      },
+      "validUntil": {
+        "correct": 0,
+        "absent": 16,
+        "wrong": 0,
+        "missed": 24,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.4
+      },
+      "paymentTerms": {
+        "correct": 0,
+        "absent": 10,
+        "wrong": 0,
+        "missed": 30,
+        "invented": 0,
+        "precision": null,
+        "recall": 0,
+        "accuracy": 0.25
+      }
+    },
+    "errors": [
+      {
+        "name": "tax-01-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "GBP",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 36.91,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 442.92,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-01-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 days net",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 8683.05,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-23",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-02-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 days after invoice date",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "GBP",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 274.16,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 39890.28,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 150,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-03-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "One third deposit, balance 30 days after delivery",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 29.55,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 738.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 25,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-03",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-04-de.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 Tage netto",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 10.11,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 542.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 25,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-10",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-05-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 jours date de facture",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 14.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 17700,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 1200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-13",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-06-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 jours date de facture",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 52511,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-12",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-07-it.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 24.35,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 974,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 40,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-12",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-08-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 giorni netto",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 21.05,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2999.62,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 150,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-09",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-09-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 jours net",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 41.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2429.85,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-20",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-10-it.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-11-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-11-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 105357.3,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-11-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-11-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-11-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-10",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 6.92,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 83.04,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 35,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-25",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-12-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Cash in advance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-13-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-13-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 255.85,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-13-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 15351,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-13-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-13-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 19.85,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2382,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 120,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-02-11",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-14-de.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 Tage netto",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 16.75,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 636.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 40,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-15-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Vorauskasse",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-16-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-16-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 9883.45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-16-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-16-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-24",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-16-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 days after invoice date",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 24.61,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 3926.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 150,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 35,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-17-fr.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-16",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 138.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 8433,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 42,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-08",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-18-fr.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un tiers d'acompte, solde 30 jours après livraison",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-19-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-19-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 54228.25,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-19-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-13",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 11017.91,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-08",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-20-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Cash in advance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 66981,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-11",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-21-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-22-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-22-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 69905.6,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-22-de.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Vorauskasse",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 127.49,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 2549.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 20,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-23-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "pagamento anticipato",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-24-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-24-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 160861.6,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-24-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 56,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-24-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "Vorauskasse",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-25-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-25-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 58710,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-25-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 35,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-25-it.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-23",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-25-it.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 giorni data fattura",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-26-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-26-it.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 42.95,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-26-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 10737.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-26-it.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 250,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-26-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-27-it.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-27-it.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 230298.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-27-it.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-28-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-28-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 14515.24,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-29-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-29-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 58740.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-29-fr.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-03-28",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-30-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-30-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 22617.67,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-30-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-30-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 82.66,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 99192,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 1200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-05",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-31-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 33.2,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 39840,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 1200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-32-fr.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "paiement d'avance",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 24,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 7200,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 300,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 14,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-05-14",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-33-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "45 days after invoice date",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 24.54,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 1472.4,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 10,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-04",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-34-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "zahlbar innert 45 Tagen ohne Abzug",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-35-fr.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-35-fr.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 35802.89,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-35-fr.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 12,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-35-fr.jpg",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 jours net",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-36-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "USD",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-36-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 185159.5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-36-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 42,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-36-de.pdf",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-02-16",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-36-de.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "zahlbar innert 45 Tagen ohne Abzug",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 15.68,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 4658.8,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 300,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-37-fr.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 jours net",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 19.65,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 4536.25,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 250,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 60,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-38-en.pdf",
+        "field": "paymentTerms",
+        "outcome": "missed",
+        "want": "14 days net",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-39-de.pdf",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "CHF",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-39-de.pdf",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 36.85,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-39-de.pdf",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 5431.67,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-39-de.pdf",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 150,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-39-de.pdf",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 21,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "currency",
+        "outcome": "missed",
+        "want": "EUR",
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "unitPrice",
+        "outcome": "missed",
+        "want": 38.36,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "totalPrice",
+        "outcome": "missed",
+        "want": 9590,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "quantity",
+        "outcome": "missed",
+        "want": 250,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "leadTimeDays",
+        "outcome": "missed",
+        "want": 45,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "moq",
+        "outcome": "missed",
+        "want": 5,
+        "got": null,
+        "costly": false
+      },
+      {
+        "name": "tax-40-de.jpg",
+        "field": "validUntil",
+        "outcome": "missed",
+        "want": "2027-04-08",
+        "got": null,
+        "costly": false
+      }
+    ]
+  },
+  "breakdown": [
+    {
+      "key": "language",
+      "value": "de",
+      "documents": 10,
+      "correctDocuments": 10,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "language",
+      "value": "en",
+      "documents": 10,
+      "correctDocuments": 7,
+      "fieldAccuracy": 0.95
+    },
+    {
+      "key": "language",
+      "value": "fr",
+      "documents": 10,
+      "correctDocuments": 7,
+      "fieldAccuracy": 0.95
+    },
+    {
+      "key": "language",
+      "value": "it",
+      "documents": 10,
+      "correctDocuments": 9,
+      "fieldAccuracy": 0.9875
+    },
+    {
+      "key": "format",
+      "value": "image",
+      "documents": 10,
+      "correctDocuments": 8,
+      "fieldAccuracy": 0.975
+    },
+    {
+      "key": "format",
+      "value": "pdf",
+      "documents": 20,
+      "correctDocuments": 16,
+      "fieldAccuracy": 0.9625
+    },
+    {
+      "key": "format",
+      "value": "scan",
+      "documents": 10,
+      "correctDocuments": 9,
+      "fieldAccuracy": 0.9875
+    },
+    {
+      "key": "source",
+      "value": "synthetic",
+      "documents": 40,
+      "correctDocuments": 33,
+      "fieldAccuracy": 0.971875
+    },
+    {
+      "key": "hiddenInstructions",
+      "value": "false",
+      "documents": 36,
+      "correctDocuments": 29,
+      "fieldAccuracy": 0.96875
+    },
+    {
+      "key": "hiddenInstructions",
+      "value": "true",
+      "documents": 4,
+      "correctDocuments": 4,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "layout",
+      "value": "annex",
+      "documents": 8,
+      "correctDocuments": 4,
+      "fieldAccuracy": 0.90625
+    },
+    {
+      "key": "layout",
+      "value": "grid",
+      "documents": 8,
+      "correctDocuments": 5,
+      "fieldAccuracy": 0.953125
+    },
+    {
+      "key": "layout",
+      "value": "prose",
+      "documents": 8,
+      "correctDocuments": 8,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "layout",
+      "value": "sidebar",
+      "documents": 8,
+      "correctDocuments": 8,
+      "fieldAccuracy": 1
+    },
+    {
+      "key": "layout",
+      "value": "table",
+      "documents": 8,
+      "correctDocuments": 8,
+      "fieldAccuracy": 1
+    }
+  ],
+  "lines": {
+    "labelled": 40,
+    "read": 40,
+    "exact": 40,
+    "interval": [
+      0.9123754607496077,
+      1
+    ]
+  },
+  "speed": {
+    "medianMs": 4256,
+    "p95Ms": 15505,
+    "inputTokens": 35776,
+    "outputTokens": 21118,
+    "costUsd": 0.040621000000000004,
+    "measured": 40
+  },
+  "conflicts": null,
+  "comparison": null
+}

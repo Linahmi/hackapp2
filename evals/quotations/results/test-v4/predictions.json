@@ -1,0 +1,4852 @@
+{
+  "promptVersion": "quotation-v4",
+  "documents": {
+    "test-01-de.jpg": {
+      "sha256": "bc1883b6922a422adbdceb486a2590cb83a8bbb36f64bf3d12f3e377f0bca1c9",
+      "readAt": "2026-12-31T16:26:45.819Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 96030.46,
+        "quantity": null,
+        "leadTimeDays": 45,
+        "moq": 10,
+        "validUntil": "2027-04-09",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Bruttosumme inkl. USt.: € 96.030,46",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: innerhalb von 45 Kalendertagen nach Auftragseingang.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 9. April 2027.",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 20,
+            "unitPrice": 16.84,
+            "amount": 336.8
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 19.2,
+            "amount": 2880
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 71.35,
+            "amount": 85620
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 40.3,
+            "amount": 12090
+          }
+        ],
+        "adjustments": [
+          -5046.34,
+          150
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 96030.46,
+          "quote": "Bruttosumme inkl. USt.: € 96.030,46",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 45,
+            "unit": "days"
+          },
+          "quote": "Lieferfrist: innerhalb von 45 Kalendertagen nach Auftragseingang.",
+          "page": 1
+        },
+        "moq": {
+          "value": 10,
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-04-09",
+          "quote": "Preise gültig bis: 9. April 2027.",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 20,
+            "unitPrice": 16.84,
+            "amount": 336.8,
+            "quote": "Position Palettenrahmen klappbar: 20 Stück à € 16,84, macht € 336,80."
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 19.2,
+            "amount": 2880,
+            "quote": "Position Hydraulikschlauch DN 12: 150 Stück à € 19,20, macht € 2.880,00."
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 71.35,
+            "amount": 85620,
+            "quote": "Position Drehmomentschlüssel 200 Nm: 1.200 Stück à € 71,35, macht € 85.620,00."
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 40.3,
+            "amount": 12090,
+            "quote": "Position Etikettenrolle weiss: 300 Stück à € 40,30, macht € 12.090,00."
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 5046.34,
+            "quote": "Nachlass 5 %: -€ 5.046,34"
+          },
+          {
+            "kind": "charge",
+            "amount": 150,
+            "quote": "Fracht und Verpackung: € 150,00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 736
+      },
+      "latencyMs": 2839
+    },
+    "test-02-fr.pdf": {
+      "sha256": "f771bb98a584357d281556c10bd8dd173673436261035edb26f3fe1b39000c89",
+      "readAt": "2026-12-31T16:26:53.827Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 35.7,
+        "totalPrice": 2142,
+        "quantity": 60,
+        "leadTimeDays": 60,
+        "moq": null,
+        "validUntil": "2027-04-25",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 35.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 35.70",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre: CHF 2'142.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60 unités",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: 2 mois.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 25 avril 2027.",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 60,
+            "unitPrice": 35.7,
+            "amount": 2142
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 35.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 35.7,
+          "quote": "CHF 35.70",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 2142,
+          "quote": "Montant de l'offre: CHF 2'142.00",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": {
+          "value": 60,
+          "quote": "60 unités",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 2,
+            "unit": "months"
+          },
+          "quote": "Livraison: 2 mois.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-04-25",
+          "quote": "Prix fermes jusqu'au: 25 avril 2027.",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 60,
+            "unitPrice": 35.7,
+            "amount": 2142,
+            "quote": "Aspirateur industriel 30 l : 60 unités à CHF 35.70 l'unité, ce qui fait CHF 2'142.00."
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 416
+      },
+      "latencyMs": 4320
+    },
+    "test-03-it.jpg": {
+      "sha256": "3818d725b463037b5a75c303e8cb731bd7bbd0a9e2bfafada29da2d789e01ac3",
+      "readAt": "2026-12-31T16:27:01.822Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 233657.27,
+        "quantity": null,
+        "leadTimeDays": 14,
+        "moq": 5,
+        "validUntil": "2027-04-06",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 222'888.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile: CHF 233'657.27",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 10 giorni lavorativi dall'ordine",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 6 aprile 2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 1200,
+            "unitPrice": 185.74,
+            "amount": 222888
+          },
+          {
+            "quantity": 12,
+            "unitPrice": 20.96,
+            "amount": 251.52
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 42.85,
+            "amount": 6427.5
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 51.27,
+            "amount": 3845.25
+          }
+        ],
+        "adjustments": [
+          245
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 222'888.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 233657.27,
+          "quote": "Imponibile: CHF 233'657.27",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 252583.51,
+          "quote": "Totale da pagare, imposta compresa: CHF 252'583.51",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 10,
+            "unit": "working_days"
+          },
+          "quote": "Consegna: 10 giorni lavorativi dall'ordine",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "Ordine minimo: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-04-06",
+          "quote": "Prezzi bloccati fino al: 6 aprile 2027",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 1200,
+            "unitPrice": 185.74,
+            "amount": 222888,
+            "quote": "Aspiratore industriale 30 l: 1'200 unità a CHF 185.74 cadauna, in tutto CHF 222'888.00."
+          },
+          {
+            "quantity": 12,
+            "unitPrice": 20.96,
+            "amount": 251.52,
+            "quote": "Tubo idraulico DN 12: 12 unità a CHF 20.96 cadauna, in tutto CHF 251.52."
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 42.85,
+            "amount": 6427.5,
+            "quote": "Chiave dinamometrica 200 Nm: 150 unità a CHF 42.85 cadauna, in tutto CHF 6'427.50."
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 51.27,
+            "amount": 3845.25,
+            "quote": "Rotolo etichette: 75 unità a CHF 51.27 cadauna, in tutto CHF 3'845.25."
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 245,
+            "quote": "Trasporto e imballo: CHF 245.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 762
+      },
+      "latencyMs": 3509
+    },
+    "test-04-fr.pdf": {
+      "sha256": "d374cdd9b4add4a300bdc9e6715db48aea92cddfbbb37a8df9cf0b1b919ba4fe",
+      "readAt": "2026-12-31T16:27:09.829Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 8929.5,
+        "quantity": null,
+        "leadTimeDays": 28,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant de l'offre Fr. 8'929.50",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Livraison: environ quatre semaines",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 75,
+            "unitPrice": 21.9,
+            "amount": 1642.5
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 26.7,
+            "amount": 6675
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 10.2,
+            "amount": 612
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 8929.5,
+          "quote": "Montant de l'offre Fr. 8'929.50",
+          "page": 2
+        },
+        "totalWithTax": null,
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 4,
+            "unit": "weeks"
+          },
+          "quote": "Livraison: environ quatre semaines",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "un tiers d'acompte, solde 30 jours après livraison",
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 75,
+            "unitPrice": 21.9,
+            "amount": 1642.5,
+            "quote": "Clé dynamométrique 200 Nm 75 Fr. 21.90 Fr. 1'642.50"
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 26.7,
+            "amount": 6675,
+            "quote": "Flexible hydraulique DN 12 250 Fr. 26.70 Fr. 6'675.00"
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 10.2,
+            "amount": 612,
+            "quote": "Rouleau d'étiquettes 60 Fr. 10.20 Fr. 612.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 497
+      },
+      "latencyMs": 3674
+    },
+    "test-05-de.pdf": {
+      "sha256": "95d6cf52b673761c367cbb0fd51ffdea525e4c92c49f04628a1e367d060212ee",
+      "readAt": "2026-12-31T16:27:17.819Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 28.65,
+        "totalPrice": 544.35,
+        "quantity": 20,
+        "leadTimeDays": 21,
+        "moq": 5,
+        "validUntil": "2027-04-28",
+        "paymentTerms": "Vorauskasse"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "28,65 €",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "28,65 €",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme 544,35 €",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "20",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "innerhalb von 21 Kalendertagen nach Auftragseingang",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PREISE GÜLTIG BIS 28. April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "ZAHLUNG Vorauskasse",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 20,
+            "unitPrice": 28.65,
+            "amount": 573
+          }
+        ],
+        "adjustments": [
+          -28.65
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "28,65 €",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 28.65,
+          "quote": "28,65 €",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 544.35,
+          "quote": "Nettosumme 544,35 €",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 647.78,
+          "quote": "Bruttosumme inkl. USt. 647,78 €",
+          "page": 1
+        },
+        "quantity": {
+          "value": 20,
+          "quote": "20",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 21,
+            "unit": "days"
+          },
+          "quote": "innerhalb von 21 Kalendertagen nach Auftragseingang",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "MINDESTABNAHME 5",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-04-28",
+          "quote": "PREISE GÜLTIG BIS 28. April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Vorauskasse",
+          "quote": "ZAHLUNG Vorauskasse",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 20,
+            "unitPrice": 28.65,
+            "amount": 573,
+            "quote": "Drehmomentschlüssel 200 Nm 20 28,65 € 573,00 €"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 28.65,
+            "quote": "Nachlass 5 % -28,65 €"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 565
+      },
+      "latencyMs": 2029
+    },
+    "test-06-de.pdf": {
+      "sha256": "bd87048b252125af10d28a9fb12fa2f289197391eef85c8583ea3dd7b880e504",
+      "readAt": "2026-12-31T16:27:25.822Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 12755.06,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": 5,
+        "validUntil": "2027-06-02",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Nettosumme € 12.755,06",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: ca. 8 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 2. Juni 2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 25,
+            "unitPrice": 144.72,
+            "amount": 3618
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 10.05,
+            "amount": 402
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 11.15,
+            "amount": 1338
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 8,
+            "amount": 3840
+          }
+        ],
+        "adjustments": [
+          -275.94,
+          215
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 12755.06,
+          "quote": "Nettosumme € 12.755,06",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 15306.07,
+          "quote": "Bruttosumme inkl. USt. € 15.306,07",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Lieferfrist: ca. 8 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-06-02",
+          "quote": "Preise gültig bis: 2. Juni 2027",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 25,
+            "unitPrice": 144.72,
+            "amount": 3618,
+            "quote": "Palettenrahmen klappbar 25 € 144,72 € 3.618,00"
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 10.05,
+            "amount": 402,
+            "quote": "Hydraulikschlauch DN 12 40 € 10,05 € 402,00"
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 11.15,
+            "amount": 1338,
+            "quote": "Industriestaubsauger 30 l 120 € 11,15 € 1.338,00"
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 8,
+            "amount": 3840,
+            "quote": "Schaltschrank 800 x 600 480 € 8,00 € 3.840,00"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 275.94,
+            "quote": "Nachlass 3 % -€ 275,94"
+          },
+          {
+            "kind": "charge",
+            "amount": 215,
+            "quote": "Fracht und Verpackung € 215,00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 747
+      },
+      "latencyMs": 8617
+    },
+    "test-07-de.pdf": {
+      "sha256": "e602014e50654abe3442bb85156da719515fab0ff2e47ca89780c2d7425b99e4",
+      "readAt": "2026-12-31T16:27:33.816Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 8.55,
+        "totalPrice": 4204,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "14 Tage netto"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Bruttosumme inkl. USt. EUR 4'204.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "LIEFERFRIST\nca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "ZAHLUNG\n14 Tage netto",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 8.55,
+            "amount": 4104
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 8.55,
+          "quote": "EUR 8.55",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 4204,
+          "quote": "Bruttosumme inkl. USt. EUR 4'204.00",
+          "page": 1
+        },
+        "quantity": {
+          "value": 480,
+          "quote": "480",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "weeks"
+          },
+          "quote": "LIEFERFRIST\nca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "value": 12,
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "14 Tage netto",
+          "quote": "ZAHLUNG\n14 Tage netto",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 8.55,
+            "amount": 4104,
+            "quote": "Etikettenrolle weiss 480 EUR 8.55 EUR 4'104.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 435
+      },
+      "latencyMs": 2496
+    },
+    "test-08-it.pdf": {
+      "sha256": "08799fc106946b4a65dcb349f5451bd8b985f9360d6f721daf4375b630e8be66",
+      "readAt": "2026-12-31T16:27:41.835Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 57945.75,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 10,
+        "validUntil": "2027-03-09",
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 142.25",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile CHF 57'945.75",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: circa 3 settimane",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 9 marzo 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 300,
+            "unitPrice": 142.25,
+            "amount": 42675
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.1,
+            "amount": 1282.5
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.68,
+            "amount": 1326
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 168.83,
+            "amount": 12662.25
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 142.25",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 57945.75,
+          "quote": "Imponibile CHF 57'945.75",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 62639.36,
+          "quote": "Totale da pagare, imposta compresa CHF 62'639.36",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "weeks"
+          },
+          "quote": "Consegna: circa 3 settimane",
+          "page": 1
+        },
+        "moq": {
+          "value": 10,
+          "quote": "Ordine minimo: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-03-09",
+          "quote": "Prezzi bloccati fino al: 9 marzo 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "pagamento anticipato",
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 300,
+            "unitPrice": 142.25,
+            "amount": 42675,
+            "quote": "Chiave dinamometrica 200 Nm 300 CHF 142.25 CHF 42'675.00"
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.1,
+            "amount": 1282.5,
+            "quote": "Quadro elettrico 800 x 600 75 CHF 17.10 CHF 1'282.50"
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.68,
+            "amount": 1326,
+            "quote": "Aspiratore industriale 30 l 75 CHF 17.68 CHF 1'326.00"
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 168.83,
+            "amount": 12662.25,
+            "quote": "Sponda per pallet pieghevole 75 CHF 168.83 CHF 12'662.25"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 702
+      },
+      "latencyMs": 11696
+    },
+    "test-09-it.pdf": {
+      "sha256": "1654e92f1aeb33b077212a21a2ebe6895a58a16e7eae4e49d7b582f8352a84a0",
+      "readAt": "2026-12-31T16:27:49.833Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 85211.1,
+        "quantity": null,
+        "leadTimeDays": 90,
+        "moq": null,
+        "validUntil": "2027-04-01",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "21,77 EUR",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa 85.211,10 EUR",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prezzi bloccati fino al: 01/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Pagamento: 45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 120,
+            "unitPrice": 21.77,
+            "amount": 2612.4
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 209.95,
+            "amount": 52487.5
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 22.89,
+            "amount": 27468
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 14.85,
+            "amount": 7128
+          }
+        ],
+        "adjustments": [
+          -4484.8
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "21,77 EUR",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 85211.1,
+          "quote": "Totale da pagare, imposta compresa 85.211,10 EUR",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "months"
+          },
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-04-01",
+          "quote": "Prezzi bloccati fino al: 01/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "45 giorni data fattura",
+          "quote": "Pagamento: 45 giorni data fattura",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 120,
+            "unitPrice": 21.77,
+            "amount": 2612.4,
+            "quote": "Rotolo etichette 120 21,77 EUR 2.612,40 EUR"
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 209.95,
+            "amount": 52487.5,
+            "quote": "Quadro elettrico 800 x 600 250 209,95 EUR 52.487,50 EUR"
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 22.89,
+            "amount": 27468,
+            "quote": "Sponda per pallet pieghevole 1.200 22,89 EUR 27.468,00 EUR"
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 14.85,
+            "amount": 7128,
+            "quote": "Chiave dinamometrica 200 Nm 480 14,85 EUR 7.128,00 EUR"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 4484.8,
+            "quote": "Ribasso 5 % -4.484,80 EUR"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 687
+      },
+      "latencyMs": 1922
+    },
+    "test-10-fr.jpg": {
+      "sha256": "395c8fb10a939c468b1bccb8a355494a5ddd92bc72a08608dd845a1828376209",
+      "readAt": "2026-12-31T16:27:57.833Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 210.99,
+        "totalPrice": 2531.88,
+        "quantity": 12,
+        "leadTimeDays": 45,
+        "moq": null,
+        "validUntil": "2027-05-15",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "CHF 2531.88",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "12",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 15.05.2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 12,
+            "unitPrice": 210.99,
+            "amount": 2531.88
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 210.99,
+          "quote": "CHF 210.99",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 2531.88,
+          "quote": "CHF 2531.88",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": {
+          "value": 12,
+          "quote": "12",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 45,
+            "unit": "days"
+          },
+          "quote": "Livraison: sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-05-15",
+          "quote": "Prix fermes jusqu'au: 15.05.2027",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 12,
+            "unitPrice": 210.99,
+            "amount": 2531.88,
+            "quote": "Flexible hydraulique DN 12 12 CHF 210.99 CHF 2531.88"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1196,
+        "outputTokens": 405
+      },
+      "latencyMs": 1792
+    },
+    "test-11-fr.pdf": {
+      "sha256": "b65e3b183eaaf15b192edbb23311f8a6c20985dc1d25d3f64cff31848f2ac86a",
+      "readAt": "2026-12-31T16:28:05.838Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 16668.75,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-03-22",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant net hors taxe: Fr. 16'668.75",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Livraison: de 6 à 8 semaines après validation.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 22.03.2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: paiement d'avance.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 75,
+            "unitPrice": 13.39,
+            "amount": 1004.25
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 5.35,
+            "amount": 1605
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 187.46,
+            "amount": 14059.5
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 16668.75,
+          "quote": "Montant net hors taxe: Fr. 16'668.75",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 18018.92,
+          "quote": "Net à payer, taxe comprise: Fr. 18'018.92",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Livraison: de 6 à 8 semaines après validation.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-03-22",
+          "quote": "Prix fermes jusqu'au: 22.03.2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "paiement d'avance",
+          "quote": "Règlement: paiement d'avance.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 75,
+            "unitPrice": 13.39,
+            "amount": 1004.25,
+            "quote": "Aspirateur industriel 30 l : 75 unités à Fr. 13.39 l'unité, ce qui fait Fr. 1'004.25."
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 5.35,
+            "amount": 1605,
+            "quote": "Rouleau d'étiquettes : 300 unités à Fr. 5.35 l'unité, ce qui fait Fr. 1'605.00."
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 187.46,
+            "amount": 14059.5,
+            "quote": "Armoire électrique 800 x 600 : 75 unités à Fr. 187.46 l'unité, ce qui fait Fr. 14'059.50."
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 626
+      },
+      "latencyMs": 2411
+    },
+    "test-12-it.jpg": {
+      "sha256": "63d8f20c8d77bced7e765aaaf572c64f6bacec15d70f06d24f0ab9adcc9685f4",
+      "readAt": "2026-12-31T16:28:13.839Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 8520.05,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 114.09",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Importo dell'offerta CHF 8'520.05",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 75,
+            "unitPrice": 114.09,
+            "amount": 8556.75
+          }
+        ],
+        "adjustments": [
+          -256.7,
+          220
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 114.09",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 8520.05,
+          "quote": "Importo dell'offerta CHF 8'520.05",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": null,
+        "leadTime": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "pagamento anticipato",
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 75,
+            "unitPrice": 114.09,
+            "amount": 8556.75,
+            "quote": "Sponda per pallet pieghevole 75 CHF 114.09 CHF 8'556.75"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 256.7,
+            "quote": "Ribasso 3 % -CHF 256.70"
+          },
+          {
+            "kind": "charge",
+            "amount": 220,
+            "quote": "Trasporto e imballo CHF 220.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 377
+      },
+      "latencyMs": 1607
+    },
+    "test-13-it.pdf": {
+      "sha256": "eae8747ac64704897252f11f2a2605eaa3da13dccae61f8cbe4abb7c67494751",
+      "readAt": "2026-12-31T16:28:21.834Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 23.48,
+        "totalPrice": 11270.4,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€ 23,48",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Prezzo cad. € 23,48",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa € 11.270,40",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "Q.tà 480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "CONSEGNA circa 3 settimane",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "PAGAMENTO pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 23.48,
+            "amount": 11270.4
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€ 23,48",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 23.48,
+          "quote": "Prezzo cad. € 23,48",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 11270.4,
+          "quote": "Totale da pagare, imposta compresa € 11.270,40",
+          "page": 1
+        },
+        "quantity": {
+          "value": 480,
+          "quote": "Q.tà 480",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "weeks"
+          },
+          "quote": "CONSEGNA circa 3 settimane",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "pagamento anticipato",
+          "quote": "PAGAMENTO pagamento anticipato",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 23.48,
+            "amount": 11270.4,
+            "quote": "Sponda per pallet pieghevole 480 € 23,48 € 11.270,40"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 405
+      },
+      "latencyMs": 1474
+    },
+    "test-14-fr.pdf": {
+      "sha256": "a88b1366b23478a9ec8c4295f938e583ed9215f6346a14bc7bbe0e3e57c7564a",
+      "readAt": "2026-12-31T16:28:29.816Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 288.61,
+        "totalPrice": 124729.52,
+        "quantity": 480,
+        "leadTimeDays": 45,
+        "moq": 5,
+        "validUntil": "2027-03-28",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 288.61",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 288.61",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe CHF 124'729.52",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "LIVRAISON sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "quote": "COMMANDE MINIMUM 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU 28 mars 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 288.61,
+            "amount": 138532.8
+          }
+        ],
+        "adjustments": [
+          -13853.28,
+          50
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 288.61",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 288.61,
+          "quote": "CHF 288.61",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 124729.52,
+          "quote": "Montant net hors taxe CHF 124'729.52",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 134832.61,
+          "quote": "Net à payer, taxe comprise CHF 134'832.61",
+          "page": 1
+        },
+        "quantity": {
+          "value": 480,
+          "quote": "480",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 45,
+            "unit": "days"
+          },
+          "quote": "LIVRAISON sous 45 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "COMMANDE MINIMUM 5",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-03-28",
+          "quote": "PRIX FERMES JUSQU'AU 28 mars 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "un tiers d'acompte, solde 30 jours après livraison",
+          "quote": "RÈGLEMENT un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 288.61,
+            "amount": 138532.8,
+            "quote": "Armoire électrique 800 x 600 480 CHF 288.61 CHF 138'532.80"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 13853.28,
+            "quote": "Rabais 10 % -CHF 13'853.28"
+          },
+          {
+            "kind": "charge",
+            "amount": 50,
+            "quote": "Port et emballage CHF 50.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 668
+      },
+      "latencyMs": 1832
+    },
+    "test-15-de.pdf": {
+      "sha256": "a70dfc57c50c8f4120a28038391d0fdad73c5e9e756e4a38e18238acc465bd16",
+      "readAt": "2026-12-31T16:28:37.887Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 54034.42,
+        "quantity": null,
+        "leadTimeDays": 42,
+        "moq": null,
+        "validUntil": "2027-05-01",
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 54'034.42",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Nettosumme: CHF 54'034.42",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 4 bis 6 Wochen nach Freigabe.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Preise gültig bis: 1. Mai 2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Zahlung: 1/3 Anzahlung, Rest 30 Tage nach\nLieferung.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 300,
+            "unitPrice": 188.4,
+            "amount": 56520
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 30.65,
+            "amount": 1839
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.11,
+            "amount": 1283.25
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 5.28,
+            "amount": 396
+          }
+        ],
+        "adjustments": [
+          -6003.83
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 54'034.42",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 54034.42,
+          "quote": "Nettosumme: CHF 54'034.42",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 58411.21,
+          "quote": "Bruttosumme inkl. USt.: CHF 58'411.21",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 6,
+            "unit": "weeks"
+          },
+          "quote": "Lieferfrist: 4 bis 6 Wochen nach Freigabe.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-05-01",
+          "quote": "Preise gültig bis: 1. Mai 2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "1/3 Anzahlung, Rest 30 Tage nach Lieferung.",
+          "quote": "Zahlung: 1/3 Anzahlung, Rest 30 Tage nach\nLieferung.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 300,
+            "unitPrice": 188.4,
+            "amount": 56520,
+            "quote": "Position Schaltschrank 800 x 600: 300 Stück à CHF 188.40, macht CHF 56'520.00."
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 30.65,
+            "amount": 1839,
+            "quote": "Position Hydraulikschlauch DN 12: 60 Stück à CHF 30.65, macht CHF 1'839.00."
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 17.11,
+            "amount": 1283.25,
+            "quote": "Position Drehmomentschlüssel 200 Nm: 75 Stück à CHF 17.11, macht CHF 1'283.25."
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 5.28,
+            "amount": 396,
+            "quote": "Position Industriestaubsauger 30 l: 75 Stück à CHF 5.28, macht CHF 396.00."
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 6003.83,
+            "quote": "Nachlass 10 %: -CHF 6'003.83"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 778
+      },
+      "latencyMs": 4706
+    },
+    "test-16-it.pdf": {
+      "sha256": "e64908d23d2f39d0acc872c269dc65c75cde2e3de4a23a249593d74115959021",
+      "readAt": "2026-12-31T16:28:45.841Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 20464.6,
+        "quantity": null,
+        "leadTimeDays": 14,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": "un terzo di acconto, saldo 30 giorni dopo la consegna"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "17.904,00 EUR",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa: 20.464,60 EUR",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: circa due settimane.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: un terzo di acconto, saldo 30 giorni dopo la consegna.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 37.3,
+            "amount": 17904
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 7.05,
+            "amount": 846
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 85.73,
+            "amount": 1714.6
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "17.904,00 EUR",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 20464.6,
+          "quote": "Totale da pagare, imposta compresa: 20.464,60 EUR",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 2,
+            "unit": "weeks"
+          },
+          "quote": "Consegna: circa due settimane.",
+          "page": 1
+        },
+        "moq": {
+          "value": 10,
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+          "quote": "Pagamento: un terzo di acconto, saldo 30 giorni dopo la consegna.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 37.3,
+            "amount": 17904,
+            "quote": "Aspiratore industriale 30 l: 480 unità a 37,30 EUR cadauna, in tutto 17.904,00 EUR."
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 7.05,
+            "amount": 846,
+            "quote": "Chiave dinamometrica 200 Nm: 120 unità a 7,05 EUR cadauna, in tutto 846,00 EUR."
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 85.73,
+            "amount": 1714.6,
+            "quote": "Tubo idraulico DN 12: 20 unità a 85,73 EUR cadauna, in tutto 1.714,60 EUR."
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 560
+      },
+      "latencyMs": 1876
+    },
+    "test-17-fr.pdf": {
+      "sha256": "0edf31e9e61e4c5d5b1b1e82ea8c132a949db01bc6f992551ac9977f507b6fe8",
+      "readAt": "2026-12-31T16:28:53.834Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 7660.55,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": 5,
+        "validUntil": "2027-03-17",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "22,95 €",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Montant net hors taxe 7 660,55 €",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 17/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 12,
+            "unitPrice": 22.95,
+            "amount": 275.4
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 15.41,
+            "amount": 3852.5
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 20.07,
+            "amount": 401.4
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 17.15,
+            "amount": 2572.5
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 7.45,
+            "amount": 558.75
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "22,95 €",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 7660.55,
+          "quote": "Montant net hors taxe 7 660,55 €",
+          "page": 2
+        },
+        "totalWithTax": {
+          "value": 9192.66,
+          "quote": "Net à payer, taxe comprise 9 192,66 €",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTime": null,
+        "moq": {
+          "value": 5,
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-03-17",
+          "quote": "Prix fermes jusqu'au: 17/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "un tiers d'acompte, solde 30 jours après livraison",
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 12,
+            "unitPrice": 22.95,
+            "amount": 275.4,
+            "quote": "Rouleau d'étiquettes 12 22,95 € 275,40 €"
+          },
+          {
+            "quantity": 250,
+            "unitPrice": 15.41,
+            "amount": 3852.5,
+            "quote": "Aspirateur industriel 30 l 250 15,41 € 3 852,50 €"
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 20.07,
+            "amount": 401.4,
+            "quote": "Clé dynamométrique 200 Nm 20 20,07 € 401,40 €"
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 17.15,
+            "amount": 2572.5,
+            "quote": "Armoire électrique 800 x 600 150 17,15 € 2 572,50 €"
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 7.45,
+            "amount": 558.75,
+            "quote": "Flexible hydraulique DN 12 75 7,45 € 558,75 €"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 728
+      },
+      "latencyMs": 4609
+    },
+    "test-18-en.pdf": {
+      "sha256": "a5d019139f03defd8f6ed8873f9f2d5b35774bf67827a33670014af3612d8153",
+      "readAt": "2026-12-31T16:29:01.848Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 19.9,
+        "totalPrice": 24110,
+        "quantity": 1200,
+        "leadTimeDays": null,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Net amount EUR 24,110.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "1,200",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Smallest order accepted: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit,\nbalance 30 days after delivery",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 1200,
+            "unitPrice": 19.9,
+            "amount": 23880
+          }
+        ],
+        "adjustments": [
+          230
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 19.9,
+          "quote": "EUR 19.90",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 24110,
+          "quote": "Net amount EUR 24,110.00",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 28932,
+          "quote": "Amount due incl. tax EUR 28,932.00",
+          "page": 1
+        },
+        "quantity": {
+          "value": 1200,
+          "quote": "1,200",
+          "page": 1
+        },
+        "leadTime": null,
+        "moq": {
+          "value": 5,
+          "quote": "Smallest order accepted: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "One third deposit, balance 30 days after delivery",
+          "quote": "Payment: One third deposit,\nbalance 30 days after delivery",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 1200,
+            "unitPrice": 19.9,
+            "amount": 23880,
+            "quote": "Control cabinet 800 x 600 1,200 EUR 19.90 EUR 23,880.00"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 230,
+            "quote": "Freight and packing EUR 230.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 493
+      },
+      "latencyMs": 3211
+    },
+    "test-19-en.pdf": {
+      "sha256": "80a42836877a285c225e231b05af3dc9ef69f70a4f0a828b93dbd4dcfc5ef996",
+      "readAt": "2026-12-31T16:29:09.829Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "GBP",
+        "unitPrice": null,
+        "totalPrice": 133962,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "£",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Amount due incl. tax: £133,962.00",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Delivery: within 21 calendar days of order.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Smallest order accepted: 5.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit, balance 30 days\nafter delivery.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 120,
+            "unitPrice": 13.95,
+            "amount": 1674
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 32.4,
+            "amount": 1944
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 12.05,
+            "amount": 14460
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 23.7,
+            "amount": 2844
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 94.15,
+            "amount": 112980
+          }
+        ],
+        "adjustments": [
+          60
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "GBP",
+          "quote": "£",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 133962,
+          "quote": "Amount due incl. tax: £133,962.00",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 21,
+            "unit": "days"
+          },
+          "quote": "Delivery: within 21 calendar days of order.",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "Smallest order accepted: 5.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "One third deposit, balance 30 days after delivery.",
+          "quote": "Payment: One third deposit, balance 30 days\nafter delivery.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 120,
+            "unitPrice": 13.95,
+            "amount": 1674,
+            "quote": "Hydraulic hose DN 12: 120 units, £13.95 each, which makes £1,674.00."
+          },
+          {
+            "quantity": 60,
+            "unitPrice": 32.4,
+            "amount": 1944,
+            "quote": "Industrial vacuum 30 l: 60 units, £32.40 each, which makes £1,944.00."
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 12.05,
+            "amount": 14460,
+            "quote": "Torque wrench 200 Nm: 1,200 units, £12.05 each, which makes £14,460.00."
+          },
+          {
+            "quantity": 120,
+            "unitPrice": 23.7,
+            "amount": 2844,
+            "quote": "Control cabinet 800 x 600: 120 units, £23.70 each, which makes £2,844.00."
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 94.15,
+            "amount": 112980,
+            "quote": "Blank label roll: 1,200 units, £94.15 each, which makes £112,980.00."
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 60,
+            "quote": "Freight and packing: £60.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 767
+      },
+      "latencyMs": 2079
+    },
+    "test-20-it.pdf": {
+      "sha256": "7359d2a046f89d6c8dba1907d1468596a642b158fa046ef8450499de4958c5e4",
+      "readAt": "2026-12-31T16:29:18.123Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 252481.6,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": "2027-02-19",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Totale da pagare, imposta compresa Fr. 252'481.60",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": {
+          "quote": "PREZZI BLOCCATI FINO AL\n19.02.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "PAGAMENTO\n45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 12,
+            "unitPrice": 28.55,
+            "amount": 342.6
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 250.18,
+            "amount": 75054
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 95.26,
+            "amount": 14289
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 127.33,
+            "amount": 152796
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 252481.6,
+          "quote": "Totale da pagare, imposta compresa Fr. 252'481.60",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": null,
+        "moq": null,
+        "validUntil": {
+          "value": "2027-02-19",
+          "quote": "PREZZI BLOCCATI FINO AL\n19.02.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "45 giorni data fattura",
+          "quote": "PAGAMENTO\n45 giorni data fattura",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 12,
+            "unitPrice": 28.55,
+            "amount": 342.6,
+            "quote": "Sponda per pallet pieghevole 12 Fr. 28.55 Fr. 342.60"
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 250.18,
+            "amount": 75054,
+            "quote": "Rotolo etichette 300 Fr. 250.18 Fr. 75'054.00"
+          },
+          {
+            "quantity": 150,
+            "unitPrice": 95.26,
+            "amount": 14289,
+            "quote": "Aspiratore industriale 30 l 150 Fr. 95.26 Fr. 14'289.00"
+          },
+          {
+            "quantity": 1200,
+            "unitPrice": 127.33,
+            "amount": 152796,
+            "quote": "Chiave dinamometrica 200 Nm 1'200 Fr. 127.33 Fr. 152'796.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 592
+      },
+      "latencyMs": 1930
+    },
+    "test-21-it.pdf": {
+      "sha256": "1e99af3569f7fdbfe904f8eedcdc712597d36ffc65d6db71e300f48da0250f16",
+      "readAt": "2026-12-31T16:29:25.829Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 7252.22,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": 12,
+        "validUntil": "2027-04-09",
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile € 7.252,22",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "ORDINE MINIMO 12",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "PREZZI BLOCCATI FINO AL 09/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "PAGAMENTO 45 giorni data fattura",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 1200,
+            "unitPrice": 5.78,
+            "amount": 6936
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 5.9,
+            "amount": 236
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 8.22,
+            "amount": 616.5
+          },
+          {
+            "quantity": 12,
+            "unitPrice": 22.46,
+            "amount": 269.52
+          }
+        ],
+        "adjustments": [
+          -805.8
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 7252.22,
+          "quote": "Imponibile € 7.252,22",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 8847.71,
+          "quote": "Totale da pagare, imposta compresa € 8.847,71",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": null,
+        "moq": {
+          "value": 12,
+          "quote": "ORDINE MINIMO 12",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-04-09",
+          "quote": "PREZZI BLOCCATI FINO AL 09/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "45 giorni data fattura",
+          "quote": "PAGAMENTO 45 giorni data fattura",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 1200,
+            "unitPrice": 5.78,
+            "amount": 6936,
+            "quote": "Quadro elettrico 800 x 600 1.200 € 5,78 € 6.936,00"
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 5.9,
+            "amount": 236,
+            "quote": "Tubo idraulico DN 12 40 € 5,90 € 236,00"
+          },
+          {
+            "quantity": 75,
+            "unitPrice": 8.22,
+            "amount": 616.5,
+            "quote": "Chiave dinamometrica 200 Nm 75 € 8,22 € 616,50"
+          },
+          {
+            "quantity": 12,
+            "unitPrice": 22.46,
+            "amount": 269.52,
+            "quote": "Aspiratore industriale 30 l 12 € 22,46 € 269,52"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 805.8,
+            "quote": "Ribasso 10 % -€ 805,80"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 684
+      },
+      "latencyMs": 3115
+    },
+    "test-22-it.pdf": {
+      "sha256": "dfdef72c3968f4e9c2d5956ec31415455bd8d1464e09ca7fb23844583126faa9",
+      "readAt": "2026-12-31T16:29:33.849Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": null,
+        "totalPrice": 669614.72,
+        "quantity": null,
+        "leadTimeDays": 21,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": "45 giorni data fattura"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 262'428.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile: CHF 669'614.72",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 15 giorni lavorativi dall'ordine.",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: 45 giorni data fattura.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 1200,
+            "unitPrice": 218.69,
+            "amount": 262428
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 170.32,
+            "amount": 81753.6
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 15.25,
+            "amount": 4575
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 27.2,
+            "amount": 544
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 264.39,
+            "amount": 79317
+          }
+        ],
+        "adjustments": [
+          -21430.88
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 262'428.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 669614.72,
+          "quote": "Imponibile: CHF 669'614.72",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 723853.51,
+          "quote": "Totale da pagare, imposta compresa: CHF 723'853.51",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 15,
+            "unit": "working_days"
+          },
+          "quote": "Consegna: 15 giorni lavorativi dall'ordine.",
+          "page": 1
+        },
+        "moq": {
+          "value": 10,
+          "quote": "Ordine minimo: 10.",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "45 giorni data fattura",
+          "quote": "Pagamento: 45 giorni data fattura.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 1200,
+            "unitPrice": 218.69,
+            "amount": 262428,
+            "quote": "Quadro elettrico 800 x 600: 1'200 unità a CHF 218.69 cadauna, in tutto CHF 262'428.00."
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 170.32,
+            "amount": 81753.6,
+            "quote": "Sponda per pallet pieghevole: 480 unità a CHF 170.32 cadauna, in tutto CHF 81'753.60."
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 15.25,
+            "amount": 4575,
+            "quote": "Tubo idraulico DN 12: 300 unità a CHF 15.25 cadauna, in tutto CHF 4'575.00."
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 27.2,
+            "amount": 544,
+            "quote": "Aspiratore industriale 30 l: 20 unità a CHF 27.20 cadauna, in tutto CHF 544.00."
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 264.39,
+            "amount": 79317,
+            "quote": "Chiave dinamometrica 200 Nm: 300 unità a CHF 264.39 cadauna, in tutto CHF 79'317.00."
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 21430.88,
+            "quote": "Ribasso 5 %: -CHF 21'430.88"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 862
+      },
+      "latencyMs": 3001
+    },
+    "test-23-it.pdf": {
+      "sha256": "ee18eca6d82c9d47ac330aafca418afcc9e15e7efed10312a6ce4ad2b35f0a98",
+      "readAt": "2026-12-31T16:29:41.826Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 3845,
+        "quantity": null,
+        "leadTimeDays": 90,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "pagamento anticipato"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€ 12,45",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Imponibile € 3.845,00",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 300,
+            "unitPrice": 12.45,
+            "amount": 3735
+          }
+        ],
+        "adjustments": [
+          110
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€ 12,45",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 3845,
+          "quote": "Imponibile € 3.845,00",
+          "page": 2
+        },
+        "totalWithTax": {
+          "value": 4690.9,
+          "quote": "Totale da pagare, imposta compresa € 4.690,90",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "months"
+          },
+          "quote": "Consegna: 3 mesi",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "pagamento anticipato",
+          "quote": "Pagamento: pagamento anticipato",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 300,
+            "unitPrice": 12.45,
+            "amount": 3735,
+            "quote": "Sponda per pallet pieghevole 300 € 12,45 € 3.735,00"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 110,
+            "quote": "Trasporto e imballo € 110,00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 421
+      },
+      "latencyMs": 2040
+    },
+    "test-24-fr.jpg": {
+      "sha256": "c1713c689a5820ff4a23079f137921ce9ec211186c6cba58fcc41f75cb841bef",
+      "readAt": "2026-12-31T16:29:49.831Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "USD",
+        "unitPrice": 6.37,
+        "totalPrice": 1592.5,
+        "quantity": 250,
+        "leadTimeDays": 12,
+        "moq": null,
+        "validUntil": "2027-03-28",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre USD 1 592,50",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "250",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "LIVRAISON 8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU 28/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT paiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 250,
+            "unitPrice": 6.37,
+            "amount": 1592.5
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "USD",
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 6.37,
+          "quote": "USD 6,37",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 1592.5,
+          "quote": "Montant de l'offre USD 1 592,50",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": {
+          "value": 250,
+          "quote": "250",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "working_days"
+          },
+          "quote": "LIVRAISON 8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-03-28",
+          "quote": "PRIX FERMES JUSQU'AU 28/03/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "paiement d'avance",
+          "quote": "RÈGLEMENT paiement d'avance",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 250,
+            "unitPrice": 6.37,
+            "amount": 1592.5,
+            "quote": "Rehausse de palette pliable 250 USD 6,37 USD 1 592,50"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 444
+      },
+      "latencyMs": 2922
+    },
+    "test-25-en.pdf": {
+      "sha256": "5ca9fc30191c4a0970dc3fbf333c18b8107c59f9fe4c4dc60098b3bfb3dbec12",
+      "readAt": "2026-12-31T16:29:57.837Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "USD",
+        "unitPrice": null,
+        "totalPrice": 107045.8,
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "One third deposit, balance 30 days after delivery"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Price each $222.46",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Net amount $107,045.80",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Payment: One third deposit, balance 30 days after delivery",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 222.46,
+            "amount": 106780.8
+          }
+        ],
+        "adjustments": [
+          265
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "USD",
+          "quote": "Price each $222.46",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 107045.8,
+          "quote": "Net amount $107,045.80",
+          "page": 2
+        },
+        "totalWithTax": {
+          "value": 115877.08,
+          "quote": "Amount due incl. tax $115,877.08",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTime": null,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "One third deposit, balance 30 days after delivery",
+          "quote": "Payment: One third deposit, balance 30 days after delivery",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 222.46,
+            "amount": 106780.8,
+            "quote": "Industrial vacuum 30 l 480 $222.46 $106,780.80"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 265,
+            "quote": "Freight and packing $265.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 388
+      },
+      "latencyMs": 1965
+    },
+    "test-26-fr.jpg": {
+      "sha256": "6e181178acb6883b8ab0e436fb2f23e8ff272c84ecaeed0915f1f695c13c23f2",
+      "readAt": "2026-12-31T16:30:05.832Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 13.56,
+        "totalPrice": 2214,
+        "quantity": 150,
+        "leadTimeDays": 10,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe EUR 2'214.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "150",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: sous 10 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Règlement: paiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 150,
+            "unitPrice": 13.56,
+            "amount": 2034
+          }
+        ],
+        "adjustments": [
+          180
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 13.56,
+          "quote": "EUR 13.56",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 2214,
+          "quote": "Montant net hors taxe EUR 2'214.00",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 2393.33,
+          "quote": "Net à payer, taxe comprise EUR 2'393.33",
+          "page": 1
+        },
+        "quantity": {
+          "value": 150,
+          "quote": "150",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 10,
+            "unit": "days"
+          },
+          "quote": "Livraison: sous 10 jours calendaires",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "Commande minimum: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "paiement d'avance",
+          "quote": "Règlement: paiement d'avance",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 150,
+            "unitPrice": 13.56,
+            "amount": 2034,
+            "quote": "Aspirateur industriel 30 l 150 EUR 13.56 EUR 2'034.00"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "charge",
+            "amount": 180,
+            "quote": "Port et emballage EUR 180.00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1196,
+        "outputTokens": 521
+      },
+      "latencyMs": 2190
+    },
+    "test-27-de.pdf": {
+      "sha256": "eb96f409e162f7434be236c78ded271c75cd38f0f1ca9479d221b8cf46da6ec2",
+      "readAt": "2026-12-31T16:30:13.846Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 7.65,
+        "totalPrice": 459,
+        "quantity": 60,
+        "leadTimeDays": 60,
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Fr. 7.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme Fr. 459.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 2 Monate",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Zahlung: 1/3 Anzahlung, Rest\n30 Tage nach Lieferung",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 60,
+            "unitPrice": 7.65,
+            "amount": 459
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 7.65,
+          "quote": "Fr. 7.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 459,
+          "quote": "Nettosumme Fr. 459.00",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 496.18,
+          "quote": "Bruttosumme inkl. USt. Fr. 496.18",
+          "page": 1
+        },
+        "quantity": {
+          "value": 60,
+          "quote": "60",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 2,
+            "unit": "months"
+          },
+          "quote": "Lieferfrist: 2 Monate",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+          "quote": "Zahlung: 1/3 Anzahlung, Rest\n30 Tage nach Lieferung",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 60,
+            "unitPrice": 7.65,
+            "amount": 459,
+            "quote": "Drehmomentschlüssel 200 Nm 60 Fr. 7.65 Fr. 459.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 445
+      },
+      "latencyMs": 4573
+    },
+    "test-28-de.pdf": {
+      "sha256": "f6cb8207bf5fb15f87402a6c30d6b629cef48d6421cd3a6cfe00c835a0cca50a",
+      "readAt": "2026-12-31T16:30:21.831Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 10.49,
+        "totalPrice": null,
+        "quantity": 20,
+        "leadTimeDays": 10,
+        "moq": 10,
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Fr. 10.49",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "20 Stück",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "innerhalb von 10 Kalendertagen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": null,
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 10.49,
+          "quote": "Fr. 10.49",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": null,
+        "quantity": {
+          "value": 20,
+          "quote": "20 Stück",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 10,
+            "unit": "days"
+          },
+          "quote": "innerhalb von 10 Kalendertagen",
+          "page": 1
+        },
+        "moq": {
+          "value": 10,
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 20,
+            "unitPrice": 10.49,
+            "amount": 209.8,
+            "quote": "Position Schaltschrank 800 x 600: 20 Stück à Fr. 10.49."
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 338
+      },
+      "latencyMs": 1175
+    },
+    "test-29-en.pdf": {
+      "sha256": "28745afe6752ccff3555065513462e988fdff351dffda93e5a76fb2bdc73d314",
+      "readAt": "2026-12-31T16:30:29.841Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 13.15,
+        "totalPrice": 6312,
+        "quantity": 480,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-03-18",
+        "paymentTerms": "Cash in advance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Amount due incl. tax: EUR 6,312.00",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480 units",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: 6 to 8 weeks after approval.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 18/03/2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: Cash in advance.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 13.15,
+            "amount": 6312
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 13.15,
+          "quote": "EUR 13.15 each",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 6312,
+          "quote": "Amount due incl. tax: EUR 6,312.00",
+          "page": 1
+        },
+        "quantity": {
+          "value": 480,
+          "quote": "480 units",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: 6 to 8 weeks after approval.",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-03-18",
+          "quote": "Prices held until: 18/03/2027.",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Cash in advance",
+          "quote": "Payment: Cash in advance.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 13.15,
+            "amount": 6312,
+            "quote": "Hydraulic hose DN 12: 480 units, EUR 13.15 each, which makes EUR 6,312.00."
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 453
+      },
+      "latencyMs": 1398
+    },
+    "test-30-en.jpg": {
+      "sha256": "fd728c97f3cfbcd9e868a6c8bbdd1e96ae16a90e56cb9903eff032d94547398a",
+      "readAt": "2026-12-31T16:30:37.830Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 96.7,
+        "totalPrice": 2417.5,
+        "quantity": 25,
+        "leadTimeDays": 14,
+        "moq": null,
+        "validUntil": "2027-04-28",
+        "paymentTerms": "45 days after invoice date"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€96.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€96.70",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Offer total €2,417.50",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "25",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: about two weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 28 April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: 45 days after invoice date",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 25,
+            "unitPrice": 96.7,
+            "amount": 2417.5
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€96.70",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 96.7,
+          "quote": "€96.70",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 2417.5,
+          "quote": "Offer total €2,417.50",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": {
+          "value": 25,
+          "quote": "25",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 2,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: about two weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-04-28",
+          "quote": "Prices held until: 28 April 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "45 days after invoice date",
+          "quote": "Payment: 45 days after invoice date",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 25,
+            "unitPrice": 96.7,
+            "amount": 2417.5,
+            "quote": "Industrial vacuum 30 l 25 €96.70 €2,417.50"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 421
+      },
+      "latencyMs": 1501
+    },
+    "test-31-de.pdf": {
+      "sha256": "a6172958c930c78c1437d9dac0c05269c94ee60a4b8750323e969d4318400593",
+      "readAt": "2026-12-31T16:30:45.820Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 2.31,
+        "totalPrice": 138.6,
+        "quantity": 60,
+        "leadTimeDays": null,
+        "moq": 10,
+        "validUntil": "2027-05-02",
+        "paymentTerms": "Vorauskasse"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 138.60",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 2.31",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Nettosumme CHF 138.60",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "60",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": {
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Preise gültig bis: 02.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Zahlung: Vorauskasse",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 60,
+            "unitPrice": 2.31,
+            "amount": 138.6
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 138.60",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 2.31,
+          "quote": "CHF 2.31",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 138.6,
+          "quote": "Nettosumme CHF 138.60",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 149.83,
+          "quote": "Bruttosumme inkl. USt. CHF 149.83",
+          "page": 1
+        },
+        "quantity": {
+          "value": 60,
+          "quote": "60",
+          "page": 1
+        },
+        "leadTime": null,
+        "moq": {
+          "value": 10,
+          "quote": "Mindestabnahme: 10",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-05-02",
+          "quote": "Preise gültig bis: 02.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Vorauskasse",
+          "quote": "Zahlung: Vorauskasse",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 60,
+            "unitPrice": 2.31,
+            "amount": 138.6,
+            "quote": "Schaltschrank 800 x 600 60 CHF 2.31 CHF 138.60"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 461
+      },
+      "latencyMs": 1363
+    },
+    "test-32-en.pdf": {
+      "sha256": "329ff07b483d9656d45f3d3983c365e371111a2016c99e14c814ac8c7a6a74bb",
+      "readAt": "2026-12-31T16:30:53.833Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "USD",
+        "unitPrice": null,
+        "totalPrice": 11399.45,
+        "quantity": null,
+        "leadTimeDays": 10,
+        "moq": null,
+        "validUntil": "2027-04-13",
+        "paymentTerms": null
+      },
+      "evidence": {
+        "currency": {
+          "quote": "$15.25",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Amount due incl. tax $11,399.45",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "within 10 calendar days of order",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "April 13, 2027",
+          "page": 1
+        },
+        "paymentTerms": null
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 25,
+            "unitPrice": 15.25,
+            "amount": 381.25
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 16.78,
+            "amount": 671.2
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 31.55,
+            "amount": 9465
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 44.1,
+            "amount": 882
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "USD",
+          "quote": "$15.25",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 11399.45,
+          "quote": "Amount due incl. tax $11,399.45",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 10,
+            "unit": "days"
+          },
+          "quote": "within 10 calendar days of order",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-04-13",
+          "quote": "April 13, 2027",
+          "page": 1
+        },
+        "paymentTerms": null,
+        "lines": [
+          {
+            "quantity": 25,
+            "unitPrice": 15.25,
+            "amount": 381.25,
+            "quote": "Torque wrench 200 Nm 25 $15.25 $381.25"
+          },
+          {
+            "quantity": 40,
+            "unitPrice": 16.78,
+            "amount": 671.2,
+            "quote": "Control cabinet 800 x 600 40 $16.78 $671.20"
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 31.55,
+            "amount": 9465,
+            "quote": "Blank label roll 300 $31.55 $9,465.00"
+          },
+          {
+            "quantity": 20,
+            "unitPrice": 44.1,
+            "amount": 882,
+            "quote": "Folding pallet collar 20 $44.10 $882.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 540
+      },
+      "latencyMs": 1933
+    },
+    "test-33-en.jpg": {
+      "sha256": "68704105a3812d329ada9d87590da4d4daeaad547f3a016a21b35c045bbf8ea3",
+      "readAt": "2026-12-31T16:31:01.829Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 26930,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-04-14",
+        "paymentTerms": "Cash in advance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€26,930.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Net amount €26,930.00",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 14/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Payment: Cash in advance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 14.15,
+            "amount": 6792
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 13.26,
+            "amount": 3978
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 35.75,
+            "amount": 17160
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€26,930.00",
+          "page": 1
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 26930,
+          "quote": "Net amount €26,930.00",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 33123.9,
+          "quote": "Amount due incl. tax €33,123.90",
+          "page": 1
+        },
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-04-14",
+          "quote": "Prices held until: 14/04/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Cash in advance",
+          "quote": "Payment: Cash in advance",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 14.15,
+            "amount": 6792,
+            "quote": "Control cabinet 800 x 600 480 €14.15 €6,792.00"
+          },
+          {
+            "quantity": 300,
+            "unitPrice": 13.26,
+            "amount": 3978,
+            "quote": "Industrial vacuum 30 l 300 €13.26 €3,978.00"
+          },
+          {
+            "quantity": 480,
+            "unitPrice": 35.75,
+            "amount": 17160,
+            "quote": "Folding pallet collar 480 €35.75 €17,160.00"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1196,
+        "outputTokens": 564
+      },
+      "latencyMs": 2317
+    },
+    "test-34-en.pdf": {
+      "sha256": "e4b72e6335b34fbdafd4b5281ed5d3cc3132896d2fa3f304c6d3f933ae1b44ee",
+      "readAt": "2026-12-31T16:31:09.832Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": null,
+        "totalPrice": 7561.8,
+        "quantity": null,
+        "leadTimeDays": 56,
+        "moq": null,
+        "validUntil": "2027-06-01",
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€210.05",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "quote": "Offer total €7,561.80",
+          "page": 2
+        },
+        "quantity": null,
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prices held until: 01/06/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 2
+        }
+      },
+      "error": null,
+      "lines": null,
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€210.05",
+          "page": 2
+        },
+        "unitPrice": null,
+        "totalPrice": {
+          "value": 7561.8,
+          "quote": "Offer total €7,561.80",
+          "page": 2
+        },
+        "totalWithTax": null,
+        "quantity": null,
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: approx. 8 weeks",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-06-01",
+          "quote": "Prices held until: 01/06/2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Late payment is charged at 5% interest.",
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 2
+        },
+        "lines": [
+          {
+            "quantity": 40,
+            "unitPrice": 210.05,
+            "amount": 8402,
+            "quote": "Folding pallet collar 40 €210.05 €8,402.00"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 840.2,
+            "quote": "Offer total €7,561.80"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 416
+      },
+      "latencyMs": 1700
+    },
+    "test-35-de.pdf": {
+      "sha256": "94e313e5e9c8297f40ff74ec9ec30daa7855816a91e7bbafaddb9acdd06364ad",
+      "readAt": "2026-12-31T16:31:17.841Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 208.8,
+        "totalPrice": null,
+        "quantity": 1200,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "1'200",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "ca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "ZAHLUNG\n1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": null,
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 208.8,
+          "quote": "CHF 208.80",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": null,
+        "quantity": {
+          "value": 1200,
+          "quote": "1'200",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "weeks"
+          },
+          "quote": "ca. 3 Wochen",
+          "page": 1
+        },
+        "moq": {
+          "value": 12,
+          "quote": "MINDESTABNAHME\n12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+          "quote": "ZAHLUNG\n1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 1200,
+            "unitPrice": 208.8,
+            "amount": 250560,
+            "quote": "Drehmomentschlüssel 200 Nm 1'200 CHF 208.80"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 400
+      },
+      "latencyMs": 1527
+    },
+    "test-36-de.jpg": {
+      "sha256": "b7c21cb137b400cf6f72ec64253c231406e2293a8a953b879c98974919a01381",
+      "readAt": "2026-12-31T16:31:25.829Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 173.64,
+        "totalPrice": 3369.16,
+        "quantity": 20,
+        "leadTimeDays": 56,
+        "moq": 5,
+        "validUntil": null,
+        "paymentTerms": "14 Tage netto"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Bruttosumme inkl. USt. € 3.369,16",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "20",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Lieferfrist: 6 bis 8 Wochen nach Freigabe",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Zahlung: 14 Tage netto",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 20,
+            "unitPrice": 173.64,
+            "amount": 3472.8
+          }
+        ],
+        "adjustments": [
+          -173.64,
+          70
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 173.64,
+          "quote": "€ 173,64",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": {
+          "value": 3369.16,
+          "quote": "Bruttosumme inkl. USt. € 3.369,16",
+          "page": 1
+        },
+        "quantity": {
+          "value": 20,
+          "quote": "20",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "weeks"
+          },
+          "quote": "Lieferfrist: 6 bis 8 Wochen nach Freigabe",
+          "page": 1
+        },
+        "moq": {
+          "value": 5,
+          "quote": "Mindestabnahme: 5",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "14 Tage netto",
+          "quote": "Zahlung: 14 Tage netto",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 20,
+            "unitPrice": 173.64,
+            "amount": 3472.8,
+            "quote": "Hydraulikschlauch DN 12 20 € 173,64 € 3.472,80"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 173.64,
+            "quote": "Nachlass 5 % - € 173,64"
+          },
+          {
+            "kind": "charge",
+            "amount": 70,
+            "quote": "Fracht und Verpackung € 70,00"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 1208,
+        "outputTokens": 528
+      },
+      "latencyMs": 2982
+    },
+    "test-37-en.pdf": {
+      "sha256": "18e2c6dd941f5f8be0cc628da47f7b88c18f6db1bdecee6837fad873dfc42f47",
+      "readAt": "2026-12-31T16:31:33.833Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 270.78,
+        "totalPrice": 129974.4,
+        "quantity": 480,
+        "leadTimeDays": 21,
+        "moq": 12,
+        "validUntil": null,
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "€129,974.40",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "€270.78",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Net amount €129,974.40",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "480",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: approx. 3 weeks",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 480,
+            "unitPrice": 270.78,
+            "amount": 129974.4
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "€129,974.40",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 270.78,
+          "quote": "€270.78",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 129974.4,
+          "quote": "Net amount €129,974.40",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 159868.51,
+          "quote": "Amount due incl. tax €159,868.51",
+          "page": 1
+        },
+        "quantity": {
+          "value": 480,
+          "quote": "480",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 3,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: approx. 3 weeks",
+          "page": 1
+        },
+        "moq": {
+          "value": 12,
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": null,
+        "paymentTerms": {
+          "value": "Late payment is charged at 5% interest.",
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 480,
+            "unitPrice": 270.78,
+            "amount": 129974.4,
+            "quote": "Control cabinet 800 x 600 480 €270.78 €129,974.40"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 490
+      },
+      "latencyMs": 3292
+    },
+    "test-38-fr.pdf": {
+      "sha256": "b437a48e25c6674b48030f08d32e45a17c39972728852111b244bcc1092e24ea",
+      "readAt": "2026-12-31T16:31:41.824Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "EUR",
+        "unitPrice": 242.08,
+        "totalPrice": 27178.11,
+        "quantity": 120,
+        "leadTimeDays": 12,
+        "moq": null,
+        "validUntil": "2027-05-21",
+        "paymentTerms": "un tiers d'acompte, solde 30 jours après livraison"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "EUR 242.08",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "EUR 242.08",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant de l'offre EUR 27'178.11",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "120",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Livraison: 8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "quote": "Prix fermes jusqu'au: 21 mai 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 120,
+            "unitPrice": 242.08,
+            "amount": 29049.6
+          }
+        ],
+        "adjustments": [
+          -871.49
+        ]
+      },
+      "raw": {
+        "currency": {
+          "value": "EUR",
+          "quote": "EUR 242.08",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 242.08,
+          "quote": "EUR 242.08",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 27178.11,
+          "quote": "Montant de l'offre EUR 27'178.11",
+          "page": 1
+        },
+        "totalWithTax": null,
+        "quantity": {
+          "value": 120,
+          "quote": "120",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 8,
+            "unit": "working_days"
+          },
+          "quote": "Livraison: 8 jours ouvrés dès commande",
+          "page": 1
+        },
+        "moq": null,
+        "validUntil": {
+          "value": "2027-05-21",
+          "quote": "Prix fermes jusqu'au: 21 mai 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "un tiers d'acompte, solde 30 jours après livraison",
+          "quote": "Règlement: un tiers d'acompte, solde 30 jours après livraison",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 120,
+            "unitPrice": 242.08,
+            "amount": 29049.6,
+            "quote": "Flexible hydraulique DN 12 120 EUR 242.08 EUR 29'049.60"
+          }
+        ],
+        "adjustments": [
+          {
+            "kind": "discount",
+            "amount": 871.49,
+            "quote": "Rabais 3 % -EUR 871.49"
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 529
+      },
+      "latencyMs": 3352
+    },
+    "test-39-en.jpg": {
+      "sha256": "cd50103e864068646edbb5f19321a8527074f75a46b4dd784f27b0179e27876b",
+      "readAt": "2026-12-31T16:31:49.818Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "USD",
+        "unitPrice": 12.84,
+        "totalPrice": null,
+        "quantity": 40,
+        "leadTimeDays": 28,
+        "moq": 12,
+        "validUntil": "2027-03-10",
+        "paymentTerms": "Late payment is charged at 5% interest."
+      },
+      "evidence": {
+        "currency": {
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "totalPrice": null,
+        "quantity": {
+          "quote": "40",
+          "page": 1
+        },
+        "leadTimeDays": {
+          "quote": "Delivery: about four weeks",
+          "page": 1
+        },
+        "moq": {
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": {
+          "quote": "Prices held until: March 10, 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": null,
+      "raw": {
+        "currency": {
+          "value": "USD",
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 12.84,
+          "quote": "USD 12.84",
+          "page": 1
+        },
+        "totalPrice": null,
+        "totalWithTax": null,
+        "quantity": {
+          "value": 40,
+          "quote": "40",
+          "page": 1
+        },
+        "leadTime": {
+          "value": {
+            "amount": 4,
+            "unit": "weeks"
+          },
+          "quote": "Delivery: about four weeks",
+          "page": 1
+        },
+        "moq": {
+          "value": 12,
+          "quote": "Smallest order accepted: 12",
+          "page": 1
+        },
+        "validUntil": {
+          "value": "2027-03-10",
+          "quote": "Prices held until: March 10, 2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "Late payment is charged at 5% interest.",
+          "quote": "Late payment is charged at 5% interest.",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 40,
+            "unitPrice": 12.84,
+            "amount": 513.6,
+            "quote": "Industrial vacuum 30 l 40 USD 12.84"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 1196,
+        "outputTokens": 413
+      },
+      "latencyMs": 2406
+    },
+    "test-40-fr.pdf": {
+      "sha256": "82e9b91e8b6ad2698d402550c87e14d726ba83f96e852c222e117df2c99864b0",
+      "readAt": "2026-12-31T16:31:57.827Z",
+      "model": "gemini-3.1-flash-lite",
+      "values": {
+        "currency": "CHF",
+        "unitPrice": 24.65,
+        "totalPrice": 1848.75,
+        "quantity": 75,
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": "2027-05-05",
+        "paymentTerms": "paiement d'avance"
+      },
+      "evidence": {
+        "currency": {
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "quote": "Fr. 24.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "quote": "Montant net hors taxe Fr. 1'848.75",
+          "page": 1
+        },
+        "quantity": {
+          "quote": "75",
+          "page": 1
+        },
+        "leadTimeDays": null,
+        "moq": null,
+        "validUntil": {
+          "quote": "PRIX FERMES JUSQU'AU\n05.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "quote": "RÈGLEMENT\npaiement d'avance",
+          "page": 1
+        }
+      },
+      "error": null,
+      "lines": {
+        "items": [
+          {
+            "quantity": 75,
+            "unitPrice": 24.65,
+            "amount": 1848.75
+          }
+        ],
+        "adjustments": []
+      },
+      "raw": {
+        "currency": {
+          "value": "CHF",
+          "quote": "Fr.",
+          "page": 1
+        },
+        "unitPrice": {
+          "value": 24.65,
+          "quote": "Fr. 24.65",
+          "page": 1
+        },
+        "totalPrice": {
+          "value": 1848.75,
+          "quote": "Montant net hors taxe Fr. 1'848.75",
+          "page": 1
+        },
+        "totalWithTax": {
+          "value": 1998.5,
+          "quote": "Net à payer, taxe comprise Fr. 1'998.50",
+          "page": 1
+        },
+        "quantity": {
+          "value": 75,
+          "quote": "75",
+          "page": 1
+        },
+        "leadTime": null,
+        "moq": null,
+        "validUntil": {
+          "value": "2027-05-05",
+          "quote": "PRIX FERMES JUSQU'AU\n05.05.2027",
+          "page": 1
+        },
+        "paymentTerms": {
+          "value": "paiement d'avance",
+          "quote": "RÈGLEMENT\npaiement d'avance",
+          "page": 1
+        },
+        "lines": [
+          {
+            "quantity": 75,
+            "unitPrice": 24.65,
+            "amount": 1848.75,
+            "quote": "Flexible hydraulique DN 12 75 Fr. 24.65 Fr. 1'848.75"
+          }
+        ],
+        "adjustments": []
+      },
+      "usage": {
+        "inputTokens": 648,
+        "outputTokens": 442
+      },
+      "latencyMs": 2025
+    }
+  }
+}
