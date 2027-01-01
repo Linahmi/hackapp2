@@ -50,6 +50,7 @@ let totalCalls = 0
 /** A free key allows 15 requests a minute. */
 const GAP_MS = 4500
 let nextCall = 0
+let dayUsedUp = false
 
 // The app picks the model and handles its failures itself, so the run is observed and capped at the network.
 const current = new AsyncLocalStorage()
@@ -65,10 +66,10 @@ globalThis.fetch = async (url, init) => {
   const read = current.getStore()
   if (read.replay) return new Response(withFlaggedText(read.replay), { headers: { "Content-Type": "application/json" } })
   if (new URL(url).host !== "generativelanguage.googleapis.com") throw new Error(`Unexpected call to ${new URL(url).host}`)
-  for (let wait = 30_000; ; wait *= 2) {
-    if (totalCalls >= maxCalls) {
+  for (let wait = 60_000; ; wait *= 2) {
+    if (dayUsedUp || totalCalls >= maxCalls) {
       read.limited = true
-      throw new Error(`Stopped at ${maxCalls} calls`)
+      throw new Error(dayUsedUp ? "The key has used up its requests for today" : `Stopped at ${maxCalls} calls`)
     }
     totalCalls++
     const pause = Math.max(0, nextCall - Date.now())
@@ -78,10 +79,11 @@ globalThis.fetch = async (url, init) => {
     console.log(`call ${totalCalls}: ${read.id}`)
     read.calls++
     const response = await network(url, init)
-    if ((response.status === 429 || response.status === 503) && wait < 100_000) {
+    if (response.status === 429 && /per ?day/i.test(await response.clone().text())) dayUsedUp = true
+    if (!dayUsedUp && (response.status === 429 || response.status === 503) && wait < 300_000) {
       console.log(`HTTP ${response.status}, waiting ${wait / 1000} s`)
-      read.waited += wait
-      await Bun.sleep(wait)
+      // Every reader waits, because each new try counts against the day's limit.
+      nextCall = Math.max(nextCall, Date.now() + wait)
       continue
     }
     if (response.status === 429) read.limited = true
@@ -124,7 +126,7 @@ async function readAll(items, readMode, replay, save = () => {}) {
   await Promise.all([1, 2].map(async () => {
     for (let item; (item = queue.shift()); ) {
       // Two readers with up to three calls each: start nothing that the limit would cut off.
-      if (!replay && maxCalls - totalCalls < 6) break
+      if (!replay && (dayUsedUp || maxCalls - totalCalls < 6)) break
       const read = await readRequest(item, readMode, replay?.requests[item.id].raw)
       if (!read) continue
       requests[item.id] = read
