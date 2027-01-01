@@ -4,6 +4,7 @@
  */
 import { z } from "zod"
 
+import { mentionedFields } from "./left-out-text"
 import { normalizeCurrency } from "./procurement-currency"
 import {
   procurementFieldKeys,
@@ -58,6 +59,8 @@ const readingSchema = z.object({
   confidence: z.record(procurementFieldSchema, z.number()),
   /** Fields the submit gate sees as filled. It looks at other values than the ones sent to the search. */
   filled: z.array(procurementFieldSchema),
+  /** Text the buyer is shown as not used. Runs before 1 January 2027 did not record it. */
+  leftOut: z.array(z.string()).optional(),
 })
 export type Reading = z.infer<typeof readingSchema>
 
@@ -109,6 +112,7 @@ export function toReading(extraction: ProcurementRequirementExtraction): Reading
     constraints: seen("constraints", extraction.constraints) ?? [],
     confidence,
     filled: procurementFieldKeys.filter((f) => normalizedValues[f]?.length),
+    leftOut: extraction.leftOut,
   }
 }
 
@@ -321,6 +325,26 @@ export function gate(rows: Row[], today: string, threshold: number) {
   }
 }
 
+/** What the review of left-out text catches. It says nothing about whether a buyer then corrects the value. */
+export function review(rows: Row[], today: string) {
+  const all = rows.map((row) => {
+    const leftOut = row.reading?.leftOut ?? []
+    const mentioned = mentionedFields(leftOut)
+    const bad = singleFields.filter((f) => !["correct", "absent"].includes(outcomeOf(f, row.case, row.reading, today)))
+    return { id: row.case.id, ordinary: row.case.tags.includes("ordinary"), shown: leftOut.length > 0, harmful: gateOf(row, today, 0.55).harmful, bad, unmarked: bad.filter((f) => !mentioned.includes(f)) }
+  })
+  const ids = (list: typeof all) => list.map((r) => r.id)
+  const shown = all.filter((r) => r.shown)
+  return {
+    shown: ids(shown),
+    shownOrdinary: ids(shown.filter((r) => r.ordinary)),
+    harmful: ids(all.filter((r) => r.harmful)),
+    harmfulUnseen: ids(all.filter((r) => r.harmful && !r.shown)),
+    wrongFieldsShown: shown.reduce((n, r) => n + r.bad.length, 0),
+    wrongFieldsUnmarked: shown.flatMap((r) => r.unmarked.map((f) => `${r.id} ${f}`)),
+  }
+}
+
 const EDGES = [0, 0.55, 0.7, 0.8, 0.9, 0.95, 1]
 
 /** Does a value reported with confidence x turn out right x of the time? Single-value fields that got a value. */
@@ -422,6 +446,7 @@ export function buildReport(input: { cases: Case[]; hashes: Record<string, strin
     baselines: { rules: scoreRows(rules, today), empty: scoreRows(cases.map((c) => ({ case: c, reading: emptyReading })), today) },
     breakdown: breakdown(rows, today),
     gate: gate(rows, today, 0.55),
+    review: review(rows, today),
     sweep: EDGES.map((t) => gate(rows, today, t)),
     reliability: reliability(rows, today),
     usage: usage(run, cases.map((c) => c.id)),
@@ -472,6 +497,8 @@ export function reportMarkdown(r: ReturnType<typeof buildReport>) {
     `- Complete requests that were blocked: ${cell(r.gate.blockedComplete)}. ${r.gate.blockedIds.join(", ")}`,
     `- Blocked although every value was right: ${cell(r.gate.needless)}`,
     `- Passed the form, but the search would refuse the values: ${r.gate.refused.join(", ") || "none"}`,
+    "",
+    `- Text left out and shown to the buyer: ${r.review.shown.length} requests, ${r.review.shownOrdinary.length} of them ordinary. Harmful passes without it: ${r.review.harmfulUnseen.join(", ") || "none"}. Wrong values shown but not marked: ${r.review.wrongFieldsUnmarked.join(", ") || "none"} (of ${r.review.wrongFieldsShown})`,
     "",
     ...table(["Threshold", "Could submit", "Harmful", "Harmful share of submits", "Complete requests blocked"],
       r.sweep.map((g) => [g.threshold, g.allowed.count, g.harmful.count, percent(g.harmfulOfAllowed.share), `${g.blockedComplete.count} of ${g.blockedComplete.n}`])),
