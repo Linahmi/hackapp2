@@ -52,7 +52,10 @@ for (const name of documents) hashes[name] = createHash("sha256").update(await B
 let run
 if (options.predictions) run = await readRun(options.predictions)
 else {
-  run = { promptVersion: QUOTATION_PROMPT_VERSION, documents: {} }
+  run = { promptVersion: QUOTATION_PROMPT_VERSION, modelRequests: 0, documents: {} }
+  // Counted here because the AI SDK repeats a failed request without telling the reader.
+  const send = globalThis.fetch
+  globalThis.fetch = (...request) => (run.modelRequests++, send(...request))
   let pausedUntil = 0
   const pause = async () => {
     while (Date.now() < pausedUntil) await Bun.sleep(pausedUntil - Date.now() + Math.random() * 10_000)
@@ -71,7 +74,7 @@ else {
           result.latencyMs = Math.round(performance.now() - start)
         } catch (error) {
           // The app falls back at once. Here a used-up minute is waited out, so that it does not mix two models in one score.
-          if (/per day limit/i.test(error?.message)) stop("The key has used up its requests for today. Nothing was saved. Run again tomorrow.")
+          if (/per day limit/i.test(error?.message)) stop(`The key has used up its requests for today, ${run.modelRequests} of them in this run. Nothing was saved. Run again tomorrow.`)
           if (/quota/i.test(error?.message) && waits++ < 5) {
             pausedUntil = Date.now() + 45_000
             await pause()
@@ -90,6 +93,7 @@ else {
   const reads = await Promise.all(documents.map(async (name, i) => (await Bun.sleep(i * 8000), read(name))))
   run.documents = Object.fromEntries(reads)
   await Bun.write(join(out, "predictions.json"), JSON.stringify(run, null, 2))
+  console.log(`${run.modelRequests} model requests, retries included`)
 }
 
 let rows
