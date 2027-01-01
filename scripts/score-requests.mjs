@@ -47,6 +47,9 @@ if (options.check) process.exit(0)
 const hashes = Object.fromEntries(cases.map((c) => [c.id, createHash("sha256").update(c.text).digest("hex")]))
 const maxCalls = Number(options["max-calls"] ?? 100)
 let totalCalls = 0
+/** A free key allows 15 requests a minute. */
+const GAP_MS = 4500
+let nextCall = 0
 
 // The app picks the model and handles its failures itself, so the run is observed and capped at the network.
 const current = new AsyncLocalStorage()
@@ -63,8 +66,15 @@ globalThis.fetch = async (url, init) => {
   if (read.replay) return new Response(withFlaggedText(read.replay), { headers: { "Content-Type": "application/json" } })
   if (new URL(url).host !== "generativelanguage.googleapis.com") throw new Error(`Unexpected call to ${new URL(url).host}`)
   for (let wait = 30_000; ; wait *= 2) {
-    if (totalCalls >= maxCalls) throw new Error(`Stopped at ${maxCalls} calls`)
+    if (totalCalls >= maxCalls) {
+      read.limited = true
+      throw new Error(`Stopped at ${maxCalls} calls`)
+    }
     totalCalls++
+    const pause = Math.max(0, nextCall - Date.now())
+    nextCall = Date.now() + pause + GAP_MS
+    read.waited += pause
+    await Bun.sleep(pause)
     console.log(`call ${totalCalls}: ${read.id}`)
     read.calls++
     const response = await network(url, init)
@@ -74,6 +84,7 @@ globalThis.fetch = async (url, init) => {
       await Bun.sleep(wait)
       continue
     }
+    if (response.status === 429) read.limited = true
     const body = await response.text()
     if (response.ok) {
       const { modelVersion, usageMetadata: use = {} } = JSON.parse(body)
@@ -98,6 +109,8 @@ async function readRequest(item, readMode, replay) {
     read.error = error instanceof Error ? error.message.slice(0, 300) : String(error)
     console.log(`${item.id}: could not be read, ${read.error}`)
   }
+  // A limit says nothing about the reader, so the request is left out and read again by the next run.
+  if (store.limited && read.error) return null
   const { model, calls, inputTokens, outputTokens, raw } = store
   return { ...read, model, calls, inputTokens, outputTokens, raw, ms: Math.round(performance.now() - start - store.waited) }
 }
@@ -110,7 +123,11 @@ async function readAll(items, readMode, replay, save = () => {}) {
   const queue = [...items]
   await Promise.all([1, 2].map(async () => {
     for (let item; (item = queue.shift()); ) {
-      requests[item.id] = await readRequest(item, readMode, replay?.requests[item.id].raw)
+      // Two readers with up to three calls each: start nothing that the limit would cut off.
+      if (!replay && maxCalls - totalCalls < 6) break
+      const read = await readRequest(item, readMode, replay?.requests[item.id].raw)
+      if (!read) continue
+      requests[item.id] = read
       await save(requests)
     }
   }))
@@ -160,6 +177,8 @@ else {
   if (replay) for (const id in requests) requests[id] = { ...replay.requests[id], reading: requests[id].reading, error: requests[id].error }
   await save(requests)
   console.log(`${totalCalls} model calls`)
+  const left = cases.filter((c) => !run.requests[c.id]).length
+  if (left) stop(`${left} of ${cases.length} requests are not read yet, so nothing is scored. Run the same command again to read only those.`)
 }
 
 const report = buildReport({
