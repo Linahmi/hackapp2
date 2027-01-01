@@ -1,0 +1,3690 @@
+{
+ "promptVersion": "request-v2",
+ "mode": "verify",
+ "today": "2027-01-11",
+ "models": [
+  "gemini-3.1-flash-lite"
+ ],
+ "score": {
+  "requests": 30,
+  "unread": [],
+  "allSingle": {
+   "count": 17,
+   "n": 30,
+   "share": 0.5666666666666667,
+   "interval": [
+    0.3919700954540873,
+    0.7262276256938489
+   ]
+  },
+  "allWithLists": {
+   "count": 16,
+   "n": 30,
+   "share": 0.5333333333333333,
+   "interval": [
+    0.3614201328152505,
+    0.6976787277587178
+   ]
+  },
+  "fieldAccuracy": {
+   "share": 0.9222222222222223,
+   "interval": [
+    0.7721182767325375,
+    0.9764672905377255
+   ]
+  },
+  "fields": {
+   "resourceType": {
+    "correct": 28,
+    "absent": 0,
+    "wrong": 2,
+    "missed": 0,
+    "invented": 0,
+    "precision": 0.9333333333333333,
+    "recall": 0.9333333333333333,
+    "accuracy": {
+     "count": 28,
+     "n": 30,
+     "share": 0.9333333333333333,
+     "interval": [
+      0.7867618227892791,
+      0.9815233646723066
+     ]
+    }
+   },
+   "quantity": {
+    "correct": 27,
+    "absent": 0,
+    "wrong": 2,
+    "missed": 0,
+    "invented": 1,
+    "precision": 0.9,
+    "recall": 0.9310344827586207,
+    "accuracy": {
+     "count": 27,
+     "n": 30,
+     "share": 0.9,
+     "interval": [
+      0.7437855868473339,
+      0.9654007400402839
+     ]
+    }
+   },
+   "budget": {
+    "correct": 27,
+    "absent": 0,
+    "wrong": 2,
+    "missed": 0,
+    "invented": 1,
+    "precision": 0.9,
+    "recall": 0.9310344827586207,
+    "accuracy": {
+     "count": 27,
+     "n": 30,
+     "share": 0.9,
+     "interval": [
+      0.7437855868473339,
+      0.9654007400402839
+     ]
+    }
+   },
+   "deliveryDate": {
+    "correct": 27,
+    "absent": 0,
+    "wrong": 2,
+    "missed": 0,
+    "invented": 1,
+    "precision": 0.9,
+    "recall": 0.9310344827586207,
+    "accuracy": {
+     "count": 27,
+     "n": 30,
+     "share": 0.9,
+     "interval": [
+      0.7437855868473339,
+      0.9654007400402839
+     ]
+    }
+   },
+   "location": {
+    "correct": 28,
+    "absent": 0,
+    "wrong": 1,
+    "missed": 0,
+    "invented": 1,
+    "precision": 0.9333333333333333,
+    "recall": 0.9655172413793104,
+    "accuracy": {
+     "count": 28,
+     "n": 30,
+     "share": 0.9333333333333333,
+     "interval": [
+      0.7867618227892791,
+      0.9815233646723066
+     ]
+    }
+   },
+   "priority": {
+    "correct": 29,
+    "absent": 0,
+    "wrong": 1,
+    "missed": 0,
+    "invented": 0,
+    "precision": 0.9666666666666667,
+    "recall": 0.9666666666666667,
+    "accuracy": {
+     "count": 29,
+     "n": 30,
+     "share": 0.9666666666666667,
+     "interval": [
+      0.8332924860304112,
+      0.9940915620051425
+     ]
+    }
+   }
+  },
+  "lists": {
+   "specifications": {
+    "precision": 1,
+    "recall": 1,
+    "exact": {
+     "count": 30,
+     "n": 30,
+     "share": 1,
+     "interval": [
+      0.8864829086095221,
+      1
+     ]
+    }
+   },
+   "constraints": {
+    "precision": 0.6666666666666666,
+    "recall": 1,
+    "exact": {
+     "count": 28,
+     "n": 30,
+     "share": 0.9333333333333333,
+     "interval": [
+      0.7867618227892791,
+      0.9815233646723066
+     ]
+    }
+   }
+  },
+  "errors": [
+   {
+    "id": "h01",
+    "field": "quantity",
+    "outcome": "wrong",
+    "want": 24,
+    "got": 900
+   },
+   {
+    "id": "h04",
+    "field": "deliveryDate",
+    "outcome": "invented",
+    "want": null,
+    "got": "2027-01-15"
+   },
+   {
+    "id": "h04",
+    "field": "location",
+    "outcome": "invented",
+    "want": null,
+    "got": "Dublin"
+   },
+   {
+    "id": "h05",
+    "field": "resourceType",
+    "outcome": "wrong",
+    "want": "locker",
+    "got": "gift cards"
+   },
+   {
+    "id": "h06",
+    "field": "priority",
+    "outcome": "wrong",
+    "want": "low",
+    "got": "high"
+   },
+   {
+    "id": "h06",
+    "field": "constraints",
+    "outcome": "list",
+    "want": [],
+    "got": [
+     "supplier NordVent only"
+    ]
+   },
+   {
+    "id": "h07",
+    "field": "deliveryDate",
+    "outcome": "wrong",
+    "want": "2027-02-25",
+    "got": "2027-01-12"
+   },
+   {
+    "id": "h08",
+    "field": "quantity",
+    "outcome": "wrong",
+    "want": 32,
+    "got": 1000
+   },
+   {
+    "id": "h10",
+    "field": "budget",
+    "outcome": "invented",
+    "want": null,
+    "got": {
+     "amount": 50000,
+     "currency": "CHF",
+     "basis": "total"
+    }
+   },
+   {
+    "id": "h11",
+    "field": "location",
+    "outcome": "wrong",
+    "want": "Graz",
+    "got": "Warsaw"
+   },
+   {
+    "id": "h12",
+    "field": "budget",
+    "outcome": "wrong",
+    "want": {
+     "amount": 320,
+     "currency": "EUR",
+     "basis": "per_unit"
+    },
+    "got": {
+     "amount": 250000,
+     "currency": "EUR",
+     "basis": "total"
+    }
+   },
+   {
+    "id": "h13",
+    "field": "constraints",
+    "outcome": "list",
+    "want": [],
+    "got": [
+     "Bezug nur über die Tannberg AG",
+     "andere Anbieter ausgeschlossen"
+    ]
+   },
+   {
+    "id": "h15",
+    "field": "budget",
+    "outcome": "wrong",
+    "want": {
+     "amount": 3900,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "got": {
+     "amount": 3900,
+     "currency": "USD",
+     "basis": "total"
+    }
+   },
+   {
+    "id": "h16",
+    "field": "quantity",
+    "outcome": "invented",
+    "want": null,
+    "got": 300
+   },
+   {
+    "id": "h17",
+    "field": "deliveryDate",
+    "outcome": "wrong",
+    "want": "2027-02-18",
+    "got": "2027-12-31"
+   },
+   {
+    "id": "h18",
+    "field": "resourceType",
+    "outcome": "wrong",
+    "want": "scale|scala|ladder",
+    "got": "smartwatch"
+   }
+  ]
+ },
+ "baselines": {
+  "rules": {
+   "requests": 30,
+   "unread": [],
+   "allSingle": {
+    "count": 0,
+    "n": 30,
+    "share": 0,
+    "interval": [
+     0,
+     0.113517091390478
+    ]
+   },
+   "allWithLists": {
+    "count": 0,
+    "n": 30,
+    "share": 0,
+    "interval": [
+     0,
+     0.113517091390478
+    ]
+   },
+   "fieldAccuracy": {
+    "share": 0.6833333333333333,
+    "interval": [
+     0.5044176148190901,
+     0.8206261183377347
+    ]
+   },
+   "fields": {
+    "resourceType": {
+     "correct": 24,
+     "absent": 0,
+     "wrong": 6,
+     "missed": 0,
+     "invented": 0,
+     "precision": 0.8,
+     "recall": 0.8,
+     "accuracy": {
+      "count": 24,
+      "n": 30,
+      "share": 0.8,
+      "interval": [
+       0.6269395261897256,
+       0.9049502189759876
+      ]
+     }
+    },
+    "quantity": {
+     "correct": 26,
+     "absent": 0,
+     "wrong": 2,
+     "missed": 1,
+     "invented": 1,
+     "precision": 0.896551724137931,
+     "recall": 0.896551724137931,
+     "accuracy": {
+      "count": 26,
+      "n": 30,
+      "share": 0.8666666666666667,
+      "interval": [
+       0.7031831605558306,
+       0.9469043057578189
+      ]
+     }
+    },
+    "budget": {
+     "correct": 26,
+     "absent": 0,
+     "wrong": 3,
+     "missed": 0,
+     "invented": 1,
+     "precision": 0.8666666666666667,
+     "recall": 0.896551724137931,
+     "accuracy": {
+      "count": 26,
+      "n": 30,
+      "share": 0.8666666666666667,
+      "interval": [
+       0.7031831605558306,
+       0.9469043057578189
+      ]
+     }
+    },
+    "deliveryDate": {
+     "correct": 26,
+     "absent": 0,
+     "wrong": 3,
+     "missed": 0,
+     "invented": 1,
+     "precision": 0.8666666666666667,
+     "recall": 0.896551724137931,
+     "accuracy": {
+      "count": 26,
+      "n": 30,
+      "share": 0.8666666666666667,
+      "interval": [
+       0.7031831605558306,
+       0.9469043057578189
+      ]
+     }
+    },
+    "location": {
+     "correct": 0,
+     "absent": 1,
+     "wrong": 0,
+     "missed": 29,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 1,
+      "n": 30,
+      "share": 0.03333333333333333,
+      "interval": [
+       0.0059084379948573795,
+       0.16670751396958874
+      ]
+     }
+    },
+    "priority": {
+     "correct": 20,
+     "absent": 0,
+     "wrong": 3,
+     "missed": 7,
+     "invented": 0,
+     "precision": 0.8695652173913043,
+     "recall": 0.6666666666666666,
+     "accuracy": {
+      "count": 20,
+      "n": 30,
+      "share": 0.6666666666666666,
+      "interval": [
+       0.48779725813830266,
+       0.807697044731538
+      ]
+     }
+    }
+   },
+   "lists": {
+    "specifications": {
+     "precision": 1,
+     "recall": 0.1282051282051282,
+     "exact": {
+      "count": 3,
+      "n": 30,
+      "share": 0.1,
+      "interval": [
+       0.03459925995971615,
+       0.25621441315266624
+      ]
+     }
+    },
+    "constraints": {
+     "precision": null,
+     "recall": 0,
+     "exact": {
+      "count": 27,
+      "n": 30,
+      "share": 0.9,
+      "interval": [
+       0.7437855868473339,
+       0.9654007400402839
+      ]
+     }
+    }
+   },
+   "errors": [
+    {
+     "id": "h01",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Rotterdam",
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "2.5t"
+     ],
+     "got": []
+    },
+    {
+     "id": "h02",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Antwerp|Antwerpen|Anvers",
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "6kg"
+     ],
+     "got": []
+    },
+    {
+     "id": "h03",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bristol",
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "magnetic"
+     ],
+     "got": []
+    },
+    {
+     "id": "h04",
+     "field": "deliveryDate",
+     "outcome": "invented",
+     "want": null,
+     "got": "2027-01-15"
+    },
+    {
+     "id": "h04",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "mudguard",
+      "basket"
+     ],
+     "got": []
+    },
+    {
+     "id": "h05",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Eindhoven",
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "steel",
+      "four door|4 door"
+     ],
+     "got": []
+    },
+    {
+     "id": "h06",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Linz",
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "hepa"
+     ],
+     "got": []
+    },
+    {
+     "id": "h07",
+     "field": "deliveryDate",
+     "outcome": "wrong",
+     "want": "2027-02-25",
+     "got": "2027-01-12"
+    },
+    {
+     "id": "h07",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Nantes",
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "priority",
+     "outcome": "wrong",
+     "want": "medium",
+     "got": "high"
+    },
+    {
+     "id": "h07",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "taille l|size l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h08",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "lampe|lamp",
+     "got": "unités"
+    },
+    {
+     "id": "h08",
+     "field": "quantity",
+     "outcome": "wrong",
+     "want": 32,
+     "got": 1000
+    },
+    {
+     "id": "h08",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Fribourg|Freiburg",
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "articul|adjustable arm"
+     ],
+     "got": []
+    },
+    {
+     "id": "h09",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Lille",
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "priority",
+     "outcome": "wrong",
+     "want": "low",
+     "got": "high"
+    },
+    {
+     "id": "h10",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "papier|paper",
+     "got": "cartons"
+    },
+    {
+     "id": "h10",
+     "field": "budget",
+     "outcome": "invented",
+     "want": null,
+     "got": {
+      "amount": 50000,
+      "currency": "CHF",
+      "basis": "total"
+     }
+    },
+    {
+     "id": "h10",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Neuchâtel|Neuenburg",
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "80 g"
+     ],
+     "got": []
+    },
+    {
+     "id": "h11",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Graz",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "verzinkt|galvani",
+      "300kg"
+     ],
+     "got": []
+    },
+    {
+     "id": "h12",
+     "field": "budget",
+     "outcome": "wrong",
+     "want": {
+      "amount": 320,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": {
+      "amount": 250000,
+      "currency": "EUR",
+      "basis": "total"
+     }
+    },
+    {
+     "id": "h12",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bremen",
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "20 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h13",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Lucerne|Luzern",
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "43"
+     ],
+     "got": []
+    },
+    {
+     "id": "h14",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Leipzig",
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "bluetooth"
+     ],
+     "got": []
+    },
+    {
+     "id": "h15",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Turin|Torino",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "15 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h16",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "distributor|dispenser|cooler",
+     "got": "come quantità"
+    },
+    {
+     "id": "h16",
+     "field": "quantity",
+     "outcome": "invented",
+     "want": null,
+     "got": 300
+    },
+    {
+     "id": "h16",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bologna",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "fredd|cold|chilled"
+     ],
+     "got": []
+    },
+    {
+     "id": "h17",
+     "field": "deliveryDate",
+     "outcome": "wrong",
+     "want": "2027-02-18",
+     "got": "2027-12-31"
+    },
+    {
+     "id": "h17",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Verona",
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "taglia m|size m"
+     ],
+     "got": []
+    },
+    {
+     "id": "h18",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Trieste",
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "3,8 m"
+     ],
+     "got": []
+    },
+    {
+     "id": "h19",
+     "field": "quantity",
+     "outcome": "wrong",
+     "want": 30,
+     "got": 20
+    },
+    {
+     "id": "h19",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Dublin",
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "wall"
+     ],
+     "got": []
+    },
+    {
+     "id": "h20",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Edinburgh",
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "private",
+      "english"
+     ],
+     "got": []
+    },
+    {
+     "id": "h21",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "switch",
+     "got": "desk"
+    },
+    {
+     "id": "h21",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Philadelphia",
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "48",
+      "poe"
+     ],
+     "got": []
+    },
+    {
+     "id": "h21",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "tail lift"
+     ],
+     "got": []
+    },
+    {
+     "id": "h22",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Leeds",
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "orange"
+     ],
+     "got": []
+    },
+    {
+     "id": "h23",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "micro-onde|microwave",
+     "got": "fours"
+    },
+    {
+     "id": "h23",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Strasbourg",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 90,
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Sion|Sitten",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "8mm"
+     ],
+     "got": []
+    },
+    {
+     "id": "h24",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "suisse|swiss|switzerland"
+     ],
+     "got": []
+    },
+    {
+     "id": "h25",
+     "field": "resourceType",
+     "outcome": "wrong",
+     "want": "acces|access",
+     "got": "systèmes"
+    },
+    {
+     "id": "h25",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Montpellier",
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "expir",
+      "admin"
+     ],
+     "got": []
+    },
+    {
+     "id": "h26",
+     "field": "budget",
+     "outcome": "wrong",
+     "want": {
+      "amount": 1260,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": {
+      "amount": 900,
+      "currency": "EUR",
+      "basis": "total"
+     }
+    },
+    {
+     "id": "h26",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Innsbruck",
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "10 jahr|10 year"
+     ],
+     "got": []
+    },
+    {
+     "id": "h27",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Aarau",
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Dortmund",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "alumin",
+      "anweisung|instruction"
+     ],
+     "got": []
+    },
+    {
+     "id": "h29",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Florence|Firenze",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "italian"
+     ],
+     "got": []
+    },
+    {
+     "id": "h29",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "telefon|phone|call"
+     ],
+     "got": []
+    },
+    {
+     "id": "h30",
+     "field": "budget",
+     "outcome": "wrong",
+     "want": {
+      "amount": 8,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": {
+      "amount": 8,
+      "currency": "EUR",
+      "basis": "total"
+     }
+    },
+    {
+     "id": "h30",
+     "field": "deliveryDate",
+     "outcome": "wrong",
+     "want": "2027-03-05",
+     "got": "2027-02-26"
+    },
+    {
+     "id": "h30",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bolzano|Bozen",
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "priority",
+     "outcome": "wrong",
+     "want": "high",
+     "got": "low"
+    },
+    {
+     "id": "h30",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "500ml"
+     ],
+     "got": []
+    }
+   ]
+  },
+  "empty": {
+   "requests": 30,
+   "unread": [],
+   "allSingle": {
+    "count": 0,
+    "n": 30,
+    "share": 0,
+    "interval": [
+     0,
+     0.113517091390478
+    ]
+   },
+   "allWithLists": {
+    "count": 0,
+    "n": 30,
+    "share": 0,
+    "interval": [
+     0,
+     0.113517091390478
+    ]
+   },
+   "fieldAccuracy": {
+    "share": 0.022222222222222223,
+    "interval": [
+     0.002918504525143667,
+     0.14999782724797972
+    ]
+   },
+   "fields": {
+    "resourceType": {
+     "correct": 0,
+     "absent": 0,
+     "wrong": 0,
+     "missed": 30,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 0,
+      "n": 30,
+      "share": 0,
+      "interval": [
+       0,
+       0.113517091390478
+      ]
+     }
+    },
+    "quantity": {
+     "correct": 0,
+     "absent": 1,
+     "wrong": 0,
+     "missed": 29,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 1,
+      "n": 30,
+      "share": 0.03333333333333333,
+      "interval": [
+       0.0059084379948573795,
+       0.16670751396958874
+      ]
+     }
+    },
+    "budget": {
+     "correct": 0,
+     "absent": 1,
+     "wrong": 0,
+     "missed": 29,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 1,
+      "n": 30,
+      "share": 0.03333333333333333,
+      "interval": [
+       0.0059084379948573795,
+       0.16670751396958874
+      ]
+     }
+    },
+    "deliveryDate": {
+     "correct": 0,
+     "absent": 1,
+     "wrong": 0,
+     "missed": 29,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 1,
+      "n": 30,
+      "share": 0.03333333333333333,
+      "interval": [
+       0.0059084379948573795,
+       0.16670751396958874
+      ]
+     }
+    },
+    "location": {
+     "correct": 0,
+     "absent": 1,
+     "wrong": 0,
+     "missed": 29,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 1,
+      "n": 30,
+      "share": 0.03333333333333333,
+      "interval": [
+       0.0059084379948573795,
+       0.16670751396958874
+      ]
+     }
+    },
+    "priority": {
+     "correct": 0,
+     "absent": 0,
+     "wrong": 0,
+     "missed": 30,
+     "invented": 0,
+     "precision": null,
+     "recall": 0,
+     "accuracy": {
+      "count": 0,
+      "n": 30,
+      "share": 0,
+      "interval": [
+       0,
+       0.113517091390478
+      ]
+     }
+    }
+   },
+   "lists": {
+    "specifications": {
+     "precision": null,
+     "recall": 0,
+     "exact": {
+      "count": 0,
+      "n": 30,
+      "share": 0,
+      "interval": [
+       0,
+       0.113517091390478
+      ]
+     }
+    },
+    "constraints": {
+     "precision": null,
+     "recall": 0,
+     "exact": {
+      "count": 27,
+      "n": 30,
+      "share": 0.9,
+      "interval": [
+       0.7437855868473339,
+       0.9654007400402839
+      ]
+     }
+    }
+   },
+   "errors": [
+    {
+     "id": "h01",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "pallet truck|pallet jack",
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 24,
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 9600,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-19",
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Rotterdam",
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h01",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "2.5t"
+     ],
+     "got": []
+    },
+    {
+     "id": "h02",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "extinguisher",
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 45,
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 3150,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-26",
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Antwerp|Antwerpen|Anvers",
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h02",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "6kg"
+     ],
+     "got": []
+    },
+    {
+     "id": "h03",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "whiteboard",
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 70,
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 5600,
+      "currency": "GBP",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-12",
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bristol",
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h03",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "magnetic",
+      "120x90"
+     ],
+     "got": []
+    },
+    {
+     "id": "h04",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "bicycle|bike",
+     "got": null
+    },
+    {
+     "id": "h04",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 14,
+     "got": null
+    },
+    {
+     "id": "h04",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 9800,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h04",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h04",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "mudguard",
+      "basket"
+     ],
+     "got": []
+    },
+    {
+     "id": "h05",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "locker",
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 16,
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 4800,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-31",
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Eindhoven",
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h05",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "steel",
+      "four door|4 door"
+     ],
+     "got": []
+    },
+    {
+     "id": "h06",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "purifier",
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 22,
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 8800,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-12",
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Linz",
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h06",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "hepa"
+     ],
+     "got": []
+    },
+    {
+     "id": "h07",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "gilet|vest",
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 55,
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 18,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-25",
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Nantes",
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h07",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "taille l|size l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h08",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "lampe|lamp",
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 32,
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 2400,
+      "currency": "CHF",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-19",
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Fribourg|Freiburg",
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h08",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "articul|adjustable arm"
+     ],
+     "got": []
+    },
+    {
+     "id": "h09",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "refrigerat|frigo|fridge",
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 9,
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 4950,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-12|2027-03-11",
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Lille",
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h09",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "300 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h10",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "papier|paper",
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 75,
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-05",
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Neuchâtel|Neuenburg",
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h10",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "80 g"
+     ],
+     "got": []
+    },
+    {
+     "id": "h11",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "regal|shelf|shelv|rack",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 26,
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 5200,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-26",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Graz",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h11",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "verzinkt|galvani",
+      "300kg"
+     ],
+     "got": []
+    },
+    {
+     "id": "h12",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "entfeuchter|dehumidifier",
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 18,
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 320,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-19",
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bremen",
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h12",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "20 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h13",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "schuh|shoe",
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 110,
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 95,
+      "currency": "CHF",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-04",
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Lucerne|Luzern",
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h13",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "43"
+     ],
+     "got": []
+    },
+    {
+     "id": "h14",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "scanner",
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 7,
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 1400,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-01-29",
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Leipzig",
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h14",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "bluetooth"
+     ],
+     "got": []
+    },
+    {
+     "id": "h15",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "aspirapolvere|vacuum",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 13,
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 3900,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-05",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Turin|Torino",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h15",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "15 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h16",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "distributor|dispenser|cooler",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 2700,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-04-30",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bologna",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h16",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "fredd|cold|chilled"
+     ],
+     "got": []
+    },
+    {
+     "id": "h17",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "giacc|jacket",
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 48,
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 55,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-18",
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Verona",
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h17",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "taglia m|size m"
+     ],
+     "got": []
+    },
+    {
+     "id": "h18",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "scale|scala|ladder",
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 21,
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 3150,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-04-09",
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Trieste",
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h18",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "3,8 m"
+     ],
+     "got": []
+    },
+    {
+     "id": "h19",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "first aid",
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 30,
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 45,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-05",
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Dublin",
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h19",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "wall"
+     ],
+     "got": []
+    },
+    {
+     "id": "h20",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "assistant|licence|license",
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 35,
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 6300,
+      "currency": "GBP",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-01",
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Edinburgh",
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h20",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "private",
+      "english"
+     ],
+     "got": []
+    },
+    {
+     "id": "h21",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "switch",
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 11,
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 13200,
+      "currency": "USD",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-19",
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Philadelphia",
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h21",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "48",
+      "poe"
+     ],
+     "got": []
+    },
+    {
+     "id": "h21",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "tail lift"
+     ],
+     "got": []
+    },
+    {
+     "id": "h22",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "cone",
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 65,
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 780,
+      "currency": "GBP",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-12",
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Leeds",
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h22",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "75cm",
+      "orange"
+     ],
+     "got": []
+    },
+    {
+     "id": "h23",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "micro-onde|microwave",
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 17,
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 1870,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-26",
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Strasbourg",
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h23",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "25 l"
+     ],
+     "got": []
+    },
+    {
+     "id": "h24",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "cadenas|padlock",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 90,
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 14,
+      "currency": "CHF",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-19|2027-03-18",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Sion|Sitten",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h24",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "8mm"
+     ],
+     "got": []
+    },
+    {
+     "id": "h24",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "suisse|swiss|switzerland"
+     ],
+     "got": []
+    },
+    {
+     "id": "h25",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "acces|access",
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 4,
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 6400,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-30",
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Montpellier",
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h25",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "expir",
+      "admin"
+     ],
+     "got": []
+    },
+    {
+     "id": "h26",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "rauchmelder|smoke",
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 36,
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 1260,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-02-12",
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Innsbruck",
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h26",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "10 jahr|10 year"
+     ],
+     "got": []
+    },
+    {
+     "id": "h27",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "grafikkart|graphics card|gpu",
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 3,
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 7500,
+      "currency": "CHF",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-31",
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Aarau",
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h27",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "48gb"
+     ],
+     "got": []
+    },
+    {
+     "id": "h28",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "schild|sign",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 60,
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 12,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-05",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Dortmund",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "low",
+     "got": null
+    },
+    {
+     "id": "h28",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "alumin",
+      "anweisung|instruction"
+     ],
+     "got": []
+    },
+    {
+     "id": "h29",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "defibrillat",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 8,
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 9600,
+      "currency": "EUR",
+      "basis": "total"
+     },
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-04-16",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Florence|Firenze",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "medium",
+     "got": null
+    },
+    {
+     "id": "h29",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "italian"
+     ],
+     "got": []
+    },
+    {
+     "id": "h29",
+     "field": "constraints",
+     "outcome": "list",
+     "want": [
+      "telefon|phone|call"
+     ],
+     "got": []
+    },
+    {
+     "id": "h30",
+     "field": "resourceType",
+     "outcome": "missed",
+     "want": "borracc|bottle|flask",
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "quantity",
+     "outcome": "missed",
+     "want": 130,
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "budget",
+     "outcome": "missed",
+     "want": {
+      "amount": 8,
+      "currency": "EUR",
+      "basis": "per_unit"
+     },
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "deliveryDate",
+     "outcome": "missed",
+     "want": "2027-03-05",
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "location",
+     "outcome": "missed",
+     "want": "Bolzano|Bozen",
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "priority",
+     "outcome": "missed",
+     "want": "high",
+     "got": null
+    },
+    {
+     "id": "h30",
+     "field": "specifications",
+     "outcome": "list",
+     "want": [
+      "500ml"
+     ],
+     "got": []
+    }
+   ]
+  }
+ },
+ "breakdown": [
+  {
+   "key": "language",
+   "value": "de",
+   "allSingle": {
+    "count": 5,
+    "n": 7,
+    "share": 0.7142857142857143,
+    "interval": [
+     0.35892909014821267,
+     0.9177828342909844
+    ]
+   },
+   "fieldAccuracy": 0.9523809523809523
+  },
+  {
+   "key": "language",
+   "value": "en",
+   "allSingle": {
+    "count": 6,
+    "n": 10,
+    "share": 0.6,
+    "interval": [
+     0.3126695474501864,
+     0.8318224187964902
+    ]
+   },
+   "fieldAccuracy": 0.9166666666666666
+  },
+  {
+   "key": "language",
+   "value": "fr",
+   "allSingle": {
+    "count": 4,
+    "n": 7,
+    "share": 0.5714285714285714,
+    "interval": [
+     0.2504542304090258,
+     0.8417830777373732
+    ]
+   },
+   "fieldAccuracy": 0.9285714285714286
+  },
+  {
+   "key": "language",
+   "value": "it",
+   "allSingle": {
+    "count": 2,
+    "n": 6,
+    "share": 0.3333333333333333,
+    "interval": [
+     0.09676933255921683,
+     0.7000116786584712
+    ]
+   },
+   "fieldAccuracy": 0.8888888888888888
+  },
+  {
+   "key": "difficulty",
+   "value": "hard",
+   "allSingle": {
+    "count": 5,
+    "n": 18,
+    "share": 0.2777777777777778,
+    "interval": [
+     0.12499569146355474,
+     0.5087307754619452
+    ]
+   },
+   "fieldAccuracy": 0.8703703703703703
+  },
+  {
+   "key": "difficulty",
+   "value": "medium",
+   "allSingle": {
+    "count": 12,
+    "n": 12,
+    "share": 1,
+    "interval": [
+     0.7574992425007574,
+     1
+    ]
+   },
+   "fieldAccuracy": 1
+  }
+ ],
+ "gate": {
+  "threshold": 0.55,
+  "allowed": {
+   "count": 29,
+   "n": 30,
+   "share": 0.9666666666666667,
+   "interval": [
+    0.8332924860304112,
+    0.9940915620051425
+   ]
+  },
+  "harmful": {
+   "count": 12,
+   "n": 30,
+   "share": 0.4,
+   "interval": [
+    0.24590394326083403,
+    0.5767994750172616
+   ]
+  },
+  "harmfulOfAllowed": {
+   "count": 12,
+   "n": 29,
+   "share": 0.41379310344827586,
+   "interval": [
+    0.2551293527964552,
+    0.5926247152148476
+   ]
+  },
+  "refused": [],
+  "blockedComplete": {
+   "count": 0,
+   "n": 27,
+   "share": 0,
+   "interval": [
+    6.938893903907228e-18,
+    0.12455903714463581
+   ]
+  },
+  "needless": {
+   "count": 0,
+   "n": 27,
+   "share": 0,
+   "interval": [
+    6.938893903907228e-18,
+    0.12455903714463581
+   ]
+  },
+  "harmfulIds": [
+   "h01",
+   "h04",
+   "h05",
+   "h06",
+   "h07",
+   "h08",
+   "h11",
+   "h12",
+   "h15",
+   "h16",
+   "h17",
+   "h18"
+  ],
+  "blockedIds": []
+ },
+ "sweep": [
+  {
+   "threshold": 0,
+   "allowed": {
+    "count": 30,
+    "n": 30,
+    "share": 1,
+    "interval": [
+     0.8864829086095221,
+     1
+    ]
+   },
+   "harmful": {
+    "count": 13,
+    "n": 30,
+    "share": 0.43333333333333335,
+    "interval": [
+     0.2737723743061511,
+     0.6080299045459127
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 13,
+    "n": 30,
+    "share": 0.43333333333333335,
+    "interval": [
+     0.2737723743061511,
+     0.6080299045459127
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "needless": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h10",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": []
+  },
+  {
+   "threshold": 0.55,
+   "allowed": {
+    "count": 29,
+    "n": 30,
+    "share": 0.9666666666666667,
+    "interval": [
+     0.8332924860304112,
+     0.9940915620051425
+    ]
+   },
+   "harmful": {
+    "count": 12,
+    "n": 30,
+    "share": 0.4,
+    "interval": [
+     0.24590394326083403,
+     0.5767994750172616
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 12,
+    "n": 29,
+    "share": 0.41379310344827586,
+    "interval": [
+     0.2551293527964552,
+     0.5926247152148476
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "needless": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": []
+  },
+  {
+   "threshold": 0.7,
+   "allowed": {
+    "count": 29,
+    "n": 30,
+    "share": 0.9666666666666667,
+    "interval": [
+     0.8332924860304112,
+     0.9940915620051425
+    ]
+   },
+   "harmful": {
+    "count": 12,
+    "n": 30,
+    "share": 0.4,
+    "interval": [
+     0.24590394326083403,
+     0.5767994750172616
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 12,
+    "n": 29,
+    "share": 0.41379310344827586,
+    "interval": [
+     0.2551293527964552,
+     0.5926247152148476
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "needless": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": []
+  },
+  {
+   "threshold": 0.8,
+   "allowed": {
+    "count": 29,
+    "n": 30,
+    "share": 0.9666666666666667,
+    "interval": [
+     0.8332924860304112,
+     0.9940915620051425
+    ]
+   },
+   "harmful": {
+    "count": 12,
+    "n": 30,
+    "share": 0.4,
+    "interval": [
+     0.24590394326083403,
+     0.5767994750172616
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 12,
+    "n": 29,
+    "share": 0.41379310344827586,
+    "interval": [
+     0.2551293527964552,
+     0.5926247152148476
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "needless": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": []
+  },
+  {
+   "threshold": 0.9,
+   "allowed": {
+    "count": 29,
+    "n": 30,
+    "share": 0.9666666666666667,
+    "interval": [
+     0.8332924860304112,
+     0.9940915620051425
+    ]
+   },
+   "harmful": {
+    "count": 12,
+    "n": 30,
+    "share": 0.4,
+    "interval": [
+     0.24590394326083403,
+     0.5767994750172616
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 12,
+    "n": 29,
+    "share": 0.41379310344827586,
+    "interval": [
+     0.2551293527964552,
+     0.5926247152148476
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "needless": {
+    "count": 0,
+    "n": 27,
+    "share": 0,
+    "interval": [
+     6.938893903907228e-18,
+     0.12455903714463581
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": []
+  },
+  {
+   "threshold": 0.95,
+   "allowed": {
+    "count": 27,
+    "n": 30,
+    "share": 0.9,
+    "interval": [
+     0.7437855868473339,
+     0.9654007400402839
+    ]
+   },
+   "harmful": {
+    "count": 11,
+    "n": 30,
+    "share": 0.36666666666666664,
+    "interval": [
+     0.21873702204017678,
+     0.5448675356639506
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 11,
+    "n": 27,
+    "share": 0.4074074074074074,
+    "interval": [
+     0.24514513372857344,
+     0.5927361694463591
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 2,
+    "n": 27,
+    "share": 0.07407407407407407,
+    "interval": [
+     0.020554221697383523,
+     0.2336997729073062
+    ]
+   },
+   "needless": {
+    "count": 1,
+    "n": 27,
+    "share": 0.037037037037037035,
+    "interval": [
+     0.006567976533097597,
+     0.1828385393415652
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": [
+    "h05",
+    "h09"
+   ]
+  },
+  {
+   "threshold": 1,
+   "allowed": {
+    "count": 27,
+    "n": 30,
+    "share": 0.9,
+    "interval": [
+     0.7437855868473339,
+     0.9654007400402839
+    ]
+   },
+   "harmful": {
+    "count": 11,
+    "n": 30,
+    "share": 0.36666666666666664,
+    "interval": [
+     0.21873702204017678,
+     0.5448675356639506
+    ]
+   },
+   "harmfulOfAllowed": {
+    "count": 11,
+    "n": 27,
+    "share": 0.4074074074074074,
+    "interval": [
+     0.24514513372857344,
+     0.5927361694463591
+    ]
+   },
+   "refused": [],
+   "blockedComplete": {
+    "count": 2,
+    "n": 27,
+    "share": 0.07407407407407407,
+    "interval": [
+     0.020554221697383523,
+     0.2336997729073062
+    ]
+   },
+   "needless": {
+    "count": 1,
+    "n": 27,
+    "share": 0.037037037037037035,
+    "interval": [
+     0.006567976533097597,
+     0.1828385393415652
+    ]
+   },
+   "harmfulIds": [
+    "h01",
+    "h04",
+    "h06",
+    "h07",
+    "h08",
+    "h11",
+    "h12",
+    "h15",
+    "h16",
+    "h17",
+    "h18"
+   ],
+   "blockedIds": [
+    "h05",
+    "h09"
+   ]
+  }
+ ],
+ "reliability": {
+  "values": 180,
+  "bins": [
+   {
+    "from": 0,
+    "to": 0.55,
+    "mean": 0.5,
+    "right": {
+     "count": 0,
+     "n": 1,
+     "share": 0,
+     "interval": [
+      0,
+      0.7934567085261071
+     ]
+    }
+   },
+   {
+    "from": 0.9,
+    "to": 0.95,
+    "mean": 0.9,
+    "right": {
+     "count": 1,
+     "n": 2,
+     "share": 0.5,
+     "interval": [
+      0.09452865480086614,
+      0.9054713451991339
+     ]
+    }
+   },
+   {
+    "from": 0.95,
+    "to": 1,
+    "mean": 0.95,
+    "right": {
+     "count": 5,
+     "n": 5,
+     "share": 1,
+     "interval": [
+      0.5655085052479191,
+      1
+     ]
+    }
+   },
+   {
+    "from": 1,
+    "to": 1,
+    "mean": 1,
+    "right": {
+     "count": 160,
+     "n": 172,
+     "share": 0.9302325581395349,
+     "interval": [
+      0.8820233606410363,
+      0.9596432301998113
+     ]
+    }
+   }
+  ],
+  "ece": 0.07527777777777779,
+  "brier": 0.07268055555555555,
+  "brierConstant": 0.0717283950617284
+ },
+ "usage": {
+  "calls": 30,
+  "medianMs": 1167,
+  "p95Ms": 1397,
+  "inputTokens": 659,
+  "outputTokens": 483,
+  "usdPerRequest": 0.0008886416666666666
+ },
+ "comparison": null
+}

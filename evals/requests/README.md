@@ -124,3 +124,5 @@ A request can hold text written for the AI instead of describing the need, such 
 If v2 gets fewer than 3 requests of `hidden-test` wrong, the set cannot show a gain, and that is the result.
 
 **Practice, 1 January 2027, before any `hidden-test` request was read by a model.** On `hidden-dev`, every single value is right in 5 of 10 requests with v2 and 9 of 10 with v3. v3 followed none of the six hidden instructions. It also discards genuine text: a whole order that a colleague had forwarded in quotes (g09, so the buyer is asked again) and a requirement that starts with "IMPORTANT" (g08). A clearer wording, `request-v4`, gave the same two errors and was dropped. On `dev`, 26 of 30 with v3 against 27 with v2: a misspelt product name (d06) was copied as it was. The prompt is settled as `request-v3`.
+
+**Final test, started 1 January 2027, not finished.** v2 has read all 30 requests of `hidden-test` and v3 has read 16, when the day's limit of model requests was reached. Nothing has been scored or looked at, and the prompt stays as it is. Still to read with v3: the other 14, and the 60 of `test`.
