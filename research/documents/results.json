@@ -1,0 +1,1352 @@
+{
+ "data": "public, US political advertising orders. Not quotations.",
+ "test": {
+  "promptVersion": "ad-buy-v1",
+  "once": {
+   "documents": 159,
+   "unread": 0,
+   "measures": {
+    "header, official": {
+     "f1": 0.8187617260787993,
+     "interval": [
+      0.7957613611657169,
+      0.8420292351337411
+     ],
+     "precision": 0.764540995094604,
+     "recall": 0.8812600969305331,
+     "right": 1091,
+     "answered": 1427,
+     "labelled": 1238
+    },
+    "all fields, official": {
+     "f1": 0.3484251968503937,
+     "interval": [
+      0.3124639783883753,
+      0.38905786563037803
+     ],
+     "precision": 0.3484251968503937,
+     "recall": 0.3484251968503937,
+     "right": 1239,
+     "answered": 3556,
+     "labelled": 3556
+    },
+    "rows, repaired": {
+     "f1": 0.5909601978862155,
+     "interval": [
+      0.5063127734563189,
+      0.6687991089495767
+     ],
+     "precision": 0.6171911695631752,
+     "recall": 0.5668679896462467,
+     "right": 1314,
+     "answered": 2129,
+     "labelled": 2318
+    },
+    "rows, dates and amount": {
+     "f1": 0.8762511373976342,
+     "interval": [
+      0.8382677114592367,
+      0.9115275335422144
+     ],
+     "precision": 0.904650070455613,
+     "recall": 0.8495809439788267,
+     "right": 1926,
+     "answered": 2129,
+     "labelled": 2267
+    }
+   },
+   "header_fields": {
+    "advertiser": 0.910828025477707,
+    "agency": 0.41818181818181815,
+    "contract_num": 0.9166666666666666,
+    "flight_from": 0.752542372881356,
+    "flight_to": 0.7619047619047619,
+    "gross_amount": 0.9808917197452229,
+    "product": 0.8867313915857605,
+    "property": 0.8679245283018868,
+    "tv_address": 0.740484429065744
+   },
+   "adds_up": {
+    "yes": 108,
+    "no": 13,
+    "unknown": 38
+   }
+  },
+  "checked": {
+   "documents": 159,
+   "unread": 0,
+   "measures": {
+    "header, official": {
+     "f1": 0.8211473565804275,
+     "interval": [
+      0.7981926003333061,
+      0.8441956029934565
+     ],
+     "precision": 0.7662701189643107,
+     "recall": 0.8844911147011308,
+     "right": 1095,
+     "answered": 1429,
+     "labelled": 1238,
+     "gain": 0.002385630501628211,
+     "gain_interval": [
+      0.0,
+      0.0072279264655287665
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.3495009138197666,
+     "interval": [
+      0.3137478447339673,
+      0.38958793073864356
+     ],
+     "precision": 0.3494517852122575,
+     "recall": 0.34955005624296964,
+     "right": 1243,
+     "answered": 3557,
+     "labelled": 3556,
+     "gain": 0.0010757169693729196,
+     "gain_interval": [
+      0.0,
+      0.003318480772432223
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5897435897435898,
+     "interval": [
+      0.5053358662861079,
+      0.6685431863935205
+     ],
+     "precision": 0.6160714285714286,
+     "recall": 0.5655737704918032,
+     "right": 1311,
+     "answered": 2128,
+     "labelled": 2318,
+     "gain": -0.001216608142625697,
+     "gain_interval": [
+      -0.003823234399941253,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.875085324232082,
+     "interval": [
+      0.8373444366803149,
+      0.9102632372703663
+     ],
+     "precision": 0.9036654135338346,
+     "recall": 0.8482576091751213,
+     "right": 1923,
+     "answered": 2128,
+     "labelled": 2267,
+     "gain": -0.0011658131655521986,
+     "gain_interval": [
+      -0.003659284511159691,
+      0.0
+     ]
+    }
+   },
+   "header_fields": {
+    "advertiser": 0.910828025477707,
+    "agency": 0.416289592760181,
+    "contract_num": 0.9230769230769231,
+    "flight_from": 0.7593220338983051,
+    "flight_to": 0.7687074829931972,
+    "gross_amount": 0.9808917197452229,
+    "product": 0.8867313915857605,
+    "property": 0.8679245283018868,
+    "tv_address": 0.7448275862068966
+   },
+   "adds_up": {
+    "yes": 110,
+    "no": 11,
+    "unknown": 38
+   }
+  },
+  "costs": {
+   "calls_first": 159,
+   "calls_second": 13,
+   "seconds_median": 14.974,
+   "seconds_p95": 91.25349999999995,
+   "input_tokens": 239440,
+   "output_tokens": 275355,
+   "answered_after_a_failure": 18,
+   "answered_by_fallback_model": 7
+  },
+  "rules": {
+   "documents": 159,
+   "unread": 0,
+   "measures": {
+    "header, official": {
+     "f1": 0.6486486486486487,
+     "interval": [
+      0.6176567882067907,
+      0.678422438461225
+     ],
+     "precision": 0.629657794676806,
+     "recall": 0.6688206785137318,
+     "right": 828,
+     "answered": 1315,
+     "labelled": 1238
+    },
+    "all fields, official": {
+     "f1": 0.2941907976550009,
+     "interval": [
+      0.27074459366786324,
+      0.32207864246348533
+     ],
+     "precision": 0.3994211287988423,
+     "recall": 0.23284589426321708,
+     "right": 828,
+     "answered": 2073,
+     "labelled": 3556
+    },
+    "rows, repaired": {
+     "f1": 0.027958387516254877,
+     "interval": [
+      0.009065978576529856,
+      0.05163117092817555
+     ],
+     "precision": 0.05672823218997362,
+     "recall": 0.018550474547023296,
+     "right": 43,
+     "answered": 758,
+     "labelled": 2318
+    },
+    "rows, dates and amount": {
+     "f1": 0.05024793388429752,
+     "interval": [
+      0.018050378664012393,
+      0.09165505815247402
+     ],
+     "precision": 0.10026385224274406,
+     "recall": 0.03352448169386855,
+     "right": 76,
+     "answered": 758,
+     "labelled": 2267
+    }
+   },
+   "header_fields": {
+    "advertiser": 0.3593220338983051,
+    "agency": 0.3033175355450237,
+    "contract_num": 0.8305647840531561,
+    "flight_from": 0.6319444444444444,
+    "flight_to": 0.7247386759581882,
+    "gross_amount": 0.8451612903225807,
+    "product": 0.531986531986532,
+    "property": 0.7492063492063492,
+    "tv_address": 0.7630522088353414
+   },
+   "adds_up": {
+    "yes": 3,
+    "no": 3,
+    "unknown": 153
+   }
+  },
+  "once_against_rules": {
+   "header, official": {
+    "gain": 0.17011307743015058,
+    "gain_interval": [
+     0.14348023935699963,
+     0.198046632400315
+    ]
+   },
+   "all fields, official": {
+    "gain": 0.0542343991953928,
+    "gain_interval": [
+     0.02864373689304631,
+     0.08390557901662896
+    ]
+   },
+   "rows, repaired": {
+    "gain": 0.5630018103699606,
+    "gain_interval": [
+     0.48038969436598106,
+     0.6407086849519465
+    ]
+   },
+   "rows, dates and amount": {
+    "gain": 0.8260032035133367,
+    "gain_interval": [
+     0.7741107470901222,
+     0.872985347296835
+    ]
+   }
+  },
+  "invented_header_values": 191
+ },
+ "damaged_copies": {
+  "documents": 40,
+  "clean": {
+   "compared_with": null,
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.8249258160237388,
+      "interval": [
+       0.7805523818329514,
+       0.8685376661742984
+      ],
+      "precision": 0.776536312849162,
+      "recall": 0.879746835443038,
+      "right": 278,
+      "answered": 358,
+      "labelled": 316
+     },
+     "all fields, official": {
+      "f1": 0.3058161350844278,
+      "interval": [
+       0.24665968528156837,
+       0.38182213843504165
+      ],
+      "precision": 0.3110687022900763,
+      "recall": 0.3007380073800738,
+      "right": 326,
+      "answered": 1048,
+      "labelled": 1084
+     },
+     "rows, repaired": {
+      "f1": 0.5387251542152159,
+      "interval": [
+       0.38305927937100515,
+       0.6898033366019366
+      ],
+      "precision": 0.5687409551374819,
+      "recall": 0.51171875,
+      "right": 393,
+      "answered": 691,
+      "labelled": 768
+     },
+     "rows, dates and amount": {
+      "f1": 0.8460471567267683,
+      "interval": [
+       0.7473992271326935,
+       0.9233178800465771
+      ],
+      "precision": 0.8827785817655571,
+      "recall": 0.8122503328894807,
+      "right": 610,
+      "answered": 691,
+      "labelled": 751
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.9113924050632911,
+     "agency": 0.49122807017543857,
+     "contract_num": 0.95,
+     "flight_from": 0.7297297297297297,
+     "flight_to": 0.7297297297297297,
+     "gross_amount": 1.0,
+     "product": 0.9230769230769231,
+     "property": 0.875,
+     "tv_address": 0.6944444444444444
+    },
+    "adds_up": {
+     "yes": 24,
+     "no": 6,
+     "unknown": 10
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.8249258160237388,
+     "interval": [
+      0.7805523818329514,
+      0.8685376661742984
+     ],
+     "precision": 0.776536312849162,
+     "recall": 0.879746835443038,
+     "right": 278,
+     "answered": 358,
+     "labelled": 316,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.3059596433599249,
+     "interval": [
+      0.24692902614649068,
+      0.3818247355116562
+     ],
+     "precision": 0.3113658070678128,
+     "recall": 0.3007380073800738,
+     "right": 326,
+     "answered": 1047,
+     "labelled": 1084,
+     "gain": 0.00014350827549713951,
+     "gain_interval": [
+      0.0,
+      0.00044928061319303686
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5349794238683128,
+     "interval": [
+      0.38080616633802833,
+      0.6830551575845374
+     ],
+     "precision": 0.5652173913043478,
+     "recall": 0.5078125,
+     "right": 390,
+     "answered": 690,
+     "labelled": 768,
+     "gain": -0.0037457303469031755,
+     "gain_interval": [
+      -0.011732789283098935,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.842470506592644,
+     "interval": [
+      0.7448876098482098,
+      0.9187529931172518
+     ],
+     "precision": 0.8797101449275362,
+     "recall": 0.8082556591211718,
+     "right": 607,
+     "answered": 690,
+     "labelled": 751,
+     "gain": -0.0035766501341243373,
+     "gain_interval": [
+      -0.01114849498836728,
+      0.0
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 24,
+    "cannot be known": 10,
+    "noticed": 6
+   },
+   "null_written_as_text": {
+    "forms": 0,
+    "scores_when_left_out": {
+     "header, official": 0.8249258160237388,
+     "all fields, official": 0.3058161350844278,
+     "rows, repaired": 0.5387251542152159,
+     "rows, dates and amount": 0.8460471567267683
+    }
+   }
+  },
+  "image": {
+   "compared_with": "clean",
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.8219584569732937,
+      "interval": [
+       0.7766038092065078,
+       0.8643815201192251
+      ],
+      "precision": 0.7737430167597765,
+      "recall": 0.8765822784810127,
+      "right": 277,
+      "answered": 358,
+      "labelled": 316,
+      "gain": -0.0029673590504450953,
+      "gain_interval": [
+       -0.03162804516859968,
+       0.025256320016018616
+      ]
+     },
+     "all fields, official": {
+      "f1": 0.27730294396961064,
+      "interval": [
+       0.23663460740841288,
+       0.32773108949198143
+      ],
+      "precision": 0.2857142857142857,
+      "recall": 0.2693726937269373,
+      "right": 292,
+      "answered": 1022,
+      "labelled": 1084,
+      "gain": -0.02851319111481715,
+      "gain_interval": [
+       -0.07683980097352609,
+       0.0058873912402404435
+      ]
+     },
+     "rows, repaired": {
+      "f1": 0.5418994413407822,
+      "interval": [
+       0.3946475749372126,
+       0.6736156027371579
+      ],
+      "precision": 0.5843373493975904,
+      "recall": 0.5052083333333334,
+      "right": 388,
+      "answered": 664,
+      "labelled": 768,
+      "gain": 0.003174287125566222,
+      "gain_interval": [
+       -0.18481476114473244,
+       0.19136538013020382
+      ]
+     },
+     "rows, dates and amount": {
+      "f1": 0.8169611307420495,
+      "interval": [
+       0.723651068705151,
+       0.8960366143543821
+      ],
+      "precision": 0.8704819277108434,
+      "recall": 0.7696404793608522,
+      "right": 578,
+      "answered": 664,
+      "labelled": 751,
+      "gain": -0.029086025984718877,
+      "gain_interval": [
+       -0.11992323762879638,
+       0.07630798812753756
+      ]
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.8860759493670886,
+     "agency": 0.5263157894736842,
+     "contract_num": 0.875,
+     "flight_from": 0.7027027027027027,
+     "flight_to": 0.7297297297297297,
+     "gross_amount": 1.0,
+     "product": 0.9367088607594937,
+     "property": 0.9,
+     "tv_address": 0.7323943661971831
+    },
+    "adds_up": {
+     "yes": 23,
+     "no": 11,
+     "unknown": 6
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.8160237388724035,
+     "interval": [
+      0.7664448550969278,
+      0.8621700879765396
+     ],
+     "precision": 0.7681564245810056,
+     "recall": 0.870253164556962,
+     "right": 275,
+     "answered": 358,
+     "labelled": 316,
+     "gain": -0.005934718100890191,
+     "gain_interval": [
+      -0.018045112781954867,
+      0.0
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.273972602739726,
+     "interval": [
+      0.23209543674621252,
+      0.3260987742608277
+     ],
+     "precision": 0.2807357212003872,
+     "recall": 0.26752767527675275,
+     "right": 290,
+     "answered": 1033,
+     "labelled": 1084,
+     "gain": -0.0033303412298846258,
+     "gain_interval": [
+      -0.0104963954067432,
+      0.0
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5474705474705475,
+     "interval": [
+      0.40737439344657517,
+      0.674693235973172
+     ],
+     "precision": 0.5851851851851851,
+     "recall": 0.5143229166666666,
+     "right": 395,
+     "answered": 675,
+     "labelled": 768,
+     "gain": 0.005571106129765302,
+     "gain_interval": [
+      0.0,
+      0.019804749934936233
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.8330995792426368,
+     "interval": [
+      0.7347914649667671,
+      0.9100114276768941
+     ],
+     "precision": 0.88,
+     "recall": 0.7909454061251664,
+     "right": 594,
+     "answered": 675,
+     "labelled": 751,
+     "gain": 0.01613844850058732,
+     "gain_interval": [
+      0.0,
+      0.051215671834842734
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 23,
+    "cannot be known": 6,
+    "noticed": 11
+   },
+   "null_written_as_text": {
+    "forms": 1,
+    "scores_when_left_out": {
+     "header, official": 0.8231797919762258,
+     "all fields, official": 0.2774346793349169,
+     "rows, repaired": 0.5418994413407822,
+     "rows, dates and amount": 0.8169611307420495
+    }
+   },
+   "requests": 79,
+   "costs": {
+    "calls_first": 40,
+    "calls_second": 11,
+    "seconds_median": 19.67,
+    "seconds_p95": 144.3073499999999,
+    "input_tokens": 83860,
+    "output_tokens": 94966,
+    "answered_after_a_failure": 5,
+    "answered_by_fallback_model": 3
+   }
+  },
+  "blur": {
+   "compared_with": "image",
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.8071216617210683,
+      "interval": [
+       0.7585185185185185,
+       0.8538110740769448
+      ],
+      "precision": 0.7597765363128491,
+      "recall": 0.8607594936708861,
+      "right": 272,
+      "answered": 358,
+      "labelled": 316,
+      "gain": -0.014836795252225476,
+      "gain_interval": [
+       -0.05222135260317004,
+       0.020712484585618897
+      ]
+     },
+     "all fields, official": {
+      "f1": 0.2635009310986965,
+      "interval": [
+       0.2225904023590845,
+       0.3182579881448493
+      ],
+      "precision": 0.26597744360902253,
+      "recall": 0.261070110701107,
+      "right": 283,
+      "answered": 1064,
+      "labelled": 1084,
+      "gain": -0.013802012870914149,
+      "gain_interval": [
+       -0.030494185971045223,
+       0.0013884834850124673
+      ]
+     },
+     "rows, repaired": {
+      "f1": 0.5590230664857531,
+      "interval": [
+       0.42315991536330516,
+       0.6801324558848194
+      ],
+      "precision": 0.5835694050991501,
+      "recall": 0.5364583333333334,
+      "right": 412,
+      "answered": 706,
+      "labelled": 768,
+      "gain": 0.0171236251449709,
+      "gain_interval": [
+       -0.10745850250430186,
+       0.14566735991888663
+      ]
+     },
+     "rows, dates and amount": {
+      "f1": 0.8400823610157858,
+      "interval": [
+       0.7563118055319916,
+       0.910579586458848
+      ],
+      "precision": 0.8668555240793201,
+      "recall": 0.8149134487350199,
+      "right": 612,
+      "answered": 706,
+      "labelled": 751,
+      "gain": 0.02312123027373636,
+      "gain_interval": [
+       -0.0265097017836235,
+       0.07383898225075737
+      ]
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.8607594936708861,
+     "agency": 0.5357142857142857,
+     "contract_num": 0.925,
+     "flight_from": 0.6486486486486487,
+     "flight_to": 0.7297297297297297,
+     "gross_amount": 0.975,
+     "product": 0.9113924050632911,
+     "property": 0.9,
+     "tv_address": 0.6666666666666666
+    },
+    "adds_up": {
+     "yes": 27,
+     "no": 6,
+     "unknown": 7
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.8071216617210683,
+     "interval": [
+      0.7585185185185185,
+      0.8538110740769448
+     ],
+     "precision": 0.7597765363128491,
+     "recall": 0.8607594936708861,
+     "right": 272,
+     "answered": 358,
+     "labelled": 316,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.2635009310986965,
+     "interval": [
+      0.2225904023590845,
+      0.3182579881448493
+     ],
+     "precision": 0.26597744360902253,
+     "recall": 0.261070110701107,
+     "right": 283,
+     "answered": 1064,
+     "labelled": 1084,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5495251017639078,
+     "interval": [
+      0.4143772041280522,
+      0.6729440726590975
+     ],
+     "precision": 0.5736543909348442,
+     "recall": 0.52734375,
+     "right": 405,
+     "answered": 706,
+     "labelled": 768,
+     "gain": -0.009497964721845276,
+     "gain_interval": [
+      -0.03127501917071376,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.8304735758407688,
+     "interval": [
+      0.7354160364887353,
+      0.9078927845898278
+     ],
+     "precision": 0.8569405099150141,
+     "recall": 0.8055925432756325,
+     "right": 605,
+     "answered": 706,
+     "labelled": 751,
+     "gain": -0.009608785175017065,
+     "gain_interval": [
+      -0.03157894736842104,
+      0.0
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 27,
+    "cannot be known": 7,
+    "noticed": 6
+   },
+   "null_written_as_text": {
+    "forms": 4,
+    "scores_when_left_out": {
+     "header, official": 0.8119402985074626,
+     "all fields, official": 0.2658582089552239,
+     "rows, repaired": 0.5590230664857531,
+     "rows, dates and amount": 0.8400823610157858
+    }
+   },
+   "requests": 60,
+   "costs": {
+    "calls_first": 40,
+    "calls_second": 6,
+    "seconds_median": 18.8705,
+    "seconds_p95": 255.36469999999997,
+    "input_tokens": 73236,
+    "output_tokens": 90646,
+    "answered_after_a_failure": 5,
+    "answered_by_fallback_model": 3
+   }
+  },
+  "tilt": {
+   "compared_with": "image",
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.8189910979228486,
+      "interval": [
+       0.7599336605148957,
+       0.8711147704590818
+      ],
+      "precision": 0.770949720670391,
+      "recall": 0.8734177215189873,
+      "right": 276,
+      "answered": 358,
+      "labelled": 316,
+      "gain": -0.0029673590504450953,
+      "gain_interval": [
+       -0.03772223456458665,
+       0.02682663433947998
+      ]
+     },
+     "all fields, official": {
+      "f1": 0.26062322946175637,
+      "interval": [
+       0.22347162614860955,
+       0.3066416516677084
+      ],
+      "precision": 0.26692456479690524,
+      "recall": 0.25461254612546125,
+      "right": 276,
+      "answered": 1034,
+      "labelled": 1084,
+      "gain": -0.01667971450785427,
+      "gain_interval": [
+       -0.041640019673985944,
+       0.001422798572958589
+      ]
+     },
+     "rows, repaired": {
+      "f1": 0.47229916897506924,
+      "interval": [
+       0.3383667212167174,
+       0.6179620784588591
+      ],
+      "precision": 0.5044378698224852,
+      "recall": 0.4440104166666667,
+      "right": 341,
+      "answered": 676,
+      "labelled": 768,
+      "gain": -0.06960027236571292,
+      "gain_interval": [
+       -0.20537174800942187,
+       0.09740902588627054
+      ]
+     },
+     "rows, dates and amount": {
+      "f1": 0.7876664330763841,
+      "interval": [
+       0.6879389341617517,
+       0.8781916689120967
+      ],
+      "precision": 0.8313609467455622,
+      "recall": 0.748335552596538,
+      "right": 562,
+      "answered": 676,
+      "labelled": 751,
+      "gain": -0.029294697665665392,
+      "gain_interval": [
+       -0.08856457565598595,
+       0.03727905001114299
+      ]
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.8607594936708861,
+     "agency": 0.5,
+     "contract_num": 0.9,
+     "flight_from": 0.7027027027027027,
+     "flight_to": 0.7297297297297297,
+     "gross_amount": 0.975,
+     "product": 0.8860759493670886,
+     "property": 0.925,
+     "tv_address": 0.7777777777777778
+    },
+    "adds_up": {
+     "yes": 20,
+     "no": 16,
+     "unknown": 4
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.8249258160237388,
+     "interval": [
+      0.7696822921764198,
+      0.8736998514115899
+     ],
+     "precision": 0.776536312849162,
+     "recall": 0.879746835443038,
+     "right": 278,
+     "answered": 358,
+     "labelled": 316,
+     "gain": 0.005934718100890191,
+     "gain_interval": [
+      0.0,
+      0.01788375558867361
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.26251180358829085,
+     "interval": [
+      0.2251259287221207,
+      0.308193467119397
+     ],
+     "precision": 0.2688588007736944,
+     "recall": 0.2564575645756458,
+     "right": 278,
+     "answered": 1034,
+     "labelled": 1084,
+     "gain": 0.0018885741265344813,
+     "gain_interval": [
+      0.0,
+      0.006160481151925402
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.47229916897506924,
+     "interval": [
+      0.3383667212167174,
+      0.6179620784588591
+     ],
+     "precision": 0.5044378698224852,
+     "recall": 0.4440104166666667,
+     "right": 341,
+     "answered": 676,
+     "labelled": 768,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.7904695164681149,
+     "interval": [
+      0.6907937171524129,
+      0.8806368730671751
+     ],
+     "precision": 0.834319526627219,
+     "recall": 0.7509986684420772,
+     "right": 564,
+     "answered": 676,
+     "labelled": 751,
+     "gain": 0.002803083391730854,
+     "gain_interval": [
+      0.0,
+      0.00986256065604597
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 20,
+    "cannot be known": 4,
+    "noticed": 16
+   },
+   "null_written_as_text": {
+    "forms": 0,
+    "scores_when_left_out": {
+     "header, official": 0.8189910979228486,
+     "all fields, official": 0.26062322946175637,
+     "rows, repaired": 0.47229916897506924,
+     "rows, dates and amount": 0.7876664330763841
+    }
+   },
+   "requests": 80,
+   "costs": {
+    "calls_first": 40,
+    "calls_second": 15,
+    "seconds_median": 21.1295,
+    "seconds_p95": 120.28619999999987,
+    "input_tokens": 97391,
+    "output_tokens": 110444,
+    "answered_after_a_failure": 8,
+    "answered_by_fallback_model": 4
+   }
+  },
+  "missing-page": {
+   "compared_with": null,
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.7840735068912711,
+      "interval": [
+       0.7337358101135191,
+       0.832323278445918
+      ],
+      "precision": 0.7170868347338936,
+      "recall": 0.8648648648648649,
+      "right": 256,
+      "answered": 357,
+      "labelled": 296
+     },
+     "all fields, official": {
+      "f1": 0.2757510729613734,
+      "interval": [
+       0.23709902184108267,
+       0.3230726758800807
+      ],
+      "precision": 0.2772384034519957,
+      "recall": 0.2742796157950907,
+      "right": 257,
+      "answered": 927,
+      "labelled": 937
+     },
+     "rows, repaired": {
+      "f1": 0.5664739884393064,
+      "interval": [
+       0.42324729777559966,
+       0.6995892597286767
+      ],
+      "precision": 0.6017543859649123,
+      "recall": 0.5351014040561622,
+      "right": 343,
+      "answered": 570,
+      "labelled": 641
+     },
+     "rows, dates and amount": {
+      "f1": 0.8150627615062761,
+      "interval": [
+       0.700453921320803,
+       0.9019288502862534
+      ],
+      "precision": 0.8543859649122807,
+      "recall": 0.7792,
+      "right": 487,
+      "answered": 570,
+      "labelled": 625
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.8860759493670886,
+     "agency": 0.49122807017543857,
+     "contract_num": 0.9,
+     "flight_from": 0.6111111111111112,
+     "flight_to": 0.6944444444444444,
+     "gross_amount": 0.7936507936507936,
+     "product": 0.9230769230769231,
+     "property": 0.9,
+     "tv_address": 0.75
+    },
+    "adds_up": {
+     "yes": 15,
+     "no": 9,
+     "unknown": 16
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.7840735068912711,
+     "interval": [
+      0.7337358101135191,
+      0.832323278445918
+     ],
+     "precision": 0.7170868347338936,
+     "recall": 0.8648648648648649,
+     "right": 256,
+     "answered": 357,
+     "labelled": 296,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.2757510729613734,
+     "interval": [
+      0.23709902184108267,
+      0.3230726758800807
+     ],
+     "precision": 0.2772384034519957,
+     "recall": 0.2742796157950907,
+     "right": 257,
+     "answered": 927,
+     "labelled": 937,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5664739884393064,
+     "interval": [
+      0.42324729777559966,
+      0.6995892597286767
+     ],
+     "precision": 0.6017543859649123,
+     "recall": 0.5351014040561622,
+     "right": 343,
+     "answered": 570,
+     "labelled": 641,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.8150627615062761,
+     "interval": [
+      0.700453921320803,
+      0.9019288502862534
+     ],
+     "precision": 0.8543859649122807,
+     "recall": 0.7792,
+     "right": 487,
+     "answered": 570,
+     "labelled": 625,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 15,
+    "cannot be known": 16,
+    "noticed": 9
+   },
+   "null_written_as_text": {
+    "forms": 13,
+    "scores_when_left_out": {
+     "header, official": 0.8,
+     "all fields, official": 0.3079416531604538,
+     "rows, repaired": 0.5664739884393064,
+     "rows, dates and amount": 0.8157453936348409
+    }
+   },
+   "requests": 72,
+   "costs": {
+    "calls_first": 40,
+    "calls_second": 9,
+    "seconds_median": 18.963,
+    "seconds_p95": 122.21784999999993,
+    "input_tokens": 57018,
+    "output_tokens": 81084,
+    "answered_after_a_failure": 5,
+    "answered_by_fallback_model": 3
+   },
+   "labels_removed": {
+    "header": 20,
+    "still_answered": 6,
+    "rows": 127
+   }
+  },
+  "wrong-total": {
+   "compared_with": null,
+   "once": {
+    "documents": 40,
+    "unread": 0,
+    "measures": {
+     "header, official": {
+      "f1": 0.7899408284023669,
+      "interval": [
+       0.7332339791356185,
+       0.8430726484051732
+      ],
+      "precision": 0.7416666666666667,
+      "recall": 0.8449367088607594,
+      "right": 267,
+      "answered": 360,
+      "labelled": 316
+     },
+     "all fields, official": {
+      "f1": 0.26811937470393177,
+      "interval": [
+       0.22541065064336793,
+       0.3244189103936362
+      ],
+      "precision": 0.2755598831548199,
+      "recall": 0.261070110701107,
+      "right": 283,
+      "answered": 1027,
+      "labelled": 1084
+     },
+     "rows, repaired": {
+      "f1": 0.5839721254355401,
+      "interval": [
+       0.4398561631006781,
+       0.7206997297156028
+      ],
+      "precision": 0.6281859070464768,
+      "recall": 0.5455729166666666,
+      "right": 419,
+      "answered": 667,
+      "labelled": 768
+     },
+     "rows, dates and amount": {
+      "f1": 0.8335684062059239,
+      "interval": [
+       0.7429700356114368,
+       0.904950558719372
+      ],
+      "precision": 0.8860569715142429,
+      "recall": 0.7869507323568575,
+      "right": 591,
+      "answered": 667,
+      "labelled": 751
+     }
+    },
+    "header_fields": {
+     "advertiser": 0.8354430379746836,
+     "agency": 0.41379310344827586,
+     "contract_num": 0.925,
+     "flight_from": 0.6756756756756757,
+     "flight_to": 0.7297297297297297,
+     "gross_amount": 0.875,
+     "product": 0.8860759493670886,
+     "property": 0.9,
+     "tv_address": 0.75
+    },
+    "adds_up": {
+     "yes": 4,
+     "no": 32,
+     "unknown": 4
+    }
+   },
+   "line_check": {
+    "header, official": {
+     "f1": 0.7899408284023669,
+     "interval": [
+      0.7332339791356185,
+      0.8430726484051732
+     ],
+     "precision": 0.7416666666666667,
+     "recall": 0.8449367088607594,
+     "right": 267,
+     "answered": 360,
+     "labelled": 316,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "all fields, official": {
+     "f1": 0.26811937470393177,
+     "interval": [
+      0.22541065064336793,
+      0.3244189103936362
+     ],
+     "precision": 0.2755598831548199,
+     "recall": 0.261070110701107,
+     "right": 283,
+     "answered": 1027,
+     "labelled": 1084,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, repaired": {
+     "f1": 0.5839721254355401,
+     "interval": [
+      0.4398561631006781,
+      0.7206997297156028
+     ],
+     "precision": 0.6281859070464768,
+     "recall": 0.5455729166666666,
+     "right": 419,
+     "answered": 667,
+     "labelled": 768,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "rows, dates and amount": {
+     "f1": 0.8335684062059239,
+     "interval": [
+      0.7429700356114368,
+      0.904950558719372
+     ],
+     "precision": 0.8860569715142429,
+     "recall": 0.7869507323568575,
+     "right": 591,
+     "answered": 667,
+     "labelled": 751,
+     "gain": 0.0,
+     "gain_interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "first_answer_adds_up": {
+    "adds up": 4,
+    "cannot be known": 4,
+    "noticed": 32
+   },
+   "null_written_as_text": {
+    "forms": 1,
+    "scores_when_left_out": {
+     "header, official": 0.7911111111111111,
+     "all fields, official": 0.2682464454976303,
+     "rows, repaired": 0.5839721254355401,
+     "rows, dates and amount": 0.8335684062059239
+    }
+   },
+   "requests": 78,
+   "costs": {
+    "calls_first": 40,
+    "calls_second": 32,
+    "seconds_median": 19.0,
+    "seconds_p95": 26.521049999999985,
+    "input_tokens": 123706,
+    "output_tokens": 137903,
+    "answered_after_a_failure": 2,
+    "answered_by_fallback_model": 1
+   },
+   "total_and_line_check": {
+    "original, adds up": 4,
+    "original, noticed": 1,
+    "printed, cannot be known": 4,
+    "printed, noticed": 31
+   },
+   "asked_again": {
+    "forms": 32,
+    "total_changed": 0
+   }
+  }
+ }
+}

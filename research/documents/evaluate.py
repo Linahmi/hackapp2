@@ -26,7 +26,9 @@ def costs(run):
         "calls_first": len(first), "calls_second": sum("second" in d for d in run["documents"].values()),
         "seconds_median": float(np.median(first)), "seconds_p95": float(np.quantile(first, 0.95)),
         "input_tokens": sum(c["usage"]["inputTokens"] or 0 for c in calls), "output_tokens": sum(c["usage"]["outputTokens"] or 0 for c in calls),
-        "answered_by_other_model": sum(bool(c["failures"]) for c in calls),
+        "answered_after_a_failure": sum(bool(c["failures"]) for c in calls),
+        # The reader asks its usual model twice before the older one.
+        "answered_by_fallback_model": sum(c["model"] != "gemini-3.1-flash-lite" for c in calls),
     }
 
 

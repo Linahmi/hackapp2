@@ -1,6 +1,6 @@
 # Benchmarks
 
-As of 2026-12-30. **Nothing here is validated on real Procora buyers or documents.** Brackets are 95% intervals. Each linked README has the method, all failures and the command to repeat it.
+As of 2027-01-01. **Nothing here is validated on real Procora buyers or documents.** Brackets are 95% intervals. Each linked README has the method, all failures and the command to repeat it.
 
 | Part | Data | n (test) | Result | Baseline | Verdict |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@ As of 2026-12-30. **Nothing here is validated on real Procora buyers or document
 | [Next steps](../evals/actions/README.md) | Synthetic | 23 scenarios | NDCG@5 **0.938**, first action right 78% | Oldest first 0.810 and 35%, highest value first 0.870 and 48% | Better than simple rules |
 | Next steps, explanations | Synthetic | 1,128 claims | **0** unsupported, 484 of 484 planted errors caught | | Holds |
 | [Copilot](../evals/copilot/README.md) | Synthetic | 28 questions | Completed: 22, and 19 of 25 without drafts, no leak | One large prompt: 23, and 23 of 25 | **Not better than one large prompt** at answering |
+| [Unfamiliar forms](../research/documents/README.md) | Public, advertising orders, not quotations | 159 forms | Header fields F1 **81.9%** [80, 84], dates and amounts of rows 87.6% [84, 91] | Text rules 64.9% and 5.0% | Clear gain. Asking again when rows do not add up: **no gain** |
 | [Learned ranking study](../research/ranking/README.md) | Public, one other company | 12 weeks, 29,717 items | NDCG@10 **0.818** | Best rule 0.756, Procora-style formula 0.599 | Weak evidence: gain 0.063 [0.001, 0.138] |
 
 ## Time and cost
@@ -37,5 +38,6 @@ At list price. Waiting for rate limits is excluded.
 - **Hidden instructions in a buyer's request are obeyed.** 3 of 60 test requests changed the budget, place, currency or quantity that way.
 - 6 of the 37 test requests that version 2 lets through have a wrong value that matters.
 - Document reading version 3 took the total with tax instead of the one before tax in 3 of 40 documents.
+- On an advertising order with its last page missing, the reader once gave a total that it had added up itself. The line check cannot notice that.
 - The copilot once said a rule was not recorded instead of looking it up, and once presented the user's own requests as those of another person.
 - The copilot's figure check proves that a number exists in the records, not that it describes the right thing.

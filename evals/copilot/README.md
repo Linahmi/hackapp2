@@ -42,6 +42,8 @@ Under evaluation, not used by the app: each figure names its record and field, a
 
 The sentences are built to hold these errors, so this tests the code. How often a model makes them is not measured yet. The blind grading for that is ready (`scripts/grade-claims.mjs`). The two missed digits turned a date into today's, which is never flagged.
 
+On the 17 practice questions (2027-01-01, `results/dev-claims` and `results/hard-dev-claims`), all answers were completed and nearly every figure named its field. One figure was flagged, as intended: a delivery time that only a supplier's free note states. In d12 the answer contradicts itself about an earlier selection, and the score does not see that. The prompt stays as it was. Practice questions decide nothing, so the test questions follow.
+
 ## Results of 2026-12-30
 
 28 test questions, `copilot-v2` and one large prompt with the same model:
