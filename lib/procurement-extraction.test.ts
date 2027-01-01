@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from "bun:test"
 
-import { blankPassages, extractionFromAnswer, extractProcurementRequirements, procurementFieldKeys } from "./procurement-extraction"
+import { blankPassages } from "./left-out-text"
+import { extractionFromAnswer, extractProcurementRequirements, procurementFieldKeys } from "./procurement-extraction"
 import { countryFromCode, validateLocationCandidate } from "./procurement-location-validation"
 
 process.env.GOOGLE_GENERATIVE_AI_API_KEY = "fake"

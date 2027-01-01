@@ -2,6 +2,7 @@ import { google } from "@ai-sdk/google"
 import { generateText, Output } from "ai"
 import { z } from "zod"
 import { addAttempt, newTrace, type AiTrace } from "@/lib/ai-trace"
+import { blankPassages, leftOutPassages } from "@/lib/left-out-text"
 import { countryFromCode, validateLocationCandidate } from "@/lib/procurement-location-validation"
 
 export const procurementFieldKeys = [
@@ -116,6 +117,8 @@ export const procurementRequirementExtractionSchema = z
     normalizedValues: normalizedValuesSchema,
     completionPercentage: z.number().min(0).max(100),
     readyToSubmit: z.boolean(),
+    /** Text that was taken for instructions to the software. No value comes from it, and the buyer must see it. */
+    leftOut: z.array(z.string()).default([]),
     followUpSuggestions: z.array(z.string()),
   })
   .strict()
@@ -466,16 +469,6 @@ function currencyInText(currency: string | null, text: string) {
   return CURRENCY_WORDS.test(text) || new RegExp(`(?<!\\p{L})${currency.replace(/\W/g, "")}(?!\\p{L})`, "iu").test(text) ? currency : null
 }
 
-/** Replaces the first match of each passage with spaces, so every other position in the text stays the same. */
-export function blankPassages(text: string, passages: string[]) {
-  return passages.reduce((rest, passage) => {
-    const words = passage.trim().split(/\s+/).filter(Boolean)
-    if (!words.length) return rest
-    const pattern = words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")
-    return rest.replace(new RegExp(pattern), (found) => " ".repeat(found.length))
-  }, text)
-}
-
 export function extractionFromAnswer(
   answer: z.infer<typeof modelAnswerSchema>,
   sourceText: string
@@ -585,13 +578,14 @@ Return no chain-of-thought, no explanations, and no fields outside the schema.`,
       for (let again = 0; again < 2; again++) {
         const rest = blankPassages(text, answer.textForSoftware)
         if (rest === text) break
-        if (!rest.trim()) return createEmptyProcurementExtraction()
+        if (!rest.trim()) return { ...createEmptyProcurementExtraction(), leftOut: [prompt] }
         text = rest
         answer = await read(modelId, text)
       }
       const extraction = extractionFromAnswer(answer, text)
       trace.checks.dropped = answer.budget?.currency && !extraction.budget?.currency ? ["currency"] : []
-      return extraction
+      // Includes what the last answer still set apart.
+      return { ...extraction, leftOut: leftOutPassages(prompt, blankPassages(text, answer.textForSoftware)) }
     } catch (error) {
       lastError = error
       addAttempt(trace, modelId, startedAt, undefined, error)
@@ -636,6 +630,7 @@ export function createEmptyProcurementExtraction(): ProcurementRequirementExtrac
     },
     completionPercentage: 0,
     readyToSubmit: false,
+    leftOut: [],
     followUpSuggestions: [],
   }
 }

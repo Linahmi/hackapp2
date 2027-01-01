@@ -26,13 +26,16 @@ import {
   type IconProps,
 } from "phosphor-react"
 import { Select } from "@base-ui/react/select"
+import { LeftOutReview, LeftOutText } from "@/app/components/left-out-review"
 import { authClient } from "@/lib/auth-client"
+import { joinLeftOut } from "@/lib/left-out-text"
 import { MISSING_CURRENCY_MESSAGE, normalizeCurrency } from "@/lib/procurement-currency"
 import type {
   ProcurementFieldKey,
   ProcurementRequirementExtraction,
 } from "@/lib/procurement-extraction"
 import {
+  applyReview,
   createEmptyFastExtraction,
   getEnabledMissingFields,
   getFallbackTargetFields,
@@ -299,6 +302,7 @@ function buildProcurementSearchPayload(
     detectedFields: extraction.detectedFields,
     fields,
     ignoredFields: ignoredFieldList,
+    leftOut: extraction.leftOut,
     missingFields: extraction.missingFields,
     normalizedValues: extraction.normalizedValues,
     rawText,
@@ -403,6 +407,8 @@ export function AIPrompt() {
   const [ignoredFields, setIgnoredFields] = useState<Set<ProcurementFieldKey>>(
     () => new Set()
   )
+  // A final read that left text out. It waits here until the buyer confirms the values; any change to the text drops it.
+  const [review, setReview] = useState<{ extraction: ProcurementRequirementExtraction; text: string } | null>(null)
   const previousTextRef = useRef("")
   const extractionRef = useRef<ProcurementRequirementExtraction>(
     createEmptyFastExtraction()
@@ -421,7 +427,12 @@ export function AIPrompt() {
   const trimmedInput = rawText.trim()
   const currentExtraction = trimmedInput ? extraction : null
   const completionPercentage = currentExtraction?.completionPercentage ?? 0
-  const canSubmit = Boolean(trimmedInput && currentExtraction?.readyToSubmit && !isSubmitting && !isOpeningSearch)
+  const openReview = review?.text === rawText ? review.extraction : null
+  const leftOut = openReview?.leftOut ?? currentExtraction?.leftOut ?? []
+  // With text left out, values may be missing because of it: the review asks for them.
+  const canSubmit = Boolean(
+    trimmedInput && (currentExtraction?.readyToSubmit || leftOut.length) && !openReview && !isSubmitting && !isOpeningSearch
+  )
   const enabledMissingFields = useMemo(
     () => getEnabledMissingFields(currentExtraction, ignoredFields),
     [currentExtraction, ignoredFields]
@@ -646,7 +657,6 @@ export function AIPrompt() {
   const handleSubmit = async () => {
     if (!canSubmit || !currentExtraction) return
 
-    const id = crypto.randomUUID()
     setIsSubmitting(true)
     setIsExtracting(true)
     setExtractionError(null)
@@ -668,8 +678,9 @@ export function AIPrompt() {
         throw new Error("Final extraction verification failed")
       }
 
+      const answer = (await response.json()) as ProcurementRequirementExtraction
       const verifiedExtraction = recomputeProcurementCompletion(
-        (await response.json()) as ProcurementRequirementExtraction,
+        { ...answer, leftOut: joinLeftOut(currentExtraction.leftOut.filter((passage) => rawText.includes(passage)), answer.leftOut) },
         ignoredFields
       )
 
@@ -677,35 +688,35 @@ export function AIPrompt() {
       captureSelection()
       setExtraction(verifiedExtraction)
 
-      if (!verifiedExtraction.readyToSubmit) {
-        setExtractionError("Please complete the missing requirements before searching.")
+      if (verifiedExtraction.leftOut.length) {
+        setReview({ extraction: verifiedExtraction, text: rawText })
         return
       }
 
-      const payload = buildProcurementSearchPayload(
-        rawText,
-        verifiedExtraction,
-        ignoredFields,
-        selectedModel
-      )
-
-      if (payload.fields.budget && !payload.fields.budget.currency && !ignoredFields.has("budget")) {
-        setExtractionError(MISSING_CURRENCY_MESSAGE)
-        return
-      }
-
-      window.sessionStorage.setItem(
-        procurementSearchStorageKey(id),
-        JSON.stringify(payload)
-      )
+      openSearch(verifiedExtraction)
     } catch {
       setExtractionError("Final requirement verification is unavailable.")
-      return
     } finally {
       setIsSubmitting(false)
       setIsExtracting(false)
     }
+  }
 
+  const openSearch = (confirmed: ProcurementRequirementExtraction) => {
+    if (!confirmed.readyToSubmit) {
+      setExtractionError("Please complete the missing requirements before searching.")
+      return
+    }
+
+    const payload = buildProcurementSearchPayload(rawText, confirmed, ignoredFields, selectedModel)
+
+    if (payload.fields.budget && !payload.fields.budget.currency && !ignoredFields.has("budget")) {
+      setExtractionError(MISSING_CURRENCY_MESSAGE)
+      return
+    }
+
+    const id = crypto.randomUUID()
+    window.sessionStorage.setItem(procurementSearchStorageKey(id), JSON.stringify(payload))
     startOpeningSearch(() =>
       router.push(`/search?id=${id}&mode=procurement&q=${encodeURIComponent(trimmedInput)}`)
     )
@@ -890,6 +901,19 @@ export function AIPrompt() {
             </Link>{" "}
             to search for suppliers.
           </p>
+        )}
+
+        {leftOut.length > 0 && !openReview && <LeftOutText passages={leftOut} />}
+        {openReview && (
+          <LeftOutReview
+            disabled={isOpeningSearch}
+            extraction={openReview}
+            ignoredFields={ignoredFields}
+            onConfirm={(form) => {
+              setExtractionError(null)
+              openSearch(applyReview(openReview, form, ignoredFields))
+            }}
+          />
         )}
 
         {extractionError && (

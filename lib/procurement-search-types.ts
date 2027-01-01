@@ -36,6 +36,7 @@ export type ProcurementSearchPayload = {
     specifications: ProcurementSearchPayloadField<string[]>
   }>
   ignoredFields: ProcurementFieldKey[]
+  leftOut: string[]
   missingFields: ProcurementFieldKey[]
   normalizedValues: ProcurementRequirementExtraction["normalizedValues"]
   rawText: string
