@@ -13,6 +13,7 @@ const run = mock(async (options: Parameters<typeof runCopilot>[0]) => {
   }
 })
 mock.module("@/lib/auth", () => ({ auth: { api: { getSession: async () => user && { user: { id: user } } } } }))
+mock.module("@/lib/env", () => ({ env: {} }))
 mock.module("@/lib/copilot/data", () => ({ copilotData: {} }))
 mock.module("@/lib/copilot/agent", () => ({ COPILOT_PROMPT_VERSION: "v", runCopilot: run }))
 // The real recorder runs here, on a database that refuses or keeps the row.

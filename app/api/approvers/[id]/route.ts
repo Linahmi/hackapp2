@@ -1,17 +1,11 @@
 import { eq, and } from "drizzle-orm";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { db } from "@/db";
 import { approver } from "@/db/procurement-schema";
 import { countPendingApprovalsForApprover } from "@/db/queries";
 
-export async function DELETE(
-  request: Request,
-  context: { params: Promise<{ id: string }> },
-) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Authentication required" }, { status: 401 });
-
+export const DELETE = userRoute(async (request, session, context: { params: Promise<{ id: string }> }) => {
   const { id } = await context.params;
 
   // Fetch the record first so we can check pending approvals before deleting
@@ -37,4 +31,4 @@ export async function DELETE(
     .where(and(eq(approver.id, id), eq(approver.ownerId, session.user.id)));
 
   return Response.json({ ok: true });
-}
+});

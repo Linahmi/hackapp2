@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { validateSupplierResponseToken } from "@/lib/procurement-quotations";
+import { hashSupplierResponseToken } from "@/lib/procurement-response-tokens";
+import { overLimit, publicRoute } from "@/lib/route-guard";
 import { presignAttachmentUpload } from "@/lib/storage";
 
 const bodySchema = z.object({
@@ -9,7 +11,8 @@ const bodySchema = z.object({
   token: z.string().trim().min(20, "Token is required"),
 });
 
-export async function POST(request: Request) {
+/** Public: a supplier has no account. The proof is the token of their link. */
+export const POST = publicRoute(async (request) => {
   let body: unknown;
   try {
     body = await request.json();
@@ -33,6 +36,10 @@ export async function POST(request: Request) {
     );
   }
 
+  // The link stays valid until the quotation is sent, so without this it could fill the storage from many addresses.
+  const refusal = await overLimit("upload", hashSupplierResponseToken(parsed.data.token));
+  if (refusal) return refusal;
+
   const result = await presignAttachmentUpload(
     parsed.data.filename,
     parsed.data.contentType,
@@ -44,4 +51,4 @@ export async function POST(request: Request) {
   }
 
   return Response.json({ uploadUrl: result.uploadUrl, fileUrl: result.fileUrl });
-}
+}, "supplier");

@@ -1,7 +1,7 @@
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import {
   AUDIT_EVENT_TYPES,
   createNotification,
@@ -30,15 +30,7 @@ const bodySchema = z.object({
   force: z.boolean().optional().default(false),
 });
 
-export async function POST(
-  request: Request,
-  context: { params: Promise<{ requestId: string }> },
-) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json({ error: "Authentication required" }, { status: 401 });
-  }
-
+export const POST = userRoute(async (request, session, context: { params: Promise<{ requestId: string }> }) => {
   const { requestId } = await context.params;
 
   const requestRow = await getRequestById(requestId);
@@ -306,4 +298,4 @@ export async function POST(
   });
 
   return Response.json({ ok: true, selectionId, requiresApproval: true, approverCount: requiredApprovers.length });
-}
+}, "award");

@@ -30,9 +30,9 @@ type BuyerContext = {
   signature?: string | null;
 };
 
-function buildResponseUrl(rawToken: string, baseUrl?: string | null) {
-  const resolvedBaseUrl = baseUrl ?? env.NEXT_PUBLIC_APP_URL ?? env.BETTER_AUTH_URL;
-  return `${resolvedBaseUrl.replace(/\/$/, "")}/respond/${rawToken}`;
+/** From the settings, never from the request: a false Host header would send suppliers, with their token, to another site. */
+function buildResponseUrl(rawToken: string) {
+  return `${(env.NEXT_PUBLIC_APP_URL ?? env.BETTER_AUTH_URL).replace(/\/$/, "")}/respond/${rawToken}`;
 }
 
 function buildEmailText(
@@ -101,12 +101,11 @@ function buildEmailHtml(
 }
 
 export async function sendProcurementRfqCampaign(input: {
-  baseUrl?: string | null;
   buyer: BuyerContext;
   messages: CampaignMessageInput[];
   requestId: string;
 }) {
-  const { baseUrl, buyer, messages, requestId } = input;
+  const { buyer, messages, requestId } = input;
 
   const campaign = await createCampaign({ requestId });
 
@@ -155,7 +154,7 @@ export async function sendProcurementRfqCampaign(input: {
         tokenHash,
       });
 
-      const responseUrl = buildResponseUrl(rawToken, baseUrl);
+      const responseUrl = buildResponseUrl(rawToken);
 
       await logAuditEvent({
         requestId,

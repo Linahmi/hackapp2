@@ -29,6 +29,7 @@ mock.module("@/db/queries", () => ({
   logAuditEvent: audit,
   updateCampaignStatus: syncCampaign,
 }))
+mock.module("@/lib/auth", () => ({ auth: {} }))
 const { POST } = await import("./route")
 
 // Mailgun uses each token once.

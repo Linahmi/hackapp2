@@ -10,8 +10,8 @@ import {
   logAuditEvent,
   reviewDocumentExtraction,
 } from "@/db/queries";
-import { auth } from "@/lib/auth";
 import { checkDocument, documentFields, documentValuesSchema } from "@/lib/quotation-checks";
+import { userRoute, type Session } from "@/lib/route-guard";
 
 import { readQuotationDocument, type QuotationRow } from "../../read-document";
 
@@ -23,10 +23,7 @@ type Context = { params: Promise<{ quotationId: string }> };
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 /** Loads the quotation if the caller owns its request or has to approve it. */
-async function authorize(request: Request, context: Context) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) return fail("Sign in to continue.", 401);
-
+async function authorize(session: Session, context: Context) {
   const { quotationId } = await context.params;
   const row = z.uuid().safeParse(quotationId).success ? await getQuotationWithRequest(quotationId) : undefined;
   if (!row) return fail("Quotation not found", 404);
@@ -51,8 +48,8 @@ function respond(extraction: DocumentExtraction, row: QuotationRow, canReview: b
 }
 
 /** Reads the attached document once; later calls return the stored result. */
-export async function POST(request: Request, context: Context) {
-  const access = await authorize(request, context);
+export const POST = userRoute(async (request, session, context: Context) => {
+  const access = await authorize(session, context);
   if (access instanceof Response) return access;
   const { isOwner, row } = access;
 
@@ -65,11 +62,11 @@ export async function POST(request: Request, context: Context) {
   if (!result.ok) return fail(result.error, result.status);
   // The quotation may have been selected while the model was reading.
   return respond(result.extraction, row, !(await isQuotationSelected(row.id)));
-}
+}, "document");
 
 /** Saves the values the buyer confirmed. The supplier's own quotation is never changed. */
-export async function PUT(request: Request, context: Context) {
-  const access = await authorize(request, context);
+export const PUT = userRoute(async (request, session, context: Context) => {
+  const access = await authorize(session, context);
   if (access instanceof Response) return access;
   const { isOwner, row, userId } = access;
   if (!isOwner) return fail("Only the buyer can confirm these values.", 403);
@@ -97,4 +94,4 @@ export async function PUT(request: Request, context: Context) {
     },
   });
   return respond(saved, row, true);
-}
+});

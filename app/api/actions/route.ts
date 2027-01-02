@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { AUDIT_EVENT_TYPES, getActionSnapshot, getLastShownActions, listActionFeedback, logAuditEvent } from "@/db/queries";
 import { RANKER_VERSION, rankActions, type RankedAction } from "@/lib/action-ranking";
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 
 const MAX_ACTIONS = 10;
 /** One RFQ with many silent suppliers must not fill the list. The next one shows when an earlier one is done. */
@@ -51,20 +51,15 @@ async function logShown(userId: string, shown: RankedAction[]) {
   }
 }
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) return fail("Sign in to continue.", 401);
-
+export const GET = userRoute(async (request, session) => {
   const { actions } = await currentActions(session.user.id);
   const shown = shortList(actions);
   after(() => logShown(session.user.id, shown));
   return Response.json({ actions: shown });
-}
+});
 
 /** Records feedback. Only the key comes from the client; everything stored is recomputed. */
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) return fail("Sign in to continue.", 401);
+export const POST = userRoute(async (request, session) => {
   const userId = session.user.id;
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
@@ -90,4 +85,4 @@ export async function POST(request: Request) {
     metadata: { key, kind, position, rankerVersion: RANKER_VERSION, score, userId },
   });
   return Response.json({ ok: true });
-}
+});

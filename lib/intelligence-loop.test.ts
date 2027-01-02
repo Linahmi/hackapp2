@@ -56,6 +56,7 @@ const db = {
     })
   },
 }
+mock.module("@/lib/env", () => ({ env: {} }))
 mock.module("@/db", () => ({ db }))
 mock.module("../db/index", () => ({ db }))
 const real = await import("@/db/queries")

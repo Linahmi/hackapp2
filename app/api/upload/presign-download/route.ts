@@ -1,16 +1,11 @@
 import { eq } from "drizzle-orm";
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { db } from "@/db";
 import { quotation } from "@/db/procurement-schema";
 import { isApproverForRequest } from "@/db/queries";
 import { presignAttachmentDownload, storageIsConfigured } from "@/lib/storage";
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+export const GET = userRoute(async (request, session) => {
   const { searchParams } = new URL(request.url);
   const attachmentUrl = searchParams.get("url");
 
@@ -56,4 +51,4 @@ export async function GET(request: Request) {
   }
 
   return Response.json({ downloadUrl: result.downloadUrl });
-}
+});

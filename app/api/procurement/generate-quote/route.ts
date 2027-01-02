@@ -2,8 +2,9 @@ import {
   generateProcurementQuote,
   quoteRequestSchema,
 } from "@/lib/procurement-workflow"
+import { userRoute } from "@/lib/route-guard"
 
-export async function POST(request: Request) {
+export const POST = userRoute(async (request) => {
   let body: unknown
 
   try {
@@ -36,4 +37,4 @@ export async function POST(request: Request) {
       { status: 502 }
     )
   }
-}
+})

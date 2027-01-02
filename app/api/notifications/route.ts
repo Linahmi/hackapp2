@@ -1,25 +1,15 @@
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import {
   listUnreadNotifications,
   markAllNotificationsRead,
 } from "@/db/queries";
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json({ error: "Authentication required" }, { status: 401 });
-  }
-
+export const GET = userRoute(async (request, session) => {
   const notifications = await listUnreadNotifications(session.user.id);
   return Response.json({ notifications });
-}
+});
 
-export async function DELETE(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json({ error: "Authentication required" }, { status: 401 });
-  }
-
+export const DELETE = userRoute(async (request, session) => {
   await markAllNotificationsRead(session.user.id);
   return Response.json({ ok: true });
-}
+});

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import {
   createApprover,
   getUserByEmail,
@@ -13,18 +13,12 @@ const addSchema = z.object({
   thresholdCurrency: z.string().trim().max(8).optional().nullable(),
 });
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Authentication required" }, { status: 401 });
-
+export const GET = userRoute(async (request, session) => {
   const approvers = await listApproversForOwner(session.user.id);
   return Response.json({ approvers });
-}
+});
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Authentication required" }, { status: 401 });
-
+export const POST = userRoute(async (request, session) => {
   let body: unknown;
   try { body = await request.json() } catch {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
@@ -67,4 +61,4 @@ export async function POST(request: Request) {
     }
     throw err;
   }
-}
+}, "approver");

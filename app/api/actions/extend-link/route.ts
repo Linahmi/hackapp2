@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { AUDIT_EVENT_TYPES, extendResponseLink, getRfqMessageWithRequest, logAuditEvent } from "@/db/queries";
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 
 const EXTENSION_DAYS = 30;
 
@@ -10,10 +10,7 @@ const bodySchema = z.object({ rfqMessageId: z.uuid() });
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 /** Makes the link in the original RFQ email valid for 30 more days. Sends no email. */
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) return fail("Sign in to continue.", 401);
-
+export const POST = userRoute(async (request, session) => {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return fail("Invalid request body", 400);
 
@@ -36,4 +33,4 @@ export async function POST(request: Request) {
     metadata: { rfqMessageId: message.id, supplierId: message.supplierId, expiresAt: expiresAt.toISOString(), userId },
   });
   return Response.json({ expiresAt });
-}
+});

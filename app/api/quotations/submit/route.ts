@@ -1,19 +1,15 @@
 import { after } from "next/server";
 
 import { submitSupplierQuotation } from "@/lib/procurement-quotations";
+import { clientAddress, publicRoute } from "@/lib/route-guard";
 
 import { readSubmittedDocument } from "../read-document";
 
 /** The document is read after the response: two models may each take 60 seconds, plus the file download. */
 export const maxDuration = 180;
 
-function getIpAddress(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() ?? null;
-  return request.headers.get("x-real-ip");
-}
-
-export async function POST(request: Request) {
+/** Public: a supplier has no account. The proof is the token of their link, which works once. */
+export const POST = publicRoute(async (request) => {
   let body: unknown;
 
   try {
@@ -25,7 +21,7 @@ export async function POST(request: Request) {
   const result = await submitSupplierQuotation(
     body as never,
     {
-      ipAddress: getIpAddress(request),
+      ipAddress: clientAddress(request),
       userAgent: request.headers.get("user-agent"),
     },
   );
@@ -44,4 +40,4 @@ export async function POST(request: Request) {
   after(() => readSubmittedDocument(result.quotationId));
 
   return Response.json(result);
-}
+}, "supplier");

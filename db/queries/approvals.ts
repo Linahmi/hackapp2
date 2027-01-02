@@ -129,19 +129,19 @@ export async function listApprovalsForSelection(selectionId: string) {
   });
 }
 
+/** Null when it is no longer waiting: of two decisions at the same moment, only the first counts. */
 export async function decideApproval(
   id: string,
   approverId: string,
   decision: Exclude<ApprovalDecision, "PENDING">,
   comment: string | null,
-): Promise<Approval> {
+): Promise<Approval | null> {
   const [row] = await db
     .update(approval)
     .set({ decision, comment, decidedAt: new Date() })
-    .where(and(eq(approval.id, id), eq(approval.approverId, approverId)))
+    .where(and(eq(approval.id, id), eq(approval.approverId, approverId), eq(approval.decision, "PENDING")))
     .returning();
-  if (!row) throw new Error("Approval not found or not authorized");
-  return row;
+  return row ?? null;
 }
 
 /**

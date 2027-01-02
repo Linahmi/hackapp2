@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { AUDIT_EVENT_TYPES, getCompanySettings, logAuditEvent, upsertCompanySettings } from "@/db/queries";
 
 const updateSchema = z
@@ -20,18 +20,12 @@ const updateSchema = z
   })
   .strict();
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
-
+export const GET = userRoute(async (request, session) => {
   const settings = await getCompanySettings(session.user.id);
   return Response.json(settings ?? {});
-}
+});
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
-
+export const POST = userRoute(async (request, session) => {
   let body: unknown;
   try {
     body = await request.json();
@@ -59,4 +53,4 @@ export async function POST(request: Request) {
   });
 
   return Response.json(settings);
-}
+});

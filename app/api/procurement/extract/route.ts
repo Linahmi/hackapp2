@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto"
 
 import { recordAiRun } from "@/db/queries"
 import { newTrace } from "@/lib/ai-trace"
-import { auth } from "@/lib/auth"
+import { userRoute } from "@/lib/route-guard"
 import {
   createEmptyProcurementExtraction,
   extractProcurementRequirements,
@@ -19,12 +19,7 @@ const requestSchema = z
   })
   .strict()
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers })
-  if (!session?.user) {
-    return Response.json({ error: "Sign in to continue." }, { status: 401 })
-  }
-
+export const POST = userRoute(async (request, session) => {
   let body: unknown
 
   try {
@@ -73,4 +68,4 @@ export async function POST(request: Request) {
     // The request is only saved later, by the search. Its text has the same hash.
     recordAiRun({ id: randomUUID(), task: "request", userId: session.user.id, input: prompt, promptVersion: PROCUREMENT_EXTRACTION_PROMPT_VERSION, trace })
   }
-}
+}, "extract")
