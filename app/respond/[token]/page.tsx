@@ -51,8 +51,7 @@ export default async function SupplierResponsePage(
           <p className="text-sm font-medium uppercase tracking-[0.14em] text-emerald-800">
             Request For Quotation
           </p>
-          <h1 className="mt-4 text-3xl font-semibold text-slate-950">{request.title}</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600">{request.rawPrompt}</p>
+          <h1 className="mt-4 text-3xl font-semibold text-slate-950">{summary.resourceType ?? request.title}</h1>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">

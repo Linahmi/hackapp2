@@ -566,8 +566,8 @@ function parsePriceAmounts(content: string, preferredCurrency: string) {
 
 function estimatedUnitRange(request: NormalizedProcurementRequest) {
   const resource = `${request.resourceType ?? ""} ${request.specifications.join(" ")}`.toLowerCase()
-  let min = 120
-  let max = 900
+  let min: number
+  let max: number
 
   if (resource.includes("dock")) [min, max] = [120, 350]
   else if (resource.includes("rtx") || resource.includes("gpu")) [min, max] = [500, 1200]
@@ -575,6 +575,7 @@ function estimatedUnitRange(request: NormalizedProcurementRequest) {
   else if (resource.includes("laptop")) [min, max] = [600, 1800]
   else if (resource.includes("computer") || resource.includes("workstation")) [min, max] = [500, 1400]
   else if (resource.includes("monitor")) [min, max] = [120, 600]
+  else return null
 
   if (request.constraints.some((constraint) => /refurb|used|renew/i.test(constraint))) {
     min *= 0.45
@@ -620,11 +621,10 @@ function priceDetails(
   }
 
   const range = estimatedUnitRange(request)
-  const hasUsableEvidence = evidence.length > 0 || Boolean(request.resourceType)
 
-  if (!hasUsableEvidence) {
+  if (!range) {
     return {
-      basis: "No usable supplier or request evidence was available for a price estimate.",
+      basis: "No public price was found, and there is no estimate for this kind of item. Ask for a quotation.",
       confidence: 0.1,
       currency,
       evidence: [],
@@ -1105,14 +1105,6 @@ function listOrFallback(values: string[], fallback = "Not specified") {
   return values.length ? values.join(", ") : fallback
 }
 
-function formatPriceRange(priceRange: ProcurementCompanyDetails["priceRange"]) {
-  if (priceRange.status === "unknown" || priceRange.unitMin === null || priceRange.unitMax === null) {
-    return priceRange.basis
-  }
-
-  return `${priceRange.unitMin.toLocaleString()}-${priceRange.unitMax.toLocaleString()} ${priceRange.currency} per unit; ${priceRange.totalMin?.toLocaleString()}-${priceRange.totalMax?.toLocaleString()} ${priceRange.currency} estimated total`
-}
-
 function quotationSections(
   request: NormalizedProcurementRequest,
   companyDetails: ProcurementCompanyDetails
@@ -1122,15 +1114,12 @@ function quotationSections(
     { label: "Requested product/resource", value: request.resourceType ?? "Not specified" },
     { label: "Quantity", value: request.quantity?.toLocaleString() ?? "Not specified" },
     { label: "Budget", value: budgetSummary(request) },
-    { label: "Estimated price range", value: formatPriceRange(companyDetails.priceRange) },
     { label: "Delivery deadline", value: request.deliveryDate ?? "Not specified" },
     { label: "Delivery location", value: request.location ?? "Not specified" },
     { label: "Specifications", value: request.specifications.length ? request.specifications : ["Not specified"] },
     {
       label: "Compliance requirements",
-      value: request.constraints.length
-        ? request.constraints
-        : [companyDetails.compliance.summary],
+      value: request.constraints.length ? request.constraints : ["Not specified"],
     },
     {
       label: "Request details",
@@ -1163,8 +1152,7 @@ function documentTextFromSections(
 
 function providerEmail(
   request: NormalizedProcurementRequest,
-  company: ProcurementSupplierResult,
-  details: ProcurementCompanyDetails
+  company: ProcurementSupplierResult
 ) {
   const provider = company.supplierName || company.title
   const resource = request.resourceType ?? "the requested equipment"
@@ -1177,14 +1165,12 @@ function providerEmail(
     `Requested resource: ${resource}`,
     `Quantity: ${request.quantity?.toLocaleString() ?? "Not specified"}`,
     `Budget: ${budgetSummary(request)}`,
-    `Estimated price context: ${formatPriceRange(details.priceRange)}`,
     `Delivery deadline: ${request.deliveryDate ?? "Not specified"}`,
     `Delivery location: ${request.location ?? "Not specified"}`,
     `Specifications: ${listOrFallback(request.specifications)}`,
-    `Compliance or constraints: ${listOrFallback(request.constraints, details.compliance.summary)}`,
+    `Compliance or constraints: ${listOrFallback(request.constraints)}`,
     "",
     "Please confirm price, stock availability, delivery timing, warranty terms, compliance documentation, and quote validity period.",
-    "A secure quotation submission link will be added when this RFQ is sent via Procora.",
     "",
     "Regards,",
     "Procurement team",
@@ -1212,7 +1198,7 @@ export function generateProcurementQuote(
 
   return {
     documentText: documentTextFromSections(title, generatedDate, sections),
-    email: providerEmail(request.normalizedRequest, request.selectedCompany, companyDetails),
+    email: providerEmail(request.normalizedRequest, request.selectedCompany),
     quotation: {
       appName,
       generatedDate,
