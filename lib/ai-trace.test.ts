@@ -47,7 +47,7 @@ test("a document no model could read leaves only failed attempts", async () => {
 
 test("a request read notes the fallback, a guessed currency and an unknown place", async () => {
   const request = {
-    resourceType: "chairs", quantity: 5, budget: { amount: 100, currency: "CHF", basis: "total" }, deliveryDate: null, specifications: [],
+    textForSoftware: [], resourceType: "chairs", quantity: 5, budget: { amount: 100, currency: "CHF", basis: "total" }, deliveryDate: null, specifications: [],
     location: { name: "Nowhereville", countryCode: null }, priority: null, constraints: [], sourceSpans: [],
     confidence: Object.fromEntries(procurementFieldKeys.map((f) => [f, 1])),
   }

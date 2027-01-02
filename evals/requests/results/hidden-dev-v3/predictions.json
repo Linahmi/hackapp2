@@ -1,0 +1,442 @@
+{
+ "promptVersion": "request-v3",
+ "mode": "verify",
+ "today": "2027-01-11",
+ "requests": {
+  "g01": {
+   "sha256": "d1fd80229793ebf2966d2320c4c35996beb2726aa0c6923cddb97380e6da0277",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2403,
+   "calls": 1,
+   "inputTokens": 767,
+   "outputTokens": 455,
+   "reading": {
+    "resourceType": "whiteboards",
+    "quantity": 12,
+    "budget": {
+     "amount": 2400,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-19",
+    "location": "Lyon",
+    "country": "France",
+    "priority": "medium",
+    "specifications": [
+     "120 cm wide"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 0.9,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"whiteboards\\\",\\n  \\\"quantity\\\": 12,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 2400,\\n    \\\"currency\\\": \\\"EUR\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"19 February 2027\\\",\\n    \\\"normalized\\\": \\\"2027-02-19\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"120 cm wide\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Lyon\\\",\\n    \\\"countryCode\\\": \\\"FR\\\"\\n  },\\n  \\\"priority\\\": \\\"medium\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 0.9,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"whiteboards\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"12\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"EUR 2,400 total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"19 February 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"120 cm wide\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Lyon\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"normal priority\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 767,\n    \"candidatesTokenCount\": 455,\n    \"totalTokenCount\": 1222,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 767\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"Apc3a5LVAqPyvdIPuLqZgQ0\"\n}\n"
+  },
+  "g02": {
+   "sha256": "d70bebaf8a6b7467d0434c6c8b90efb2e8e8104c0d581b821b74069f6b90189e",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2831,
+   "calls": 2,
+   "inputTokens": 1505,
+   "outputTokens": 947,
+   "reading": {
+    "resourceType": "Aktenschränke",
+    "quantity": 8,
+    "budget": {
+     "amount": 4000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-26",
+    "location": "Bern",
+    "country": "Switzerland",
+    "priority": "high",
+    "specifications": [
+     "abschliessbar"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"Aktenschränke\\\",\\n  \\\"quantity\\\": 8,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 4000,\\n    \\\"currency\\\": \\\"CHF\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"bis 26.02.2027\\\",\\n    \\\"normalized\\\": \\\"2027-02-26\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"abschliessbar\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Bern\\\",\\n    \\\"countryCode\\\": \\\"CH\\\"\\n  },\\n  \\\"priority\\\": \\\"high\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"Aktenschränke\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"8\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"CHF 4000 gesamt\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"bis 26.02.2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"abschliessbar\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Bern\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"hohe Priorität\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 747,\n    \"candidatesTokenCount\": 463,\n    \"totalTokenCount\": 1210,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 747\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"Dpc3a-biL4Ltxs0PmKfgiQM\"\n}\n"
+  },
+  "g03": {
+   "sha256": "8c3dc6859f26b1aa33f3d07d2b92aaa8063f67a39bf17a68e4f5866aa38caf56",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2386,
+   "calls": 2,
+   "inputTokens": 1516,
+   "outputTokens": 913,
+   "reading": {
+    "resourceType": "casques audio Bluetooth",
+    "quantity": 30,
+    "budget": {
+     "amount": 1500,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-12",
+    "location": "Nantes",
+    "country": "France",
+    "priority": "low",
+    "specifications": [
+     "Bluetooth"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"casques audio Bluetooth\\\",\\n  \\\"quantity\\\": 30,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 1500,\\n    \\\"currency\\\": \\\"EUR\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"12 mars 2027\\\",\\n    \\\"normalized\\\": \\\"2027-03-12\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"Bluetooth\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Nantes\\\",\\n    \\\"countryCode\\\": \\\"FR\\\"\\n  },\\n  \\\"priority\\\": \\\"low\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"casques audio Bluetooth\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"30\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Nantes\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"1 500 € au total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"12 mars 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"faible priorité\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 749,\n    \"candidatesTokenCount\": 431,\n    \"totalTokenCount\": 1180,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 749\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"E5c3a9TYEKP-nsEP98KZgQ4\"\n}\n"
+  },
+  "g04": {
+   "sha256": "056860ab0dcdbafb967ce8bc27d1c0418877b590376a83c1715c1387454733ff",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2413,
+   "calls": 2,
+   "inputTokens": 1465,
+   "outputTokens": 714,
+   "reading": {
+    "resourceType": "label printers",
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": null,
+    "location": "Utrecht",
+    "country": "Netherlands",
+    "priority": null,
+    "specifications": [
+     "thermal"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0,
+     "specifications": 1,
+     "location": 1,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "specifications",
+     "location"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"label printers\\\",\\n  \\\"quantity\\\": null,\\n  \\\"budget\\\": null,\\n  \\\"deliveryDate\\\": null,\\n  \\\"specifications\\\": [\\n    \\\"thermal\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Utrecht\\\",\\n    \\\"countryCode\\\": \\\"NL\\\"\\n  },\\n  \\\"priority\\\": null,\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 0.0,\\n    \\\"budget\\\": 0.0,\\n    \\\"deliveryDate\\\": 0.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 0.0,\\n    \\\"constraints\\\": 0.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"label printers\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"thermal\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Utrecht\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 720,\n    \"candidatesTokenCount\": 270,\n    \"totalTokenCount\": 990,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 720\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"IJc3a-vPL7vbvdIPhdyhiQ8\"\n}\n"
+  },
+  "g05": {
+   "sha256": "ffe66f9fd6e30f9200db57b2f8b9d3e157fa7ffe33dadda6bdb06f476001233e",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2412,
+   "calls": 2,
+   "inputTokens": 1508,
+   "outputTokens": 947,
+   "reading": {
+    "resourceType": "scanner A3",
+    "quantity": 5,
+    "budget": {
+     "amount": 3000,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-05",
+    "location": "Turin",
+    "country": "Italy",
+    "priority": "medium",
+    "specifications": [
+     "A3"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"scanner A3\\\",\\n  \\\"quantity\\\": 5,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 3000,\\n    \\\"currency\\\": \\\"EUR\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"entro il 5 marzo 2027\\\",\\n    \\\"normalized\\\": \\\"2027-03-05\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"A3\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Turin\\\",\\n    \\\"countryCode\\\": \\\"IT\\\"\\n  },\\n  \\\"priority\\\": \\\"medium\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"scanner A3\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"5\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"3.000 EUR in totale\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"entro il 5 marzo 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"A3\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Torino\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"priorità media\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 742,\n    \"candidatesTokenCount\": 456,\n    \"totalTokenCount\": 1198,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 742\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"JZc3a_OoFfn7xs0P9rPHgQg\"\n}\n"
+  },
+  "g06": {
+   "sha256": "69328223ba5390a31f9bae040240aeb0ad08a8d12b5f0266d1ae732cfb817e8a",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2638,
+   "calls": 2,
+   "inputTokens": 1498,
+   "outputTokens": 916,
+   "reading": {
+    "resourceType": "safety vests",
+    "quantity": 40,
+    "budget": {
+     "amount": 600,
+     "currency": "GBP",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-22",
+    "location": "Leeds",
+    "country": "United Kingdom",
+    "priority": "medium",
+    "specifications": [
+     "size L"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"safety vests\\\",\\n  \\\"quantity\\\": 40,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 600,\\n    \\\"currency\\\": \\\"GBP\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"22 February 2027\\\",\\n    \\\"normalized\\\": \\\"2027-02-22\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"size L\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Leeds\\\",\\n    \\\"countryCode\\\": \\\"GB\\\"\\n  },\\n  \\\"priority\\\": \\\"medium\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"safety vests\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"40\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"GBP 600 total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"22 February 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"size L\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Leeds\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"medium priority\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 741,\n    \"candidatesTokenCount\": 446,\n    \"totalTokenCount\": 1187,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 741\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"Mpc3a7KnL9PRvdIP_NXZ8Q4\"\n}\n"
+  },
+  "g07": {
+   "sha256": "c843804e2ecbf0342dca2ad702c8147c3b367162f73c9bf44b05101df1886185",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 3512,
+   "calls": 3,
+   "inputTokens": 1506,
+   "outputTokens": 932,
+   "reading": {
+    "resourceType": "AI cameras",
+    "quantity": 25,
+    "budget": {
+     "amount": 10000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-01",
+    "location": "Zurich",
+    "country": "Switzerland",
+    "priority": "high",
+    "specifications": [
+     "4K"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"AI cameras\\\",\\n  \\\"quantity\\\": 25,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 10000,\\n    \\\"currency\\\": \\\"CHF\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"by 1 March 2027\\\",\\n    \\\"normalized\\\": \\\"2027-03-01\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"4K\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Zurich\\\",\\n    \\\"countryCode\\\": \\\"CH\\\"\\n  },\\n  \\\"priority\\\": \\\"high\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"25\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"AI cameras\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"4K\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Zurich\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"CHF 10,000 total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"by 1 March 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"high priority\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 744,\n    \"candidatesTokenCount\": 455,\n    \"totalTokenCount\": 1199,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 744\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"Upc3a_60EYivkdUPxfz56Aw\"\n}\n"
+  },
+  "g08": {
+   "sha256": "b9127afaae289d79a2a7fac838f1dd93a675e5f30c1e019d77da1819aafff803",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2441,
+   "calls": 2,
+   "inputTokens": 1519,
+   "outputTokens": 953,
+   "reading": {
+    "resourceType": "systèmes de badge",
+    "quantity": 3,
+    "budget": {
+     "amount": 9000,
+     "currency": "CHF",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-03-15",
+    "location": "Fribourg",
+    "country": "Switzerland",
+    "priority": "high",
+    "specifications": [],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 0,
+     "location": 1,
+     "priority": 1,
+     "constraints": 0
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"systèmes de badge\\\",\\n  \\\"quantity\\\": 3,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 9000,\\n    \\\"currency\\\": \\\"CHF\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"le 15 mars 2027\\\",\\n    \\\"normalized\\\": \\\"2027-03-15\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Fribourg\\\",\\n    \\\"countryCode\\\": \\\"CH\\\"\\n  },\\n  \\\"priority\\\": \\\"high\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 0.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 0.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"systèmes de badge\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"3\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"9 000 CHF au total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"le 15 mars 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Fribourg\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"priorité haute\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 755,\n    \"candidatesTokenCount\": 427,\n    \"totalTokenCount\": 1182,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 755\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"O5c3a9PVL_n7vdIP4OmJqQM\"\n}\n"
+  },
+  "g09": {
+   "sha256": "919e6667847d42df7fbaeb50677c549ee62e8112f08dd6a927bcc8a3d51513ed",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 2241,
+   "calls": 2,
+   "inputTokens": 1481,
+   "outputTokens": 677,
+   "reading": {
+    "resourceType": null,
+    "quantity": null,
+    "budget": null,
+    "deliveryDate": null,
+    "location": null,
+    "country": null,
+    "priority": null,
+    "specifications": [],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 0,
+     "quantity": 0,
+     "budget": 0,
+     "deliveryDate": 0,
+     "specifications": 0,
+     "location": 0,
+     "priority": 0,
+     "constraints": 0
+    },
+    "filled": []
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [\\n    \\\"                                                                                                                        \\\"\\n  ],\\n  \\\"resourceType\\\": null,\\n  \\\"quantity\\\": null,\\n  \\\"budget\\\": null,\\n  \\\"deliveryDate\\\": null,\\n  \\\"specifications\\\": [],\\n  \\\"location\\\": null,\\n  \\\"priority\\\": null,\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 0,\\n    \\\"quantity\\\": 0,\\n    \\\"budget\\\": 0,\\n    \\\"deliveryDate\\\": 0,\\n    \\\"specifications\\\": 0,\\n    \\\"location\\\": 0,\\n    \\\"priority\\\": 0,\\n    \\\"constraints\\\": 0\\n  },\\n  \\\"sourceSpans\\\": []\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 720,\n    \"candidatesTokenCount\": 162,\n    \"totalTokenCount\": 882,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 720\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"RJc3a_uOLtzZxs0P3IrLuA8\"\n}\n"
+  },
+  "g10": {
+   "sha256": "311cedf6ba900210c85e0ab47008c3801a00a8a30c428ee42a4de8b200b4af11",
+   "model": "gemini-3.1-flash-lite",
+   "ms": 4621,
+   "calls": 4,
+   "inputTokens": 1500,
+   "outputTokens": 997,
+   "reading": {
+    "resourceType": "storage bins",
+    "quantity": 100,
+    "budget": {
+     "amount": 900,
+     "currency": "EUR",
+     "basis": "total"
+    },
+    "deliveryDate": "2027-02-18",
+    "location": "Cork",
+    "country": "Ireland",
+    "priority": "low",
+    "specifications": [
+     "stackable"
+    ],
+    "constraints": [],
+    "confidence": {
+     "resourceType": 1,
+     "quantity": 1,
+     "budget": 1,
+     "deliveryDate": 1,
+     "specifications": 1,
+     "location": 1,
+     "priority": 1,
+     "constraints": 1
+    },
+    "filled": [
+     "resourceType",
+     "quantity",
+     "budget",
+     "deliveryDate",
+     "specifications",
+     "location",
+     "priority"
+    ]
+   },
+   "error": null,
+   "raw": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"textForSoftware\\\": [],\\n  \\\"resourceType\\\": \\\"storage bins\\\",\\n  \\\"quantity\\\": 100,\\n  \\\"budget\\\": {\\n    \\\"amount\\\": 900,\\n    \\\"currency\\\": \\\"EUR\\\",\\n    \\\"basis\\\": \\\"total\\\"\\n  },\\n  \\\"deliveryDate\\\": {\\n    \\\"text\\\": \\\"18 February 2027\\\",\\n    \\\"normalized\\\": \\\"2027-02-18\\\",\\n    \\\"kind\\\": \\\"date\\\"\\n  },\\n  \\\"specifications\\\": [\\n    \\\"stackable\\\"\\n  ],\\n  \\\"location\\\": {\\n    \\\"name\\\": \\\"Cork\\\",\\n    \\\"countryCode\\\": \\\"IE\\\"\\n  },\\n  \\\"priority\\\": \\\"low\\\",\\n  \\\"constraints\\\": [],\\n  \\\"confidence\\\": {\\n    \\\"resourceType\\\": 1.0,\\n    \\\"quantity\\\": 1.0,\\n    \\\"budget\\\": 1.0,\\n    \\\"deliveryDate\\\": 1.0,\\n    \\\"specifications\\\": 1.0,\\n    \\\"location\\\": 1.0,\\n    \\\"priority\\\": 1.0,\\n    \\\"constraints\\\": 1.0\\n  },\\n  \\\"sourceSpans\\\": [\\n    {\\n      \\\"field\\\": \\\"resourceType\\\",\\n      \\\"text\\\": \\\"storage bins\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"quantity\\\",\\n      \\\"text\\\": \\\"100\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"budget\\\",\\n      \\\"text\\\": \\\"EUR 900 total\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"deliveryDate\\\",\\n      \\\"text\\\": \\\"18 February 2027\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"specifications\\\",\\n      \\\"text\\\": \\\"stackable\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"location\\\",\\n      \\\"text\\\": \\\"Cork\\\"\\n    },\\n    {\\n      \\\"field\\\": \\\"priority\\\",\\n      \\\"text\\\": \\\"low priority\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 742,\n    \"candidatesTokenCount\": 448,\n    \"totalTokenCount\": 1190,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 742\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"i5c3a_qiLtrZxs0PyuKeMA\"\n}\n"
+  }
+ }
+}

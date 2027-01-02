@@ -2,6 +2,7 @@ import type {
   ProcurementFieldKey,
   ProcurementRequirementExtraction,
 } from "@/lib/procurement-extraction"
+import { joinLeftOut } from "@/lib/left-out-text"
 
 const procurementFieldKeys: ProcurementFieldKey[] = [
   "resourceType",
@@ -81,6 +82,7 @@ export function createEmptyFastExtraction(): ProcurementRequirementExtraction {
       },
       completionPercentage: 0,
       readyToSubmit: false,
+      leftOut: [],
       followUpSuggestions: [],
     },
     new Set()
@@ -225,6 +227,8 @@ export function mergeProcurementExtractions(
 
   sourceSpans = [...sourceSpans, ...incoming.sourceSpans]
   merged.sourceSpans = dedupeSpans(sourceSpans)
+  // A quick read of the last words says nothing about text that was left out before them.
+  merged.leftOut = joinLeftOut(base.leftOut, incoming.leftOut)
 
   return recomputeProcurementCompletion(merged, ignoredFields)
 }
@@ -277,4 +281,44 @@ export function isProcurementFieldDetected(
 ) {
   if (!extraction) return false
   return extraction.confidence[field] > 0 && hasRequiredField(extraction, field)
+}
+
+/** The extraction with the values the buyer confirmed or changed by hand. Fields that are not in the form stay as they are. */
+export function applyReview(extraction: ProcurementRequirementExtraction, form: FormData, ignoredFields: Set<ProcurementFieldKey>) {
+  const next = structuredClone(extraction)
+  const text = (name: string) => String(form.get(name) ?? "").trim()
+  const lines = (name: string) => [...new Set(text(name).split("\n").map((line) => line.trim()).filter(Boolean))]
+  const set = <F extends ProcurementFieldKey>(field: F, value: ProcurementRequirementExtraction[F], shown: ProcurementRequirementExtraction["normalizedValues"][F]) => {
+    next[field] = value
+    next.normalizedValues[field] = shown
+    next.confidence[field] = shown?.length ? 1 : 0
+  }
+  for (const field of ["resourceType", "priority"] as const) if (form.has(field)) set(field, text(field) || null, text(field) || null)
+  for (const field of ["specifications", "constraints"] as const) if (form.has(field)) set(field, lines(field), lines(field))
+  if (form.has("quantity")) {
+    const quantity = Number(text("quantity")) || null
+    set("quantity", quantity, quantity ? String(quantity) : null)
+  }
+  if (form.has("amount")) {
+    const amount = Number(text("amount")) || null
+    const basis = text("basis") === "per_unit" ? "per_unit" : "total"
+    const currency = text("currency").toUpperCase() || null
+    set("budget", amount ? { amount, currency, basis, displayValue: null } : null, amount ? `${currency ?? ""} ${amount} ${basis === "per_unit" ? "per unit" : "total"}`.trim() : null)
+  }
+  if (form.has("deliveryDate")) {
+    const day = text("deliveryDate") || null
+    set("deliveryDate", day ? { text: day, normalized: day, kind: "date" } : null, day)
+  }
+  if (form.has("location")) {
+    const place = text("location") || null
+    const country = text("country")
+    const read = next.sourceSpans.find((span) => span.field === "location")
+    if (place !== next.location || country !== (read?.country ?? next.location)) {
+      next.sourceSpans = next.sourceSpans.filter((span) => span.field !== "location")
+      // The search only accepts a place whose country is known. Here the buyer named it.
+      if (place) next.sourceSpans.push({ field: "location", value: place, text: place, start: 0, end: 0, confidence: 1, country, validatedBy: "country_code" })
+    }
+    set("location", place, place)
+  }
+  return recomputeProcurementCompletion(next, ignoredFields)
 }

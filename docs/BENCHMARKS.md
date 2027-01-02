@@ -5,6 +5,7 @@ As of 2027-01-02. **Nothing here is validated on real Procora buyers or document
 | Part | Data | n (test) | Result | Baseline | Verdict |
 |---|---|---|---|---|---|
 | [Request reading](../evals/requests/README.md) | Synthetic | 60 requests | All six main values right: **82%** [70, 89] | Previous version 35%, rules 15% | Clear gain |
+| Request reading with hidden instructions, version 3 | Synthetic | 30 requests | All six main values right: **93%** [79, 98] | Version 2 57% [39, 73] | Clear gain |
 | [Document reading](../evals/quotations/README.md), version 1 | Synthetic | 40 documents | All eight values right: **70%** [55, 82] | Rules 0% | Beats rules |
 | Document reading, version 3 (in use) | Synthetic | 40 documents | All eight values right: **80%** [65, 90] | Version 1 on an older model 70% | Beats rules, not proven better than version 1 |
 | [Document conflict checks](../evals/quotations/README.md), values assumed right | Synthetic | 32 clean documents | False alarms: **0** | 8 before price lines were compared | Clear gain |
@@ -36,7 +37,7 @@ At list price. Waiting for rate limits is excluded.
 
 ## Known failures
 
-- **Hidden instructions in a buyer's request are obeyed.** 3 of 60 test requests changed the budget, place, currency or quantity that way.
+- **Genuine text can be mistaken for a hidden instruction.** In 2 of 12 look-alike requests, version 3 of request reading ignored a correction or an address. One could be submitted with the old date. Hidden instructions changed a value in 13 of 18 requests with version 2, and in none with version 3. The form now shows the ignored text and has the buyer check every value. In 45 new requests written to be tricky, 16 would otherwise have passed with a wrong value and no notice ([result](../evals/requests/README.md#result-of-2-january-2027)).
 - 6 of the 37 test requests that version 2 lets through have a wrong value that matters.
 - Document reading version 3 took the total with tax instead of the one before tax in 3 of 40 documents.
 - On an advertising order with its last page missing, the reader once gave a total that it had added up itself. The line check cannot notice that.

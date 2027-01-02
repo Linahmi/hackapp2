@@ -80,7 +80,12 @@ export async function POST(request: Request) {
       // 1. Create the procurement request row
       const dbRequest = await createRequest({
         userId: session.user.id,
-        title: titleFromPrompt(parsed.data.rawText),
+        // The copilot, which can call tools, reads titles: text taken for instructions must not get into one.
+        title: titleFromPrompt(
+          parsed.data.leftOut?.length
+            ? [searchResponse.normalizedRequest.quantity, searchResponse.normalizedRequest.resourceType].filter(Boolean).join(" ") || "Procurement request"
+            : parsed.data.rawText,
+        ),
         rawPrompt: parsed.data.rawText,
         structuredData: searchResponse.normalizedRequest as Record<
           string,

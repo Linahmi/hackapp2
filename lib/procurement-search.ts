@@ -118,6 +118,7 @@ export const procurementSearchRequestSchema = z
     detectedFields: z.array(detectedFieldSchema),
     fields: fieldsSchema,
     ignoredFields: z.array(procurementFieldSchema),
+    leftOut: z.array(z.string().max(6000)).max(100).default([]),
     missingFields: z.array(procurementFieldSchema),
     normalizedValues: normalizedValuesSchema,
     rawText: z.string().trim().min(1).max(6000),

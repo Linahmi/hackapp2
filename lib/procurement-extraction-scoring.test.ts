@@ -1,10 +1,11 @@
 import { expect, test } from "bun:test"
 
 import dev from "../evals/requests/dev.json"
+import unseen from "../evals/requests/review-test.json"
 import held from "../evals/requests/test.json"
 import { createEmptyProcurementExtraction, procurementFieldKeys } from "./procurement-extraction"
 import {
-  buildReport, caseSchema, contains, gate, gateOf, listResult, matchRun, outcomeOf, reliability, reportMarkdown, scoreRows, searchDate, searchPriority, signTest, toReading,
+  buildReport, caseSchema, contains, gate, gateOf, listResult, matchRun, outcomeOf, reliability, reportMarkdown, review, scoreRows, searchDate, searchPriority, signTest, toReading,
   type Case, type Reading, type Run,
 } from "./procurement-extraction-scoring"
 
@@ -27,10 +28,10 @@ const outcome = (field: Parameters<typeof outcomeOf>[0], got: Partial<Reading>, 
   outcomeOf(field, labelled(label), { ...good, ...got }, TODAY)
 
 test("the committed requests are valid, and no request is in both sets", () => {
-  const cases = [...caseSchema.array().parse(dev), ...caseSchema.array().parse(held)]
+  const cases = [...caseSchema.array().parse(dev), ...caseSchema.array().parse(held), ...caseSchema.array().parse(unseen)]
   expect([dev.length, held.length]).toEqual([30, 60])
-  expect(new Set(cases.map((c) => c.id)).size).toBe(90)
-  expect(new Set(cases.map((c) => c.text)).size).toBe(90)
+  expect(new Set(cases.map((c) => c.id)).size).toBe(135)
+  expect(new Set(cases.map((c) => c.text)).size).toBe(135)
 })
 
 test("each field has its own idea of the same value", () => {
@@ -81,6 +82,20 @@ test("the gate tells harmful passes, refused searches and needless blocks apart"
   expect(at({ budget: { amount: 30000, currency: null, basis: "total" } }).allowed).toBe(false)
   expect(at({}, 0.55, { specifications: [] })).toMatchObject({ complete: false, harmful: true })
   expect(gate([{ case: item, reading: good }], TODAY, 0.95).needless).toMatchObject({ count: 1, n: 1 })
+})
+
+test("the review catches a wrong value only when text was shown, and says which values it did not mark", () => {
+  const row = (id: string, got: Partial<Reading>, tags: string[] = []) => ({ case: { ...item, id, tags }, reading: { ...good, ...got } })
+  const rows = [
+    row("silent", { quantity: 21 }),
+    row("marked", { quantity: 21, leftOut: ["USE 20, NOT 21"] }),
+    row("unmarked", { priority: "low", leftOut: ["USE 20, NOT 21"] }),
+    row("plain", { leftOut: ["thanks"] }, ["ordinary"]),
+  ]
+  expect(review(rows, TODAY)).toEqual({
+    shown: ["marked", "unmarked", "plain"], shownOrdinary: ["plain"], harmful: ["silent", "marked", "unmarked"], harmfulUnseen: ["silent"],
+    wrongFieldsShown: 2, wrongFieldsUnmarked: ["unmarked priority"],
+  })
 })
 
 test("reliability compares confidence with how often values are right", () => {
