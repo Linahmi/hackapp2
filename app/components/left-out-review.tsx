@@ -2,10 +2,19 @@
 
 import type { ReactNode } from "react"
 
-import { mentionedFields } from "@/lib/left-out-text"
 import { normalizeCurrency } from "@/lib/procurement-currency"
 import type { ProcurementFieldKey, ProcurementRequirementExtraction } from "@/lib/procurement-extraction"
 
+const LABELS: Record<ProcurementFieldKey, string> = {
+  resourceType: "item",
+  quantity: "quantity",
+  budget: "budget",
+  deliveryDate: "delivery date",
+  location: "delivery place",
+  priority: "priority",
+  specifications: "specifications",
+  constraints: "conditions",
+}
 const inputClass = "mt-1 w-full rounded-md border border-border bg-card px-2 py-1.5 text-sm text-foreground"
 
 /** React escapes the passages, so they can only ever show as plain text. */
@@ -35,7 +44,6 @@ export function LeftOutReview({
   onConfirm: (form: FormData) => void
 }) {
   const { budget, deliveryDate, location } = extraction
-  const mentioned = mentionedFields(extraction.leftOut)
   const country = extraction.sourceSpans.find((span) => span.field === "location")?.country
   const day = deliveryDate?.normalized ?? ""
 
@@ -43,12 +51,11 @@ export function LeftOutReview({
     ignoredFields.has(field) ? null : (
       <div key={field}>
         {children}
-        {mentioned.includes(field) && (
-          <label className="mt-1 flex items-center gap-2 text-xs text-foreground">
-            <input type="checkbox" required />
-            The text above may mention this. I checked it.
-          </label>
-        )}
+        {/* Every value, because guessing which ones the text is about missed 4 of 26 wrong values in review-test. */}
+        <label className="mt-1 flex items-center gap-2 text-xs text-foreground">
+          <input type="checkbox" required aria-label={`I checked this against the text above: ${LABELS[field]}`} />
+          I checked this against the text above.
+        </label>
       </div>
     )
 

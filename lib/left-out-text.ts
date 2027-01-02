@@ -35,8 +35,8 @@ const MONTHS = "jan|gen|feb|fév|mar|mär|mrz|apr|avr|may|mai|mag|jun|juin|giu|j
 const DATE = new RegExp(String.raw`\d{4}-\d\d-\d\d|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?(?!\d)|\d{1,2}\S{0,2}\s+(?:${MONTHS})\p{L}*(?:\s+\d{4})?|(?<!\p{L})(?:${MONTHS})\p{L}*\s+(?:the\s+)?\d`, "giu")
 const MONEY = /(?:\p{Sc}|(?<!\p{L})(?:chf|eur|usd|gbp|fr))[\p{L}.]*\s*\d[\d.,'’ ]*|\d[\d.,'’ ]*\s*(?:\p{Sc}|(?:chf|eur|usd|gbp|fr|dollar|pound|pfund|sterl)\p{L}*)/giu
 /**
- * shortcut: English, German, French and Italian words, to point the buyer at the likely fields.
- * Nothing depends on it: the buyer confirms every value whenever text was left out. Add words when suppliers use other languages.
+ * shortcut: English, German, French and Italian words. It missed 4 of 26 wrong values in review-test, so the form asks for
+ * every value instead and only the evaluation uses this. Measure again on new requests before the form relies on it.
  */
 const MENTIONS: [ProcurementFieldKey, RegExp][] = [
   ["deliveryDate", /(?<!\p{L})(?:dates?|datum|data|deadline|termin|scadenza|today|tomorrow|heute|morgen|demain|oggi|domani|weeks?|wochen?|semaines?|settiman\p{L}*)(?!\p{L})/iu],
