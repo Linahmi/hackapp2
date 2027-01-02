@@ -18,6 +18,8 @@ const optionalMailgunRegion = z.preprocess((value) => {
   return trimmed.length > 0 ? trimmed : undefined;
 }, z.enum(["us", "eu"]).optional());
 
+const DEVELOPMENT_SECRET = "development-secret-change-me";
+
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
@@ -26,7 +28,7 @@ const envSchema = z.object({
   // Never defaults to a local SQLite path — a missing DATABASE_URL is always
   // a hard error so misconfigured deployments fail loudly at startup.
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
-  BETTER_AUTH_SECRET: z.string().min(1).default("development-secret-change-me"),
+  BETTER_AUTH_SECRET: z.string().min(1).default(DEVELOPMENT_SECRET),
   BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
@@ -51,7 +53,11 @@ const envSchema = z.object({
   STORAGE_BUCKET: z.string().optional(),
   // Public base URL for uploaded objects, e.g. https://pub-xxx.r2.dev or https://bucket.s3.amazonaws.com
   STORAGE_PUBLIC_URL: z.string().url().optional(),
-});
+}).refine(
+  // The development secret is public, and a short one can be guessed. Either would let others sign cookies and audit seals.
+  ({ BETTER_AUTH_SECRET: secret, NODE_ENV }) => NODE_ENV !== "production" || (secret !== DEVELOPMENT_SECRET && secret.length >= 32),
+  { error: "BETTER_AUTH_SECRET must be set to at least 32 random characters in production", path: ["BETTER_AUTH_SECRET"] },
+);
 
 // A Vercel preview runs unfinished code. It never gets the live database or the right to send email,
 // even when Vercel gives it those settings. Without its own database, its queries fail.

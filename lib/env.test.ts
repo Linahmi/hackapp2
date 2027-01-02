@@ -83,3 +83,17 @@ test("a preview never gets the live database or the right to send email", async 
   expect((await load({ PREVIEW_DATABASE_URL: "postgresql://preview/db" })).DATABASE_URL).toBe("postgresql://preview/db")
   expect(await load({ VERCEL_ENV: "production" })).toMatchObject({ DATABASE_URL: live.DATABASE_URL, MAILGUN_API_KEY: "key" })
 })
+
+test("production refuses a missing, public or short sign-in secret", async () => {
+  const before = process.env.NODE_ENV
+  Object.assign(process.env, { NODE_ENV: "production" })
+  try {
+    await expect(load()).rejects.toThrow("BETTER_AUTH_SECRET")
+    for (const secret of ["development-secret-change-me", "short"]) {
+      await expect(load({ BETTER_AUTH_SECRET: secret })).rejects.toThrow("BETTER_AUTH_SECRET")
+    }
+    expect((await load({ BETTER_AUTH_SECRET: "x".repeat(32) })).BETTER_AUTH_SECRET).toHaveLength(32)
+  } finally {
+    Object.assign(process.env, { NODE_ENV: before })
+  }
+})
