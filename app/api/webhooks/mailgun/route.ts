@@ -35,12 +35,14 @@ import {
   verifyMailgunSignature,
   type MailgunWebhookPayload,
 } from "@/lib/mailgun";
+import { publicRoute } from "@/lib/route-guard";
 
 // ─────────────────────────────────────────────────────────────
 // Route
 // ─────────────────────────────────────────────────────────────
 
-export async function POST(request: Request) {
+/** Public: the proof is the signature. Not limited, because many real events can arrive together from a few addresses. */
+export const POST = publicRoute(async (request) => {
   // ── Parse body ──────────────────────────────────────────────────────────────
   let body: MailgunWebhookPayload | null;
   try {
@@ -206,4 +208,4 @@ export async function POST(request: Request) {
   });
 
   return Response.json({ ok: true });
-}
+});

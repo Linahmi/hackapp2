@@ -1,16 +1,11 @@
-import { auth } from "@/lib/auth"
+import { userRoute } from "@/lib/route-guard"
 import {
   companyDetailsRequestSchema,
   companyDetailsResponseSchema,
   getProcurementCompanyDetails,
 } from "@/lib/procurement-workflow"
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers })
-  if (!session?.user) {
-    return Response.json({ error: "Sign in to continue." }, { status: 401 })
-  }
-
+export const POST = userRoute(async (request) => {
   let body: unknown
 
   try {
@@ -44,4 +39,4 @@ export async function POST(request: Request) {
       { status: 502 }
     )
   }
-}
+}, "companyDetails")

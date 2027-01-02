@@ -1,9 +1,9 @@
 import { handleChatStream } from "@mastra/ai-sdk";
-import { createUIMessageStreamResponse, tool } from "ai";
+import { createUIMessageStreamResponse, tool, type UIMessage } from "ai";
 import { z } from "zod";
 
 import { mastra } from "@/mastra";
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { getChatResourceId } from "@/lib/chat-resource";
 
 const addProviderTool = tool({
@@ -24,18 +24,16 @@ const addProviderTool = tool({
   execute: async (input) => ({ ok: true, provider: input }),
 });
 
-export async function POST(req: Request) {
-  const session = await auth.api.getSession({ headers: req.headers });
-  if (!session?.user) {
-    return Response.json({ error: "Sign in to continue." }, { status: 401 });
-  }
+/** Only these fields are passed on. The agent takes many more, such as its instructions and model settings. */
+const bodySchema = z.object({
+  id: z.string().min(1).max(100),
+  messages: z.array(z.looseObject({ role: z.enum(["user", "assistant"]) })).max(200),
+});
 
-  const params = await req.json();
-  const threadId = typeof params?.id === "string" ? params.id : "";
-
-  if (!threadId || !Array.isArray(params?.messages)) {
-    return new Response("Missing id or messages", { status: 400 });
-  }
+export const POST = userRoute(async (req, session) => {
+  const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return new Response("Missing id or messages", { status: 400 });
+  const threadId = parsed.data.id;
 
   const resourceId = getChatResourceId(session.user.id);
 
@@ -44,7 +42,7 @@ export async function POST(req: Request) {
     agentId: "procurement-agent",
     version: "v6",
     params: {
-      ...params,
+      messages: parsed.data.messages as unknown as UIMessage[],
       instructions: `You are Procora, an AI procurement decision assistant.
 
 Workflow for every user query:
@@ -54,14 +52,13 @@ Workflow for every user query:
 
 Never fabricate suppliers or URLs. Ground every provider in a real search result. If fewer than 6 fit, show fewer; if none fit, show none and say so. Never add a weak match to fill the list.`,
       memory: {
-        ...params.memory,
         thread: threadId,
         resource: resourceId,
       },
       toolsets: {
-        ...params.toolsets,
         extra: {
-          addProvider: addProviderTool,
+          // The tool types of `ai` and Mastra differ, the tool itself works.
+          addProvider: addProviderTool as never,
         },
       },
       maxSteps: 10,
@@ -70,4 +67,4 @@ Never fabricate suppliers or URLs. Ground every provider in a real search result
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return createUIMessageStreamResponse({ stream: stream as any });
-}
+}, "chat");

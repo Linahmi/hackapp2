@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import {
   AUDIT_EVENT_TYPES,
   advanceRequestStatus,
@@ -19,13 +19,7 @@ const bodySchema = z.object({
   comment: z.string().trim().max(2000).optional().nullable(),
 });
 
-export async function POST(
-  request: Request,
-  context: { params: Promise<{ id: string }> },
-) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Authentication required" }, { status: 401 });
-
+export const POST = userRoute(async (request, session, context: { params: Promise<{ id: string }> }) => {
   const { id } = await context.params;
 
   let body: unknown;
@@ -55,7 +49,9 @@ export async function POST(
     );
   }
 
-  await decideApproval(id, session.user.id, parsed.data.decision, parsed.data.comment ?? null);
+  if (!(await decideApproval(id, session.user.id, parsed.data.decision, parsed.data.comment ?? null))) {
+    return Response.json({ error: "This approval has already been decided" }, { status: 409 });
+  }
   await resolveSelectionStatus(existing.selectionId);
 
   // Load the selection (after resolve) to check final status + get context for audit/notification
@@ -107,4 +103,4 @@ export async function POST(
   }
 
   return Response.json({ ok: true, decision: parsed.data.decision });
-}
+});

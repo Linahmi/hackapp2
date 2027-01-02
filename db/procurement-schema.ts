@@ -467,6 +467,32 @@ export const auditEvent = pgTable(
 );
 
 /**
+ * One numbered seal per audit event, so that a change made directly in the database shows. See lib/audit-seal.ts.
+ * Without foreign keys on purpose: when an event disappears, its seal must stay behind.
+ */
+export const auditSeal = pgTable(
+  "audit_seal",
+  {
+    eventId: uuid("event_id").primaryKey(),
+    // The request of the event, or "none"
+    scope: text("scope").notNull(),
+    // 1, 2, 3… within the scope, without gaps
+    position: integer("position").notNull(),
+    // Null only when the app stopped between writing the event and sealing it
+    seal: text("seal"),
+  },
+  (t) => [uniqueIndex("audit_seal_scope_position_unique_idx").on(t.scope, t.position)],
+);
+
+/** One row per limited caller and kind of request. See db/queries/rate-limits.ts. */
+export const rateLimit = pgTable("rate_limit", {
+  // Kind of request, then a keyed hash of the user, address or email
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  resetsAt: timestamp("resets_at", { withTimezone: true }).notNull(),
+});
+
+/**
  * One row per AI run, to follow a result back to the model, prompt and checks behind it.
  * Never holds the input, a prompt, an answer or an error message. A document_extraction has the id of its run.
  *

@@ -1,15 +1,7 @@
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { getLatestSelectionForRequest, getRequestById, isApproverForRequest } from "@/db/queries";
 
-export async function GET(
-  request: Request,
-  context: { params: Promise<{ requestId: string }> },
-) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json({ error: "Authentication required" }, { status: 401 });
-  }
-
+export const GET = userRoute(async (request, session, context: { params: Promise<{ requestId: string }> }) => {
   const { requestId } = await context.params;
 
   const procurementRequest = await getRequestById(requestId);
@@ -25,4 +17,4 @@ export async function GET(
 
   const selection = await getLatestSelectionForRequest(requestId);
   return Response.json({ selection });
-}
+});

@@ -43,6 +43,13 @@
       "when": 1798586215678,
       "tag": "0005_ai_run",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798892760172,
+      "tag": "0006_security_layer",
+      "breakpoints": true
     }
   ]
 }

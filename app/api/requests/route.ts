@@ -1,10 +1,7 @@
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { listRequestsByUser } from "@/db/queries";
 
-export async function GET(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return Response.json({ error: "Authentication required" }, { status: 401 });
-
+export const GET = userRoute(async (request, session) => {
   const url = new URL(request.url);
   const limit = Math.min(Number(url.searchParams.get("limit") ?? 50), 100);
   const offset = Math.max(Number(url.searchParams.get("offset") ?? 0), 0);
@@ -21,4 +18,4 @@ export async function GET(request: Request) {
       campaignCount: r.campaigns.length,
     })),
   });
-}
+});

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { getCompanySettings, getRequestById } from "@/db/queries";
 import { sendProcurementRfqCampaign } from "@/lib/procurement-rfq-campaign";
 
@@ -24,15 +24,7 @@ const requestSchema = z
   })
   .strict();
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json(
-      { error: "Authentication required to send RFQs" },
-      { status: 401 },
-    );
-  }
-
+export const POST = userRoute(async (request, session) => {
   let body: unknown;
   try {
     body = await request.json();
@@ -67,7 +59,6 @@ export async function POST(request: Request) {
     const companySettings = await getCompanySettings(session.user.id).catch(() => null);
 
     const result = await sendProcurementRfqCampaign({
-      baseUrl: new URL(request.url).origin,
       buyer: {
         buyerCompanyName:
           parsed.data.buyerCompanyName ??
@@ -97,4 +88,4 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
-}
+}, "email");

@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { recordAiRun } from "@/db/queries";
 import { newTrace } from "@/lib/ai-trace";
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { COPILOT_PROMPT_VERSION, runCopilot } from "@/lib/copilot/agent";
 import { copilotData } from "@/lib/copilot/data";
 
@@ -28,10 +28,7 @@ const bodySchema = z.object({
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 /** No question or answer is stored, only a run record without text: the browser sends the conversation, and records are read again for every question. */
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user) return fail("Sign in to continue.", 401);
-
+export const POST = userRoute(async (request, session) => {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return fail("Ask one question of up to 2,000 characters.", 400);
 
@@ -61,4 +58,4 @@ export async function POST(request: Request) {
   } finally {
     recordAiRun({ id: runId, task: "copilot", userId: session.user.id, input: JSON.stringify(parsed.data.messages), promptVersion: COPILOT_PROMPT_VERSION, trace });
   }
-}
+}, "copilot");

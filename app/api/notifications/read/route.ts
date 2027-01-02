@@ -1,18 +1,13 @@
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
+import { userRoute } from "@/lib/route-guard";
 import { markNotificationRead } from "@/db/queries";
 
 const bodySchema = z.object({
   notificationId: z.string().uuid(),
 });
 
-export async function POST(request: Request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
-    return Response.json({ error: "Authentication required" }, { status: 401 });
-  }
-
+export const POST = userRoute(async (request, session) => {
   let body: unknown;
   try {
     body = await request.json();
@@ -27,4 +22,4 @@ export async function POST(request: Request) {
 
   await markNotificationRead(parsed.data.notificationId, session.user.id);
   return Response.json({ ok: true });
-}
+});

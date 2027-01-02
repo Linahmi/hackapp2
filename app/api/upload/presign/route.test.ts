@@ -7,6 +7,7 @@ mock.module("@/lib/procurement-quotations", () => ({
   validateSupplierResponseToken: async (token: string) =>
     token === goodToken ? { valid: true } : { valid: false, reason: "invalid" },
 }))
+mock.module("@/lib/auth", () => ({ auth: {} }))
 const { POST } = await import("./route")
 
 const post = (token?: string) =>

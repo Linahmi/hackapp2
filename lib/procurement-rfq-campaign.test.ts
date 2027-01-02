@@ -3,11 +3,12 @@ import { expect, mock, test } from "bun:test";
 let status = "SENDING";
 const events: string[] = [];
 const nothing = async () => {};
+const send = mock(async (email: { html: string; text: string }) => ({ ok: true, mailgunMessageId: "m", email }));
 
 mock.module("@/lib/env", () => ({ env: { BETTER_AUTH_URL: "https://app.test" } }));
 mock.module("@/lib/mailgun", () => ({
   buildMailgunSender: () => "rfq@app.test",
-  sendRfqEmail: async () => ({ ok: true, mailgunMessageId: "m" }),
+  sendRfqEmail: send,
 }));
 mock.module("@/db/queries", () => ({
   AUDIT_EVENT_TYPES: { CAMPAIGN_SENDING: "sending", CAMPAIGN_SENT: "sent", CAMPAIGN_FAILED: "failed" },
@@ -35,4 +36,6 @@ test.each([
     requestId: "request",
   });
   expect(events.at(-1)).toBe(expected);
+  // The address comes from the settings, so a request with a false Host header cannot change it.
+  expect(send.mock.lastCall![0].text).toContain("https://app.test/respond/");
 });
