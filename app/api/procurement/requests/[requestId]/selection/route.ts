@@ -17,7 +17,6 @@ export async function GET(
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
   if (
-    procurementRequest.userId &&
     procurementRequest.userId !== session.user.id &&
     !(await isApproverForRequest(session.user.id, requestId))
   ) {

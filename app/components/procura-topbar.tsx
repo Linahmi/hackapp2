@@ -25,7 +25,7 @@ export function ProcuraTopBar({ rfqId, title }: { rfqId?: string; title?: string
   return (
     <>
       <header
-        className="flex items-center gap-4 px-5 h-12 flex-shrink-0 border-b"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2 sm:flex-nowrap sm:h-12 sm:py-0 flex-shrink-0 border-b"
         style={{ background: "var(--p-surface)", borderColor: "var(--p-border)" }}
       >
         {/* Brand */}
@@ -35,7 +35,7 @@ export function ProcuraTopBar({ rfqId, title }: { rfqId?: string; title?: string
 
         {/* Breadcrumb */}
         {rfqId && (
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="hidden sm:flex items-center gap-2 min-w-0">
             <span style={{ color: "var(--p-faint)" }}>·</span>
             <span className="font-mono text-[11px] flex-shrink-0" style={{ color: "var(--p-muted)" }}>
               {rfqId}
@@ -72,7 +72,7 @@ export function ProcuraTopBar({ rfqId, title }: { rfqId?: string; title?: string
         <div className="flex-1" />
 
         {/* Nav actions */}
-        <nav className="flex items-center gap-1">
+        <nav className="order-last w-full sm:order-none sm:w-auto flex items-center gap-1">
           <Link
             href="/requests"
             className="px-3.5 py-[5px] text-[12px] font-medium rounded-lg no-underline transition-opacity hover:opacity-70"

@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   if (!procurementRequest) {
     return Response.json({ error: "Request not found" }, { status: 404 });
   }
-  if (procurementRequest.userId && procurementRequest.userId !== session.user.id) {
+  if (procurementRequest.userId !== session.user.id) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
 

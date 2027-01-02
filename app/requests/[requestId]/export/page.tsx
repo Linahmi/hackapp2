@@ -275,7 +275,12 @@ export default async function RequestExportPage(
                         {formatCurrency(quotation.unitPrice, quotation.currency)}
                       </td>
                       <td className="px-3 py-3 font-medium" style={{ color: "var(--p-ink)" }}>
-                        {formatCurrency(quotation.totalPrice, quotation.currency)}
+                        {formatCurrency(quotation.policy.assessedTotal, quotation.currency)}
+                        {quotation.policy.assessedTotal !== Number(quotation.totalPrice) ? (
+                          <div className="text-xs font-normal" style={{ color: "var(--p-muted)" }}>
+                            From the document. Supplier typed {formatCurrency(quotation.totalPrice, quotation.currency)}
+                          </div>
+                        ) : null}
                       </td>
                       <td className="px-3 py-3" style={{ color: "var(--p-ink)" }}>
                         {quotation.leadTimeDays != null ? `${quotation.leadTimeDays} days` : "—"}
@@ -319,7 +324,7 @@ export default async function RequestExportPage(
                   </div>
                   {selectedQuotation ? (
                     <p className="text-sm font-medium" style={{ color: "var(--p-accent)" }}>
-                      {formatCurrency(selectedQuotation.totalPrice, selectedQuotation.currency)}
+                      {formatCurrency(selectedQuotation.policy.assessedTotal, selectedQuotation.currency)}
                     </p>
                   ) : null}
                 </div>

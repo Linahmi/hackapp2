@@ -53,7 +53,7 @@ mock.module("@/db/queries", () => ({
   AUDIT_EVENT_TYPES: {},
   createNotification: notify,
   getCompanySettings: async () => null,
-  getRequestById: async () => ({ id: "r", title: "t", userId: "u" }),
+  getRequestById: async () => ({ id: "r", title: "t", userId: owner }),
   getRequiredApprovers,
   listApproversForOwner,
   listQuotationsForRequest: async () => [{ supplierId: "s" }, { supplierId: "s2" }],
@@ -62,6 +62,7 @@ mock.module("@/db/queries", () => ({
 }))
 const { POST } = await import("./route")
 
+let owner: string | null = "u"
 const select = () => {
   batches = []
   audit.mockClear()
@@ -163,4 +164,11 @@ test("the loser of two selections at the same moment is told so", async () => {
     expect(audit).not.toHaveBeenCalled()
     expect(mail).not.toHaveBeenCalled()
   }
+})
+
+test("nobody can select for a request without an owner", async () => {
+  owner = null
+  expect((await select()).status).toBe(403)
+  owner = "u"
+  expect(batches).toEqual([])
 })

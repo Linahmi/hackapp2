@@ -19,8 +19,7 @@ export async function GET(
   }
 
   // Approvers may read the quotations, but only the buyer can select one.
-  const canSelect =
-    !procurementRequest.userId || procurementRequest.userId === session.user.id;
+  const canSelect = procurementRequest.userId === session.user.id;
   if (!canSelect && !(await isApproverForRequest(session.user.id, requestId))) {
     return Response.json({ error: "Not authorized" }, { status: 403 });
   }
