@@ -5,7 +5,7 @@ import { z } from "zod"
 import { addAttempt, newTrace } from "./ai-trace"
 import { documentFields, documentValuesSchema, numbersIn, type DocumentField, type DocumentLines, type DocumentValues, type Evidence } from "./quotation-checks"
 
-export const QUOTATION_PROMPT_VERSION = "quotation-v3"
+export const QUOTATION_PROMPT_VERSION = "quotation-v4"
 
 export const readingAttempts = [
   // Some calls hang while the usual time is 1 to 4 seconds. Asking the same model again beats the older one, which misreads more.
@@ -27,9 +27,11 @@ const rawSchema = z.object({
   currency: found(z.string()).describe("ISO 4217 code of the prices."),
   unitPrice: found(z.number()).describe("Price of one unit. Null when the document prices several different items."),
   totalPrice: found(z.number()).describe(
-    "The final amount of the offer, after every discount and with delivery included. When it is printed both before and after VAT or tax, the one before. " +
-      "When only a total with tax is printed, that one. Never a subtotal to which a discount or a delivery cost is still applied.",
+    "The final amount of the offer before VAT or tax, after every discount and with delivery included. Also the only total when the document does not say that tax is included. " +
+      "Null when the only total printed includes tax. Never a subtotal to which a discount or a delivery cost is still applied.",
   ),
+  // With one place for a total, the model sometimes copied the last line although the amount before tax was printed too.
+  totalWithTax: found(z.number()).describe("The final amount with VAT or tax included. Null when the document does not say that tax is included."),
   quantity: found(z.number()).describe("Units offered. Null when the document prices several different items."),
   leadTime: found(z.object({ amount: z.number(), unit: z.enum(["days", "working_days", "weeks", "months"]) })).describe(
     "How long delivery of the offered goods takes, as printed. For a range, the longest. " +
@@ -63,15 +65,19 @@ const NUMBER_WORDS = [
   "twelve|zwölf|douze|dodici",
 ].map((words) => new RegExp(`(?<!\\p{L})(${words})(?!\\p{L})`, "iu"))
 
+/** The total before tax, or the one with tax when no other is printed. */
+const totalOf = (raw: RawExtraction) => raw.totalPrice ?? raw.totalWithTax
+
 /** Keeps a value only when the text quoted for it really contains it. Everything else counts as not found. */
 export function groundExtraction(raw: RawExtraction): QuotationExtraction {
   const has = (quote: string, n: number) => numbersIn(quote).some((x) => Math.abs(x - n) < 1e-9)
   const number = (f: { value: number; quote: string } | null) => (f && has(f.quote, f.value) ? f.value : null)
   const { currency: c, leadTime: lead, validUntil: until, paymentTerms: terms } = raw
+  const total = totalOf(raw)
   const code = c?.value.trim().toUpperCase() ?? ""
   const names = (quote: string, currency: string) => quote.toUpperCase().includes(currency) || Boolean(SYMBOLS[currency]?.test(quote))
   // A price printed in another currency outweighs the quote given for the currency itself.
-  const prices = [raw.unitPrice?.quote, raw.totalPrice?.quote].filter((q) => q != null)
+  const prices = [raw.unitPrice?.quote, total?.quote].filter((q) => q != null)
   // "$" is also printed for CAD, AUD and others.
   const others = Object.keys(SYMBOLS).filter((other) => other !== "USD" || !code.endsWith("D"))
   const contradicted = prices.some((q) => !names(q, code) && others.some((other) => names(q, other)))
@@ -82,14 +88,14 @@ export function groundExtraction(raw: RawExtraction): QuotationExtraction {
   const candidates: Record<DocumentField, unknown> = {
     currency: c && names(c.quote, code) && !contradicted ? code : null,
     unitPrice: number(raw.unitPrice),
-    totalPrice: number(raw.totalPrice),
+    totalPrice: number(total),
     quantity: number(raw.quantity),
     leadTimeDays: lead && (has(lead.quote, lead.value.amount) || NUMBER_WORDS[lead.value.amount - 1]?.test(lead.quote)) ? Math.ceil(lead.value.amount * DAYS[lead.value.unit]) : null,
     moq: number(raw.moq),
     validUntil: until && printed.some((d) => Number(d) === Number(until.value.slice(8))) && (!years.length || years.includes(until.value.slice(0, 4))) ? until.value : null,
     paymentTerms: terms?.quote.trim() ? terms.value : null,
   }
-  const sources = { ...raw, leadTimeDays: lead }
+  const sources = { ...raw, totalPrice: total, leadTimeDays: lead }
   const result = { values: {}, evidence: {} } as { values: Record<string, unknown>; evidence: Record<string, unknown> }
   for (const field of documentFields) {
     const parsed = documentValuesSchema.shape[field].safeParse(candidates[field])
@@ -113,7 +119,8 @@ export function groundExtraction(raw: RawExtraction): QuotationExtraction {
 
 /** Fields the model reported and groundExtraction refused. */
 export function droppedFields(raw: RawExtraction, { values, lines }: QuotationExtraction): string[] {
-  const dropped: string[] = documentFields.filter((field) => raw[field === "leadTimeDays" ? "leadTime" : field] && values[field] === null)
+  const reported = { ...raw, totalPrice: totalOf(raw), leadTimeDays: raw.leadTime }
+  const dropped: string[] = documentFields.filter((field) => reported[field] && values[field] === null)
   return raw.lines.length && !lines ? [...dropped, "lines"] : dropped
 }
 

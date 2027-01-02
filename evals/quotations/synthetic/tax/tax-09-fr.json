@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 21.05,
+  "totalPrice": 2999.62,
+  "quantity": 150,
+  "leadTimeDays": 45,
+  "moq": 10,
+  "validUntil": "2027-04-09",
+  "paymentTerms": "14 jours net",
+  "lines": {"items":[{"quantity":150,"unitPrice":21.05,"amount":3157.5}],"adjustments":[-157.88]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"20% FR; vat net; with discount; lead days; numeric dates in the country's order"}
+}

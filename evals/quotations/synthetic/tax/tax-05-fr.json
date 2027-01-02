@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 10.11,
+  "totalPrice": 542.75,
+  "quantity": 25,
+  "leadTimeDays": 56,
+  "moq": null,
+  "validUntil": "2027-03-10",
+  "paymentTerms": "45 jours date de facture",
+  "lines": {"items":[{"quantity":25,"unitPrice":10.11,"amount":252.75}],"adjustments":[290]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"20% FR; vat net; with delivery; lead weeks; numeric dates in the country's order"}
+}

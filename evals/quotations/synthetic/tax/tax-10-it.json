@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 41.75,
+  "totalPrice": 2429.85,
+  "quantity": 60,
+  "leadTimeDays": 56,
+  "moq": null,
+  "validUntil": "2027-03-20",
+  "paymentTerms": "pagamento anticipato",
+  "lines": {"items":[{"quantity":60,"unitPrice":41.75,"amount":2505}],"adjustments":[-75.15]},
+  "meta": {"language":"it","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"8.1% CH; vat net; with discount; lead range"}
+}

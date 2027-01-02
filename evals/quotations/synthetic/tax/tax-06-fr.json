@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 14.75,
+  "totalPrice": 17700,
+  "quantity": 1200,
+  "leadTimeDays": 21,
+  "moq": 5,
+  "validUntil": "2027-04-13",
+  "paymentTerms": "45 jours date de facture",
+  "lines": {"items":[{"quantity":1200,"unitPrice":14.75,"amount":17700}],"adjustments":[]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"8.1% CH; vat net; lead days; numeric dates in the country's order"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "unitPrice": null,
+  "totalPrice": 66981,
+  "quantity": null,
+  "leadTimeDays": 45,
+  "moq": 5,
+  "validUntil": "2027-04-11",
+  "paymentTerms": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+  "lines": {"items":[{"quantity":300,"unitPrice":42.8,"amount":12840},{"quantity":60,"unitPrice":21.85,"amount":1311},{"quantity":60,"unitPrice":119.35,"amount":7161},{"quantity":300,"unitPrice":152.23,"amount":45669}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"sidebar","notes":"22% IT; vat net; lead days; 4 items; numeric dates in the country's order"}
+}

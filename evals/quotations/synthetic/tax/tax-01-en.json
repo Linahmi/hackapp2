@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "unitPrice": 36.91,
+  "totalPrice": 442.92,
+  "quantity": 12,
+  "leadTimeDays": 60,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "14 days net",
+  "lines": {"items":[{"quantity":12,"unitPrice":36.91,"amount":442.92}],"adjustments":[]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"20% GB; vat net; lead months"}
+}

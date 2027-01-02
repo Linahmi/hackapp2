@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 14515.24,
+  "quantity": null,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": null,
+  "lines": {"items":[{"quantity":60,"unitPrice":11.78,"amount":706.8},{"quantity":1200,"unitPrice":10.7,"amount":12840},{"quantity":40,"unitPrice":43.31,"amount":1732.4}],"adjustments":[-763.96]},
+  "meta": {"language":"en","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"20% GB; vat net; with discount; lead date; 3 items; numeric dates in the country's order"}
+}

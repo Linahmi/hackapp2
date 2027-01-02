@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 33.2,
+  "totalPrice": 39840,
+  "quantity": 1200,
+  "leadTimeDays": 21,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "paiement d'avance",
+  "lines": {"items":[{"quantity":1200,"unitPrice":33.2,"amount":39840}],"adjustments":[]},
+  "meta": {"language":"fr","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat net; lead working"}
+}

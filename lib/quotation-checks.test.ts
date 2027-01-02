@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 
 import { checkDocument, numbersIn, type DocumentLines, type DocumentValues } from "./quotation-checks"
-import { groundExtraction, type RawExtraction } from "./quotation-extraction"
+import { droppedFields, groundExtraction, type RawExtraction } from "./quotation-extraction"
 
 test("numbers are read whatever the separators", () => {
   for (const [text, value] of [
@@ -18,7 +18,7 @@ test("numbers are read whatever the separators", () => {
 })
 
 const nothing: RawExtraction = {
-  currency: null, leadTime: null, moq: null, paymentTerms: null, quantity: null, totalPrice: null, unitPrice: null, validUntil: null,
+  currency: null, leadTime: null, moq: null, paymentTerms: null, quantity: null, totalPrice: null, totalWithTax: null, unitPrice: null, validUntil: null,
   lines: [], adjustments: [],
 }
 const ground = (raw: Partial<RawExtraction>) => groundExtraction({ ...nothing, ...raw })
@@ -32,6 +32,17 @@ test("a value its quote does not contain is dropped with its evidence", () => {
   expect(r.values).toMatchObject({ currency: null, moq: null, totalPrice: null, unitPrice: 12 })
   expect(r.evidence.totalPrice).toBeNull()
   expect(r.evidence.unitPrice).toEqual({ quote: "Unit price CHF 12.00", page: 2 })
+})
+
+test("the total before tax wins, and a total with tax counts only alone", () => {
+  const net = { value: 100, quote: "Total HT CHF 100.00", page: 1 }
+  const gross = { value: 108.1, quote: "Total TTC CHF 108.10", page: 1 }
+  expect(ground({ totalPrice: net, totalWithTax: gross }).values.totalPrice).toBe(100)
+  expect(ground({ totalWithTax: gross })).toMatchObject({ values: { totalPrice: 108.1 }, evidence: { totalPrice: { quote: gross.quote } } })
+  // An amount before tax that its quote does not hold is dropped, not replaced by the one with tax.
+  const invented = { ...nothing, totalPrice: { ...net, value: 99 }, totalWithTax: gross }
+  expect(groundExtraction(invented).values.totalPrice).toBeNull()
+  expect(droppedFields(invented, groundExtraction(invented))).toEqual(["totalPrice"])
 })
 
 test("lead times become calendar days, invalid dates are dropped", () => {

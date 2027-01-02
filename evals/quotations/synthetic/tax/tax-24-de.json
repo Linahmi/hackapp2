@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 160861.6,
+  "quantity": null,
+  "leadTimeDays": 56,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "Vorauskasse",
+  "lines": {"items":[{"quantity":1200,"unitPrice":39.45,"amount":47340},{"quantity":300,"unitPrice":171.9,"amount":51570},{"quantity":480,"unitPrice":127.67,"amount":61281.6},{"quantity":40,"unitPrice":11,"amount":440}],"adjustments":[230]},
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"20% AT; vat net; with delivery; lead range; 4 items"}
+}

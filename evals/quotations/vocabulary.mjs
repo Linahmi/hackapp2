@@ -137,6 +137,11 @@ const it = {
     distract: (x) => [`In caso di ritardo si applica il 5% di interessi.`, `Opzionale, non incluso: installazione in loco a ${x}.`, `Ricambi disponibili per 10 anni.`, `Reclami entro 8 giorni.`],
   },
 }
+// The set about tax: the words of test, and new ones for the totals.
+de.tax = { ...de.test, net: "Betrag ohne Mehrwertsteuer", vat: "Mehrwertsteuer", gross: "Zu zahlender Betrag brutto" }
+en.tax = { ...en.test, net: "Total before tax", vat: "Tax", gross: "Grand total with tax" }
+fr.tax = { ...fr.test, net: "Total hors TVA", vat: "TVA", gross: "Montant total TVA incluse" }
+it.tax = { ...it.test, net: "Totale al netto dell'IVA", vat: "IVA", gross: "Totale complessivo IVA compresa" }
 export const vocabulary = { de, en, fr, it }
 
 const slash = (d, m, y) => `${d}/${m}/${y}`

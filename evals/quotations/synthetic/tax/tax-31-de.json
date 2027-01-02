@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 82.66,
+  "totalPrice": 99192,
+  "quantity": 1200,
+  "leadTimeDays": 45,
+  "moq": 12,
+  "validUntil": "2027-04-05",
+  "paymentTerms": "1/3 Anzahlung, Rest 30 Tage nach Lieferung",
+  "lines": {"items":[{"quantity":1200,"unitPrice":82.66,"amount":99192}],"adjustments":[]},
+  "meta": {"language":"de","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"table","notes":"19% DE; vat included; lead days; numeric dates in the country's order"}
+}

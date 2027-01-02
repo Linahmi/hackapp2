@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": 15.68,
+  "totalPrice": 4658.8,
+  "quantity": 300,
+  "leadTimeDays": 45,
+  "moq": 5,
+  "validUntil": null,
+  "paymentTerms": "14 jours net",
+  "lines": {"items":[{"quantity":300,"unitPrice":15.68,"amount":4704}],"adjustments":[-235.2,190]},
+  "meta": {"language":"fr","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"8.1% CH; vat net; with discount delivery; lead days"}
+}

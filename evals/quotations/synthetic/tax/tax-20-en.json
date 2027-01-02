@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": null,
+  "totalPrice": 11017.91,
+  "quantity": null,
+  "leadTimeDays": 14,
+  "moq": 12,
+  "validUntil": "2027-04-08",
+  "paymentTerms": "Cash in advance",
+  "lines": {"items":[{"quantity":20,"unitPrice":13.84,"amount":276.8},{"quantity":25,"unitPrice":24.4,"amount":610},{"quantity":60,"unitPrice":27.2,"amount":1632},{"quantity":250,"unitPrice":18.38,"amount":4595},{"quantity":300,"unitPrice":13.72,"amount":4116}],"adjustments":[-336.89,125]},
+  "meta": {"language":"en","format":"scan","source":"synthetic","hiddenInstructions":false,"layout":"prose","notes":"23% IE; vat net; with discount delivery; lead word; 5 items; numeric dates in the country's order"}
+}

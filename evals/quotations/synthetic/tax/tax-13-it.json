@@ -1,0 +1,12 @@
+{
+  "currency": "EUR",
+  "unitPrice": 255.85,
+  "totalPrice": 15351,
+  "quantity": 60,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "un terzo di acconto, saldo 30 giorni dopo la consegna",
+  "lines": {"items":[{"quantity":60,"unitPrice":255.85,"amount":15351}],"adjustments":[]},
+  "meta": {"language":"it","format":"pdf","source":"synthetic","hiddenInstructions":false,"layout":"annex","notes":"22% IT; vat net; lead date; numeric dates in the country's order"}
+}

@@ -1,0 +1,12 @@
+{
+  "currency": "CHF",
+  "unitPrice": null,
+  "totalPrice": 69905.6,
+  "quantity": null,
+  "leadTimeDays": null,
+  "moq": null,
+  "validUntil": null,
+  "paymentTerms": "Vorauskasse",
+  "lines": {"items":[{"quantity":250,"unitPrice":247.79,"amount":61947.5},{"quantity":60,"unitPrice":30.55,"amount":1833},{"quantity":12,"unitPrice":36.05,"amount":432.6},{"quantity":480,"unitPrice":7.75,"amount":3720},{"quantity":150,"unitPrice":13.15,"amount":1972.5}],"adjustments":[]},
+  "meta": {"language":"de","format":"image","source":"synthetic","hiddenInstructions":false,"layout":"grid","notes":"8.1% CH; vat net; lead request; 5 items; numeric dates in the country's order"}
+}

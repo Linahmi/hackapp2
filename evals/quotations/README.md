@@ -13,7 +13,7 @@ Measures how well the app reads supplier quotations, against known correct value
 
 **Everything committed here is synthetic. It says nothing about accuracy on real supplier documents.** For that, use `private/`.
 
-## Results so far (29 December 2026, synthetic only)
+## Results so far (31 December 2026, synthetic only)
 
 Documents with all eight values right, with 95% Wilson intervals:
 
@@ -24,7 +24,8 @@ Documents with all eight values right, with 95% Wilson intervals:
 | The same, digital PDFs only | 9 of 10 (60% to 98%) | 0 of 20 (0% to 16%) |
 | Prompt v1 | 12 (39% to 78%) | 28 (55% to 82%) |
 | Prompt v2 | 19 (76% to 99%) | not run |
-| Prompt v3, current | 18 (70% to 97%) | **32** (65% to 90%) |
+| Prompt v3 | 18 (70% to 97%), again with one model only: 19 (76% to 99%) | 32 (65% to 90%) |
+| Prompt v4, current | 20 (84% to 100%) | **33** (68% to 91%) |
 
 - **v3 is not proven better than v1.** On `test`, 8 documents became right and 4 became wrong (exact McNemar p = 0.39). Both have 4 wrong totals. The runs also used different models: v1 the preview of Gemini 3.1 Flash-Lite, v3 its successor.
 - **New in v3: three totals were read with the 8.1% tax included** (test-03, 14 and 22), where the label is the total before tax. The line check notices two of them. This was seen in `test`, so a fix needs new test documents.
@@ -36,13 +37,40 @@ Documents with all eight values right, with 95% Wilson intervals:
 - Time per document: median 1.6 s for v1 on `dev`, 1.9 s for v3, and 3.2 s for v3 on `test`. When a call hangs, the reading took 31 to 62 s.
 - Cost at paid prices: about $0.66 per 1000 one or two page documents for v1, $0.90 to $0.99 for v3, which also reads the price lines. Prices are in `lib/quotation-scoring.ts` with their source and date.
 
+### Total before tax: `quotation-v4`
+
+v3 has one place for a total and an instruction to prefer the one before tax. In three `test` documents it still copied the last line, "Net à payer, taxe comprise". v4 asks for both totals separately, and code takes the one before tax when it is printed.
+
+`synthetic/tax` holds 40 new documents for this: other words for the totals, and the total before tax is not in bold in 30 of them. In the other 10, only a total with tax is printed, and that is the right answer. Fixed on 2026-12-30, before any run on them. v4 stays if all of these hold, with v3 and v4 on the same model:
+
+1. fewer wrong or missed totals than v3 on `tax`,
+2. in the 10 documents with only a total with tax, at most one more wrong or missed total than v3,
+3. on `dev` and `test` together, at most one fully correct document fewer than v3. Both sets have been seen, so they only show whether something else broke.
+
+If v3 makes fewer than 3 errors in totals on `tax`, the set cannot show a gain, and that is the result.
+
+**Result, 2026-12-31: v4 stays.** One run each, every document read by `gemini-3.1-flash-lite`, none unread:
+
+| | v3 | v4 |
+|---|---|---|
+| Wrong or missed totals on `tax` (n = 40) | 3 | 0 |
+| The same, in the 10 documents with only a total with tax | 0 | 0 |
+| Fully correct on `tax` | 33 | 35 |
+| Fully correct on `dev` and `test` together (n = 60) | 51 | 53 |
+
+- All three rules hold, but 3 against 0 is little evidence: exact McNemar p = 0.25, and v3 made only just enough errors for the rule to apply.
+- v3 had four wrong totals on `test` (03, 07, 14 and 22). v4 reads all four right, and gets one wrong that v3 had right: test-10.
+- v4 leaves the unit price and quantity of a single-item quotation empty a little more often: 3 documents against 2 on `tax`, 4 against 3 on `test`. The price lines were read in most of them, so code could fill both in. That is not done. Until then a unit price or quantity typed differently in the form goes unnoticed there.
+- With the total read right, correct documents are no longer flagged by mistake: v3 flagged 3 of 40 on `tax` and 3 of 32 on `test`, v4 none.
+- v4 still reports late payment interest as payment terms in 2 `tax` and 3 `test` documents, as v3 does.
+
 Conflict checks on consistent documents flagged by mistake, and on wrong sums over several lines:
 
 | | dev | test |
 |---|---|---|
 | False alarms, correct values, without price lines | 5 of 16 | 8 of 32 |
 | False alarms, correct values, with price lines | 0 of 16 | 0 of 32 |
-| False alarms, values read by the model | v1: 8, v3: 1 of 16 | v1: 10, v3: 3 of 32 |
+| False alarms, values read by the model | v1: 8, v3: 1, v4: 0 of 16 | v1: 10, v3: 3, v4: 0 of 32 |
 | Wrong sum over several lines found, without price lines | 0 of 2 | 0 of 4 |
 | The same, with price lines | 2 of 2, also when read by v3 | 4 of 4, also when read by v3 |
 

@@ -20,7 +20,7 @@ const refuse = () => Response.json({ error: { code: 400, message: "Secret Ltd is
 
 const says = (value: unknown, quote: string) => ({ value, quote, page: 1 })
 const offer = {
-  currency: says("CHF", "Total CHF 1200"), unitPrice: null, totalPrice: says(1300, "Total CHF 1200"), quantity: null, leadTime: says({ amount: 3, unit: "weeks" }, "soon"),
+  currency: says("CHF", "Total CHF 1200"), unitPrice: null, totalPrice: says(1300, "Total CHF 1200"), totalWithTax: null, quantity: null, leadTime: says({ amount: 3, unit: "weeks" }, "soon"),
   moq: null, validUntil: null, paymentTerms: null, lines: [{ quantity: 2, unitPrice: 600, amount: 1200, quote: "Secret chairs" }], adjustments: [],
 }
 const file = { data: new Uint8Array([1]), mediaType: "application/pdf" }
