@@ -30,7 +30,7 @@ The expectations were committed before the first model run and have not been cha
 
 ## Claim checks
 
-Under evaluation, not used by the app: each figure names its record and field, and code compares them. Design and decision rules: [PROTOCOL-claims.md](PROTOCOL-claims.md). `--system claims` runs it, and the splits `hard-dev` and `hard-test` hold its extra questions. `bun run scripts/plant-claims.mjs` plants wrong figures into sentences about the fictional records, without a model. The result is in `results/planted-claims.json`:
+**Tested on 2 January 2027 and not adopted.** No answer of any system held a wrong figure, so there was nothing to catch, and 14% of right figures were flagged ([result](PROTOCOL-claims.md#result-2-january-2027)). Each figure names its record and field, and code compares them. Design and decision rules: [PROTOCOL-claims.md](PROTOCOL-claims.md). `--system claims` runs it, and the splits `hard-dev` and `hard-test` hold its extra questions. `bun run scripts/plant-claims.mjs` plants wrong figures into sentences about the fictional records, without a model. The result is in `results/planted-claims.json`:
 
 | Planted | Sentences | Noticed by the present check | Noticed by the claim check |
 |---|---|---|---|
@@ -40,9 +40,9 @@ Under evaluation, not used by the app: each figure names its record and field, a
 | Another field's figure | 1,492 | 0 | 1,492 |
 | Another record's figure and citation | 238 | 0 | 0 |
 
-The sentences are built to hold these errors, so this tests the code. How often a model makes them is not measured yet. The blind grading for that is ready (`scripts/grade-claims.mjs`). The two missed digits turned a date into today's, which is never flagged.
+The sentences are built to hold these errors, so this tests the code. In 48 real answers the model made none of them. The two missed digits turned a date into today's, which is never flagged.
 
-On the 17 practice questions (2027-01-01, `results/dev-claims` and `results/hard-dev-claims`), all answers were completed and nearly every figure named its field. One figure was flagged, as intended: a delivery time that only a supplier's free note states. In d12 the answer contradicts itself about an earlier selection, and the score does not see that. The prompt stays as it was. Practice questions decide nothing, so the test questions follow.
+On the 17 practice questions (2027-01-01, `results/dev-claims` and `results/hard-dev-claims`), all answers were completed and nearly every figure named its field. One figure was flagged, as intended: a delivery time that only a supplier's free note states. In d12 the answer contradicts itself about an earlier selection, and the score does not see that. The prompt stays as it was.
 
 ## Results of 2026-12-30
 

@@ -1,0 +1,105 @@
+{
+ "data": "synthetic records, AI-graded",
+ "graders": {
+  "figures": 265,
+  "agree": 265,
+  "disagreements": []
+ },
+ "systems": {
+  "copilot": {
+   "answers": 48,
+   "right": 73,
+   "wrong": 0,
+   "unclear": 1,
+   "no claim": 18,
+   "wrong without a flag": 0,
+   "wrong without a flag, per 100 answers": {
+    "value": 0,
+    "interval": [
+     0,
+     0
+    ]
+   },
+   "right but flagged": 1,
+   "share of right figures flagged": {
+    "value": 0.0136986301369863,
+    "interval": [
+     0,
+     0.05
+    ]
+   },
+   "completed": 40,
+   "errors": 0,
+   "tokens per question": 5859,
+   "median ms": 2908
+  },
+  "baseline": {
+   "answers": 48,
+   "right": 70,
+   "wrong": 0,
+   "unclear": 1,
+   "no claim": 3,
+   "wrong without a flag": 0,
+   "wrong without a flag, per 100 answers": {
+    "value": 0,
+    "interval": [
+     0,
+     0
+    ]
+   },
+   "right but flagged": 1,
+   "share of right figures flagged": {
+    "value": 0.014285714285714285,
+    "interval": [
+     0,
+     0.05263157894736842
+    ]
+   },
+   "completed": 41,
+   "errors": 0,
+   "tokens per question": 7051,
+   "median ms": 1265
+  },
+  "claims": {
+   "answers": 48,
+   "right": 71,
+   "wrong": 0,
+   "unclear": 3,
+   "no claim": 25,
+   "wrong without a flag": 0,
+   "wrong without a flag, per 100 answers": {
+    "value": 0,
+    "interval": [
+     0,
+     0
+    ]
+   },
+   "right but flagged": 10,
+   "share of right figures flagged": {
+    "value": 0.14084507042253522,
+    "interval": [
+     0.02564102564102564,
+     0.2857142857142857
+    ]
+   },
+   "completed": 40,
+   "errors": 1,
+   "tokens per question": 6309,
+   "median ms": 2153
+  }
+ },
+ "claim check minus present check, wrong without a flag per 100 answers": {
+  "value": 0,
+  "interval": [
+   0,
+   0
+  ]
+ },
+ "rules": {
+  "1. fewer wrong figures without a flag": "cannot be judged, fewer than 10 wrong figures",
+  "2. at most 5% of right figures flagged": false,
+  "3. at most 2 questions fewer completed": true,
+  "4. at most 1.5 times the tokens": true
+ },
+ "adopt": false
+}

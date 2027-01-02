@@ -74,6 +74,8 @@ Each one gets a protocol, committed before its first test run: data, split, base
 
 ### 5. Answers checked claim by claim
 
+**Done, not adopted.** No wrong figure occurred, and the check flagged 14% of the right ones: [result](../evals/copilot/PROTOCOL-claims.md#result-2-january-2027).
+
 Each figure in a copilot answer must name the record **and the field** it comes from, and code compares them.
 
 **Compare:** one large prompt, the current copilot, and the copilot with claim checks, on the existing 28 test questions plus new ones with missing, conflicting and hostile records. **Measure:** wrong claims caught, right claims blocked, tasks completed, cost.

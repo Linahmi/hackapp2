@@ -1,6 +1,6 @@
 # Benchmarks
 
-As of 2027-01-01. **Nothing here is validated on real Procora buyers or documents.** Brackets are 95% intervals. Each linked README has the method, all failures and the command to repeat it.
+As of 2027-01-02. **Nothing here is validated on real Procora buyers or documents.** Brackets are 95% intervals. Each linked README has the method, all failures and the command to repeat it.
 
 | Part | Data | n (test) | Result | Baseline | Verdict |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@ As of 2027-01-01. **Nothing here is validated on real Procora buyers or document
 | [Next steps](../evals/actions/README.md) | Synthetic | 23 scenarios | NDCG@5 **0.938**, first action right 78% | Oldest first 0.810 and 35%, highest value first 0.870 and 48% | Better than simple rules |
 | Next steps, explanations | Synthetic | 1,128 claims | **0** unsupported, 484 of 484 planted errors caught | | Holds |
 | [Copilot](../evals/copilot/README.md) | Synthetic | 28 questions | Completed: 22, and 19 of 25 without drafts, no leak | One large prompt: 23, and 23 of 25 | **Not better than one large prompt** at answering |
+| [Copilot, figures checked one by one](../evals/copilot/PROTOCOL-claims.md#result-2-january-2027) | Synthetic, graded by AI | 48 questions | Wrong figures: **0**, right figures flagged 14% [3, 29] | Present check: 0 wrong, 1% flagged | **Not adopted**: nothing to catch, more false alarms |
 | [Unfamiliar forms](../research/documents/README.md) | Public, advertising orders, not quotations | 159 forms | Header fields F1 **81.9%** [80, 84], dates and amounts of rows 87.6% [84, 91] | Text rules 64.9% and 5.0% | Clear gain. Asking again when rows do not add up: **no gain** |
 | [Learned ranking study](../research/ranking/README.md) | Public, one other company | 12 weeks, 29,717 items | NDCG@10 **0.818** | Best rule 0.756, Procora-style formula 0.599 | Weak evidence: gain 0.063 [0.001, 0.138] |
 

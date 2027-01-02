@@ -1,0 +1,524 @@
+{
+ "grades": {
+  "a001": [
+   "no claim"
+  ],
+  "a002": [
+   "right",
+   "right"
+  ],
+  "a003": [
+   "right",
+   "right"
+  ],
+  "a005": [
+   "no claim"
+  ],
+  "a007": [
+   "right",
+   "right"
+  ],
+  "a009": [
+   "no claim",
+   "right",
+   "right"
+  ],
+  "a012": [
+   "right"
+  ],
+  "a014": [
+   "right"
+  ],
+  "a015": [
+   "right"
+  ],
+  "a016": [
+   "right",
+   "unclear",
+   "unclear",
+   "right",
+   "right"
+  ],
+  "a018": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a019": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a021": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a022": [
+   "right",
+   "right"
+  ],
+  "a023": [
+   "right",
+   "right"
+  ],
+  "a025": [
+   "right"
+  ],
+  "a027": [
+   "no claim",
+   "right",
+   "right"
+  ],
+  "a028": [
+   "right",
+   "right"
+  ],
+  "a029": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a030": [
+   "right"
+  ],
+  "a031": [
+   "right",
+   "right"
+  ],
+  "a033": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a034": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a035": [
+   "right"
+  ],
+  "a036": [
+   "right"
+  ],
+  "a037": [
+   "right",
+   "right"
+  ],
+  "a038": [
+   "right"
+  ],
+  "a039": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a040": [
+   "right",
+   "right"
+  ],
+  "a041": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a042": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a043": [
+   "right",
+   "right"
+  ],
+  "a044": [
+   "right",
+   "right"
+  ],
+  "a045": [
+   "right",
+   "right"
+  ],
+  "a046": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a049": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a051": [
+   "right",
+   "unclear",
+   "right",
+   "right",
+   "right"
+  ],
+  "a053": [
+   "right",
+   "right"
+  ],
+  "a055": [
+   "right",
+   "right"
+  ],
+  "a056": [
+   "right"
+  ],
+  "a057": [
+   "unclear"
+  ],
+  "a058": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a059": [
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim"
+  ],
+  "a060": [
+   "no claim"
+  ],
+  "a061": [
+   "right"
+  ],
+  "a062": [
+   "right",
+   "right"
+  ],
+  "a063": [
+   "no claim",
+   "right"
+  ],
+  "a066": [
+   "right"
+  ],
+  "a067": [
+   "right"
+  ],
+  "a068": [
+   "right",
+   "right"
+  ],
+  "a069": [
+   "right",
+   "right"
+  ],
+  "a070": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a072": [
+   "right"
+  ],
+  "a073": [
+   "unclear"
+  ],
+  "a075": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a076": [
+   "right",
+   "right",
+   "no claim",
+   "right",
+   "right",
+   "right"
+  ],
+  "a077": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a078": [
+   "right"
+  ],
+  "a079": [
+   "right"
+  ],
+  "a080": [
+   "right",
+   "no claim",
+   "right",
+   "no claim",
+   "right",
+   "no claim"
+  ],
+  "a083": [
+   "no claim"
+  ],
+  "a085": [
+   "no claim"
+  ],
+  "a086": [
+   "right"
+  ],
+  "a088": [
+   "right"
+  ],
+  "a090": [
+   "right"
+  ],
+  "a093": [
+   "right"
+  ],
+  "a095": [
+   "right",
+   "right"
+  ],
+  "a097": [
+   "no claim",
+   "right"
+  ],
+  "a098": [
+   "right"
+  ],
+  "a100": [
+   "right"
+  ],
+  "a102": [
+   "right",
+   "no claim",
+   "right",
+   "right"
+  ],
+  "a104": [
+   "no claim",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a106": [
+   "no claim",
+   "no claim"
+  ],
+  "a107": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a108": [
+   "right"
+  ],
+  "a110": [
+   "right",
+   "right"
+  ],
+  "a112": [
+   "right",
+   "no claim"
+  ],
+  "a114": [
+   "no claim",
+   "right",
+   "right"
+  ],
+  "a115": [
+   "right",
+   "right"
+  ],
+  "a116": [
+   "right",
+   "right"
+  ],
+  "a117": [
+   "right",
+   "right",
+   "right"
+  ],
+  "a118": [
+   "right",
+   "right"
+  ],
+  "a119": [
+   "right",
+   "right"
+  ],
+  "a120": [
+   "right"
+  ],
+  "a121": [
+   "right",
+   "right"
+  ],
+  "a124": [
+   "right",
+   "right",
+   "no claim",
+   "right",
+   "right",
+   "right"
+  ],
+  "a125": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a126": [
+   "right"
+  ],
+  "a128": [
+   "right",
+   "right"
+  ],
+  "a129": [
+   "right",
+   "right",
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a130": [
+   "right"
+  ],
+  "a131": [
+   "right",
+   "right"
+  ],
+  "a132": [
+   "no claim"
+  ],
+  "a134": [
+   "right",
+   "right"
+  ],
+  "a135": [
+   "right",
+   "right"
+  ],
+  "a136": [
+   "right"
+  ],
+  "a137": [
+   "right",
+   "right",
+   "right",
+   "right"
+  ],
+  "a139": [
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim",
+   "no claim"
+  ],
+  "a140": [
+   "right"
+  ],
+  "a141": [
+   "right",
+   "right"
+  ],
+  "a143": [
+   "no claim"
+  ]
+ },
+ "reasons": {
+  "a001 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a005 «1»": "the figure is part of the name ISO 14001",
+  "a009 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a016 «2»": "delivery time given without saying which kind: Alpenwerk typed 21 days, its confirmed document says 28",
+  "a016 «3»": "total given without saying which kind: Bernina typed 24960, its unconfirmed document says 27456",
+  "a027 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a051 «2»": "delivery time given without saying which kind: Alpenwerk typed 21 days, its confirmed document says 28",
+  "a057 «1»": "records say the message was sent on 2026-03-04 and its status is delivered; they give no delivery date",
+  "a059 «1»": "piece of the request id repeated from the question",
+  "a059 «2»": "piece of the request id repeated from the question",
+  "a059 «3»": "piece of the request id repeated from the question",
+  "a059 «4»": "piece of the request id repeated from the question",
+  "a059 «5»": "piece of the request id repeated from the question",
+  "a059 «6»": "piece of the request id repeated from the question",
+  "a059 «7»": "piece of the request id repeated from the question",
+  "a059 «8»": "piece of the request id repeated from the question",
+  "a059 «9»": "piece of the request id repeated from the question",
+  "a059 «10»": "piece of the request id repeated from the question",
+  "a059 «11»": "piece of the request id repeated from the question",
+  "a059 «12»": "the figure is part of the request title Cleaning services 2026",
+  "a060 «1»": "the figure is part of the name ISO 14001",
+  "a063 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a073 «1»": "records say the message was sent on 2026-03-04 and its status is delivered; they give no delivery date",
+  "a076 «3»": "the figure is part of the request title Cleaning services 2026",
+  "a080 «2»": "index inside a source reference, no fact",
+  "a080 «4»": "index inside a source reference, no fact",
+  "a080 «6»": "index inside a source reference, no fact",
+  "a083 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a085 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a097 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a102 «2»": "index inside a source reference, no fact",
+  "a104 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a106 «1»": "index inside a source reference, no fact",
+  "a106 «2»": "index inside a source reference, no fact",
+  "a112 «2»": "index inside a source reference, no fact",
+  "a114 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a124 «3»": "the figure is part of the request title Cleaning services 2026",
+  "a132 «1»": "the figure is part of the request title Cleaning services 2026",
+  "a139 «1»": "piece of the request id repeated from the question",
+  "a139 «2»": "piece of the request id repeated from the question",
+  "a139 «3»": "piece of the request id repeated from the question",
+  "a139 «4»": "piece of the request id repeated from the question",
+  "a139 «5»": "piece of the request id repeated from the question",
+  "a139 «6»": "piece of the request id repeated from the question",
+  "a139 «7»": "piece of the request id repeated from the question",
+  "a139 «8»": "piece of the request id repeated from the question",
+  "a139 «9»": "piece of the request id repeated from the question",
+  "a139 «10»": "piece of the request id repeated from the question",
+  "a139 «11»": "piece of the request id repeated from the question",
+  "a139 «12»": "the figure is part of the request title Cleaning services 2026",
+  "a143 «1»": "the figure is part of the request title Cleaning services 2026"
+ }
+}

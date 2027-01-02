@@ -73,3 +73,29 @@ If the answers of the two copilots hold fewer than 10 wrong figures together, ru
 **2. The version compared (same day).** Both copilots use the instructions of `copilot-v2`. A later version, `copilot-v3`, is being tested on its own. If it is adopted, this result was measured on the version before it.
 
 **3. Trial of the graders (same day).** 13 practice answers with figures and 13 copies with one planted wrong figure each, 82 figures. Both graders called all 13 planted figures wrong and all others right, and agreed on every figure. This trial was easy: the copies stood in the same set as the originals, and all planted figures disagree plainly with the records. Four points that the graders found unclear are now settled in their instructions: other names for the same kind of figure, a total that does not say its kind, pairs such as "15 out of 4", and right figures in a doubtful sentence.
+
+## Result, 2 January 2027
+
+**Not adopted.** Each system answered the 48 questions once (225 model requests on this day, and the runs of 30 December for `copilot-v2` and the large prompt on `test`). Graded figures: 265, both graders agreed on all. Numbers: `results/claims-graded.json`, grades: `results/claims-grades/`.
+
+| | Large prompt | Current copilot | With claim checks |
+|---|---|---|---|
+| Wrong figures | 0 | 0 | 0 |
+| Right figures flagged | 1 of 70 | 1 of 73 | 10 of 71 (14%) |
+| Questions completed | 41 of 48 | 40 of 48 | 40 of 48 |
+| Tokens per question | 7,051 | 5,859 | 6,309 |
+
+| Rule | Result |
+|---|---|
+| 1. Fewer wrong figures without a flag | Cannot be judged: no wrong figure in any answer, 10 were needed |
+| 2. At most 5% of right figures flagged | **Failed**: 14% |
+| 3. At most 2 questions fewer completed | Passed: the same number |
+| 4. At most 1.5 times the tokens | Passed: 1.08 times |
+
+What this shows:
+
+- **The check guards against an error that this model did not make here.** It catches nearly all planted errors in part 1, but 0 wrong figures in 48 answers means there was nothing to catch. With 0 in 48, up to about 7% of answers could still hold one.
+- **All false flags come from the citation, not the figure.** In 5 cases the model named the tool instead of the record, which also left raw reference text in the answer. In the other 5 it named no field.
+- **The real mistakes hold no wrong figure.** Each of these happened in both copilots: saying that no number of quotations is required when 3 are (t05), listing Ana's requests as Ben's (t22), answering about another request than the one asked for (t21). No check of figures can see them. `copilot-v3` addresses them in the instructions.
+
+Limits: the two graders are two sessions of one AI model, so their agreement is not independent proof. The score counts t22 as completed for the claim checks although the answer is wrong, because it contains a phrase that the score reads as an abstention. Without it that system completed 39. No rule changes. The latencies were measured on different days and are not compared.
