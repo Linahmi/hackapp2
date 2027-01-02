@@ -12,12 +12,12 @@ const page = (url: string, title: string | null, text: string, extra: Partial<Ex
 const shop = "Business laptops in stock. Request quote for bulk orders. Delivery in Germany, warranty, certified partner, pricing in EUR."
 const pages = [
   [
-    page("https://www.alpha-it.example.de/laptops/", "Alpha IT | Business laptops", shop, { links: ["https://alpha-it.example.de/contact"], score: 0.4 }),
+    page("https://www.alpha-it.example.de/laptops/", "Alpha IT | Business laptops", shop, { extras: { links: ["https://alpha-it.example.de/contact"] }, score: 0.4 }),
     page("https://blog.example.com/best-laptops", "Laptop review", "Laptop benchmark and review article", { score: 0.9 }),
     page("https://empty.example.org", null, "Nothing here"),
     page("https://beta.example.com/catalog", "Beta - wholesale", "Wholesale notebook distributor, 16GB RAM, worldwide shipping", {
       highlights: ["Notebook 16GB RAM"],
-      subpages: [{ text: "Contact sales for a volume discount" }],
+      subpages: [{ url: "https://beta.example.com/about", text: "Contact sales for a volume discount" }],
     }),
   ],
   [page("https://www.alpha-it.example.de/laptops", "Alpha IT", "laptops", { score: 0.7 }), page("https://gamma.example.at", "Gamma", "Monitors and server racks, B2B procurement, sales, enterprise, reseller, quote")],

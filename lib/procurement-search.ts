@@ -7,6 +7,7 @@ import {
   procurementFieldSchema,
   requiredProcurementFieldKeys,
 } from "@/lib/procurement-extraction"
+import { CONTACT_TERMS, findLink, pageLinks, QUOTE_TERMS } from "@/lib/supplier-links"
 import { supplierKey } from "@/lib/supplier-ranking"
 
 const MIN_CRITICAL_CONFIDENCE = 0.55
@@ -203,14 +204,16 @@ export type ProcurementSearchResponse = {
 }
 
 export type ExaResult = {
+  extras?: { links?: string[] }
   highlights?: string[]
   highlightScores?: number[]
-  links?: string[]
   score?: number
   subpages?: Array<{
+    extras?: { links?: string[] }
     highlights?: string[]
     summary?: string
     text?: string
+    url: string
   }>
   summary?: string
   text?: string
@@ -656,27 +659,13 @@ function resultSnippet(result: ExaResult) {
   return `${cleaned.slice(0, 257)}...`
 }
 
-function findLinkByTerms(links: string[], terms: string[]) {
-  return links.find((link) => hasAnyTerm(link, terms))
-}
-
 function linkHints(result: ExaResult) {
-  const url = result.url
-  const links = [url, ...(result.links ?? [])]
-  const lower = url.toLowerCase()
+  const links = [result.url, ...pageLinks(result)]
   return {
-    contact: findLinkByTerms(links, ["contact", "sales", "support"]),
-    product:
-      findLinkByTerms(links, ["product", "catalog", "shop", "store"]) ??
-      (lower.includes("product") || lower.includes("catalog") || lower.includes("shop")
-        ? url
-        : undefined),
-    quote:
-      findLinkByTerms(links, ["quote", "quotation", "rfq", "request"]) ??
-      (lower.includes("quote") || lower.includes("quotation") || lower.includes("rfq")
-        ? url
-        : undefined),
-    website: originFromUrl(url),
+    contact: findLink(links, CONTACT_TERMS),
+    product: findLink(links, ["product", "catalog", "shop", "store"]),
+    quote: findLink(links, QUOTE_TERMS),
+    website: originFromUrl(result.url),
   }
 }
 
@@ -781,7 +770,6 @@ function resultContentForScoring(result: ExaResult) {
       ])
       .filter(Boolean)
       .join(" ") ?? ""
-  const linkContent = result.links?.join(" ") ?? ""
 
   return [
     result.title,
@@ -789,7 +777,6 @@ function resultContentForScoring(result: ExaResult) {
     result.text,
     ...(result.highlights ?? []),
     subpageContent,
-    linkContent,
   ]
     .filter(Boolean)
     .join(" ")

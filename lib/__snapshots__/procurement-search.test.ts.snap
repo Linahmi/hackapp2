@@ -186,7 +186,7 @@ exports[`a full search returns the recorded response 1`] = `
       {
         "companyName": "Alpha IT",
         "domain": "alpha-it.example.de",
-        "estimatedFit": 0.64,
+        "estimatedFit": 0.63,
         "links": {
           "contact": "https://alpha-it.example.de/contact",
           "product": undefined,
@@ -253,10 +253,9 @@ exports[`a full search returns the recorded response 1`] = `
             "source": "Location terms, country/domain market signals, and delivery-region evidence from Exa",
           },
           "reliability": {
-            "evidenceCount": 8,
+            "evidenceCount": 7,
             "matchedSignals": [
               "certified",
-              "contact",
               "partner",
               "warranty",
               "bulk",
@@ -290,11 +289,11 @@ exports[`a full search returns the recorded response 1`] = `
           "complianceFit": 0.64,
           "deliveryFit": 0.65,
           "locationFit": 0.92,
-          "reliability": 0.81,
+          "reliability": 0.73,
           "resourceFit": 0.62,
           "specificationFit": 0.08,
         },
-        "score": 64,
+        "score": 63,
         "snippet": "Business laptops in stock. Request quote for bulk orders. Delivery in Germany, warranty, certified partner, pricing in EUR.",
         "supplierName": "Alpha IT",
         "title": "Alpha IT | Business laptops",
@@ -711,7 +710,7 @@ exports[`a full search returns the recorded response 2`] = `
       {
         "companyName": "Alpha IT",
         "domain": "alpha-it.example.de",
-        "estimatedFit": 0.64,
+        "estimatedFit": 0.63,
         "links": {
           "contact": "https://alpha-it.example.de/contact",
           "product": undefined,
@@ -764,10 +763,9 @@ exports[`a full search returns the recorded response 2`] = `
             "source": "No requested location",
           },
           "reliability": {
-            "evidenceCount": 8,
+            "evidenceCount": 7,
             "matchedSignals": [
               "certified",
-              "contact",
               "partner",
               "warranty",
               "bulk",
@@ -801,11 +799,11 @@ exports[`a full search returns the recorded response 2`] = `
           "complianceFit": 0.64,
           "deliveryFit": 0.65,
           "locationFit": 0.55,
-          "reliability": 0.81,
+          "reliability": 0.73,
           "resourceFit": 0.62,
           "specificationFit": 0.55,
         },
-        "score": 64,
+        "score": 63,
         "snippet": "Business laptops in stock. Request quote for bulk orders. Delivery in Germany, warranty, certified partner, pricing in EUR.",
         "supplierName": "Alpha IT",
         "title": "Alpha IT | Business laptops",

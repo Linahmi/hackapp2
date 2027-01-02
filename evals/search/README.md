@@ -43,10 +43,10 @@ Fixed, with a test:
 - Scoring one search blocked the server for 7.7 s of CPU on one measured search. It now takes 0.2 s with the same results.
 
 - Query 3 asked for an "IT equipment reseller" for every kind of item. See "Query 3" below.
+- Exa returns page links under `extras.links`, but the app read `links`, which is always empty. Contact links were found for 0 of the 110 dev pages and now for 6, quote links for 0 and now for 5 (one is a news article about quote software). Coverage is low because Exa returns at most 12 links per page, many of them images. The links are only shown: counting them as page text gave +0.003 NDCG@8 on dev [-0.01, 0.02], below the 0.02 set beforehand, so every score in this file is unchanged. `test` was not evaluated.
 
 Not fixed:
 - Exa returned no relevance score for any page, so the 4% of the score meant for it is a constant.
-- Exa returns page links under `extras.links`; the app reads `links`, so contact, product and quote links are only guessed from the page address.
 - The database stores one supplier per domain, so two companies on linkedin.com, wlw.com or europages become one supplier. It also lists saved matches by score, not in the order of the search.
 
 ## Query 3: "IT equipment reseller" became "reseller"
