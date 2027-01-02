@@ -31,6 +31,7 @@ Scoring document reading calls the real model and costs a little: see [evals/quo
 - [Setup](docs/SETUP.md): Vercel, Neon, Mailgun, file storage, rollback
 - [Status](docs/STATUS.md): what works, what is unproven, known bugs and risks
 - [Benchmarks](docs/BENCHMARKS.md): measured results, baselines and failures
+- [Security](docs/SECURITY.md): what is protected, from whom, and what is still open
 - [Decisions](docs/DECISIONS.md): why the main parts are built this way
 
 ## Tech stack

@@ -11,9 +11,10 @@ As of 2026-12-29. Phase 2 is live on procora.ch. Phase 3 is on the branch `feat/
 | Delivery events: signature and status changes | Automated tests, and one real RFQ marked delivered and opened on the live site on 2026-12-29 |
 | Award policy, document checks, selection in one transaction | Automated tests with a replaced database |
 | Request and document access rules | Automated tests with a replaced database |
+| Route guard, limits, audit seals, security headers | Automated attack tests. Limits and seals also on a real local Postgres, and the production build in a browser on 2027-01-02, with a local database and outside calls blocked. Never on Vercel |
 | Migrations match the schema files | `drizzle-kit check` and `generate`, run locally |
 
-No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
+One committed test uses a real database: `db/security.pg.test.ts`, in CI. None uses a browser, Mailgun, R2 or Gemini.
 
 ## Built but unproven
 
@@ -36,8 +37,7 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 | Previews have no database until `PREVIEW_DATABASE_URL` is set | They build, but signing in and all data fail |
 | Nobody knows who owns the live Neon project | No restore, no plan change, and access could disappear |
 | Sign-up is open and email addresses are not verified | Approvers are found by email, so someone could register an approver's address before they do |
-| Any account can use supplier search and AI | The code sets no spending limit per user |
-| A missing `BETTER_AUTH_SECRET` falls back to a value in the source code | It is set in Vercel today, but a new deployment would not be warned by `lib/env.ts` |
+| Limits are per account, and sign-up is open | Somebody with many accounts can still use up the AI and search budget. There is no total limit. Nothing is limited until migration `0006` is applied |
 | `bun run db:seed` contains addresses of real companies | Sending its draft RFQ with Mailgun configured would email them |
 | The live schema was never compared with the migration files | A difference would only show up as a runtime error |
 
@@ -45,6 +45,7 @@ No committed test uses a real database, a browser, Mailgun, R2 or Gemini.
 
 - Real quotations with labels, to measure extraction.
 - An isolated preview environment.
+- Email verification. See [Security](SECURITY.md#what-is-still-open).
 - End-to-end tests.
 
 ## Phase 3 results

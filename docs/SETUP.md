@@ -10,7 +10,7 @@ The project is `hackapp2`, live at `procora.ch`. The production branch is `ui-gr
 |---|---|---|---|
 | `DATABASE_URL` | set | set, ignored | Previews use `PREVIEW_DATABASE_URL`, which is **not set** |
 | `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_REGION` | set | set, key ignored | `mg.procora.ch`, `eu` |
-| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | set | check | Sign-in only trusts the origin in `BETTER_AUTH_URL`, so previews need their own value |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | set | check | The build fails when the secret is missing or under 32 characters, in previews too. Links to suppliers use `NEXT_PUBLIC_APP_URL`, then `BETTER_AUTH_URL`. Sign-in only trusts the origin in `BETTER_AUTH_URL`, so previews need their own value |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `EXA_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` | set | check | The app does not start without them |
 | `STORAGE_*` (six) | set | not set | Uploads do not work in previews |
 | `MAILGUN_WEBHOOK_SIGNING_KEY` | set | not needed | See [Mailgun](#mailgun) |
@@ -87,7 +87,13 @@ Pick one. Both need the owning account, unless you use a new, separate Neon proj
 
 **Pending: `0005_ai_run`.** It adds one table and changes nothing else. The code works before it: each AI run then only logs that it was not recorded.
 
+**Pending: `0006_security_layer`.** It adds two tables, `audit_seal` and `rate_limit`, and changes nothing else. The code works before it, but then nothing is limited and no audit event is sealed: the log says so once per server.
+
 `bun run db:reset` does not reset a database: `drizzle-kit drop` removes migration files from the repository. Do not use it.
+
+## Checking the audit trail
+
+`bun run scripts/check-audit.ts` compares every audit event with its seal and lists events that were changed, deleted or added by hand. It only reads. It needs `DATABASE_URL` and the same `BETTER_AUTH_SECRET` as the app that wrote them, so changing the secret makes all older seals look wrong: run the check just before changing it. It also signs everybody out.
 
 ## AI run records
 
@@ -172,4 +178,4 @@ Uploads fail until the bucket allows the site. In R2: bucket **Settings**, **COR
 
 For local uploads add `http://localhost:3000`, preferably on a separate test bucket.
 
-If a supplier sees "Upload blocked — storage CORS is not configured", check that the origin matches exactly, with no trailing slash, and that `STORAGE_ENDPOINT` is right. The browser's Network tab shows the refused `OPTIONS` request.
+If a supplier sees "Upload blocked — storage CORS is not configured", check that the origin matches exactly, with no trailing slash, and that `STORAGE_ENDPOINT` is right. `next.config.ts` also puts the storage address in the content security policy when the app is built, so redeploy after changing it. The browser's Network tab shows the refused `OPTIONS` request.

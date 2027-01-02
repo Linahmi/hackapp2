@@ -49,3 +49,9 @@ Short records of choices already in the code.
 - **Context:** extraction quality can only be measured on real documents, which are confidential.
 - **Decision:** fictional documents in `evals/quotations/synthetic/` are committed. Real ones go in `evals/quotations/private/`, ignored by git. Scoring calls the real model, so it is a manual script and not part of the tests.
 - **Consequence:** the synthetic score only catches regressions. It must not be quoted as accuracy.
+
+## 9. Limits and audit seals live in Postgres
+
+- **Context:** servers on Vercel share no memory, and the Neon HTTP driver has no interactive transactions.
+- **Decision:** a limit is one `INSERT … ON CONFLICT DO UPDATE`, which Postgres runs for one caller at a time. An audit event gets its number in the same batch, behind a lock per request, and a keyed seal in a second step.
+- **Consequence:** no new service or dependency, and both hold when many servers write at once. Each limited request costs one more query, each audit event one more. A flood still reaches the database. If the app stops between the two steps, an event keeps a number without a seal, which the check reports.
